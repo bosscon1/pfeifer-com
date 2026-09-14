@@ -1,7 +1,6 @@
 /** Folders shown on https://pfeiferbuild.com/portfolio/ (Drive albums + service galleries). */
 export const GALLERY_CATEGORIES = [
   { id: "decks", label: "Decks" },
-  { id: "decking-options", label: "Decking Options" },
   { id: "kitchens", label: "Kitchen Remodels" },
   { id: "bathrooms", label: "Bathroom Remodels" },
   { id: "garages", label: "Detached Garages" },
@@ -10,7 +9,6 @@ export const GALLERY_CATEGORIES = [
   { id: "commercial", label: "Commercial" },
   { id: "porches", label: "Covered Porches" },
   { id: "poolhouses", label: "Pool Houses" },
-  { id: "pergolas", label: "Pergolas" },
   { id: "outdoor-spaces", label: "Outdoor Spaces" },
   { id: "fireplaces", label: "Fireplaces" },
   { id: "hd-renderings", label: "HD Renderings" },

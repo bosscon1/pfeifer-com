@@ -331,7 +331,6 @@ function bridge_db(): mysqli
 /** @var list<string> */
 const BRIDGE_CATEGORIES = [
     'decks',
-    'decking-options',
     'kitchens',
     'bathrooms',
     'garages',
@@ -340,7 +339,6 @@ const BRIDGE_CATEGORIES = [
     'commercial',
     'porches',
     'poolhouses',
-    'pergolas',
     'outdoor-spaces',
     'fireplaces',
     'hd-renderings',
