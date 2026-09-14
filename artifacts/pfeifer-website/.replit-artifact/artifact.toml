@@ -15,9 +15,9 @@ localPort = 22501
 run = "pnpm --filter @workspace/pfeifer-website run dev"
 
 [services.production]
-build = [ "pnpm", "--filter", "@workspace/pfeifer-website", "run", "build" ]
+build = [ "pnpm", "--filter", "@workspace/pfeifer-website", "run", "build:static" ]
 serve = "static"
-publicDir = "artifacts/pfeifer-website/dist/public"
+publicDir = "artifacts/pfeifer-website/dist/client"
 
 [[services.production.rewrites]]
 from = "/*"

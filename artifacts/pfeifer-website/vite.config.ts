@@ -117,6 +117,7 @@ function authPopupPlugin(): Plugin {
 }
 
 const githubPages = process.env.GITHUB_PAGES === "1";
+const staticBuild = githubPages || process.env.STATIC_BUILD === "1";
 const appPort = Number(process.env.PORT || 8080);
 const appBasePath = process.env.BASE_PATH || "/";
 
@@ -147,7 +148,7 @@ export default defineConfig(({ command, isPreview }) => ({
     grokPwaPlugin(),
     tailwindcss(),
     tanstackStart(
-      githubPages
+      staticBuild
         ? {
             prerender: {
               enabled: true,
@@ -165,7 +166,7 @@ export default defineConfig(({ command, isPreview }) => ({
           }
         : {},
     ),
-    ...(!githubPages && (command === "build" || isPreview)
+    ...(!staticBuild && (command === "build" || isPreview)
       ? [
           nitro({
             preset: "vercel",
