@@ -1,10 +1,12 @@
-# [Project name]
+# Pfeifer Building Company
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+The public Pfeifer Building Company website for homeowners and commercial clients in Fayette and Coweta County, imported from `bosscon1/pfeifer-com`.
 
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/pfeifer-website run dev` — run the imported website through its managed workflow
+- `pnpm --filter @workspace/pfeifer-website run typecheck` — check the imported website
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -19,26 +21,37 @@ _Replace the heading above with the project's name, and this line with one sente
 - Validation: Zod (`zod/v4`), `drizzle-zod`
 - API codegen: Orval (from OpenAPI spec)
 - Build: esbuild (CJS bundle)
+- Website: React 19, TanStack Router/Start, Vite 8, Tailwind CSS 4
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/pfeifer-website/` — imported website application
+- `artifacts/pfeifer-website/src/routes/` — public and staff-admin pages
+- `artifacts/pfeifer-website/public/` — images, videos, SEO files, and SiteGround PHP bridge
+- `artifacts/pfeifer-website/migrations/` — imported database migrations
+- `artifacts/api-server/` — shared Replit API service; currently separate from the imported app
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Preserve the imported TanStack Start application rather than replacing it with the default React scaffold.
+- Keep the SiteGround/PHP deployment bridge because the repository documents it as part of the live staff-admin workflow.
+- Use Replit-managed `PORT` and `BASE_PATH` values for local preview compatibility.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Browse residential and commercial construction services and location pages.
+- View project galleries and calls to action for estimates and phone contact.
+- Staff routes support gallery, site-setting, and contact administration when their configured backend is available.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- The GitHub repository is the requested starting point; preserve its content and behavior unless changes are requested.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- The imported package must remain named `@workspace/pfeifer-website` so the managed workflow can target it.
+- Do not restore the original hardcoded development port; the website must use Replit's `PORT`.
+- Live staff admin depends on the repository's external PHP/MySQL setup described in `artifacts/pfeifer-website/README.md`.
 
 ## Pointers
 

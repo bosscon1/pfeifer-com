@@ -117,13 +117,16 @@ function authPopupPlugin(): Plugin {
 }
 
 const githubPages = process.env.GITHUB_PAGES === "1";
+const appPort = Number(process.env.PORT || 8080);
+const appBasePath = process.env.BASE_PATH || "/";
 
 export default defineConfig(({ command, isPreview }) => ({
-  base: githubPages ? "/pfeifer-com/" : "/",
+  base: githubPages ? "/pfeifer-com/" : appBasePath,
   server: {
     host: "0.0.0.0",
-    port: 8080,
+    port: appPort,
     strictPort: true,
+    allowedHosts: true,
     watch: {
       // Staff photo admin writes/deletes under public/images. Watching those
       // files full-reloads the Grok preview mid-request and aborts the save.
@@ -131,9 +134,10 @@ export default defineConfig(({ command, isPreview }) => ({
     },
   },
   preview: {
-    host: "127.0.0.1",
-    port: 8081,
+    host: "0.0.0.0",
+    port: appPort,
     strictPort: true,
+    allowedHosts: true,
   },
   resolve: { tsconfigPaths: true },
   plugins: [

@@ -14,6 +14,7 @@ import {
   uploadGalleryVideo,
   type GalleryFolder,
 } from "@/lib/gallery.functions";
+import { GALLERY_CATEGORIES, galleryLabel } from "@/lib/gallery";
 
 export const Route = createFileRoute("/admin/photos")({
   head: () => ({
