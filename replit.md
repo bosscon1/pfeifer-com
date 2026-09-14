@@ -46,6 +46,7 @@ The public Pfeifer Building Company website for homeowners and commercial client
 ## User preferences
 
 - The GitHub repository is the requested starting point; preserve its content and behavior unless changes are requested.
+- The old company site is a WordPress CMS site at `https://pfeiferbuild.com`. Do not touch, change, deploy to, or modify any website or WordPress code on that domain until the user explicitly says it is time to go live with the new company website currently in development from the GitHub-hosted codebase.
 
 ## Gotchas
 
