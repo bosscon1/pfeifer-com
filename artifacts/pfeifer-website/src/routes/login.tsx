@@ -150,12 +150,20 @@ function Login() {
                   type="button"
                   className="w-full min-h-11 border border-line px-4 font-sans text-sm font-semibold text-ink hover:bg-cream"
                   onClick={() => {
+                     setError("");
+                     setBusy(true);
                     const tick = window.setInterval(() => rememberCurrentStaffSession(), 200);
-                    void signIn(p.providerId, { callbackURL: "/admin/" }).finally(() => {
-                      rememberCurrentStaffSession();
-                      window.clearInterval(tick);
-                    });
+                     void signIn(p.providerId, { callbackURL: "/admin/" })
+                       .catch((err) => {
+                         setError(err instanceof Error ? err.message : "Sign-in failed. Please try again.");
+                       })
+                       .finally(() => {
+                         rememberCurrentStaffSession();
+                         window.clearInterval(tick);
+                         setBusy(false);
+                       });
                   }}
+                   disabled={busy}
                 >
                   Continue with {p.label}
                 </button>

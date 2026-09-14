@@ -16,3 +16,6 @@ attachments/
 .node_modules.lock
 .project_id
 public/api/bridge/config.php
+public/uploads/*
+!public/uploads/
+!public/uploads/.htaccess

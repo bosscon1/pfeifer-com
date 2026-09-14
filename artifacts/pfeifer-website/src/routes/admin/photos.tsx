@@ -2,7 +2,16 @@ import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin-shell";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
-import { isLivePfeiferHost, phpBridgeReady, phpSaveGallerySettings } from "@/lib/php-bridge";
+import {
+  isLivePfeiferHost,
+  phpBridgeReady,
+  phpDeleteGalleryPhoto,
+  phpDeleteGalleryVideo,
+  phpListGalleryFolders,
+  phpSaveGallerySettings,
+  phpUploadGalleryPhotos,
+  phpUploadGalleryVideo,
+} from "@/lib/php-bridge";
 import { LiveSetupNotice } from "@/components/live-setup-notice";
 import {
   deleteGalleryPhoto,
@@ -35,8 +44,13 @@ function readAsDataUrl(file: File): Promise<string> {
   });
 }
 
+function isPhpManagedPhoto(name: string): boolean {
+  return /^pfeifer-[a-z0-9-]+-[a-f0-9]{20}\.jpg$/i.test(name);
+}
+
 function AdminPhotos() {
   const { user, isPending } = useCurrentUserState();
+  const userId = user?.id;
   const [folders, setFolders] = useState<GalleryFolder[]>([]);
   const [category, setCategory] = useState("decks");
   const [city, setCity] = useState("");
@@ -102,9 +116,10 @@ function AdminPhotos() {
   }, [deletePhase]);
 
   useEffect(() => {
-    if (isPending || !user) return;
+    if (isPending || !userId) return;
     let live = true;
-    void listGalleryFolders()
+    const list = isLivePfeiferHost() ? phpListGalleryFolders() : listGalleryFolders();
+    void list
       .then((rows) => {
         if (!live) return;
         setFolders(rows);
@@ -118,7 +133,7 @@ function AdminPhotos() {
     return () => {
       live = false;
     };
-  }, [isPending, user?.id]);
+  }, [isPending, userId]);
 
   function showFolder(prev: GalleryFolder[], category: string, featured: string, order: string[]) {
     return prev.map((f) => {
@@ -146,8 +161,6 @@ function AdminPhotos() {
           category: folder.category,
           featured,
           order,
-          overlay: folder.overlay,
-          video: folder.videoName,
         });
       } else {
         await saveGalleryAlbum({ data: { category: folder.category, featured, order } });
@@ -176,10 +189,7 @@ function AdminPhotos() {
       if (isLivePfeiferHost()) {
         await phpSaveGallerySettings({
           category: folder.category,
-          featured: folder.featured,
-          order: folder.order,
           overlay: value,
-          video: folder.videoName,
         });
       } else {
         const row = await saveGalleryHero({ data: { category: folder.category, overlay: value } });
@@ -194,6 +204,10 @@ function AdminPhotos() {
   async function onHeroVideo(folder: GalleryFolder, list: FileList | null) {
     const file = list?.[0];
     if (!file) return;
+    if (isLivePfeiferHost() && !liveReady) {
+      setError("Admin saves are disabled until SiteGround setup passes Verify setup.");
+      return;
+    }
     if (file.size > 18 * 1024 * 1024) {
       setError("Keep the hero video under 18 MB.");
       return;
@@ -201,9 +215,11 @@ function AdminPhotos() {
     setBusy("video");
     setError("");
     try {
-      const data = await readAsDataUrl(file);
-      const row = await uploadGalleryVideo({ data: { category: folder.category, name: file.name, data } });
-      setFolders((prev) => prev.map((f) => (f.category === row.category ? row : f)));
+      const row = isLivePfeiferHost()
+        ? await phpUploadGalleryVideo({ category: folder.category, file })
+        : await uploadGalleryVideo({ data: { category: folder.category, name: file.name, data: await readAsDataUrl(file) } });
+      const nextFolder = "folder" in row ? row.folder : row;
+      setFolders((prev) => prev.map((f) => (f.category === nextFolder.category ? nextFolder : f)));
       setNote(`Hero video saved for ${galleryLabel(folder.category)}. Cover stays the poster.`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save that video.");
@@ -214,22 +230,16 @@ function AdminPhotos() {
 
   async function removeHeroVideo(folder: GalleryFolder) {
     if (!window.confirm("Remove the hero video from this page? The cover photo stays.")) return;
+    if (isLivePfeiferHost() && !liveReady) {
+      setError("Admin saves are disabled until SiteGround setup passes Verify setup.");
+      return;
+    }
     setBusy("video");
     setError("");
     try {
       if (isLivePfeiferHost()) {
-        await phpSaveGallerySettings({
-          category: folder.category,
-          featured: folder.featured,
-          order: folder.order,
-          overlay: folder.overlay,
-          video: null,
-        });
-        setFolders((prev) =>
-          prev.map((f) =>
-            f.category === folder.category ? { ...f, videoName: null, videoUrl: null } : f,
-          ),
-        );
+        const result = await phpDeleteGalleryVideo({ category: folder.category });
+        setFolders((prev) => prev.map((f) => (f.category === result.folder.category ? result.folder : f)));
       } else {
         const row = await deleteGalleryVideo({ data: { category: folder.category } });
         setFolders((prev) => prev.map((f) => (f.category === row.category ? row : f)));
@@ -262,14 +272,16 @@ function AdminPhotos() {
       }),
     );
     try {
-      const result = await deleteGalleryPhoto({ data: { category: folder.category, name: largeName } });
+      const result = isLivePfeiferHost()
+        ? await phpDeleteGalleryPhoto({ category: folder.category, name: largeName })
+        : await deleteGalleryPhoto({ data: { category: folder.category, name: largeName } });
       setFolders((prev) => prev.map((f) => (f.category === result.folder.category ? result.folder : f)));
       setDeleteProgress(100);
       setNote(`Deleted ${largeName} and ${thumbName}.`);
       await new Promise((r) => window.setTimeout(r, 250));
     } catch (err) {
       try {
-        setFolders(await listGalleryFolders());
+        setFolders(await (isLivePfeiferHost() ? phpListGalleryFolders() : listGalleryFolders()));
       } catch {
         /* keep optimistic list if relist fails */
       }
@@ -290,14 +302,21 @@ function AdminPhotos() {
     setError("");
     setNote("");
     try {
-      const payload = [];
-      for (const file of files) {
-        payload.push({ name: file.name, data: await readAsDataUrl(file) });
+      const result = isLivePfeiferHost()
+        ? await phpUploadGalleryPhotos({ category, city, what, files })
+        : await uploadGalleryPhotos({
+            data: {
+              category,
+              city,
+              what,
+              files: await Promise.all(files.map(async (file) => ({ name: file.name, data: await readAsDataUrl(file) }))),
+            },
+          });
+      if (isLivePfeiferHost()) {
+        setFolders((prev) => prev.map((f) => result.folders.find((next) => next.category === f.category) ?? f));
+      } else {
+        setFolders(result.folders);
       }
-      const result = await uploadGalleryPhotos({
-        data: { category, city, what, files: payload },
-      });
-      setFolders(result.folders);
       const failed = result.results.filter((r) => r.error);
       const ok = result.results.filter((r) => !r.error);
       setNote(
@@ -599,23 +618,27 @@ function AdminPhotos() {
                         </button>
                       </td>
                       <td className="px-3 py-2">
-                        <button
-                          type="button"
-                          className="min-h-10 text-xs font-semibold uppercase tracking-wide text-danger hover:underline disabled:opacity-40"
-                          disabled={deletePhase !== null}
-                          onClick={() => {
-                            setError("");
-                            setPendingDelete({
-                              category: folder.category,
-                              name: file.name,
-                              thumbUrl: file.url.replace(/\.jpe?g$/i, "-thumb.jpg"),
-                              folder,
-                            });
-                            setDeletePhase("confirm");
-                          }}
-                        >
-                          Delete
-                        </button>
+                        {!isLivePfeiferHost() || isPhpManagedPhoto(file.name) ? (
+                          <button
+                            type="button"
+                            className="min-h-10 text-xs font-semibold uppercase tracking-wide text-danger hover:underline disabled:opacity-40"
+                            disabled={deletePhase !== null}
+                            onClick={() => {
+                              setError("");
+                              setPendingDelete({
+                                category: folder.category,
+                                name: file.name,
+                                thumbUrl: file.url.replace(/\.jpe?g$/i, "-thumb.jpg"),
+                                folder,
+                              });
+                              setDeletePhase("confirm");
+                            }}
+                          >
+                            Delete
+                          </button>
+                        ) : (
+                          <span className="text-xs text-muted">Seed asset</span>
+                        )}
                       </td>
                     </tr>
                   ))

@@ -46,7 +46,10 @@ if ($code === '') {
 
 $id = trim((string) ($cfg['google_client_id'] ?? ''));
 $secret = trim((string) ($cfg['google_client_secret'] ?? ''));
-$origin = rtrim((string) ($cfg['public_origin'] ?? 'https://pfeiferbuild.com'), '/');
+$origin = rtrim((string) ($cfg['public_origin'] ?? ''), '/');
+if ($id === '' || $secret === '' || $origin === '' || str_contains($origin, 'example.invalid')) {
+    bridge_fail_login('Google sign-in is not configured for this staging origin.');
+}
 try {
     $token = bridge_http_json('https://oauth2.googleapis.com/token', [
         'code' => $code,

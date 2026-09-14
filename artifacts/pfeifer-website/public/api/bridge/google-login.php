@@ -5,8 +5,8 @@ require __DIR__ . '/lib.php';
 $cfg = bridge_config();
 $id = trim((string) ($cfg['google_client_id'] ?? ''));
 $secret = trim((string) ($cfg['google_client_secret'] ?? ''));
-$origin = rtrim((string) ($cfg['public_origin'] ?? 'https://pfeiferbuild.com'), '/');
-if ($id === '' || $secret === '') {
+$origin = rtrim((string) ($cfg['public_origin'] ?? ''), '/');
+if ($id === '' || $secret === '' || $origin === '' || str_contains($origin, 'example.invalid')) {
     http_response_code(503);
     header('Content-Type: text/plain; charset=UTF-8');
     echo "Google sign-in is not configured. Copy config.sample.php to config.php and add the Google client ID and secret.";

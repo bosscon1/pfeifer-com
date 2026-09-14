@@ -35,6 +35,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     bridge_json(['ok' => false, 'error' => 'Use GET or POST.'], 405);
 }
+bridge_require_request_protection();
 
 $raw = file_get_contents('php://input');
 $body = is_string($raw) ? json_decode($raw, true) : null;
@@ -46,11 +47,17 @@ if (!$category) {
     bridge_json(['ok' => false, 'error' => 'Unknown gallery.'], 400);
 }
 
-$overlay = isset($body['overlay']) ? (int) $body['overlay'] : 55;
-$overlay = max(0, min(80, $overlay));
-$featured = isset($body['featured']) && is_string($body['featured']) ? $body['featured'] : null;
+$hasFeatured = array_key_exists('featured', $body);
+$hasOrder = array_key_exists('order', $body);
+$hasOverlay = array_key_exists('overlay', $body);
+$hasVideo = array_key_exists('video', $body);
+if (!$hasFeatured && !$hasOrder && !$hasOverlay && !$hasVideo) {
+    bridge_json(['ok' => false, 'error' => 'No setting was supplied.'], 400);
+}
+$overlay = isset($body['overlay']) ? max(0, min(80, (int) $body['overlay'])) : 55;
+$featured = $hasFeatured && is_string($body['featured']) ? $body['featured'] : null;
 $order = [];
-if (isset($body['order']) && is_array($body['order'])) {
+if ($hasOrder && is_array($body['order'])) {
     foreach ($body['order'] as $name) {
         if (is_string($name) && $name !== '' && !str_contains($name, '/') && !str_contains($name, '\\')) {
             $order[] = $name;
@@ -59,7 +66,7 @@ if (isset($body['order']) && is_array($body['order'])) {
 }
 $videoNone = 0;
 $video = null;
-if (array_key_exists('video', $body)) {
+if ($hasVideo) {
     if ($body['video'] === null || $body['video'] === '') {
         $videoNone = 1;
         $video = null;
@@ -69,19 +76,25 @@ if (array_key_exists('video', $body)) {
 }
 
 $orderJson = json_encode($order, JSON_UNESCAPED_SLASHES);
-$stmt = $db->prepare(
-    'insert into gallery_settings (category, featured, sort_order, overlay, video, video_none)
-     values (?, ?, ?, ?, ?, ?)
-     on duplicate key update
-       featured = values(featured),
-       sort_order = values(sort_order),
-       overlay = values(overlay),
-       video = values(video),
-       video_none = values(video_none)',
+$ok = $db->query(
+    "insert ignore into gallery_settings (category) values ('" . $db->real_escape_string($category) . "')",
 );
-$stmt->bind_param('sssisi', $category, $featured, $orderJson, $overlay, $video, $videoNone);
-$ok = $stmt->execute();
-$stmt->close();
+if ($ok && $hasFeatured) {
+    $stmt = $db->prepare('update gallery_settings set featured = ? where category = ?');
+    if (!$stmt) { $ok = false; } else { $stmt->bind_param('ss', $featured, $category); $ok = $stmt->execute(); $stmt->close(); }
+}
+if ($ok && $hasOrder) {
+    $stmt = $db->prepare('update gallery_settings set sort_order = ? where category = ?');
+    if (!$stmt) { $ok = false; } else { $stmt->bind_param('ss', $orderJson, $category); $ok = $stmt->execute(); $stmt->close(); }
+}
+if ($ok && $hasOverlay) {
+    $stmt = $db->prepare('update gallery_settings set overlay = ? where category = ?');
+    if (!$stmt) { $ok = false; } else { $stmt->bind_param('is', $overlay, $category); $ok = $stmt->execute(); $stmt->close(); }
+}
+if ($ok && $hasVideo) {
+    $stmt = $db->prepare('update gallery_settings set video = ?, video_none = ? where category = ?');
+    if (!$stmt) { $ok = false; } else { $stmt->bind_param('sis', $video, $videoNone, $category); $ok = $stmt->execute(); $stmt->close(); }
+}
 $db->close();
 if (!$ok) {
     bridge_json(['ok' => false, 'error' => 'Could not save.'], 500);
