@@ -75,7 +75,10 @@ function setBearerToken(token: string | null): void {
 function inLivePreview(): boolean {
   return (
     typeof window !== "undefined" &&
-    window.location.hostname.endsWith(".grok-sandbox.com")
+    (
+      window.location.hostname.endsWith(".grok-sandbox.com") ||
+      window.location.hostname.endsWith(".replit.dev")
+    )
   );
 }
 

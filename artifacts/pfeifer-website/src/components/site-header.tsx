@@ -7,6 +7,7 @@ import { Logo } from "@/components/logo";
 const companyLinks = [
   { href: "/about/", label: "About" },
   { href: "/get-started/", label: "Get started" },
+  { href: "/login/", label: "Staff admin sign in" },
 ];
 const portfolioLinks = [
   { href: "/portfolio/", label: "Project gallery" },
