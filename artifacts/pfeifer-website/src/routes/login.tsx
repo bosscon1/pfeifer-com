@@ -33,9 +33,16 @@ function Login() {
   const [phpStatus, setPhpStatus] = useState<Awaited<ReturnType<typeof phpBridgeStatus>>>(null);
   const [phpReady, setPhpReady] = useState(false);
   const [phpUser, setPhpUser] = useState(false);
+  const [brokerOAuthAvailable, setBrokerOAuthAvailable] = useState(false);
   const staffUser = Boolean(user && isStaffEmail(user.primaryEmail));
   const liveHost = isLivePfeiferHost();
   const liveSetupOk = !liveHost || phpBridgeReady(phpStatus);
+
+  useEffect(() => {
+    setBrokerOAuthAvailable(
+      !window.location.hostname.endsWith(".replit.dev"),
+    );
+  }, []);
 
   useEffect(() => {
     if (!liveHost) return;
@@ -143,39 +150,48 @@ function Login() {
           </>
         ) : authEnabled ? (
           <>
-            <div className="mt-6 space-y-2">
-              {GROK_PROVIDERS.map((p) => (
-                <button
-                  key={p.providerId}
-                  type="button"
-                  className="w-full min-h-11 border border-line px-4 font-sans text-sm font-semibold text-ink hover:bg-cream"
-                  onClick={() => {
-                     setError("");
-                     setBusy(true);
-                    const tick = window.setInterval(() => rememberCurrentStaffSession(), 200);
-                     void signIn(p.providerId, { callbackURL: "/admin/" })
-                       .catch((err) => {
-                         setError(err instanceof Error ? err.message : "Sign-in failed. Please try again.");
-                       })
-                       .finally(() => {
-                         rememberCurrentStaffSession();
-                         window.clearInterval(tick);
-                         setBusy(false);
-                       });
-                  }}
-                   disabled={busy}
-                >
-                  Continue with {p.label}
-                </button>
-              ))}
-            </div>
-            <p className="mt-2 text-xs text-muted">
-              Google only works if that Google account is @{STAFF_EMAIL_DOMAIN}.
-            </p>
-
-            <p className="mt-6 text-center text-xs uppercase tracking-[0.14em] text-muted">
-              or office email
-            </p>
+            {brokerOAuthAvailable ? (
+              <>
+                <div className="mt-6 space-y-2">
+                  {GROK_PROVIDERS.map((p) => (
+                    <button
+                      key={p.providerId}
+                      type="button"
+                      className="w-full min-h-11 border border-line px-4 font-sans text-sm font-semibold text-ink hover:bg-cream"
+                      onClick={() => {
+                        setError("");
+                        setBusy(true);
+                        const tick = window.setInterval(() => rememberCurrentStaffSession(), 200);
+                        void signIn(p.providerId, { callbackURL: "/admin/" })
+                          .catch((err) => {
+                            setError(err instanceof Error ? err.message : "Sign-in failed. Please try again.");
+                          })
+                          .finally(() => {
+                            rememberCurrentStaffSession();
+                            window.clearInterval(tick);
+                            setBusy(false);
+                          });
+                      }}
+                      disabled={busy}
+                    >
+                      Continue with {p.label}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-2 text-xs text-muted">
+                  Google only works if that Google account is @{STAFF_EMAIL_DOMAIN}.
+                </p>
+                <p className="mt-6 text-center text-xs uppercase tracking-[0.14em] text-muted">
+                  or office email
+                </p>
+              </>
+            ) : (
+              <div className="mt-6 border border-line bg-cream p-4 text-sm text-muted">
+                Google sign-in requires an authorized staging callback. For this temporary Replit
+                preview, sign in with your office email below. Choose “Create a staff account” the
+                first time.
+              </div>
+            )}
 
             <form className="mt-4 space-y-3" onSubmit={(e) => void onSubmit(e)}>
               {mode === "up" ? (
