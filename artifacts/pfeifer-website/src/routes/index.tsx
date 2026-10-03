@@ -6,8 +6,30 @@ import { ReviewBanner } from "@/components/review-banner";
 import { SERVICES, SITE, TEAM } from "@/data/site";
 import { withBase } from "@/lib/preview-base";
 import { orgJsonLd } from "@/lib/seo";
+import { loadGalleryAlbum } from "@/lib/gallery.functions";
+
+const SERVICE_GALLERIES = [
+  { href: "/decks-by-pfeifer/", category: "decks" },
+  { href: "/detached-garages/", category: "garages" },
+  { href: "/covered-porches-by-pfeifer/", category: "porches" },
+  { href: "/pool-houses-by-pfeifer/", category: "poolhouses" },
+] as const;
 
 export const Route = createFileRoute("/")({
+  loader: async () => {
+    const images = await Promise.all(
+      SERVICE_GALLERIES.map(async ({ href, category }) => {
+        try {
+          const album = await loadGalleryAlbum({ data: { category } });
+          return [href, album.featuredUrl] as const;
+        } catch {
+          // Match the category pages' fallback when gallery data is unavailable.
+          return [href, null] as const;
+        }
+      }),
+    );
+    return { serviceImages: Object.fromEntries(images) };
+  },
   head: () => ({
     meta: [
       { title: "Pfeifer Building Co | Decks, Kitchens, Baths, Garages & More" },
@@ -26,6 +48,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const { serviceImages } = Route.useLoaderData();
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: orgJsonLd() }} />
@@ -113,7 +136,12 @@ function Home() {
                 to={s.href}
                 className="group overflow-hidden bg-paper no-underline shadow-sm"
               >
-                <img src={withBase(s.image)} alt="" className="aspect-16/10 w-full object-cover" />
+                <img
+                  src={withBase(serviceImages[s.href] || s.image)}
+                  alt=""
+                  decoding="async"
+                  className="aspect-16/10 w-full object-cover"
+                />
                 <div className="p-4">
                   <h3 className="font-display text-xl text-ink group-hover:text-pfeifer">{s.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{s.blurb}</p>

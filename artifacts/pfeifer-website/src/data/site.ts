@@ -21,7 +21,7 @@ export const SERVICES = [
   {
     href: "/decks-by-pfeifer/",
     title: "Decks",
-    image: "/images/hero-deck.jpg",
+    image: "/images/hero-decks.jpg",
     blurb: "Rebuilds, Trex and composite, KDAT, covered decks, and railings.",
   },
   {
@@ -69,7 +69,7 @@ export const SERVICES = [
   {
     href: "/covered-porches-by-pfeifer/",
     title: "Covered porches",
-    image: "/images/porch.jpg",
+    image: "/images/hero-porch.jpg",
     blurb: "Covered and screened porches, fireplaces, and outdoor living that matches the house.",
   },
   {
