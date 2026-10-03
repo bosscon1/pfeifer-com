@@ -65,9 +65,15 @@ function Home() {
       <section className="bg-paper py-16">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-2 md:items-center">
           <img
-            src={withBase("/images/full-home.jpg")}
-            alt="Georgia home with a matching addition and covered porch"
-            className="aspect-4/3 w-full object-cover"
+            src={withBase("/images/pfeifer-top-500-newspaper.webp")}
+            srcSet={`${withBase("/images/pfeifer-top-500-newspaper-600.webp")} 600w, ${withBase("/images/pfeifer-top-500-newspaper.webp")} 1200w`}
+            sizes="(min-width: 768px) 560px, calc(100vw - 32px)"
+            width={1200}
+            height={934}
+            loading="lazy"
+            decoding="async"
+            alt="December 18, 2013 newspaper article recognizing Pfeifer among the top 500 remodelers in the country, featuring Duey Pfeifer"
+            className="h-auto w-full"
           />
           <div>
             <p className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-pfeifer">
