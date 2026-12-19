@@ -86,7 +86,7 @@ function Drop({
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ hasAdminBar = false }: { hasAdminBar?: boolean } = {}) {
   const pathname = useLocation({ select: (l) => l.pathname });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDrop, setOpenDrop] = useState<string | null>(null);
@@ -126,7 +126,9 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 text-paper motion-safe:transition-colors motion-safe:duration-200 ${
+      className={`fixed inset-x-0 z-50 text-paper motion-safe:transition-colors motion-safe:duration-200 ${
+        hasAdminBar ? "top-11" : "top-0"
+      } ${
         mobileOpen
           ? "bg-pfeifer/95 shadow-md backdrop-blur-sm"
           : scrolled

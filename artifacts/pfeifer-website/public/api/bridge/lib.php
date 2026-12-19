@@ -337,6 +337,7 @@ const BRIDGE_CATEGORIES = [
     'additions',
     'basements',
     'commercial',
+    'full-home-remodels',
     'porches',
     'poolhouses',
     'outdoor-spaces',

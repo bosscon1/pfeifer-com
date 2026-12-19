@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/cta-band";
@@ -7,10 +8,17 @@ import { SERVICES, SITE, TEAM } from "@/data/site";
 import { withBase } from "@/lib/preview-base";
 import { orgJsonLd } from "@/lib/seo";
 import { loadGalleryAlbum } from "@/lib/gallery.functions";
+import { isLivePfeiferHost, phpLoadPublicGalleryAlbums } from "@/lib/php-bridge";
 
 const SERVICE_GALLERIES = [
   { href: "/decks-by-pfeifer/", category: "decks" },
+  { href: "/kitchens/", category: "kitchens" },
+  { href: "/bathroom-remodels/", category: "bathrooms" },
   { href: "/detached-garages/", category: "garages" },
+  { href: "/home-addition-contractor/", category: "additions" },
+  { href: "/basement-remodels/", category: "basements" },
+  { href: "/commercial-buildings/", category: "commercial" },
+  { href: "/full-home-remodels/", category: "full-home-remodels" },
   { href: "/covered-porches-by-pfeifer/", category: "porches" },
   { href: "/pool-houses-by-pfeifer/", category: "poolhouses" },
 ] as const;
@@ -48,7 +56,25 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { serviceImages } = Route.useLoaderData();
+  const { serviceImages: initialImages } = Route.useLoaderData();
+  const [serviceImages, setServiceImages] = useState<Record<string, string | null>>(initialImages);
+
+  useEffect(() => {
+    if (!isLivePfeiferHost()) return;
+    let active = true;
+    void phpLoadPublicGalleryAlbums().then((albums) => {
+      if (!active || !albums) return;
+      const next: Record<string, string | null> = { ...initialImages };
+      for (const { href, category } of SERVICE_GALLERIES) {
+        const featured = albums[category]?.featuredUrl;
+        if (featured) next[href] = featured;
+      }
+      setServiceImages(next);
+    });
+    return () => {
+      active = false;
+    };
+  }, [initialImages]);
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: orgJsonLd() }} />

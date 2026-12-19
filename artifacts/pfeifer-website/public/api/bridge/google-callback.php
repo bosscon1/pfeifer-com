@@ -84,5 +84,10 @@ if (!$verified || !bridge_staff_email($email)) {
 $_SESSION['staff_email'] = $email;
 $_SESSION['staff_name'] = (string) ($info['name'] ?? $email);
 session_regenerate_id(true);
-header('Location: /admin/', true, 302);
+$returnTo = (string) ($_SESSION['google_oauth_return'] ?? '/');
+unset($_SESSION['google_oauth_return']);
+if (!str_starts_with($returnTo, '/') || str_starts_with($returnTo, '//')) {
+    $returnTo = '/';
+}
+header('Location: ' . $returnTo, true, 302);
 exit;

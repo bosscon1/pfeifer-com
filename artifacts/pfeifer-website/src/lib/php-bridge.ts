@@ -1,4 +1,4 @@
-import type { GalleryFolder } from "@/lib/gallery.functions";
+import type { GalleryAlbum, GalleryFolder } from "@/lib/gallery.functions";
 
 export type PhpBridgeUser = { email: string; name: string };
 let phpCsrf: string | null = null;
@@ -157,4 +157,31 @@ export async function phpSaveGallerySettings(data: {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
+}
+
+export async function phpLoadPublicGalleryAlbum(category: string): Promise<GalleryAlbum | null> {
+  try {
+    const res = await fetch(
+      `/api/bridge/gallery-public.php?category=${encodeURIComponent(category)}`,
+      { cache: "no-store" },
+    );
+    const text = await res.text();
+    if (!res.ok || !text.trim().startsWith("{")) return null;
+    const body = JSON.parse(text) as { ok?: boolean; album?: GalleryAlbum };
+    return body.ok && body.album ? body.album : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function phpLoadPublicGalleryAlbums(): Promise<Record<string, GalleryAlbum> | null> {
+  try {
+    const res = await fetch("/api/bridge/gallery-public.php", { cache: "no-store" });
+    const text = await res.text();
+    if (!res.ok || !text.trim().startsWith("{")) return null;
+    const body = JSON.parse(text) as { ok?: boolean; albums?: Record<string, GalleryAlbum> };
+    return body.ok && body.albums ? body.albums : null;
+  } catch {
+    return null;
+  }
 }

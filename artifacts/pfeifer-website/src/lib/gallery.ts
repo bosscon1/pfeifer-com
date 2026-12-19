@@ -7,6 +7,7 @@ export const GALLERY_CATEGORIES = [
   { id: "additions", label: "Home Additions" },
   { id: "basements", label: "Basement Remodels" },
   { id: "commercial", label: "Commercial" },
+  { id: "full-home-remodels", label: "Full Home Remodels" },
   { id: "porches", label: "Covered Porches" },
   { id: "poolhouses", label: "Pool Houses" },
   { id: "outdoor-spaces", label: "Outdoor Spaces" },

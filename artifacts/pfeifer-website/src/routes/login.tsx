@@ -66,7 +66,7 @@ function Login() {
     void signOut().catch(() => {});
   }, [isPending, user, staffUser]);
 
-  if ((!isPending && staffUser) || phpUser) return <Navigate to="/admin/" />;
+  if ((!isPending && staffUser) || phpUser) return <Navigate to="/" />;
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -97,7 +97,7 @@ function Login() {
         if (token) rememberStaffSession(token);
       }
       rememberCurrentStaffSession();
-      window.location.assign("/admin/");
+      window.location.assign("/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign-in failed.");
       setBusy(false);
