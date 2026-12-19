@@ -1,0 +1,122 @@
+name: Deploy Staging to SiteGround
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-siteground-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate SiteGround staging secrets
+        env:
+          SITEGROUND_HOST: ${{ secrets.SITEGROUND_HOST }}
+          SITEGROUND_USER: ${{ secrets.SITEGROUND_USER }}
+          SITEGROUND_SSH_KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
+          SITEGROUND_STAGING_PATH: ${{ secrets.SITEGROUND_STAGING_PATH }}
+        run: |
+          set -euo pipefail
+          for name in SITEGROUND_HOST SITEGROUND_USER SITEGROUND_SSH_KEY SITEGROUND_STAGING_PATH; do
+            if [ -z "${!name:-}" ]; then
+              echo "Missing required GitHub secret: $name" >&2
+              exit 1
+            fi
+          done
+
+          trimmed="${SITEGROUND_STAGING_PATH%/}"
+          if [[ "$trimmed" =~ (^|/)pfeiferbuild\.com/public_html$ ]]; then
+            echo "Refusing to deploy: SITEGROUND_STAGING_PATH points to the live pfeiferbuild.com root folder." >&2
+            exit 1
+          fi
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install website dependencies
+        run: pnpm install --filter @workspace/pfeifer-website... --frozen-lockfile
+
+      - name: Build static site for SiteGround staging
+        env:
+          VITE_PHP_CMS_ENABLED: "true"
+          BASE_PATH: "/"
+          PORT: "8080"
+        run: |
+          set -euo pipefail
+          pnpm --filter @workspace/pfeifer-website run build:static
+          test -s artifacts/pfeifer-website/dist/client/index.html
+          printf 'User-agent: *\nDisallow: /\n' > artifacts/pfeifer-website/dist/client/robots.txt
+
+      - name: Deploy files to SiteGround staging over SSH
+        env:
+          SITEGROUND_HOST: ${{ secrets.SITEGROUND_HOST }}
+          SITEGROUND_USER: ${{ secrets.SITEGROUND_USER }}
+          SITEGROUND_SSH_KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
+          SITEGROUND_SSH_PASSPHRASE: ${{ secrets.SITEGROUND_SSH_PASSPHRASE }}
+          SITEGROUND_STAGING_PATH: ${{ secrets.SITEGROUND_STAGING_PATH }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          ssh-keyscan -p 18765 -H "$SITEGROUND_HOST" >> "$HOME/.ssh/known_hosts"
+
+          key_file="$(mktemp)"
+          askpass_file="$(mktemp)"
+          cleanup() {
+            rm -f "$key_file" "$askpass_file"
+            if [ -n "${SSH_AGENT_PID:-}" ]; then
+              ssh-agent -k >/dev/null 2>&1 || true
+            fi
+          }
+          trap cleanup EXIT
+
+          printf '%s\n' "$SITEGROUND_SSH_KEY" | tr -d '\r' > "$key_file"
+          chmod 600 "$key_file"
+
+          eval "$(ssh-agent -s)" >/dev/null
+
+          if [ -n "${SITEGROUND_SSH_PASSPHRASE:-}" ]; then
+            printf '#!/bin/sh\nprintf "%%s\\n" "$SITEGROUND_SSH_PASSPHRASE"\n' > "$askpass_file"
+            chmod 700 "$askpass_file"
+            DISPLAY=:0 SSH_ASKPASS="$askpass_file" SSH_ASKPASS_REQUIRE=force ssh-add "$key_file" </dev/null
+          else
+            ssh-add "$key_file" </dev/null
+          fi
+
+          raw_path="${SITEGROUND_STAGING_PATH%/}"
+          resolved_path="$(ssh -p 18765 -o BatchMode=yes "$SITEGROUND_USER@$SITEGROUND_HOST" "cd $raw_path && pwd")"
+          if [ -z "$resolved_path" ]; then
+            echo "Could not resolve staging directory on SiteGround." >&2
+            exit 1
+          fi
+
+          if [[ "$resolved_path" =~ (^|/)pfeiferbuild\.com/public_html$ ]]; then
+            echo "Refusing to deploy: resolved remote path points to live pfeiferbuild.com/public_html." >&2
+            exit 1
+          fi
+
+          echo "Syncing dist/client to SiteGround staging directory..."
+          rsync -avz --delete \
+            --exclude='uploads/' \
+            --exclude='uploads/**' \
+            --exclude='api/bridge/config.php' \
+            -e "ssh -p 18765 -o BatchMode=yes" \
+            artifacts/pfeifer-website/dist/client/ \
+            "$SITEGROUND_USER@$SITEGROUND_HOST:$resolved_path/"
