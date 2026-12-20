@@ -89,7 +89,7 @@ function Home() {
           <p className="font-sans text-xs font-bold uppercase tracking-[0.22em] text-cream">
             Fayette & Coweta Counties · Since 1997
           </p>
-          <h1 className="mt-3 font-display text-4xl leading-tight md:text-6xl">
+          <h1 className="mt-3 font-display text-5xl font-bold leading-tight md:text-6xl lg:text-7xl">
             Transform Your Space with Pfeifer.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-cream/90 md:text-lg">

@@ -48,7 +48,7 @@ export function PageHero({
             {eyebrow}
           </p>
         )}
-        <h1 className="mt-2 font-display text-4xl leading-tight md:text-5xl">
+        <h1 className="mt-2 font-display text-5xl font-bold leading-tight md:text-6xl lg:text-7xl">
           {title}
         </h1>
         {lede && <p className="mt-4 max-w-2xl text-base leading-relaxed text-cream/90">{lede}</p>}
