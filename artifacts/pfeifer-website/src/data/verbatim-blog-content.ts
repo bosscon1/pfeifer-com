@@ -433,10 +433,6 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
         ]
       },
       {
-        "type": "paragraph",
-        "text": "\\"
-      },
-      {
         "type": "heading",
         "level": 2,
         "text": "New Deck and Covered Porch"
@@ -1031,7 +1027,7 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       {
         "type": "heading",
         "level": 2,
-        "text": "Understanding Transparent Pricing in Residential Remodeling"
+        "text": "Choosing Interior and Exterior Paint Colors for Your Home"
       },
       {
         "type": "paragraph",
@@ -2939,10 +2935,6 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       {
         "type": "heading",
         "level": 2,
-        "text": "What to Consider Before Starting a Bathroom Remodel"
-      },
-      {
-        "type": "paragraph",
         "text": "Choosing the Right Kitchen Design: Modern, Farmhouse, or Custom?"
       },
       {
@@ -3785,7 +3777,7 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       {
         "type": "heading",
         "level": 2,
-        "text": "Basement Remodel Ideas That Make Use of Every Square Foot"
+        "text": "Open Concept Kitchen and Living Room Remodels: Connecting the Heart of Your Home"
       },
       {
         "type": "paragraph",
@@ -6094,7 +6086,7 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       {
         "type": "heading",
         "level": 2,
-        "text": "What Commercial Construction Actually Looks Like When You Hire a Local Contractor"
+        "text": "Why Waiting on Home Repairs Costs More in Georgia"
       },
       {
         "type": "paragraph",
@@ -6678,7 +6670,7 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       {
         "type": "heading",
         "level": 2,
-        "text": "Commercial Projects: Tenant Improvements and Build-Outs"
+        "text": "The Advantages of Hiring a Local Contractor"
       },
       {
         "type": "paragraph",
@@ -6750,11 +6742,6 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
   "/winter-kitchen-remodel/": {
     "title": "Winter Kitchen Remodel",
     "blocks": [
-      {
-        "type": "heading",
-        "level": 2,
-        "text": "What Winter Reveals About the Condition of Your Deck"
-      },
       {
         "type": "photo",
         "label": "Basement refinish in PTC",
