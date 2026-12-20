@@ -9,34 +9,33 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
 bridge_require_user();
 bridge_require_request_protection();
 
-try {
-    $db = bridge_db();
-} catch (Throwable $e) {
-    bridge_json(['ok' => false, 'error' => $e->getMessage()], 503);
-}
-
 $contentType = strtolower((string) ($_SERVER['CONTENT_TYPE'] ?? ''));
 if (str_contains($contentType, 'application/json')) {
     $raw = file_get_contents('php://input');
     $body = is_string($raw) ? json_decode($raw, true) : null;
     if (!is_array($body)) {
-        $db->close();
         bridge_json(['ok' => false, 'error' => 'Send JSON.'], 400);
     }
     $path = bridge_normalize_page_path((string) ($body['path'] ?? ''));
     if (!$path) {
-        $db->close();
         bridge_json(['ok' => false, 'error' => 'Invalid page path.'], 400);
     }
-    $heroes = bridge_read_page_heroes($db);
-    if (!empty($body['reset'])) {
-        unset($heroes[$path]);
-    } elseif (isset($heroes[$path]) && array_key_exists('overlay', $body)) {
-        $heroes[$path]['overlay'] = max(0, min(80, (int) $body['overlay']));
+    try {
+        $db = bridge_db();
+        $heroes = bridge_read_page_heroes($db);
+        if (!empty($body['reset'])) {
+            unset($heroes[$path]);
+        } elseif (isset($heroes[$path]) && array_key_exists('overlay', $body)) {
+            $heroes[$path]['overlay'] = max(0, min(80, (int) $body['overlay']));
+        }
+        $ok = bridge_write_page_heroes($db, $heroes);
+        $db->close();
+    } catch (Throwable $e) {
+        bridge_log($e);
+        bridge_json(['ok' => false, 'error' => $e->getMessage()], 503);
     }
-    $ok = bridge_write_page_heroes($db, $heroes);
-    $db->close();
     if (!$ok) {
+        error_log('[pfeifer bridge] Failed to write page hero setting for ' . $path);
         bridge_json(['ok' => false, 'error' => 'Could not update page header image.'], 500);
     }
     bridge_json(['ok' => true, 'path' => $path, 'hero' => $heroes[$path] ?? null, 'heroes' => $heroes]);
@@ -44,24 +43,20 @@ if (str_contains($contentType, 'application/json')) {
 
 $path = bridge_normalize_page_path((string) ($_POST['path'] ?? ''));
 if (!$path) {
-    $db->close();
     bridge_json(['ok' => false, 'error' => 'Invalid page path.'], 400);
 }
 
 $file = $_FILES['file'] ?? null;
 if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
-    $db->close();
     bridge_json(['ok' => false, 'error' => 'Choose a JPG, PNG, or WebP image.'], 400);
 }
 if (($file['size'] ?? 0) > 15 * 1024 * 1024) {
-    $db->close();
     bridge_json(['ok' => false, 'error' => 'Keep header images under 15 MB.'], 400);
 }
 
 $tmp = (string) ($file['tmp_name'] ?? '');
 $info = @getimagesize($tmp);
 if (!$info || !in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true)) {
-    $db->close();
     bridge_json(['ok' => false, 'error' => 'Upload a valid JPG, PNG, or WebP image.'], 400);
 }
 
@@ -73,7 +68,7 @@ $ext = match ($info[2]) {
 
 $dir = bridge_media_root() . '/page-heroes';
 if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
-    $db->close();
+    error_log('[pfeifer bridge] Could not create page-heroes folder: ' . $dir);
     bridge_json(['ok' => false, 'error' => 'Could not create page-heroes folder.'], 500);
 }
 
@@ -81,7 +76,7 @@ $slug = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($path)) ?? '', '-') ?:
 $filename = sprintf('hero-%s-%s.%s', substr($slug, 0, 40), bin2hex(random_bytes(6)), $ext);
 $dest = $dir . '/' . $filename;
 if (!move_uploaded_file($tmp, $dest)) {
-    $db->close();
+    error_log('[pfeifer bridge] move_uploaded_file failed for page hero: ' . $dest);
     bridge_json(['ok' => false, 'error' => 'Could not save uploaded image.'], 500);
 }
 
@@ -90,11 +85,18 @@ $overlay = isset($_POST['overlay']) && is_numeric($_POST['overlay'])
     : 55;
 $url = bridge_media_url('page-heroes/' . $filename);
 
-$heroes = bridge_read_page_heroes($db);
-$heroes[$path] = ['url' => $url, 'overlay' => $overlay];
-$ok = bridge_write_page_heroes($db, $heroes);
-$db->close();
+try {
+    $db = bridge_db();
+    $heroes = bridge_read_page_heroes($db);
+    $heroes[$path] = ['url' => $url, 'overlay' => $overlay];
+    $ok = bridge_write_page_heroes($db, $heroes);
+    $db->close();
+} catch (Throwable $e) {
+    bridge_log($e);
+    bridge_json(['ok' => false, 'error' => $e->getMessage()], 503);
+}
 if (!$ok) {
+    error_log('[pfeifer bridge] Failed to save page hero setting for ' . $path);
     bridge_json(['ok' => false, 'error' => 'Could not save header image setting.'], 500);
 }
 

@@ -1,4 +1,5 @@
 import type { GalleryAlbum, GalleryFolder } from "@/lib/gallery.functions";
+import { recordClientError } from "@/lib/error-log";
 import type { InlinePhotoManifest, InlinePhotoSlotId } from "@/lib/inline-photos";
 import type { LibraryPhotoItem } from "@/lib/inline-photos.functions";
 import type { PageHeroMap, PageHeroOverride } from "@/lib/page-heroes.functions";
@@ -69,15 +70,38 @@ async function phpJson<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set("Accept", "application/json");
   headers.set("X-Pfeifer-CSRF", csrf);
-  const res = await fetch(path, { ...init, credentials: "include", headers });
+  let res: Response;
+  try {
+    res = await fetch(path, { ...init, credentials: "include", headers });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Network error contacting PHP bridge.";
+    recordClientError({
+      source: "manual",
+      message: `${path}: ${message}`,
+      detail: err instanceof Error ? err.stack : undefined,
+    });
+    throw err;
+  }
   const text = await res.text();
   let body: { ok?: boolean; error?: string } & T;
   try {
     body = JSON.parse(text) as typeof body;
   } catch {
+    recordClientError({
+      source: "manual",
+      message: `${path} returned non-JSON (${res.status})`,
+      detail: text.slice(0, 600),
+    });
     throw new Error("PHP bridge did not respond.");
   }
-  if (!res.ok || !body.ok) throw new Error(body.error || "Could not save media.");
+  if (!res.ok || !body.ok) {
+    const message = body.error || "Could not save media.";
+    recordClientError({
+      source: "manual",
+      message: `${path} (${res.status}): ${message}`,
+    });
+    throw new Error(message);
+  }
   return body;
 }
 

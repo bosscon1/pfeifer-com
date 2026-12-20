@@ -67,30 +67,57 @@ function bridge_public_album(?mysqli $db, string $category): array
     ];
 }
 
+if (isset($_GET['page_heroes']) && $_GET['page_heroes'] === '1') {
+    $cached = bridge_cache_read('page-heroes');
+    if ($cached !== null) {
+        bridge_json(['ok' => true, 'heroes' => $cached]);
+    }
+    $db = null;
+    try {
+        $db = bridge_db();
+        $heroes = bridge_read_page_heroes($db);
+        $db->close();
+        bridge_cache_write('page-heroes', $heroes);
+        bridge_json(['ok' => true, 'heroes' => $heroes]);
+    } catch (Throwable $error) {
+        if ($db instanceof mysqli) {
+            $db->close();
+        }
+        bridge_log($error);
+        bridge_json(['ok' => true, 'heroes' => []]);
+    }
+}
+
+if (isset($_GET['inline_photos']) && $_GET['inline_photos'] === '1') {
+    $cached = bridge_cache_read('inline-photos');
+    if ($cached !== null) {
+        bridge_json(['ok' => true, 'manifest' => $cached]);
+    }
+    $db = null;
+    try {
+        $db = bridge_db();
+        $manifest = bridge_read_inline_photos($db);
+        $db->close();
+        bridge_cache_write('inline-photos', $manifest);
+        bridge_json(['ok' => true, 'manifest' => $manifest]);
+    } catch (Throwable $error) {
+        if ($db instanceof mysqli) {
+            $db->close();
+        }
+        bridge_log($error);
+        bridge_json(['ok' => true, 'manifest' => []]);
+    }
+}
+
 $db = null;
 try {
     $db = bridge_db();
-} catch (Throwable) {
+} catch (Throwable $error) {
+    bridge_log($error);
     $db = null;
 }
 
 try {
-    if (isset($_GET['page_heroes']) && $_GET['page_heroes'] === '1') {
-        $heroes = bridge_read_page_heroes($db);
-        if ($db instanceof mysqli) {
-            $db->close();
-        }
-        bridge_json(['ok' => true, 'heroes' => $heroes]);
-    }
-
-    if (isset($_GET['inline_photos']) && $_GET['inline_photos'] === '1') {
-        $manifest = bridge_read_inline_photos($db);
-        if ($db instanceof mysqli) {
-            $db->close();
-        }
-        bridge_json(['ok' => true, 'manifest' => $manifest]);
-    }
-
     $requested = trim((string) ($_GET['category'] ?? ''));
     if ($requested !== '') {
         $category = bridge_category($requested);

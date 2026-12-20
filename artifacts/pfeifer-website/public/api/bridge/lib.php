@@ -296,23 +296,97 @@ function bridge_media_folder(mysqli $db, string $category): array
     ];
 }
 
+function bridge_cache_path(string $name): string
+{
+    $safe = preg_replace('/[^a-z0-9_-]+/i', '', $name) ?? 'cache';
+    return bridge_media_root() . '/cache/' . $safe . '.json';
+}
+
+function bridge_cache_read(string $name): ?array
+{
+    $path = bridge_cache_path($name);
+    if (!is_file($path) || !is_readable($path)) {
+        return null;
+    }
+    $raw = @file_get_contents($path);
+    if (!is_string($raw) || $raw === '') {
+        return null;
+    }
+    $decoded = json_decode($raw, true);
+    return is_array($decoded) ? $decoded : null;
+}
+
+function bridge_cache_write(string $name, array $data): void
+{
+    $path = bridge_cache_path($name);
+    $dir = dirname($path);
+    if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+        return;
+    }
+    $payload = json_encode($data, JSON_UNESCAPED_SLASHES);
+    if (!is_string($payload)) {
+        return;
+    }
+    $tmp = $path . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    if (@file_put_contents($tmp, $payload, LOCK_EX) !== false) {
+        @rename($tmp, $path);
+    } else {
+        @unlink($tmp);
+    }
+}
+
 function bridge_db(): mysqli
 {
     $cfg = bridge_config();
-    $db = mysqli_init();
-    if (!$db) {
-        throw new RuntimeException('Could not start MySQL.');
+    $host = (string) ($cfg['mysql_host'] ?? 'localhost');
+    $user = (string) ($cfg['mysql_user'] ?? '');
+    $pass = (string) ($cfg['mysql_password'] ?? '');
+    $database = (string) ($cfg['mysql_database'] ?? '');
+    $port = (int) ($cfg['mysql_port'] ?? 3306);
+
+    $maxAttempts = 3;
+    $lastError = null;
+    $db = null;
+
+    for ($attempt = 1; $attempt <= $maxAttempts; $attempt++) {
+        $candidate = mysqli_init();
+        if (!$candidate) {
+            $err = new RuntimeException('Could not start MySQL.');
+            bridge_log($err);
+            throw $err;
+        }
+        try {
+            $ok = @$candidate->real_connect($host, $user, $pass, $database, $port);
+            if ($ok) {
+                $db = $candidate;
+                break;
+            }
+            $code = (int) $candidate->connect_errno;
+            $msg = (string) ($candidate->connect_error ?: 'Could not reach MySQL.');
+            $lastError = new RuntimeException($msg, $code);
+        } catch (Throwable $e) {
+            $code = (int) $e->getCode();
+            $msg = $e->getMessage();
+            $lastError = $e;
+        }
+
+        $isConnLimit = in_array($code, [1040, 1203], true)
+            || stripos($msg, 'too many connections') !== false
+            || stripos($msg, 'max_user_connections') !== false;
+
+        if ($isConnLimit && $attempt < $maxAttempts) {
+            usleep($attempt * 200000);
+            continue;
+        }
+        break;
     }
-    $ok = @$db->real_connect(
-        (string) ($cfg['mysql_host'] ?? 'localhost'),
-        (string) ($cfg['mysql_user'] ?? ''),
-        (string) ($cfg['mysql_password'] ?? ''),
-        (string) ($cfg['mysql_database'] ?? ''),
-        (int) ($cfg['mysql_port'] ?? 3306),
-    );
-    if (!$ok) {
-        throw new RuntimeException('Could not reach MySQL.');
+
+    if (!($db instanceof mysqli)) {
+        $err = $lastError ?? new RuntimeException('Could not reach MySQL.');
+        bridge_log($err);
+        throw $err;
     }
+
     $db->set_charset('utf8mb4');
     $db->query(
         'create table if not exists gallery_settings (
@@ -411,6 +485,9 @@ function bridge_write_page_heroes(mysqli $db, array $heroes): bool
     $stmt->bind_param('ss', $key, $payload);
     $ok = $stmt->execute();
     $stmt->close();
+    if ($ok) {
+        bridge_cache_write('page-heroes', $heroes);
+    }
     return (bool) $ok;
 }
 
@@ -548,5 +625,8 @@ function bridge_write_inline_photos(mysqli $db, array $manifest): bool
     $stmt->bind_param('ss', $key, $payload);
     $ok = $stmt->execute();
     $stmt->close();
+    if ($ok) {
+        bridge_cache_write('inline-photos', $manifest);
+    }
     return (bool) $ok;
 }
