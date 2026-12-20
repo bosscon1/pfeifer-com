@@ -181,8 +181,12 @@ function Home() {
         </div>
       </section>
 
-      <section className="bg-charcoal py-16 text-cream">
-        <div className="mx-auto max-w-6xl px-4">
+      <section className="relative overflow-hidden border-y border-white/15 bg-gradient-to-r from-[#171a1f] via-[#2c323c] to-[#525c6b] py-16 text-cream">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(226,232,240,0.18),transparent_48%)]"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-6xl px-4">
           <h2 className="font-display text-3xl text-paper">Numbers speak for themselves.</h2>
           <p className="mt-3 max-w-2xl text-cream/75">
             Pfeifer Building Company has been around for a long time, and we’ll still be here for
