@@ -164,7 +164,7 @@ export function CityPage({
                 {county}
               </p>
               <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
-                Why Choose Us in {city}?
+                Why choose us in {city}?
               </h2>
 
               {paragraphs.map((p) => (
