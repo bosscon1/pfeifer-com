@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { AlertCircle, CheckCircle2, FolderOpen, RotateCcw, Upload, X } from "lucide-react";
 import { FocalPointPicker } from "@/components/focal-point-picker";
 import {
@@ -243,7 +244,7 @@ export function InlinePhotoSwapModal({
     }
   }
 
-  return (
+  const dialog = (
     <div
       role="dialog"
       aria-modal="true"
@@ -530,4 +531,7 @@ export function InlinePhotoSwapModal({
       </div>
     </div>
   );
+
+  if (typeof document === "undefined") return dialog;
+  return createPortal(dialog, document.body);
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { createPortal } from "react-dom";
 import { AlertCircle, Check, CheckCircle2, Image as ImageIcon, RotateCcw, Upload, X } from "lucide-react";
 import { FocalPointPicker } from "@/components/focal-point-picker";
 import type { ActiveStaff } from "@/components/staff-admin-bar";
@@ -276,7 +277,7 @@ export function HeaderImageModal({
     }
   }
 
-  return (
+  const dialog = (
     <div
       role="dialog"
       aria-modal="true"
@@ -463,4 +464,7 @@ export function HeaderImageModal({
       </div>
     </div>
   );
+
+  if (typeof document === "undefined") return dialog;
+  return createPortal(dialog, document.body);
 }
