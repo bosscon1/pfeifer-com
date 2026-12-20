@@ -226,10 +226,6 @@ export function BidForm() {
           </div>
         ) : null}
       </div>
-
-      <p className="mt-3 text-xs text-muted">
-        Goes to {contact.email}. Or call {contact.phone}.
-      </p>
     </form>
   );
 }
