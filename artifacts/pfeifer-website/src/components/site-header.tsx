@@ -1,15 +1,42 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
-import { CITIES, SERVICES } from "@/data/site";
+import { ChevronDown, ChevronRight, Mail, MapPin, Menu, Phone, X } from "lucide-react";
+import { SERVICES } from "@/data/site";
 import { Logo } from "@/components/logo";
 import { useSiteContact } from "@/components/site-contact-provider";
 
-type NavLinkItem = { href: string; label: string; hash?: string };
+type NavLinkItem = {
+  href: string;
+  label: string;
+  hash?: string;
+  dividerBefore?: boolean;
+  children?: NavLinkItem[];
+};
 
 const companyLinks: NavLinkItem[] = [
-  { href: "/about/", label: "About" },
-  { href: "/login/", label: "Staff admin sign in" },
+  { href: "/about/", label: "About us" },
+  {
+    href: "/category/suppliers/",
+    label: "Suppliers",
+    children: [{ href: "/decking-options/", label: "Decking options" }],
+  },
+  {
+    href: "/service-area/",
+    label: "Service area",
+    children: [
+      { href: "/service-area/", label: "Entire service area" },
+      { href: "/brooks-ga/", label: "Brooks, GA" },
+      { href: "/fayetteville-ga/", label: "Fayetteville, GA" },
+      { href: "/grantville-ga/", label: "Grantville, GA" },
+      { href: "/newnan-ga/", label: "Newnan, GA" },
+      { href: "/peachtree-city-ga/", label: "Peachtree City, GA" },
+      { href: "/senoia-ga/", label: "Senoia, GA" },
+      { href: "/tyrone-ga/", label: "Tyrone, GA" },
+    ],
+  },
+  { href: "/frequently-asked-questions/", label: "FAQs" },
+  { href: "/employment/", label: "Employment" },
+  { href: "/login/", label: "Staff admin sign in", dividerBefore: true },
 ];
 const portfolioLinks: NavLinkItem[] = [
   { href: "/portfolio/", label: "Project gallery" },
@@ -68,21 +95,47 @@ function Drop({
       <div
         id={menuId}
         role="menu"
-        className={`absolute left-0 top-full z-40 min-w-52 border border-line bg-paper py-2 shadow-lg ${
+        className={`absolute left-0 top-full z-40 min-w-56 border border-line bg-paper py-2 shadow-lg ${
           open ? "visible opacity-100" : "pointer-events-none invisible opacity-0"
         }`}
       >
         {items.map((item) => (
-          <Link
-            key={item.href + (item.hash ? `#${item.hash}` : "")}
-            to={item.href}
-            hash={item.hash}
-            role="menuitem"
-            className="block px-4 py-2 font-sans text-sm text-ink no-underline hover:bg-cream hover:text-pfeifer"
-            onClick={onClose}
+          <div
+            key={item.href + (item.hash ? `#${item.hash}` : "") + item.label}
+            className={`group/sub relative ${item.dividerBefore ? "mt-1 border-t border-line pt-1" : ""}`}
           >
-            {item.label}
-          </Link>
+            <Link
+              to={item.href}
+              hash={item.hash}
+              role="menuitem"
+              className="flex items-center justify-between gap-3 px-4 py-2 font-sans text-sm text-ink no-underline hover:bg-cream hover:text-pfeifer"
+              onClick={onClose}
+            >
+              <span>{item.label}</span>
+              {item.children?.length ? (
+                <ChevronRight className="size-3.5 shrink-0 text-muted group-hover/sub:text-pfeifer" />
+              ) : null}
+            </Link>
+            {item.children?.length ? (
+              <div
+                role="menu"
+                className="pointer-events-none invisible absolute left-full top-0 z-50 -ml-px min-w-52 border border-line bg-paper py-2 opacity-0 shadow-lg transition-opacity group-hover/sub:pointer-events-auto group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:pointer-events-auto group-focus-within/sub:visible group-focus-within/sub:opacity-100"
+              >
+                {item.children.map((child) => (
+                  <Link
+                    key={child.href + (child.hash ? `#${child.hash}` : "") + child.label}
+                    to={child.href}
+                    hash={child.hash}
+                    role="menuitem"
+                    className="block px-4 py-2 font-sans text-sm text-ink no-underline hover:bg-cream hover:text-pfeifer"
+                    onClick={onClose}
+                  >
+                    {child.label}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </div>
         ))}
       </div>
     </div>
@@ -247,28 +300,75 @@ export function SiteHeader({ hasAdminBar = false }: { hasAdminBar?: boolean } = 
           </button>
         </div>
         {mobileOpen && (
-          <div className="border-t border-white/15 bg-pfeifer-dark px-4 py-4 lg:hidden">
+          <div className="max-h-[80vh] overflow-y-auto border-t border-white/15 bg-pfeifer-dark px-4 py-4 lg:hidden">
             <nav className="flex flex-col gap-1" aria-label="Mobile">
-              {[
-                { href: "/", label: "Home" },
-                ...companyLinks,
-                ...serviceLinks,
-                { href: "/portfolio/", label: "Portfolio" },
-                { href: "/blog/", label: "Blog" },
-                { href: "/contact/", label: "Get in touch" },
-                ...CITIES.map((c) => ({ href: c.href, label: c.name })),
-              ].map((item) => (
+              <Link
+                to="/"
+                className="min-h-11 px-2 py-2 font-sans text-sm font-semibold text-paper no-underline"
+              >
+                Home
+              </Link>
+              <p className="mt-2 px-2 font-sans text-[0.7rem] font-bold uppercase tracking-[0.14em] text-sky-200">
+                Company
+              </p>
+              {companyLinks.map((item) => (
+                <div key={item.href + item.label}>
+                  <Link
+                    to={item.href}
+                    className="block min-h-10 px-2 py-2 font-sans text-sm text-paper no-underline"
+                  >
+                    {item.label}
+                  </Link>
+                  {item.children?.length ? (
+                    <div className="ml-3 border-l border-white/20 pl-3">
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.href + child.label}
+                          to={child.href}
+                          className="block min-h-9 py-1.5 font-sans text-sm text-paper/85 no-underline hover:text-paper"
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ))}
+              <p className="mt-3 px-2 font-sans text-[0.7rem] font-bold uppercase tracking-[0.14em] text-sky-200">
+                Services
+              </p>
+              {serviceLinks.map((item) => (
                 <Link
                   key={item.href + item.label}
                   to={item.href}
-                  className="min-h-11 px-2 py-2 font-sans text-sm text-paper no-underline"
+                  className="min-h-10 px-2 py-2 font-sans text-sm text-paper no-underline"
                 >
                   {item.label}
                 </Link>
               ))}
+              <div className="mt-3 border-t border-white/15 pt-2">
+                <Link
+                  to="/portfolio/"
+                  className="block min-h-10 px-2 py-2 font-sans text-sm text-paper no-underline"
+                >
+                  Portfolio
+                </Link>
+                <Link
+                  to="/blog/"
+                  className="block min-h-10 px-2 py-2 font-sans text-sm text-paper no-underline"
+                >
+                  Blog
+                </Link>
+                <Link
+                  to="/contact/"
+                  className="block min-h-10 px-2 py-2 font-sans text-sm text-paper no-underline"
+                >
+                  Get in touch
+                </Link>
+              </div>
               <Link
                 to="/contact/"
-                className="mt-2 inline-flex min-h-11 items-center justify-center bg-paper font-sans text-sm font-bold uppercase tracking-wide text-pfeifer no-underline"
+                className="mt-3 inline-flex min-h-11 items-center justify-center bg-paper font-sans text-sm font-bold uppercase tracking-wide text-pfeifer no-underline"
               >
                 Get started
               </Link>
