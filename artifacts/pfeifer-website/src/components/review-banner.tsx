@@ -150,11 +150,11 @@ export function ReviewBanner() {
 
   return (
     <section
-      className="relative isolate overflow-hidden border-y border-white/20 bg-gradient-to-br from-[#00265c] via-pfeifer to-[#1d6ad3] py-16 text-paper"
+      className="relative isolate overflow-hidden border-y border-white/20 bg-gradient-to-r from-[#00173b] via-pfeifer to-[#2d85eb] py-16 text-paper"
       aria-label="Google reviews"
     >
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.14),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_85%_15%,rgba(186,230,253,0.28),transparent_48%)]"
         aria-hidden="true"
       />
       <div className="mx-auto mb-5 flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4">

@@ -9,8 +9,12 @@ export function CtaBand({
   body?: string;
 }) {
   return (
-    <section className="bg-pfeifer py-12 text-paper">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-center">
+    <section className="relative overflow-hidden border-y border-white/20 bg-gradient-to-r from-[#00173b] via-pfeifer to-[#2d85eb] py-12 text-paper">
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(186,230,253,0.28),transparent_48%)]"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-center">
         <div>
           <h2 className="font-display text-3xl">{title}</h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-paper/85">{body}</p>

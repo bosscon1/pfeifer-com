@@ -100,7 +100,7 @@ export function AdminShell({
   if (isPending || phpPending) {
     return (
       <div className="min-h-dvh bg-cream">
-        <div className="h-16 bg-pfeifer" />
+        <div className="h-16 bg-gradient-to-r from-[#00173b] via-pfeifer to-[#2d85eb]" />
         <div className="mx-auto max-w-4xl px-4 py-10">
           <div className="h-8 w-48 animate-pulse bg-line" />
           <div className="mt-6 h-40 animate-pulse bg-paper" />
@@ -115,7 +115,7 @@ export function AdminShell({
 
   return (
     <div className="min-h-dvh bg-cream text-ink">
-      <header className="bg-pfeifer text-paper">
+      <header className="bg-gradient-to-r from-[#00173b] via-pfeifer to-[#2d85eb] text-paper">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Link to="/admin/" className="flex items-center gap-3 text-paper no-underline">
             <Logo compact />
