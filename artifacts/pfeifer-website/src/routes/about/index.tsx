@@ -66,8 +66,10 @@ function About() {
       </article>
       <section className="bg-cream py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl text-ink">Meet the Team</h2>
-          <div className="mt-8 grid gap-8 md:grid-cols-2">
+          <h2 className="text-center font-display text-4xl font-bold text-ink sm:text-5xl">
+            Meet the Team
+          </h2>
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
             {TEAM.map((m) => (
               <article key={m.name} className="border border-line bg-paper p-6">
                 <InlinePhotoPlaceholder
@@ -75,7 +77,7 @@ function About() {
                   label={`${m.name} portrait`}
                   reference={m.photoReference}
                   aspect="1/1"
-                  className="my-0 max-w-xs"
+                  className="mx-auto !my-0 w-full max-w-xs"
                 />
                 <h3 className="mt-4 font-display text-2xl text-ink">{m.name}</h3>
                 <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-pfeifer">
