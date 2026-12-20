@@ -41,7 +41,7 @@ function Contact() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
-                Call or Email Us
+                Call or email us
               </h2>
               <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
                 Speak directly with our Tyrone office team to talk through your remodel, addition, or
@@ -98,67 +98,73 @@ function Contact() {
         </div>
       </section>
 
-      {/* Section 2: Visit Us */}
+      {/* Section 2: Visit us */}
       <section className="bg-paper py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="border border-line bg-cream/60 p-6 sm:p-10">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
-                  Visit Us
-                </h2>
-                <div className="mt-4 flex items-start gap-3">
-                  <MapPin className="mt-1 size-5 shrink-0 text-pfeifer" />
-                  <div>
-                    <p className="font-display text-xl font-bold text-ink sm:text-2xl">
-                      {SITE.addressLine}
-                    </p>
-                    <p className="font-display text-lg font-medium text-ink/85 sm:text-xl">
-                      {SITE.cityLine}
-                    </p>
+          <div className="relative overflow-hidden bg-gradient-to-r from-[#00173b] via-pfeifer to-[#2d85eb] p-6 text-paper sm:p-10">
+            <div
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(186,230,253,0.28),transparent_48%)]"
+              aria-hidden="true"
+            />
+            <div className="relative">
+              <div className="flex flex-wrap items-end justify-between gap-6">
+                <div>
+                  <h2 className="font-display text-3xl font-semibold text-paper sm:text-4xl">
+                    Visit us
+                  </h2>
+                  <div className="mt-4 flex items-start gap-3">
+                    <MapPin className="mt-1 size-5 shrink-0 text-sky-200" />
+                    <div>
+                      <p className="font-display text-xl font-bold text-paper sm:text-2xl">
+                        {SITE.addressLine}
+                      </p>
+                      <p className="font-display text-lg font-medium text-sky-100 sm:text-xl">
+                        {SITE.cityLine}
+                      </p>
+                    </div>
                   </div>
                 </div>
+                <a
+                  href={SITE.mapsHref}
+                  className="inline-flex min-h-11 items-center gap-2 bg-paper px-5 font-sans text-xs font-bold uppercase tracking-wide text-pfeifer no-underline transition-colors hover:bg-cream"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>Get Directions</span>
+                  <ArrowUpRight className="size-4" />
+                </a>
               </div>
-              <a
-                href={SITE.mapsHref}
-                className="inline-flex min-h-11 items-center gap-2 border border-pfeifer bg-pfeifer px-5 font-sans text-xs font-bold uppercase tracking-wide text-paper no-underline transition-colors hover:bg-pfeifer-dark"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>Get Directions</span>
-                <ArrowUpRight className="size-4" />
-              </a>
-            </div>
 
-            <div className="mt-8 grid items-stretch gap-6 md:grid-cols-2">
-              <div className="overflow-hidden border border-line bg-paper">
-                <div className="aspect-[4/3] w-full">
-                  <iframe
-                    title="Map to Pfeifer Building Company in Tyrone, GA"
-                    src={GOOGLE_MAPS_EMBED_SRC}
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="size-full border-0"
-                  />
+              <div className="mt-8 grid items-stretch gap-6 md:grid-cols-2">
+                <div className="overflow-hidden border border-white/25 bg-paper">
+                  <div className="aspect-[4/3] w-full">
+                    <iframe
+                      title="Map to Pfeifer Building Company in Tyrone, GA"
+                      src={GOOGLE_MAPS_EMBED_SRC}
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="size-full border-0"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              <InlinePhotoPlaceholder
-                slotId="contact-storefront"
-                label="Tyrone Office Storefront"
-                reference="1415 Senoia Road, Suite B — upload via admin"
-                aspect="4/3"
-                className="my-0"
-              />
+                <InlinePhotoPlaceholder
+                  slotId="contact-storefront"
+                  label="Tyrone Office Storefront"
+                  reference="1415 Senoia Road, Suite B — upload via admin"
+                  aspect="4/3"
+                  className="my-0 bg-paper text-ink"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 3: Send Us a Message */}
+      {/* Section 3: Send us a message */}
       <section className="bg-paper pb-14 pt-8 sm:pb-16 sm:pt-10">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
-            Send Us a Message
+            Send us a message
           </h2>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
             Use the form below to tell us what you have in mind. We’ll review your note and follow
