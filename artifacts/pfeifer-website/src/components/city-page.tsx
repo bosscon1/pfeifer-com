@@ -216,6 +216,9 @@ export function CityPage({
           <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
             Services in {city}
           </h2>
+          <p className="mt-2 text-base text-muted">
+            Click a service below to discover more about what we offer in your area.
+          </p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((s) => (
               <li key={s.href}>
