@@ -5,6 +5,7 @@ import {
   Images,
   LayoutDashboard,
   LogOut,
+  RefreshCw,
   Shield,
   Upload,
   X,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 import { signOut } from "@/lib/auth/client";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
+import { clearSiteAndBrowserCache } from "@/lib/clear-cache";
 import { uploadGalleryPhotos } from "@/lib/gallery.functions";
 import { galleryForPathname, notifyGalleryUpdated } from "@/lib/gallery-routes";
 import {
@@ -79,6 +81,7 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
   const [what, setWhat] = useState("");
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [clearingCache, setClearingCache] = useState(false);
   const [progressText, setProgressText] = useState("");
   const [error, setError] = useState("");
   const [summary, setSummary] = useState<{ saved: number; failed: string[] } | null>(null);
@@ -261,6 +264,19 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
           </div>
 
           <div className="flex shrink-0 items-center gap-3">
+            <button
+              type="button"
+              disabled={clearingCache}
+              onClick={() => {
+                setClearingCache(true);
+                void clearSiteAndBrowserCache().finally(() => setClearingCache(false));
+              }}
+              title="Purge SiteGround and browser cache and reload the latest website files"
+              className="inline-flex h-7 items-center gap-1 border border-white/25 bg-white/10 px-2 font-sans text-xs font-semibold text-paper transition-colors hover:bg-white/20 disabled:opacity-50"
+            >
+              <RefreshCw className={`size-3.5 ${clearingCache ? "animate-spin" : ""}`} />
+              <span className="hidden sm:inline">{clearingCache ? "Clearing..." : "Clear cache"}</span>
+            </button>
             <Link
               to="/admin/photos/"
               className="hidden items-center gap-1 text-paper/85 no-underline hover:text-paper sm:inline-flex"

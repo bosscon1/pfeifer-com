@@ -185,3 +185,18 @@ export async function phpLoadPublicGalleryAlbums(): Promise<Record<string, Galle
     return null;
   }
 }
+
+export type PhpCachePurgeResult = {
+  ok: boolean;
+  dynamicCachePurged: boolean;
+  dynamicCacheStatus?: string;
+  opcacheReset?: boolean;
+  message?: string;
+};
+
+export async function phpPurgeSiteCache(): Promise<PhpCachePurgeResult> {
+  return phpJson<PhpCachePurgeResult>("/api/bridge/cache-purge.php", {
+    method: "POST",
+    cache: "no-store",
+  });
+}

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { RefreshCw } from "lucide-react";
 import { RedirectToSignIn, UserButton } from "@/lib/auth/gates";
 import { signOut } from "@/lib/auth/client";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
+import { clearSiteAndBrowserCache } from "@/lib/clear-cache";
 import { isStaffEmail, staffEmailError } from "@/lib/staff-email";
 import { clearStaffSession, rememberCurrentStaffSession } from "@/lib/staff-session";
 import { galleryMysqlStatus } from "@/lib/gallery.functions";
@@ -53,6 +55,7 @@ export function AdminShell({
   const { user, isPending } = useCurrentUserState();
   const [phpUser, setPhpUser] = useState<PhpBridgeUser | null>(null);
   const [phpPending, setPhpPending] = useState(isLivePfeiferHost());
+  const [clearingCache, setClearingCache] = useState(false);
   const nodeAllowed = Boolean(user && isStaffEmail(user.primaryEmail));
   const allowed = nodeAllowed || Boolean(phpUser);
   const hadStaff = useRef(false);
@@ -121,6 +124,19 @@ export function AdminShell({
           </Link>
           <div className="flex items-center gap-4">
             <MysqlBadge liveUser={phpUser} />
+            <button
+              type="button"
+              disabled={clearingCache}
+              onClick={() => {
+                setClearingCache(true);
+                void clearSiteAndBrowserCache().finally(() => setClearingCache(false));
+              }}
+              title="Purge SiteGround and browser cache and reload the latest website files"
+              className="inline-flex min-h-8 items-center gap-1.5 border border-paper/40 bg-paper/10 px-2.5 font-sans text-xs font-semibold text-paper transition-colors hover:bg-paper/20 disabled:opacity-50"
+            >
+              <RefreshCw className={`size-3.5 ${clearingCache ? "animate-spin" : ""}`} />
+              <span>{clearingCache ? "Clearing..." : "Clear cache"}</span>
+            </button>
             <Link to="/" className="font-sans text-sm text-paper/85 no-underline hover:text-paper">
               View public site
             </Link>

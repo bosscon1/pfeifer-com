@@ -62,3 +62,10 @@ RewriteRule ^category/uncategorized/?$ /blog/ [R=301,L]
 RewriteRule ^category/projects/?$ /portfolio/ [R=301,L]
 RewriteRule ^wp-login\.php$ / [R=301,L]
 RewriteRule ^wp-admin / [R=301,L]
+
+# Prevent stale HTML after deploys while keeping hashed JS/CSS assets cached
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

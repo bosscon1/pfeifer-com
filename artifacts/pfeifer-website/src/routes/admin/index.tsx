@@ -1,6 +1,9 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { RefreshCw } from "lucide-react";
 import { AdminShell } from "@/components/admin-shell";
 import { LiveSetupNotice } from "@/components/live-setup-notice";
+import { clearSiteAndBrowserCache } from "@/lib/clear-cache";
 
 export const Route = createFileRoute("/admin/")({
   head: () => ({
@@ -13,6 +16,8 @@ export const Route = createFileRoute("/admin/")({
 });
 
 function AdminHome() {
+  const [clearingCache, setClearingCache] = useState(false);
+
   return (
     <AdminShell title="Office dashboard">
       <div className="max-w-2xl">
@@ -60,6 +65,32 @@ function AdminHome() {
             pages, and project highlights.
           </p>
         </Link>
+        <div className="flex flex-col justify-between border border-line bg-paper p-5">
+          <div>
+            <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-pfeifer">
+              Ready
+            </p>
+            <h2 className="mt-2 font-display text-2xl text-ink">Site &amp; browser cache</h2>
+            <p className="mt-2 text-sm text-muted">
+              Purge SiteGround Dynamic Cache and browser caches after a deploy so you immediately
+              see the latest website files.
+            </p>
+          </div>
+          <div className="mt-4">
+            <button
+              type="button"
+              disabled={clearingCache}
+              onClick={() => {
+                setClearingCache(true);
+                void clearSiteAndBrowserCache().finally(() => setClearingCache(false));
+              }}
+              className="inline-flex min-h-10 items-center gap-2 bg-pfeifer px-4 font-sans text-xs font-bold uppercase tracking-[0.12em] text-paper transition-colors hover:bg-pfeifer-dark disabled:opacity-50"
+            >
+              <RefreshCw className={`size-3.5 ${clearingCache ? "animate-spin" : ""}`} />
+              <span>{clearingCache ? "Clearing cache..." : "Clear cache & reload"}</span>
+            </button>
+          </div>
+        </div>
         <div className="border border-line bg-paper p-5 opacity-70">
           <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-muted">
             Next
