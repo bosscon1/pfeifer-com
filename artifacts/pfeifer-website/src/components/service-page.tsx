@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
+import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { CtaBand } from "@/components/cta-band";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
@@ -155,20 +156,12 @@ export function ServicePage({
                 {s.beforeAfter.intro ? (
                   <p className="text-base leading-relaxed text-muted">{s.beforeAfter.intro}</p>
                 ) : null}
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  <InlinePhotoPlaceholder
-                    slotId={s.beforeAfter.before.slotId}
-                    label={s.beforeAfter.before.label}
-                    reference={s.beforeAfter.before.reference}
-                    className="my-0"
-                  />
-                  <InlinePhotoPlaceholder
-                    slotId={s.beforeAfter.after.slotId}
-                    label={s.beforeAfter.after.label}
-                    reference={s.beforeAfter.after.reference}
-                    className="my-0"
-                  />
-                </div>
+                <BeforeAfterSlider
+                  before={s.beforeAfter.before}
+                  after={s.beforeAfter.after}
+                  className="mt-4"
+                  gridClassName="grid gap-4 sm:grid-cols-2"
+                />
               </div>
             ) : null}
           </section>

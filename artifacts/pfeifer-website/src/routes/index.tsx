@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { CtaBand } from "@/components/cta-band";
 import { HeroVideo } from "@/components/hero-video";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
@@ -280,20 +281,21 @@ function Home() {
           <p className="mt-2 text-muted">
             Recent Deck and Covered Porch renovation in Peachtree City, GA
           </p>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <InlinePhotoPlaceholder
-              slotId="home-porch-before"
-              label="Recent Covered Porch — Before photo"
-              reference="2025/10/20250916_124852-scaled.jpg"
-              className="my-0"
-            />
-            <InlinePhotoPlaceholder
-              slotId="home-porch-after"
-              label="Recent Covered Porch — After photo"
-              reference="2025/10/20251021_090428-scaled.jpg"
-              className="my-0"
-            />
-          </div>
+          <BeforeAfterSlider
+            before={{
+              slotId: "home-porch-before",
+              label: "Recent Covered Porch — Before photo",
+              reference: "2025/10/20250916_124852-scaled.jpg",
+            }}
+            after={{
+              slotId: "home-porch-after",
+              label: "Recent Covered Porch — After photo",
+              reference: "2025/10/20251021_090428-scaled.jpg",
+            }}
+            className="mt-8"
+            gridClassName="grid gap-4 md:grid-cols-2"
+            sliderClassName="max-w-4xl"
+          />
         </div>
       </section>
 
