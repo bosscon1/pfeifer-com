@@ -1,4 +1,5 @@
 import type { GalleryAlbum, GalleryFolder } from "@/lib/gallery.functions";
+import type { PageHeroMap, PageHeroOverride } from "@/lib/page-heroes.functions";
 
 export type PhpBridgeUser = { email: string; name: string };
 let phpCsrf: string | null = null;
@@ -216,4 +217,61 @@ export async function phpPurgeSiteCache(): Promise<PhpCachePurgeResult> {
     method: "POST",
     cache: "no-store",
   });
+}
+
+export async function phpLoadPageHeroes(): Promise<PageHeroMap> {
+  try {
+    const res = await fetch("/api/bridge/gallery-public.php?page_heroes=1", { cache: "no-store" });
+    const text = await res.text();
+    if (!res.ok || !text.trim().startsWith("{")) return {};
+    const body = JSON.parse(text) as { ok?: boolean; heroes?: PageHeroMap };
+    return body.ok && body.heroes ? body.heroes : {};
+  } catch {
+    return {};
+  }
+}
+
+export async function phpUploadPageHero(data: {
+  path: string;
+  file: File;
+  overlay?: number;
+}): Promise<{ path: string; hero: PageHeroOverride; heroes: PageHeroMap }> {
+  const form = new FormData();
+  form.set("path", data.path);
+  if (typeof data.overlay === "number") form.set("overlay", String(Math.round(data.overlay)));
+  form.append("file", data.file, data.file.name);
+  return phpJson<{ path: string; hero: PageHeroOverride; heroes: PageHeroMap }>(
+    "/api/bridge/page-hero-upload.php",
+    { method: "POST", body: form },
+  );
+}
+
+export async function phpResetPageHero(path: string): Promise<{
+  path: string;
+  hero: PageHeroOverride | null;
+  heroes: PageHeroMap;
+}> {
+  return phpJson<{ path: string; hero: PageHeroOverride | null; heroes: PageHeroMap }>(
+    "/api/bridge/page-hero-upload.php",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path, reset: true }),
+    },
+  );
+}
+
+export async function phpUpdatePageHeroOverlay(path: string, overlay: number): Promise<{
+  path: string;
+  hero: PageHeroOverride | null;
+  heroes: PageHeroMap;
+}> {
+  return phpJson<{ path: string; hero: PageHeroOverride | null; heroes: PageHeroMap }>(
+    "/api/bridge/page-hero-upload.php",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path, overlay }),
+    },
+  );
 }

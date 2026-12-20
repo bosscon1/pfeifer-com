@@ -4,6 +4,7 @@ import { RefreshCw } from "lucide-react";
 import { RedirectToSignIn, UserButton } from "@/lib/auth/gates";
 import { signOut } from "@/lib/auth/client";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
+import { BUILD_INFO, formatBuildDate } from "@/lib/build-info";
 import { clearSiteAndBrowserCache } from "@/lib/clear-cache";
 import { isStaffEmail, staffEmailError } from "@/lib/staff-email";
 import { clearStaffSession, rememberCurrentStaffSession } from "@/lib/staff-session";
@@ -151,8 +152,24 @@ export function AdminShell({
         </div>
       </header>
       <main className="mx-auto max-w-4xl px-4 py-10">
-        <h1 className="font-display text-3xl text-ink">{title}</h1>
-        <p className="mt-2 text-sm text-muted">{email}</p>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h1 className="font-display text-3xl text-ink">{title}</h1>
+            <p className="mt-2 text-sm text-muted">{email}</p>
+          </div>
+          <p
+            className="border border-line bg-paper px-3 py-1.5 font-sans text-xs text-muted"
+            title={
+              BUILD_INFO.subject
+                ? `${BUILD_INFO.subject} (Built ${formatBuildDate(BUILD_INFO.builtAt)})`
+                : `Built ${formatBuildDate(BUILD_INFO.builtAt)}`
+            }
+          >
+            <span className="font-semibold text-ink">Git {BUILD_INFO.sha}</span>
+            {" · "}
+            <span>{formatBuildDate(BUILD_INFO.commitDate)}</span>
+          </p>
+        </div>
         <div className="mt-8">{children}</div>
       </main>
     </div>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type For
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   CheckCircle2,
+  Image as ImageIcon,
   Images,
   LayoutDashboard,
   LogOut,
@@ -11,6 +12,7 @@ import {
   X,
   AlertCircle,
 } from "lucide-react";
+import { HeaderImageModal } from "@/components/header-image-modal";
 import { signOut } from "@/lib/auth/client";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { clearSiteAndBrowserCache } from "@/lib/clear-cache";
@@ -76,6 +78,7 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
   const gallery = galleryForPathname(pathname);
 
   const [modalMode, setModalMode] = useState<UploadMode | null>(null);
+  const [headerModalOpen, setHeaderModalOpen] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
   const [city, setCity] = useState("");
   const [what, setWhat] = useState("");
@@ -89,6 +92,7 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
 
   useEffect(() => {
     setModalMode(null);
+    setHeaderModalOpen(false);
     setFiles([]);
     setError("");
     setSummary(null);
@@ -261,6 +265,16 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
                 </button>
               </div>
             ) : null}
+
+            <button
+              type="button"
+              onClick={() => setHeaderModalOpen(true)}
+              title="Change the hero header image on this page"
+              className="inline-flex h-7 items-center gap-1.5 border border-white/30 bg-white/10 px-2.5 font-sans text-xs font-semibold text-paper transition-colors hover:bg-white/20"
+            >
+              <ImageIcon className="size-3.5" />
+              <span className="hidden sm:inline">Header image</span>
+            </button>
           </div>
 
           <div className="flex shrink-0 items-center gap-3">
@@ -313,6 +327,15 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
           </div>
         </div>
       </div>
+
+      {headerModalOpen ? (
+        <HeaderImageModal
+          staff={staff}
+          pathname={pathname}
+          gallery={gallery}
+          onClose={() => setHeaderModalOpen(false)}
+        />
+      ) : null}
 
       {modalMode && gallery ? (
         <div

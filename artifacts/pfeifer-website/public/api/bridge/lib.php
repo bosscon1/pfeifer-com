@@ -352,6 +352,66 @@ function bridge_category(string $value): ?string
 
 const BRIDGE_DEFAULT_PHOTOS_PER_PAGE = 12;
 const BRIDGE_GLOBAL_SETTINGS_KEY = '__global__';
+const BRIDGE_PAGE_HEROES_KEY = '__page_heroes__';
+
+function bridge_normalize_page_path(string $path): ?string
+{
+    $clean = trim(explode('?', explode('#', $path, 2)[0], 2)[0]);
+    if ($clean === '' || !str_starts_with($clean, '/') || str_contains($clean, '..')) {
+        return null;
+    }
+    $clean = preg_replace('#/+#', '/', $clean) ?? $clean;
+    if ($clean !== '/' && !str_ends_with($clean, '/')) {
+        $clean .= '/';
+    }
+    if (strlen($clean) > 160 || !preg_match('#^/[a-zA-Z0-9/_-]*$#', $clean)) {
+        return null;
+    }
+    return $clean;
+}
+
+/** @return array<string, array{url: string, overlay?: int}> */
+function bridge_read_page_heroes(?mysqli $db): array
+{
+    if (!($db instanceof mysqli)) {
+        return [];
+    }
+    $stmt = $db->prepare('select sort_order from gallery_settings where category = ? limit 1');
+    if (!$stmt) {
+        return [];
+    }
+    $key = BRIDGE_PAGE_HEROES_KEY;
+    $stmt->bind_param('s', $key);
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    if (!$row || !isset($row['sort_order'])) {
+        return [];
+    }
+    $decoded = json_decode((string) $row['sort_order'], true);
+    return is_array($decoded) ? $decoded : [];
+}
+
+/** @param array<string, array{url: string, overlay?: int}> $heroes */
+function bridge_write_page_heroes(mysqli $db, array $heroes): bool
+{
+    $payload = json_encode($heroes, JSON_UNESCAPED_SLASHES);
+    if (!is_string($payload)) {
+        return false;
+    }
+    $stmt = $db->prepare(
+        'insert into gallery_settings (category, sort_order) values (?, ?)
+         on duplicate key update sort_order = values(sort_order)'
+    );
+    if (!$stmt) {
+        return false;
+    }
+    $key = BRIDGE_PAGE_HEROES_KEY;
+    $stmt->bind_param('ss', $key, $payload);
+    $ok = $stmt->execute();
+    $stmt->close();
+    return (bool) $ok;
+}
 
 function bridge_clamp_photos_per_page(mixed $value): int
 {

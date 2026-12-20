@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
@@ -121,8 +122,30 @@ const staticBuild = githubPages || process.env.STATIC_BUILD === "1";
 const appPort = Number(process.env.PORT || 8080);
 const appBasePath = process.env.BASE_PATH || "/";
 
+function readGitBuildInfo() {
+  const builtAt = new Date().toISOString();
+  try {
+    const raw = execSync("git log -1 --format=%h%x1f%cI%x1f%s", {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    const [sha = "", commitDate = "", subject = ""] = raw.split("\x1f");
+    return { sha, commitDate: commitDate || builtAt, subject, builtAt };
+  } catch {
+    return { sha: "local", commitDate: builtAt, subject: "", builtAt };
+  }
+}
+
+const buildInfo = readGitBuildInfo();
+
 export default defineConfig(({ command, isPreview }) => ({
   base: githubPages ? "/pfeifer-com/" : appBasePath,
+  define: {
+    __PFEIFER_BUILD_SHA__: JSON.stringify(buildInfo.sha),
+    __PFEIFER_BUILD_DATE__: JSON.stringify(buildInfo.commitDate),
+    __PFEIFER_BUILD_SUBJECT__: JSON.stringify(buildInfo.subject),
+    __PFEIFER_BUILT_AT__: JSON.stringify(buildInfo.builtAt),
+  },
   server: {
     host: "0.0.0.0",
     port: appPort,

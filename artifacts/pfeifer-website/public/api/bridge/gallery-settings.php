@@ -14,7 +14,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
     $category = bridge_category((string) ($_GET['category'] ?? ''));
     if (!$category) {
         $rows = [];
-        $result = $db->query("select category, featured, sort_order, overlay, video, video_none from gallery_settings where category <> '__global__'");
+        $result = $db->query("select category, featured, sort_order, overlay, video, video_none from gallery_settings where category not in ('__global__', '__page_heroes__')");
         if ($result) {
             while ($row = $result->fetch_assoc()) {
                 $rows[] = bridge_row($row);

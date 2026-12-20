@@ -75,6 +75,14 @@ try {
 }
 
 try {
+    if (isset($_GET['page_heroes']) && $_GET['page_heroes'] === '1') {
+        $heroes = bridge_read_page_heroes($db);
+        if ($db instanceof mysqli) {
+            $db->close();
+        }
+        bridge_json(['ok' => true, 'heroes' => $heroes]);
+    }
+
     $requested = trim((string) ($_GET['category'] ?? ''));
     if ($requested !== '') {
         $category = bridge_category($requested);

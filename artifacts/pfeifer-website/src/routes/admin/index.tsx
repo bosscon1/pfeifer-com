@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { RefreshCw } from "lucide-react";
 import { AdminShell } from "@/components/admin-shell";
 import { LiveSetupNotice } from "@/components/live-setup-notice";
+import { BUILD_INFO, formatBuildDate } from "@/lib/build-info";
 import { clearSiteAndBrowserCache } from "@/lib/clear-cache";
 
 export const Route = createFileRoute("/admin/")({
@@ -74,6 +75,10 @@ function AdminHome() {
             <p className="mt-2 text-sm text-muted">
               Purge SiteGround Dynamic Cache and browser caches after a deploy so you immediately
               see the latest website files.
+            </p>
+            <p className="mt-3 text-xs text-muted">
+              Latest push: <strong className="font-semibold text-ink">{BUILD_INFO.sha}</strong> ·{" "}
+              {formatBuildDate(BUILD_INFO.commitDate)}
             </p>
           </div>
           <div className="mt-4">
