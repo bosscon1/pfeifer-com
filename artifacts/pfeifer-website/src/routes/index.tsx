@@ -243,10 +243,14 @@ function Home() {
         </div>
       </section>
 
-      <section className="bg-cream py-16">
-        <div className="mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl text-ink">Our process is simple.</h2>
-          <p className="mt-3 max-w-2xl text-muted">
+      <section className="relative overflow-hidden border-y border-white/20 bg-gradient-to-r from-[#00173b] via-pfeifer to-[#2d85eb] py-16 text-paper">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(186,230,253,0.28),transparent_48%)]"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-6xl px-4">
+          <h2 className="font-display text-3xl text-paper">Our process is simple.</h2>
+          <p className="mt-3 max-w-2xl text-paper/85">
             Experience a streamlined approach from start to finish. After 30 years of experience in
             the construction industry, we’ve smoothed the edges and ironed out the wrinkles in the
             process. It all starts with communication.
@@ -269,9 +273,9 @@ function Home() {
                 b: "Our skilled employees and contractors will order any materials, call in any inspections, install your project to spec, and get the job done.",
               },
             ].map((s) => (
-              <li key={s.n} className="border border-line bg-paper p-6">
+              <li key={s.n} className="border border-white/20 bg-paper p-6 text-ink shadow-md">
                 <p className="font-display text-2xl text-pfeifer">{s.n}</p>
-                <h3 className="mt-2 font-display text-xl">{s.t}</h3>
+                <h3 className="mt-2 font-display text-xl text-ink">{s.t}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{s.b}</p>
               </li>
             ))}
