@@ -34,15 +34,6 @@ function Page() {
           our clients to be disturbed. Thank you!
         </p>
 
-        <div className="mt-6">
-          <Link
-            to="/contact/"
-            className="inline-flex min-h-11 items-center bg-pfeifer px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper no-underline hover:bg-pfeifer-dark"
-          >
-            Read More
-          </Link>
-        </div>
-
         <InlinePhotoPlaceholder
           label="Service Area Project Map (OpenStreetMap embed)"
           reference="Interactive project map — Fayette & Coweta Counties"
