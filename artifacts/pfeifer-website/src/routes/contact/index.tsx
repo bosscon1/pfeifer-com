@@ -59,7 +59,7 @@ function Contact() {
               </div>
               <div className="min-w-0">
                 <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
-                  Call the office
+                  Call or text the office
                 </p>
                 <p className="mt-2 font-display text-2xl font-bold text-ink group-hover:text-pfeifer sm:text-3xl">
                   {contact.phone}
