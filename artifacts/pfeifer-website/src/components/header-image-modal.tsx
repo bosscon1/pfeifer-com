@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { AlertCircle, Check, CheckCircle2, Image as ImageIcon, RotateCcw, Upload, X } from "lucide-react";
 import { FocalPointPicker } from "@/components/focal-point-picker";
 import type { ActiveStaff } from "@/components/staff-admin-bar";
+import { showAdminToast } from "@/lib/admin-toast";
 import type { GalleryCategory } from "@/lib/gallery";
 import {
   loadGalleryAlbum,
@@ -130,7 +131,9 @@ export function HeaderImageModal({
         setAlbum(refreshed);
       }
       notifyGalleryUpdated(gallery.category);
-      setStatus("Header image updated. The matching homepage service card updated too.");
+      const msg = "Header image updated. The matching homepage service card updated too.";
+      setStatus(msg);
+      showAdminToast(msg);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not update header image.");
     } finally {
@@ -190,7 +193,9 @@ export function HeaderImageModal({
           setAlbum(refreshed);
         }
         notifyGalleryUpdated(gallery.category);
-        setStatus("Uploaded and set as this page's header image.");
+        const msg = "Uploaded and set as this page's header image.";
+        setStatus(msg);
+        showAdminToast(msg);
       } else {
         if (staff.mode === "php") {
           const res = await phpUploadPageHero({ path: normalizedPath, file, overlay, focusX: 50, focusY: 50 });
@@ -207,7 +212,9 @@ export function HeaderImageModal({
           setFocusY(typeof res.hero.focusY === "number" ? res.hero.focusY : 50);
           notifyPageHeroUpdated(res.heroes);
         }
-        setStatus("Header image updated. Click or drag on the preview below to adjust the focal point.");
+        const msg = "Header image updated. Click or drag on the preview below to adjust the focal point.";
+        setStatus(msg);
+        showAdminToast("Header image saved.");
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not upload header image.");
@@ -229,7 +236,9 @@ export function HeaderImageModal({
           await saveGalleryHero({ data: { category: gallery.category, overlay } });
         }
         notifyGalleryUpdated(gallery.category);
-        setStatus(`Dark overlay saved at ${overlay}%.`);
+        const msg = `Dark overlay saved at ${overlay}%.`;
+        setStatus(msg);
+        showAdminToast(msg);
       } else if (customHero) {
         if (staff.mode === "php") {
           const res = await phpUpdatePageHeroOverlay(normalizedPath, overlay, { focusX, focusY });
@@ -242,7 +251,9 @@ export function HeaderImageModal({
           setCustomHero(res.hero);
           notifyPageHeroUpdated(res.heroes);
         }
-        setStatus(`Saved framing (${focusX}% × ${focusY}%) and dark overlay (${overlay}%).`);
+        const msg = `Saved framing (${focusX}% × ${focusY}%) and dark overlay (${overlay}%).`;
+        setStatus(msg);
+        showAdminToast(msg);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save overlay setting.");
@@ -269,7 +280,9 @@ export function HeaderImageModal({
       setOverlay(55);
       setFocusX(50);
       setFocusY(50);
-      setStatus("Restored the default header image for this page.");
+      const msg = "Restored the default header image for this page.";
+      setStatus(msg);
+      showAdminToast(msg);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not restore default header image.");
     } finally {

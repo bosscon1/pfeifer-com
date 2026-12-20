@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { createRootRoute, HeadContent, Outlet, Scripts, isRedirect, redirect } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
+import { AdminToastHost } from "@/components/admin-toast-host";
 import { InlinePhotosProvider } from "@/components/inline-photos-provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { SiteContactProvider } from "@/components/site-contact-provider";
@@ -70,6 +71,7 @@ function RootDocument() {
               <SiteLayout>
                 <Outlet />
               </SiteLayout>
+              <AdminToastHost />
             </InlinePhotosProvider>
           </SiteContactProvider>
         </AuthProvider>

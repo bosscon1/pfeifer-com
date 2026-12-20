@@ -4,6 +4,7 @@ import { AlertTriangle, CheckCircle2, Mail, RotateCcw } from "lucide-react";
 import { AdminShell } from "@/components/admin-shell";
 import { notifySiteContactUpdated } from "@/components/site-contact-provider";
 import { SITE } from "@/data/site";
+import { showAdminToast } from "@/lib/admin-toast";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import {
   isLivePfeiferHost,
@@ -85,6 +86,7 @@ function AdminContact() {
       notifySiteContactUpdated(saved);
       setStatus("saved");
       setMessage(successText);
+      showAdminToast(successText);
     } catch (err) {
       setStatus("err");
       setMessage(err instanceof Error ? err.message : "Could not save.");

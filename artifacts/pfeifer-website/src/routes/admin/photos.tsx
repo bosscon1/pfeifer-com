@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdminInlinePhotosPanel } from "@/components/admin-inline-photos";
 import { AdminShell } from "@/components/admin-shell";
+import { showAdminToast } from "@/lib/admin-toast";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import {
   isLivePfeiferHost,
@@ -172,7 +173,9 @@ function AdminPhotos() {
         ? await phpSaveGalleryPreferences(clamped)
         : await saveGalleryPreferences({ data: { photosPerPage: clamped } });
       setPhotosPerPage(clampPhotosPerPage(saved.photosPerPage));
-      setPageSizeNote(`Saved: galleries now show ${saved.photosPerPage} photos per page site-wide.`);
+      const msg = `Saved: galleries now show ${saved.photosPerPage} photos per page site-wide.`;
+      setPageSizeNote(msg);
+      showAdminToast(msg);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save gallery pagination setting.");
     } finally {
@@ -210,7 +213,9 @@ function AdminPhotos() {
       } else {
         await saveGalleryAlbum({ data: { category: folder.category, featured, order } });
       }
-      setNote(`Cover and order saved for ${galleryLabel(folder.category)}.`);
+      const msg = `Cover and order saved for ${galleryLabel(folder.category)}.`;
+      setNote(msg);
+      showAdminToast(msg);
     } catch (err) {
       try {
         setFolders(await listGalleryFolders());
@@ -240,7 +245,9 @@ function AdminPhotos() {
         const row = await saveGalleryHero({ data: { category: folder.category, overlay: value } });
         setFolders((prev) => prev.map((f) => (f.category === row.category ? row : f)));
       }
-      setNote(`Hero darkness saved for ${galleryLabel(folder.category)}.`);
+      const msg = `Hero darkness saved for ${galleryLabel(folder.category)}.`;
+      setNote(msg);
+      showAdminToast(msg);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save hero darkness.");
     }
@@ -265,7 +272,9 @@ function AdminPhotos() {
         : await uploadGalleryVideo({ data: { category: folder.category, name: file.name, data: await readAsDataUrl(file) } });
       const nextFolder = "folder" in row ? row.folder : row;
       setFolders((prev) => prev.map((f) => (f.category === nextFolder.category ? nextFolder : f)));
-      setNote(`Hero video saved for ${galleryLabel(folder.category)}. Cover stays the poster.`);
+      const msg = `Hero video saved for ${galleryLabel(folder.category)}. Cover stays the poster.`;
+      setNote(msg);
+      showAdminToast(msg);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save that video.");
     } finally {
@@ -364,11 +373,11 @@ function AdminPhotos() {
       }
       const failed = result.results.filter((r) => r.error);
       const ok = result.results.filter((r) => !r.error);
-      setNote(
-        failed.length
-          ? `Saved ${ok.length}. ${failed.length} failed: ${failed.map((f) => f.original).join(", ")}`
-          : `Saved ${ok.length} photo${ok.length === 1 ? "" : "s"} into ${result.category}.`,
-      );
+      const uploadMsg = failed.length
+        ? `Saved ${ok.length}. ${failed.length} failed: ${failed.map((f) => f.original).join(", ")}`
+        : `Saved ${ok.length} photo${ok.length === 1 ? "" : "s"} into ${result.category}.`;
+      setNote(uploadMsg);
+      if (ok.length > 0) showAdminToast(uploadMsg);
       setFiles([]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed.");

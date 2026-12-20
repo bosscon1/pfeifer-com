@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent 
 import { createPortal } from "react-dom";
 import { AlertCircle, CheckCircle2, FolderOpen, RotateCcw, Upload, X } from "lucide-react";
 import { FocalPointPicker } from "@/components/focal-point-picker";
+import { showAdminToast } from "@/lib/admin-toast";
 import {
   getInlinePhotoSlot,
   notifyInlinePhotosUpdated,
@@ -114,6 +115,7 @@ export function InlinePhotoSwapModal({
     notifyInlinePhotosUpdated(next);
     setSuccess(message);
     setError("");
+    showAdminToast(message);
   }
 
   function onFileChange(e: ChangeEvent<HTMLInputElement>) {

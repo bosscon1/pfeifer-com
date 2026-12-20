@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin-shell";
+import { showAdminToast } from "@/lib/admin-toast";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import {
   addManualRedirect,
@@ -87,6 +88,7 @@ function AdminRedirects() {
       const next = await addManualRedirect({ data: { path: manual } });
       setRows(next);
       setManual("");
+      showAdminToast("Redirect path added.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not add that path.");
     } finally {
@@ -102,6 +104,7 @@ function AdminRedirects() {
         data: { id: row.id, toPath: toPath || null, status: toPath ? "ready" : "detected" },
       });
       setRows(next);
+      showAdminToast("Redirect destination saved.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save that destination.");
     } finally {
@@ -131,6 +134,7 @@ function AdminRedirects() {
       const result = await publishUrlRedirects();
       setRows(result.rows);
       setNote(result.fileNote);
+      showAdminToast("Redirects published.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Publish failed.");
     } finally {
