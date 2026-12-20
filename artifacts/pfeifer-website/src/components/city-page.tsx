@@ -183,7 +183,7 @@ export function CityPage({
                 </ul>
               ) : null}
 
-              <div className="mt-8">
+              <div className="mt-8 flex justify-center">
                 <Link
                   to="/contact/"
                   className="inline-flex min-h-11 items-center bg-pfeifer px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper no-underline hover:bg-pfeifer-dark"
