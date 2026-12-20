@@ -24,7 +24,7 @@ function About() {
         alt="Georgia home remodeled by Pfeifer Building Company"
         eyebrow="Company"
         title="About Pfeifer Building Company"
-        lede="28 Years of Exceptional Craftsmanship."
+        lede="30 Years of Exceptional Craftsmanship."
       />
       <article className="mx-auto max-w-3xl px-4 py-14">
         <p className="text-lg leading-relaxed text-ink">
