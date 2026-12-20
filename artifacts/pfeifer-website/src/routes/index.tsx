@@ -145,12 +145,16 @@ function Home() {
         </div>
       </section>
 
-      <section className="bg-cream py-16">
-        <div className="mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl text-ink md:text-4xl">
+      <section className="relative overflow-hidden border-y border-white/20 bg-gradient-to-br from-[#00265c] via-pfeifer to-[#1d6ad3] py-16 text-paper">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.14),transparent_55%)]"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-6xl px-4">
+          <h2 className="font-display text-3xl text-paper md:text-4xl">
             Services Provided by Pfeifer Building Company
           </h2>
-          <p className="mt-3 max-w-2xl text-muted">
+          <p className="mt-3 max-w-2xl text-paper/85">
             If your project category isn’t listed, no worries! Have a chat with us and we’ll let you
             know if we can tackle your project. Click on each category to see the full photo gallery.
           </p>
@@ -159,7 +163,7 @@ function Home() {
               <Link
                 key={s.href}
                 to={s.href}
-                className="group overflow-hidden bg-paper no-underline shadow-sm"
+                className="group overflow-hidden border border-white/20 bg-paper text-ink no-underline shadow-md"
               >
                 <img
                   src={withBase(serviceImages[s.href] || s.image)}
