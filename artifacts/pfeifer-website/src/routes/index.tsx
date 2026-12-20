@@ -151,13 +151,15 @@ function Home() {
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl text-paper md:text-4xl">
-            Services Provided by Pfeifer Building Company
-          </h2>
-          <p className="mt-3 max-w-2xl text-paper/85">
-            If your project category isn’t listed, no worries! Have a chat with us and we’ll let you
-            know if we can tackle your project. Click on each category to see the full photo gallery.
-          </p>
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-3xl text-paper md:text-4xl">
+              Services Provided by Pfeifer Building Company
+            </h2>
+            <p className="mt-3 text-paper/85">
+              If your project category isn’t listed, no worries! Have a chat with us and we’ll let you
+              know if we can tackle your project. Click on each category to see the full photo gallery.
+            </p>
+          </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((s) => (
               <Link
@@ -187,12 +189,14 @@ function Home() {
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl text-paper">Numbers speak for themselves.</h2>
-          <p className="mt-3 max-w-2xl text-cream/75">
-            Pfeifer Building Company has been around for a long time, and we’ll still be here for
-            awhile. Choose the company you can trust to follow through with your next project.
-          </p>
-          <div className="mt-10 grid gap-8 sm:grid-cols-3">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-3xl text-paper">Numbers speak for themselves.</h2>
+            <p className="mt-3 text-cream/75">
+              Pfeifer Building Company has been around for a long time, and we’ll still be here for
+              awhile. Choose the company you can trust to follow through with your next project.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-8 text-center sm:grid-cols-3">
             <div>
               <p className="font-display text-5xl text-paper">&gt;1500</p>
               <p className="mt-2 text-sm text-cream/75">
@@ -219,13 +223,15 @@ function Home() {
 
       <section className="bg-paper py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl text-ink">Meet The Pfeifer Team</h2>
-          <p className="mt-3 max-w-2xl text-muted">
-            Our experienced team brings together a diverse range of skills and expertise to deliver
-            exceptional results for your next construction or remodeling project. From creative
-            visionaries like Duey Pfeifer to meticulous strategists like Brooks, we work seamlessly
-            together to meet and exceed our clients’ expectations.
-          </p>
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-3xl text-ink">Meet The Pfeifer Team</h2>
+            <p className="mt-3 text-muted">
+              Our experienced team brings together a diverse range of skills and expertise to deliver
+              exceptional results for your next construction or remodeling project. From creative
+              visionaries like Duey Pfeifer to meticulous strategists like Brooks, we work seamlessly
+              together to meet and exceed our clients’ expectations.
+            </p>
+          </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {TEAM.map((m) => (
               <article key={m.name} className="border border-line p-4">
@@ -253,12 +259,14 @@ function Home() {
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl text-paper">Our process is simple.</h2>
-          <p className="mt-3 max-w-2xl text-paper/85">
-            Experience a streamlined approach from start to finish. After 30 years of experience in
-            the construction industry, we’ve smoothed the edges and ironed out the wrinkles in the
-            process. It all starts with communication.
-          </p>
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-3xl text-paper">Our process is simple.</h2>
+            <p className="mt-3 text-paper/85">
+              Experience a streamlined approach from start to finish. After 30 years of experience in
+              the construction industry, we’ve smoothed the edges and ironed out the wrinkles in the
+              process. It all starts with communication.
+            </p>
+          </div>
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {[
               {
@@ -289,10 +297,12 @@ function Home() {
 
       <section className="bg-paper py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl text-ink">Recent Covered Porch (before and after)</h2>
-          <p className="mt-2 text-muted">
-            Recent Deck and Covered Porch renovation in Peachtree City, GA
-          </p>
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-3xl text-ink">Recent Covered Porch (before and after)</h2>
+            <p className="mt-2 text-muted">
+              Recent Deck and Covered Porch renovation in Peachtree City, GA
+            </p>
+          </div>
           <BeforeAfterSlider
             before={{
               slotId: "home-porch-before",
@@ -306,7 +316,7 @@ function Home() {
             }}
             className="mt-8"
             gridClassName="grid gap-4 md:grid-cols-2"
-            sliderClassName="max-w-4xl"
+            sliderClassName="mx-auto max-w-4xl"
           />
         </div>
       </section>
