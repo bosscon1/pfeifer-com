@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { CtaBand } from "@/components/cta-band";
+import { FinancingSection } from "@/components/financing-section";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
 import { PhotoGrid } from "@/components/photo-grid";
@@ -204,6 +205,7 @@ export function ServicePage({
         photosPerPage={liveAlbum?.photosPerPage}
       />
       <SixReasons />
+      <FinancingSection />
       <CtaBand />
     </main>
   );

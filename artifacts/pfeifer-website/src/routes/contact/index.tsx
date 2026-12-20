@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BidForm } from "@/components/bid-form";
 import { CtaBand } from "@/components/cta-band";
+import { FinancingSection } from "@/components/financing-section";
 import { PageHero } from "@/components/page-hero";
 import { SixReasons } from "@/components/six-reasons";
 import { SITE } from "@/data/site";
@@ -60,6 +61,7 @@ function Contact() {
         <BidForm />
       </section>
       <SixReasons />
+      <FinancingSection />
       <CtaBand
         title="Let’s build something together"
         body="Connect with us to explore how Pfeifer can make your vision a reality. Join us in shaping the future."
