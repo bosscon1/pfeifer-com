@@ -36,14 +36,8 @@ function Contact() {
       />
 
       {/* Section 1: Call or Email Us */}
-      <section className="bg-paper py-14 sm:py-16">
+      <section className="bg-paper pb-8 pt-14 sm:pb-10 sm:pt-16">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="mb-3 flex items-center gap-3" aria-hidden="true">
-            <span className="h-px w-10 bg-pfeifer" />
-            <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-pfeifer">
-              01
-            </span>
-          </div>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
@@ -105,74 +99,64 @@ function Contact() {
       </section>
 
       {/* Section 2: Visit Us */}
-      <section className="border-y border-line bg-cream py-14 sm:py-16">
+      <section className="bg-paper py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="mb-3 flex items-center gap-3" aria-hidden="true">
-            <span className="h-px w-10 bg-pfeifer" />
-            <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-pfeifer">
-              02
-            </span>
-          </div>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
-                Visit Us
-              </h2>
-              <div className="mt-4 flex items-start gap-3">
-                <MapPin className="mt-1 size-5 shrink-0 text-pfeifer" />
-                <div>
-                  <p className="font-display text-xl font-bold text-ink sm:text-2xl">
-                    {SITE.addressLine}
-                  </p>
-                  <p className="font-display text-lg font-medium text-ink/85 sm:text-xl">
-                    {SITE.cityLine}
-                  </p>
+          <div className="border border-line bg-cream/60 p-6 sm:p-10">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
+                  Visit Us
+                </h2>
+                <div className="mt-4 flex items-start gap-3">
+                  <MapPin className="mt-1 size-5 shrink-0 text-pfeifer" />
+                  <div>
+                    <p className="font-display text-xl font-bold text-ink sm:text-2xl">
+                      {SITE.addressLine}
+                    </p>
+                    <p className="font-display text-lg font-medium text-ink/85 sm:text-xl">
+                      {SITE.cityLine}
+                    </p>
+                  </div>
                 </div>
               </div>
+              <a
+                href={SITE.mapsHref}
+                className="inline-flex min-h-11 items-center gap-2 border border-pfeifer bg-pfeifer px-5 font-sans text-xs font-bold uppercase tracking-wide text-paper no-underline transition-colors hover:bg-pfeifer-dark"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>Get Directions</span>
+                <ArrowUpRight className="size-4" />
+              </a>
             </div>
-            <a
-              href={SITE.mapsHref}
-              className="inline-flex min-h-11 items-center gap-2 border border-pfeifer bg-pfeifer px-5 font-sans text-xs font-bold uppercase tracking-wide text-paper no-underline transition-colors hover:bg-pfeifer-dark"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span>Get Directions</span>
-              <ArrowUpRight className="size-4" />
-            </a>
-          </div>
 
-          <div className="mt-8 grid items-stretch gap-6 md:grid-cols-2">
-            <div className="overflow-hidden border border-line bg-paper">
-              <div className="aspect-[4/3] w-full">
-                <iframe
-                  title="Map to Pfeifer Building Company in Tyrone, GA"
-                  src={GOOGLE_MAPS_EMBED_SRC}
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="size-full border-0"
-                />
+            <div className="mt-8 grid items-stretch gap-6 md:grid-cols-2">
+              <div className="overflow-hidden border border-line bg-paper">
+                <div className="aspect-[4/3] w-full">
+                  <iframe
+                    title="Map to Pfeifer Building Company in Tyrone, GA"
+                    src={GOOGLE_MAPS_EMBED_SRC}
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="size-full border-0"
+                  />
+                </div>
               </div>
-            </div>
 
-            <InlinePhotoPlaceholder
-              slotId="contact-storefront"
-              label="Tyrone Office Storefront"
-              reference="1415 Senoia Road, Suite B — upload via admin"
-              aspect="4/3"
-              className="my-0"
-            />
+              <InlinePhotoPlaceholder
+                slotId="contact-storefront"
+                label="Tyrone Office Storefront"
+                reference="1415 Senoia Road, Suite B — upload via admin"
+                aspect="4/3"
+                className="my-0"
+              />
+            </div>
           </div>
         </div>
       </section>
 
       {/* Section 3: Send Us a Message */}
-      <section className="bg-paper py-14 sm:py-16">
+      <section className="bg-paper pb-14 pt-8 sm:pb-16 sm:pt-10">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <div className="mb-3 flex items-center gap-3" aria-hidden="true">
-            <span className="h-px w-10 bg-pfeifer" />
-            <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-pfeifer">
-              03
-            </span>
-          </div>
           <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
             Send Us a Message
           </h2>
