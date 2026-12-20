@@ -638,12 +638,38 @@ function bridge_write_inline_photos(mysqli $db, array $manifest): bool
     return (bool) $ok;
 }
 
-/** @return array{phone:string,email:string,addressLine:string,cityLine:string,hours:string,serviceArea:string,updatedAt:?string,updatedBy:?string} */
+/** @return list<string> */
+function bridge_parse_cc_emails(string $raw): array
+{
+    $clean = str_replace(["\r", "\n"], ' ', $raw);
+    $parts = preg_split('/[,;]+/', $clean) ?: [];
+    $seen = [];
+    $out = [];
+    foreach ($parts as $part) {
+        $addr = trim($part);
+        if ($addr === '') {
+            continue;
+        }
+        if (!filter_var($addr, FILTER_VALIDATE_EMAIL)) {
+            continue;
+        }
+        $key = strtolower($addr);
+        if (isset($seen[$key])) {
+            continue;
+        }
+        $seen[$key] = true;
+        $out[] = substr($addr, 0, 160);
+    }
+    return $out;
+}
+
+/** @return array{phone:string,email:string,ccEmails:string,addressLine:string,cityLine:string,hours:string,serviceArea:string,updatedAt:?string,updatedBy:?string} */
 function bridge_default_site_contact(): array
 {
     return [
         'phone' => '770-487-1380',
         'email' => 'office@pfeiferbuild.com',
+        'ccEmails' => '',
         'addressLine' => '1415 Senoia Road, Suite B',
         'cityLine' => 'Tyrone, GA 30290',
         'hours' => 'Office 9am–4pm weekdays. Project managers by phone or text as needed.',
@@ -653,7 +679,7 @@ function bridge_default_site_contact(): array
     ];
 }
 
-/** @return array{phone:string,email:string,addressLine:string,cityLine:string,hours:string,serviceArea:string,updatedAt:?string,updatedBy:?string} */
+/** @return array{phone:string,email:string,ccEmails:string,addressLine:string,cityLine:string,hours:string,serviceArea:string,updatedAt:?string,updatedBy:?string} */
 function bridge_normalize_site_contact(array $raw): array
 {
     $defaults = bridge_default_site_contact();
@@ -661,9 +687,12 @@ function bridge_normalize_site_contact(array $raw): array
     if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $email = $defaults['email'];
     }
+    $ccRaw = is_string($raw['ccEmails'] ?? null) ? $raw['ccEmails'] : '';
+    $ccList = bridge_parse_cc_emails($ccRaw);
     return [
         'phone' => is_string($raw['phone'] ?? null) && trim($raw['phone']) !== '' ? substr(trim($raw['phone']), 0, 40) : $defaults['phone'],
         'email' => substr($email, 0, 160),
+        'ccEmails' => substr(implode(', ', $ccList), 0, 400),
         'addressLine' => is_string($raw['addressLine'] ?? null) && trim($raw['addressLine']) !== '' ? substr(trim($raw['addressLine']), 0, 120) : $defaults['addressLine'],
         'cityLine' => is_string($raw['cityLine'] ?? null) && trim($raw['cityLine']) !== '' ? substr(trim($raw['cityLine']), 0, 120) : $defaults['cityLine'],
         'hours' => is_string($raw['hours'] ?? null) && trim($raw['hours']) !== '' ? substr(trim($raw['hours']), 0, 200) : $defaults['hours'],
@@ -722,9 +751,21 @@ function bridge_write_site_contact(mysqli $db, array $contact): bool
 
 function bridge_active_admin_email(): string
 {
+    return bridge_active_site_contact()['email'];
+}
+
+/** @return list<string> */
+function bridge_active_cc_emails(): array
+{
+    return bridge_parse_cc_emails(bridge_active_site_contact()['ccEmails']);
+}
+
+/** @return array{phone:string,email:string,ccEmails:string,addressLine:string,cityLine:string,hours:string,serviceArea:string,updatedAt:?string,updatedBy:?string} */
+function bridge_active_site_contact(): array
+{
     $cached = bridge_cache_read('site-contact');
     if ($cached !== null) {
-        return bridge_normalize_site_contact($cached)['email'];
+        return bridge_normalize_site_contact($cached);
     }
     $db = null;
     try {
@@ -732,12 +773,12 @@ function bridge_active_admin_email(): string
         $contact = bridge_read_site_contact($db);
         $db->close();
         bridge_cache_write('site-contact', $contact);
-        return $contact['email'];
+        return $contact;
     } catch (Throwable $e) {
         if ($db instanceof mysqli) {
             $db->close();
         }
         bridge_log($e);
-        return bridge_default_site_contact()['email'];
+        return bridge_default_site_contact();
     }
 }

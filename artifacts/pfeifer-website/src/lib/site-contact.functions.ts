@@ -11,9 +11,33 @@ import {
 
 const SETTINGS_ID = "default";
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function normalizeCcEmailsInput(raw: string): string {
+  const parts = raw
+    .replace(/[\r\n]+/g, " ")
+    .split(/[,;]+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const seen = new Set<string>();
+  const valid: string[] = [];
+  for (const addr of parts) {
+    if (!EMAIL_RE.test(addr)) {
+      throw new Error(`Invalid CC email address: ${addr}`);
+    }
+    const key = addr.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      valid.push(addr);
+    }
+  }
+  return valid.join(", ");
+}
+
 const contactInput = z.object({
   phone: z.string().min(7).max(40),
   email: z.string().email().max(120),
+  ccEmails: z.string().max(400).optional().default(""),
   addressLine: z.string().min(4).max(120),
   cityLine: z.string().min(4).max(120),
   hours: z.string().min(4).max(200),
@@ -23,6 +47,7 @@ const contactInput = z.object({
 type SettingsRow = {
   phone: string;
   email: string;
+  cc_emails?: string | null;
   address_line: string;
   city_line: string;
   hours: string;
@@ -35,6 +60,7 @@ function fromRow(row: SettingsRow): SiteContact {
   return withDerivedContact({
     phone: row.phone,
     email: row.email,
+    ccEmails: row.cc_emails ?? "",
     addressLine: row.address_line,
     cityLine: row.city_line,
     hours: row.hours,
@@ -44,10 +70,22 @@ function fromRow(row: SettingsRow): SiteContact {
   });
 }
 
+let ccColumnReady = false;
+async function ensureCcColumn(sql: Awaited<ReturnType<typeof getSql>>) {
+  if (ccColumnReady) return;
+  try {
+    await sql`alter table site_settings add column if not exists cc_emails text not null default ''`;
+    ccColumnReady = true;
+  } catch {
+    // Table may not exist yet in fresh environments; let readSettings handle fallback.
+  }
+}
+
 async function readSettings(): Promise<SiteContact> {
   const sql = await getSql();
+  await ensureCcColumn(sql);
   const rows = await sql<SettingsRow>`
-    select phone, email, address_line, city_line, hours, service_area, updated_at, updated_by
+    select phone, email, cc_emails, address_line, city_line, hours, service_area, updated_at, updated_by
     from site_settings
     where id = ${SETTINGS_ID}
     limit 1
@@ -72,14 +110,17 @@ export const saveAdminSiteContact = createServerFn({ method: "POST" })
   .validator(contactInput)
   .handler(async ({ data, context }) => {
     await assertStaffUser(context.userId);
+    const ccClean = normalizeCcEmailsInput(data.ccEmails ?? "");
     const sql = await getSql();
+    await ensureCcColumn(sql);
     await sql`
       insert into site_settings (
-        id, phone, email, address_line, city_line, hours, service_area, updated_at, updated_by
+        id, phone, email, cc_emails, address_line, city_line, hours, service_area, updated_at, updated_by
       ) values (
         ${SETTINGS_ID},
         ${data.phone.trim()},
         ${data.email.trim()},
+        ${ccClean},
         ${data.addressLine.trim()},
         ${data.cityLine.trim()},
         ${data.hours.trim()},
@@ -90,6 +131,7 @@ export const saveAdminSiteContact = createServerFn({ method: "POST" })
       on conflict (id) do update set
         phone = excluded.phone,
         email = excluded.email,
+        cc_emails = excluded.cc_emails,
         address_line = excluded.address_line,
         city_line = excluded.city_line,
         hours = excluded.hours,

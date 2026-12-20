@@ -43,12 +43,27 @@ if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     bridge_json(['ok' => false, 'error' => 'Enter a valid email address.'], 400);
 }
 
+$ccRaw = null;
+if (array_key_exists('ccEmails', $body)) {
+    $ccRaw = trim((string) $body['ccEmails']);
+    if ($ccRaw !== '') {
+        $tokens = preg_split('/[,;]+/', str_replace(["\r", "\n"], ' ', $ccRaw)) ?: [];
+        foreach ($tokens as $tok) {
+            $addr = trim($tok);
+            if ($addr !== '' && !filter_var($addr, FILTER_VALIDATE_EMAIL)) {
+                bridge_json(['ok' => false, 'error' => 'Invalid CC email address: ' . $addr], 400);
+            }
+        }
+    }
+}
+
 try {
     $db = bridge_db();
     $existing = bridge_read_site_contact($db);
     $next = bridge_normalize_site_contact([
         'phone' => array_key_exists('phone', $body) ? (string) $body['phone'] : $existing['phone'],
         'email' => $email,
+        'ccEmails' => $ccRaw !== null ? $ccRaw : $existing['ccEmails'],
         'addressLine' => array_key_exists('addressLine', $body) ? (string) $body['addressLine'] : $existing['addressLine'],
         'cityLine' => array_key_exists('cityLine', $body) ? (string) $body['cityLine'] : $existing['cityLine'],
         'hours' => array_key_exists('hours', $body) ? (string) $body['hours'] : $existing['hours'],

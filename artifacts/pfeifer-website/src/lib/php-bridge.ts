@@ -428,6 +428,7 @@ export async function phpListLibraryPhotos(): Promise<LibraryPhotoItem[]> {
 export type PhpSiteContactPayload = {
   phone: string;
   email: string;
+  ccEmails?: string;
   addressLine: string;
   cityLine: string;
   hours: string;

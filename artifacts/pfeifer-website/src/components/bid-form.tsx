@@ -78,7 +78,7 @@ export function BidForm() {
     await new Promise((resolve) => window.setTimeout(resolve, 450));
     setStatus("ok");
     setMessage(
-      `Request sent (preview mode — live site emails ${contact.email}). Call ${contact.phone} if you need us sooner.`,
+      `Request sent (preview mode — live site emails ${contact.email}${contact.ccEmails ? `, CC: ${contact.ccEmails}` : ""}). Call ${contact.phone} if you need us sooner.`,
     );
     form.reset();
   }

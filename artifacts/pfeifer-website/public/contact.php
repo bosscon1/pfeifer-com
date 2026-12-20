@@ -98,6 +98,13 @@ if ($name === '' || ($phone === '' && $email === '')) {
 $to = function_exists('bridge_active_admin_email')
     ? bridge_active_admin_email()
     : 'office@pfeiferbuild.com';
+$ccRawList = function_exists('bridge_active_cc_emails')
+    ? bridge_active_cc_emails()
+    : [];
+$ccList = array_values(array_filter(
+    $ccRawList,
+    static fn(string $addr): bool => strtolower($addr) !== strtolower($to)
+));
 
 $subject = 'Website bid request from ' . $name;
 $lines = [
@@ -117,9 +124,12 @@ $reply = ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) ? $email :
 $headers = [
     'From: Pfeifer Website <office@pfeiferbuild.com>',
     'Reply-To: ' . $reply,
-    'Content-Type: text/plain; charset=UTF-8',
-    'X-Mailer: Pfeifer-contact.php',
 ];
+if ($ccList !== []) {
+    $headers[] = 'Cc: ' . implode(', ', $ccList);
+}
+$headers[] = 'Content-Type: text/plain; charset=UTF-8';
+$headers[] = 'X-Mailer: Pfeifer-contact.php';
 
 $sent = @mail($to, $subject, $body, implode("\r\n", $headers));
 
@@ -128,6 +138,7 @@ if ($sent) {
         respond_json([
             'ok' => true,
             'recipient' => $to,
+            'cc' => $ccList,
             'message' => 'Thanks. We have your request and will follow up shortly.',
         ]);
     }

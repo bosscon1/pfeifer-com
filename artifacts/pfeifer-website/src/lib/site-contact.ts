@@ -3,6 +3,7 @@ import { SITE } from "@/data/site";
 export type SiteContact = {
   phone: string;
   email: string;
+  ccEmails: string;
   addressLine: string;
   cityLine: string;
   hours: string;
@@ -31,6 +32,7 @@ export function defaultSiteContact(): SiteContact {
   return {
     phone: SITE.phone,
     email: SITE.email,
+    ccEmails: "",
     addressLine: SITE.addressLine,
     cityLine: SITE.cityLine,
     hours: SITE.hours,
@@ -44,10 +46,13 @@ export function defaultSiteContact(): SiteContact {
 }
 
 export function withDerivedContact(
-  row: Omit<SiteContact, "phoneHref" | "emailHref" | "mapsHref">,
+  row: Omit<SiteContact, "phoneHref" | "emailHref" | "mapsHref" | "ccEmails"> & {
+    ccEmails?: string | null;
+  },
 ): SiteContact {
   return {
     ...row,
+    ccEmails: typeof row.ccEmails === "string" ? row.ccEmails.trim() : "",
     phoneHref: phoneHrefFrom(row.phone),
     emailHref: emailHrefFrom(row.email),
     mapsHref: mapsHrefFrom(row.addressLine, row.cityLine),

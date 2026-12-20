@@ -28,7 +28,9 @@ function AdminContact() {
   const { user, isPending } = useCurrentUserState();
   const [form, setForm] = useState<SiteContact>(defaultSiteContact);
   const [activeEmail, setActiveEmail] = useState(SITE.email);
+  const [activeCcEmails, setActiveCcEmails] = useState("");
   const [quickEmail, setQuickEmail] = useState(SITE.email);
+  const [quickCcEmails, setQuickCcEmails] = useState("");
   const [status, setStatus] = useState<"loading" | "ready" | "saving" | "saved" | "err">("loading");
   const [message, setMessage] = useState("");
   const liveHost = isLivePfeiferHost();
@@ -45,7 +47,9 @@ function AdminContact() {
         if (!live) return;
         setForm(row);
         setActiveEmail(row.email);
+        setActiveCcEmails(row.ccEmails);
         setQuickEmail(row.email);
+        setQuickCcEmails(row.ccEmails);
         setStatus("ready");
       })
       .catch(() => {
@@ -63,12 +67,16 @@ function AdminContact() {
     if (key === "email" && typeof value === "string") {
       setQuickEmail(value);
     }
+    if (key === "ccEmails" && typeof value === "string") {
+      setQuickCcEmails(value);
+    }
     setStatus("ready");
   }
 
   async function persistContact(next: {
     phone: string;
     email: string;
+    ccEmails: string;
     addressLine: string;
     cityLine: string;
     hours: string;
@@ -82,7 +90,9 @@ function AdminContact() {
         : await saveAdminSiteContact({ data: next });
       setForm(saved);
       setActiveEmail(saved.email);
+      setActiveCcEmails(saved.ccEmails);
       setQuickEmail(saved.email);
+      setQuickCcEmails(saved.ccEmails);
       notifySiteContactUpdated(saved);
       setStatus("saved");
       setMessage(successText);
@@ -95,16 +105,20 @@ function AdminContact() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    const ccTrimmed = form.ccEmails.trim();
     await persistContact(
       {
         phone: form.phone,
         email: form.email,
+        ccEmails: ccTrimmed,
         addressLine: form.addressLine,
         cityLine: form.cityLine,
         hours: form.hours,
         serviceArea: form.serviceArea,
       },
-      `Saved. All public pages and contact forms now use ${form.email.trim()}.`,
+      ccTrimmed
+        ? `Saved. Forms email ${form.email.trim()} (CC: ${ccTrimmed}).`
+        : `Saved. All public pages and contact forms now use ${form.email.trim()}.`,
     );
   }
 
@@ -112,16 +126,20 @@ function AdminContact() {
     e.preventDefault();
     const trimmed = quickEmail.trim();
     if (!trimmed) return;
+    const ccTrimmed = quickCcEmails.trim();
     await persistContact(
       {
         phone: form.phone,
         email: trimmed,
+        ccEmails: ccTrimmed,
         addressLine: form.addressLine,
         cityLine: form.cityLine,
         hours: form.hours,
         serviceArea: form.serviceArea,
       },
-      `Active admin email updated to ${trimmed}. All site displays and form requests now route there.`,
+      ccTrimmed
+        ? `Saved email routing: ${trimmed} (CC: ${ccTrimmed}).`
+        : `Active admin email updated to ${trimmed}.`,
     );
   }
 
@@ -130,6 +148,7 @@ function AdminContact() {
       {
         phone: form.phone,
         email: SITE.email,
+        ccEmails: quickCcEmails.trim(),
         addressLine: form.addressLine,
         cityLine: form.cityLine,
         hours: form.hours,
@@ -160,6 +179,11 @@ function AdminContact() {
                 Active admin email &amp; form recipient
               </p>
               <p className="mt-1 font-display text-xl font-bold text-ink">{activeEmail}</p>
+              {activeCcEmails ? (
+                <p className="mt-1 text-xs text-muted">
+                  <span className="font-semibold text-ink">CC:</span> {activeCcEmails}
+                </p>
+              ) : null}
             </div>
           </div>
           {isOverridden ? (
@@ -176,42 +200,66 @@ function AdminContact() {
         </div>
 
         <p className="mt-3 text-xs leading-relaxed text-muted">
-          Changing this email updates every public email link on the site (header, footer, Contact,
-          FAQ, Employment, and city pages) and immediately routes all new contact/bid form requests
-          sent through contact.php to this address. Useful for testing email delivery.
+          Changing the primary email updates every public email link on the site and routes all
+          contact/bid form requests sent through contact.php to that address. Add optional CC
+          address(es) below to copy additional recipients on every website form email.
         </p>
 
-        <form onSubmit={(e) => void onQuickEmailSave(e)} className="mt-4 flex flex-wrap gap-2">
-          <input
-            type="email"
-            required
-            aria-label="Admin email address"
-            value={quickEmail}
-            onChange={(e) => {
-              setQuickEmail(e.target.value);
-              setForm((prev) => ({ ...prev, email: e.target.value }));
-            }}
-            placeholder="you@pfeiferbuild.com"
-            className="min-h-11 min-w-[240px] flex-1 border border-line bg-cream/60 px-3 text-sm text-ink"
-          />
-          <button
-            type="submit"
-            disabled={status === "loading" || status === "saving"}
-            className="min-h-11 bg-pfeifer px-5 font-sans text-xs font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:opacity-60"
-          >
-            {status === "saving" ? "Saving…" : "Update email"}
-          </button>
-          {isOverridden ? (
+        <form onSubmit={(e) => void onQuickEmailSave(e)} className="mt-4 space-y-3">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
+              Primary recipient (To)
+              <input
+                type="email"
+                required
+                aria-label="Admin email address"
+                value={quickEmail}
+                onChange={(e) => {
+                  setQuickEmail(e.target.value);
+                  setForm((prev) => ({ ...prev, email: e.target.value }));
+                }}
+                placeholder="office@pfeiferbuild.com"
+                className="mt-1 min-h-11 w-full border border-line bg-cream/60 px-3 text-sm font-normal text-ink"
+              />
+            </label>
+            <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
+              CC email(s) — optional
+              <input
+                type="text"
+                aria-label="CC email addresses"
+                value={quickCcEmails}
+                onChange={(e) => {
+                  setQuickCcEmails(e.target.value);
+                  setForm((prev) => ({ ...prev, ccEmails: e.target.value }));
+                }}
+                placeholder="name@pfeiferbuild.com, another@example.com"
+                className="mt-1 min-h-11 w-full border border-line bg-cream/60 px-3 text-sm font-normal text-ink"
+              />
+            </label>
+          </div>
+          <p className="text-[11px] text-muted">
+            Separate multiple CC addresses with commas. Leave blank to disable CC.
+          </p>
+          <div className="flex flex-wrap gap-2">
             <button
-              type="button"
+              type="submit"
               disabled={status === "loading" || status === "saving"}
-              onClick={() => void onResetDefaultEmail()}
-              className="inline-flex min-h-11 items-center gap-1.5 border border-line bg-paper px-3 font-sans text-xs font-semibold text-ink hover:bg-cream disabled:opacity-60"
+              className="min-h-11 bg-pfeifer px-5 font-sans text-xs font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:opacity-60"
             >
-              <RotateCcw className="size-3.5" />
-              Reset to {SITE.email}
+              {status === "saving" ? "Saving…" : "Save email & CC"}
             </button>
-          ) : null}
+            {isOverridden ? (
+              <button
+                type="button"
+                disabled={status === "loading" || status === "saving"}
+                onClick={() => void onResetDefaultEmail()}
+                className="inline-flex min-h-11 items-center gap-1.5 border border-line bg-paper px-3 font-sans text-xs font-semibold text-ink hover:bg-cream disabled:opacity-60"
+              >
+                <RotateCcw className="size-3.5" />
+                Reset to {SITE.email}
+              </button>
+            ) : null}
+          </div>
         </form>
       </section>
 
