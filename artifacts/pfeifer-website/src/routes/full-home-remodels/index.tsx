@@ -1,12 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
+import { ARTICLES } from "@/data/articles";
+
+const article = ARTICLES.find((a) => a.href === "/full-home-remodels/")!;
+const paragraphs = (article.blocks ?? [])
+  .filter((b): b is Extract<typeof b, { type: "paragraph" }> => b.type === "paragraph")
+  .map((b) => b.text);
+const firstPhoto = (article.blocks ?? []).find(
+  (b): b is Extract<typeof b, { type: "photo" }> => b.type === "photo",
+);
+const firstHeading = (article.blocks ?? []).find(
+  (b): b is Extract<typeof b, { type: "heading" }> => b.type === "heading",
+);
 
 export const Route = createFileRoute("/full-home-remodels/")({
   head: () =>
     routeHead({
       title: "Full Home Remodels",
-      description: "Whole-house remodels in Peachtree City, Senoia, and Fayette County — kitchens, baths, systems, and exteriors under one GC.",
+      description:
+        "Whole-house remodels in Peachtree City, Senoia, and Fayette County — kitchens, baths, systems, and exteriors under one GC.",
       path: "/full-home-remodels/",
     }),
   component: Page,
@@ -17,20 +30,15 @@ function Page() {
     <ServicePage
       image="/images/full-home.jpg"
       eyebrow="Whole house"
-      title="Full Home Remodels"
-      lede="Update layout, systems, and finishes so the house you own works like the house you want."
+      title={article.h1}
+      lede=""
       sections={[
         {
-          heading: "More than a kitchen",
-          body: "Full-home remodels in Fayette and Coweta breathe new life into dated houses. Layout, light, and traffic flow first. Then kitchens and baths as the centerpieces — cabinets, counters, floors, fixtures.",
-        },
-        {
-          heading: "Systems and the shell",
-          body: "A bigger or more open house needs electrical and HVAC that match. Exteriors often move with the interior — siding, roofing, entries, and outdoor living so the street view matches the work inside.",
-        },
-        {
-          heading: "One contractor",
-          body: "Pfeifer manages the details in Peachtree City, Senoia, and the surrounding towns so the result is one house, not a stack of unfinished trades.",
+          heading: firstHeading?.text ?? "Full Home Remodels: Transforming Your Living Space",
+          photo: firstPhoto
+            ? { label: "Full Home Remodels — Project photo", reference: firstPhoto.reference }
+            : undefined,
+          paragraphs,
         },
       ]}
       photos={[

@@ -2,9 +2,10 @@ import { MORE_ARTICLES } from "@/data/more-articles";
 import { CATALOG_ARTICLES } from "@/data/catalog-articles";
 import { RECENT_ARTICLES } from "@/data/recent-articles";
 import { ARTICLE_META } from "@/data/article-meta";
+import { VERBATIM_BLOG_CONTENT } from "@/data/verbatim-blog-content";
 import type { Article } from "@/data/article-types";
 
-export type { Article } from "@/data/article-types";
+export type { Article, ArticleBlock, ArticlePhoto } from "@/data/article-types";
 
 export const ARTICLES: Article[] = [
   {
@@ -382,8 +383,17 @@ export const ARTICLES: Article[] = [
   ...CATALOG_ARTICLES,
 ].map((a) => {
   const meta = ARTICLE_META[a.href];
+  const verbatim = VERBATIM_BLOG_CONTENT[a.href];
   return {
     ...a,
+    ...(verbatim
+      ? {
+          title: verbatim.title,
+          h1: verbatim.title,
+          lede: "",
+          blocks: verbatim.blocks,
+        }
+      : {}),
     publishedAt: a.publishedAt ?? meta?.publishedAt,
     tags: a.tags ?? meta?.tags,
     inBlog: a.inBlog ?? meta?.inBlog ?? true,
