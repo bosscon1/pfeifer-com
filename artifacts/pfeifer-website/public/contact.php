@@ -77,6 +77,7 @@ $email = field('email', 200);
 $city = field('city', 200);
 $project = field('project_type', 80);
 $preferred = field('preferred', 40);
+$smsConsent = field('sms_consent', 16) === 'yes' ? 'Yes' : 'No';
 $message = trim((string) ($_POST['message'] ?? ''));
 if (function_exists('mb_substr')) {
     $message = mb_substr($message, 0, 4000);
@@ -106,6 +107,7 @@ $lines = [
     'City / neighborhood: ' . $city,
     'Project type: ' . $project,
     'Preferred contact: ' . $preferred,
+    'Phone/text consent: ' . $smsConsent,
     '',
     $message,
 ];

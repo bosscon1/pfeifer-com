@@ -8,12 +8,14 @@ export function SixReasons() {
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-6xl px-4">
-        <p className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-sky-200">
-          Why homeowners hire us
-        </p>
-        <h2 className="mt-2 font-display text-3xl text-paper">
-          Six reasons to choose Pfeifer Building Company
-        </h2>
+        <div className="text-center">
+          <p className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-sky-200">
+            Why homeowners hire us
+          </p>
+          <h2 className="mt-2 font-display text-3xl text-paper">
+            Six reasons to choose Pfeifer Building Company
+          </h2>
+        </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {REASONS.map((r) => (
             <article

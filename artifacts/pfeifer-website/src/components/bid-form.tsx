@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { useSiteContact } from "@/components/site-contact-provider";
 import { PROJECT_TYPES } from "@/data/site";
 import { recordClientError } from "@/lib/error-log";
@@ -23,9 +24,10 @@ export function BidForm() {
       return;
     }
 
+    setStatus("sending");
+    setMessage("");
+
     if (isLivePfeiferHost()) {
-      setStatus("sending");
-      setMessage("");
       try {
         const res = await fetch("/contact.php", {
           method: "POST",
@@ -54,7 +56,7 @@ export function BidForm() {
         setStatus("ok");
         setMessage(
           body.message ||
-            `Thanks. We have your request. Call ${contact.phone} if you need us sooner.`,
+            `Request sent — thank you! We’ve received your message and will follow up shortly.`,
         );
         form.reset();
       } catch (err) {
@@ -65,15 +67,18 @@ export function BidForm() {
           message: `/contact.php: ${errMsg}`,
         });
         setStatus("err");
-        setMessage(`Could not reach the server. Please call ${contact.phone} or email ${contact.email}.`);
+        setMessage(
+          `Request failed to send. Please call ${contact.phone} or email ${contact.email}.`,
+        );
       }
       return;
     }
 
-    // Preview workspace path (no PHP mail server in Replit preview).
+    // Preview workspace path (brief animation so staff can preview the sending state).
+    await new Promise((resolve) => window.setTimeout(resolve, 450));
     setStatus("ok");
     setMessage(
-      `Preview submission recorded (live site sends to ${contact.email}). Call ${contact.phone} if you need us sooner.`,
+      `Request sent (preview mode — live site emails ${contact.email}). Call ${contact.phone} if you need us sooner.`,
     );
     form.reset();
   }
@@ -82,7 +87,7 @@ export function BidForm() {
     <form
       method="post"
       action="/contact.php"
-      onSubmit={onSubmit}
+      onSubmit={(e) => void onSubmit(e)}
       className="border border-line bg-paper p-6 md:p-8"
       noValidate
     >
@@ -102,15 +107,30 @@ export function BidForm() {
             className="mt-1 min-h-11 w-full border border-line bg-cream px-3 font-normal"
           />
         </label>
-        <label className="block text-sm font-semibold text-ink">
-          Phone
-          <input
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            className="mt-1 min-h-11 w-full border border-line bg-cream px-3 font-normal"
-          />
-        </label>
+        <div>
+          <label className="block text-sm font-semibold text-ink">
+            Phone
+            <input
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              className="mt-1 min-h-11 w-full border border-line bg-cream px-3 font-normal"
+            />
+          </label>
+          <label className="mt-2.5 flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-muted">
+            <input
+              type="checkbox"
+              name="sms_consent"
+              value="yes"
+              defaultChecked
+              className="mt-0.5 size-4 shrink-0 accent-pfeifer"
+            />
+            <span>
+              I agree to receive text messages and phone calls from Pfeifer Building Company.
+              Pfeifer does not sell your information for any reason, ever.
+            </span>
+          </label>
+        </div>
         <label className="block text-sm font-semibold text-ink">
           Email
           <input
@@ -169,21 +189,44 @@ export function BidForm() {
           />
         </label>
       </div>
-      {status !== "idle" && (
-        <p
-          className={`mt-4 text-sm ${status === "ok" ? "text-pfeifer" : "text-danger"}`}
-          role="status"
+
+      <div className="mt-6 flex flex-wrap items-center gap-4">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="inline-flex min-h-12 items-center gap-2 bg-pfeifer px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:cursor-not-allowed disabled:opacity-75"
         >
-          {message}
-        </p>
-      )}
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="mt-6 inline-flex min-h-12 items-center bg-pfeifer px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:opacity-50"
-      >
-        {status === "sending" ? "Sending…" : "Send request"}
-      </button>
+          {status === "sending" ? (
+            <>
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+              <span>Sending…</span>
+            </>
+          ) : (
+            <span>Send request</span>
+          )}
+        </button>
+
+        {status === "ok" ? (
+          <div
+            role="status"
+            className="inline-flex items-start gap-2 border border-emerald-300 bg-emerald-50 px-3.5 py-2 text-xs font-medium text-emerald-900"
+          >
+            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700" />
+            <span>{message}</span>
+          </div>
+        ) : null}
+
+        {status === "err" ? (
+          <div
+            role="alert"
+            className="inline-flex items-start gap-2 border border-red-300 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-900"
+          >
+            <AlertCircle className="mt-0.5 size-4 shrink-0 text-red-700" />
+            <span>{message}</span>
+          </div>
+        ) : null}
+      </div>
+
       <p className="mt-3 text-xs text-muted">
         Goes to {contact.email}. Or call {contact.phone}.
       </p>
