@@ -33,9 +33,19 @@ export function ServicePage({
   photoLayout?: "grid" | "masonry";
   galleryCategory?: GalleryCategory;
 }) {
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { pathname, hash } = useRouterState({
+    select: (s) => ({ pathname: s.location.pathname, hash: s.location.hash }),
+  });
   const category = galleryCategory ?? galleryForPathname(pathname)?.category ?? null;
   const [liveAlbum, setLiveAlbum] = useState<GalleryAlbum | null>(null);
+
+  useEffect(() => {
+    if (hash !== "gallery" && hash !== "#gallery") return;
+    const id = window.setTimeout(() => {
+      document.getElementById("gallery")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+    return () => window.clearTimeout(id);
+  }, [pathname, hash]);
 
   const fetchLive = useCallback(async (cat: GalleryCategory) => {
     try {

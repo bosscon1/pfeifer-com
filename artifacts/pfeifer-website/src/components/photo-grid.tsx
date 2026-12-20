@@ -30,11 +30,13 @@ function masonryColumns<T>(items: T[], cols: number): T[][] {
 
 export function PhotoGrid({
   items,
+  id = "gallery",
   heading = "Photos of completed projects",
   lede = "Representative work in Fayette and Coweta. Ask to see jobs in your neighborhood.",
   layout = "grid",
 }: {
   items: LightboxPhoto[];
+  id?: string;
   heading?: string;
   lede?: string;
   layout?: "grid" | "masonry";
@@ -53,7 +55,7 @@ export function PhotoGrid({
   const columns = masonryColumns(indexed, cols);
 
   return (
-    <section className="py-16">
+    <section id={id} className="scroll-mt-32 py-16">
       <div className="mx-auto max-w-6xl px-4">
         <h2 className="font-display text-3xl text-ink">{heading}</h2>
         <p className="mt-2 text-sm text-muted">{lede}</p>
@@ -69,7 +71,7 @@ export function PhotoGrid({
                       onClick={() => setOpen(index)}
                       aria-label={`View larger: ${item.alt}`}
                     >
-                      <img src={withBase(item.src)} alt={item.alt} className="block w-full" />
+                      <img src={withBase(item.src)} alt={item.alt} loading="lazy" className="block w-full" />
                     </button>
                   </figure>
                 ))}
@@ -89,6 +91,7 @@ export function PhotoGrid({
                   <img
                     src={withBase(item.src)}
                     alt={item.alt}
+                    loading="lazy"
                     className="aspect-16/10 w-full object-cover"
                   />
                 </button>

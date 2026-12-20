@@ -31,7 +31,7 @@ function Portfolio() {
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => (
-            <Link key={s.href} to={s.href} className="group no-underline">
+            <Link key={s.href} to={s.href} hash="gallery" className="group no-underline">
               <img src={s.image} alt={s.title} className="aspect-16/10 w-full object-cover" />
               <h2 className="mt-3 font-display text-xl text-ink group-hover:text-pfeifer">{s.title}</h2>
               <p className="mt-1 text-sm text-muted">{s.blurb}</p>

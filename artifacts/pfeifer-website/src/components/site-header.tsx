@@ -4,19 +4,21 @@ import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { CITIES, SERVICES, SITE } from "@/data/site";
 import { Logo } from "@/components/logo";
 
-const companyLinks = [
+type NavLinkItem = { href: string; label: string; hash?: string };
+
+const companyLinks: NavLinkItem[] = [
   { href: "/about/", label: "About" },
   { href: "/get-started/", label: "Get started" },
   { href: "/login/", label: "Staff admin sign in" },
 ];
-const portfolioLinks = [
+const portfolioLinks: NavLinkItem[] = [
   { href: "/portfolio/", label: "Project gallery" },
   { href: "/before-and-after/", label: "Before & after" },
-  { href: "/decks-by-pfeifer/", label: "Decks" },
-  { href: "/covered-porches-by-pfeifer/", label: "Porches" },
-  { href: "/kitchens/", label: "Kitchens" },
-  { href: "/detached-garages/", label: "Garages" },
-  { href: "/pool-houses-by-pfeifer/", label: "Pool houses" },
+  { href: "/decks-by-pfeifer/", label: "Decks", hash: "gallery" },
+  { href: "/covered-porches-by-pfeifer/", label: "Porches", hash: "gallery" },
+  { href: "/kitchens/", label: "Kitchens", hash: "gallery" },
+  { href: "/detached-garages/", label: "Garages", hash: "gallery" },
+  { href: "/pool-houses-by-pfeifer/", label: "Pool houses", hash: "gallery" },
 ];
 
 function Drop({
@@ -27,7 +29,7 @@ function Drop({
   onClose,
 }: {
   label: string;
-  items: { href: string; label: string }[];
+  items: NavLinkItem[];
   open: boolean;
   onOpen: () => void;
   onClose: () => void;
@@ -72,8 +74,9 @@ function Drop({
       >
         {items.map((item) => (
           <Link
-            key={item.href}
+            key={item.href + (item.hash ? `#${item.hash}` : "")}
             to={item.href}
+            hash={item.hash}
             role="menuitem"
             className="block px-4 py-2 font-sans text-sm text-ink no-underline hover:bg-cream hover:text-pfeifer"
             onClick={onClose}
@@ -87,7 +90,7 @@ function Drop({
 }
 
 export function SiteHeader({ hasAdminBar = false }: { hasAdminBar?: boolean } = {}) {
-  const pathname = useLocation({ select: (l) => l.pathname });
+  const { pathname, hash } = useLocation({ select: (l) => ({ pathname: l.pathname, hash: l.hash }) });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDrop, setOpenDrop] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -97,16 +100,24 @@ export function SiteHeader({ hasAdminBar = false }: { hasAdminBar?: boolean } = 
   useEffect(() => {
     setMobileOpen(false);
     setOpenDrop(null);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   useEffect(() => {
     function onScroll() {
       setScrolled(window.scrollY > 16);
     }
     onScroll();
+    const raf = window.requestAnimationFrame(onScroll);
+    const t = window.setTimeout(onScroll, 150);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("hashchange", onScroll);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(t);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("hashchange", onScroll);
+    };
+  }, [pathname, hash]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
