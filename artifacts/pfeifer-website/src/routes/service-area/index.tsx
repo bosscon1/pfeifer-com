@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { CtaBand } from "@/components/cta-band";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
-import { CITIES, SITE } from "@/data/site";
+import { CITIES } from "@/data/site";
 import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/service-area/")({
@@ -59,10 +59,6 @@ function Page() {
             </li>
           ))}
         </ul>
-
-        <p className="mt-8 text-sm text-muted">
-          Office: {SITE.addressLine}, {SITE.cityLine} · {SITE.phone}
-        </p>
       </article>
       <CtaBand title="In Fayette or Coweta?" />
     </main>
