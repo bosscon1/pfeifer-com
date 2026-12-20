@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, FolderOpen, RotateCcw, Upload, X } from "lucide-react";
+import { FocalPointPicker } from "@/components/focal-point-picker";
 import {
   getInlinePhotoSlot,
   notifyInlinePhotosUpdated,
@@ -45,6 +46,8 @@ export function InlinePhotoSwapModal({
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [alt, setAlt] = useState(resolved?.alt ?? slot?.label ?? "");
+  const [focusX, setFocusX] = useState(typeof resolved?.focusX === "number" ? resolved.focusX : 50);
+  const [focusY, setFocusY] = useState(typeof resolved?.focusY === "number" ? resolved.focusY : 50);
   const [library, setLibrary] = useState<LibraryPhotoItem[]>([]);
   const [libraryLoaded, setLibraryLoaded] = useState(false);
   const [libraryQuery, setLibraryQuery] = useState("");
@@ -132,7 +135,10 @@ export function InlinePhotoSwapModal({
     setSuccess("");
     try {
       if (isLivePfeiferHost()) {
-        const res = await phpUploadInlinePhoto(slotId, file, alt.trim() || undefined);
+        const res = await phpUploadInlinePhoto(slotId, file, alt.trim() || undefined, {
+          focusX,
+          focusY,
+        });
         setFile(null);
         applyManifest(res.manifest, "Photo uploaded and updated live on the site.");
       } else {
@@ -142,6 +148,8 @@ export function InlinePhotoSwapModal({
             slotId,
             data: dataUrl,
             alt: alt.trim() || undefined,
+            focusX,
+            focusY,
           },
         });
         setFile(null);
@@ -154,6 +162,34 @@ export function InlinePhotoSwapModal({
     }
   }
 
+  async function onSaveExistingFraming() {
+    if (!resolved?.src || busy) return;
+    setBusy("library");
+    setError("");
+    setSuccess("");
+    try {
+      const res = isLivePfeiferHost()
+        ? await phpAssignInlinePhoto(slotId, resolved.src, alt.trim() || undefined, {
+            focusX,
+            focusY,
+          })
+        : await assignInlinePhoto({
+            data: {
+              slotId,
+              src: resolved.src,
+              alt: alt.trim() || undefined,
+              focusX,
+              focusY,
+            },
+          });
+      applyManifest(res.manifest, `Saved focal point (${focusX}% × ${focusY}%).`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save focal point.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
   async function onAssignLibrary() {
     if (!selectedLibrarySrc || busy) return;
     setBusy("library");
@@ -161,12 +197,17 @@ export function InlinePhotoSwapModal({
     setSuccess("");
     try {
       const res = isLivePfeiferHost()
-        ? await phpAssignInlinePhoto(slotId, selectedLibrarySrc, alt.trim() || undefined)
+        ? await phpAssignInlinePhoto(slotId, selectedLibrarySrc, alt.trim() || undefined, {
+            focusX,
+            focusY,
+          })
         : await assignInlinePhoto({
             data: {
               slotId,
               src: selectedLibrarySrc,
               alt: alt.trim() || undefined,
+              focusX,
+              focusY,
             },
           });
       applyManifest(res.manifest, "Photo assigned and updated on the page.");
@@ -187,6 +228,8 @@ export function InlinePhotoSwapModal({
         ? await phpResetInlinePhoto(slotId)
         : await clearInlinePhoto({ data: { slotId } });
       setFile(null);
+      setFocusX(50);
+      setFocusY(50);
       applyManifest(
         res.manifest,
         slot?.defaultSrc
@@ -294,11 +337,9 @@ export function InlinePhotoSwapModal({
                   className="hidden"
                 />
                 {previewUrl ? (
-                  <img
-                    src={previewUrl}
-                    alt="Selected preview"
-                    className="mx-auto max-h-56 w-auto border border-line object-contain"
-                  />
+                  <p className="font-sans text-xs font-semibold text-pfeifer">
+                    Selected: {file?.name} — click to pick a different photo
+                  </p>
                 ) : (
                   <>
                     <Upload className="mx-auto size-7 text-pfeifer" />
@@ -311,6 +352,21 @@ export function InlinePhotoSwapModal({
                   </>
                 )}
               </div>
+
+              {previewUrl || resolved?.src ? (
+                <FocalPointPicker
+                  src={previewUrl ?? withBase(resolved!.src)}
+                  alt={alt || slot.label}
+                  focusX={focusX}
+                  focusY={focusY}
+                  onChange={({ focusX: nextX, focusY: nextY }) => {
+                    setFocusX(nextX);
+                    setFocusY(nextY);
+                  }}
+                  aspect={slot.aspect}
+                  disabled={busy !== null}
+                />
+              ) : null}
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                 {hasOverride ? (
@@ -337,13 +393,24 @@ export function InlinePhotoSwapModal({
                   >
                     Close
                   </button>
-                  <button
-                    type="submit"
-                    disabled={!file || busy !== null}
-                    className="min-h-10 bg-pfeifer px-5 font-sans text-xs font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:opacity-40"
-                  >
-                    {busy === "upload" ? "Saving…" : "Save photo"}
-                  </button>
+                  {!file && resolved?.src ? (
+                    <button
+                      type="button"
+                      disabled={busy !== null}
+                      onClick={() => void onSaveExistingFraming()}
+                      className="min-h-10 bg-pfeifer px-5 font-sans text-xs font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:opacity-40"
+                    >
+                      {busy === "library" ? "Saving…" : "Save framing"}
+                    </button>
+                  ) : (
+                    <button
+                      type="submit"
+                      disabled={!file || busy !== null}
+                      className="min-h-10 bg-pfeifer px-5 font-sans text-xs font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:opacity-40"
+                    >
+                      {busy === "upload" ? "Saving…" : "Save photo"}
+                    </button>
+                  )}
                 </div>
               </div>
             </form>
@@ -394,6 +461,21 @@ export function InlinePhotoSwapModal({
                   </div>
                 )}
               </div>
+
+              {selectedLibrarySrc ? (
+                <FocalPointPicker
+                  src={withBase(selectedLibrarySrc)}
+                  alt={alt || slot.label}
+                  focusX={focusX}
+                  focusY={focusY}
+                  onChange={({ focusX: nextX, focusY: nextY }) => {
+                    setFocusX(nextX);
+                    setFocusY(nextY);
+                  }}
+                  aspect={slot.aspect}
+                  disabled={busy !== null}
+                />
+              ) : null}
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                 {hasOverride ? (

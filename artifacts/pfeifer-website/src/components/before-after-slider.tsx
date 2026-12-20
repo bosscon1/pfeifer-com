@@ -151,6 +151,9 @@ export function BeforeAfterSlider({
             alt={resolvedAfter.alt || after.label}
             decoding="async"
             draggable={false}
+            style={{
+              objectPosition: `${typeof resolvedAfter.focusX === "number" ? resolvedAfter.focusX : 50}% ${typeof resolvedAfter.focusY === "number" ? resolvedAfter.focusY : 50}%`,
+            }}
             className="pointer-events-none size-full object-cover select-none"
           />
 
@@ -164,6 +167,9 @@ export function BeforeAfterSlider({
               alt={resolvedBefore.alt || before.label}
               decoding="async"
               draggable={false}
+              style={{
+                objectPosition: `${typeof resolvedBefore.focusX === "number" ? resolvedBefore.focusX : 50}% ${typeof resolvedBefore.focusY === "number" ? resolvedBefore.focusY : 50}%`,
+              }}
               className="pointer-events-none size-full object-cover select-none"
             />
           </div>

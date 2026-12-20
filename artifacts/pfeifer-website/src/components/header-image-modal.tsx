@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { AlertCircle, Check, CheckCircle2, Image as ImageIcon, RotateCcw, Upload, X } from "lucide-react";
+import { FocalPointPicker } from "@/components/focal-point-picker";
 import type { ActiveStaff } from "@/components/staff-admin-bar";
 import type { GalleryCategory } from "@/lib/gallery";
 import {
@@ -55,6 +56,8 @@ export function HeaderImageModal({
   const [album, setAlbum] = useState<GalleryAlbum | null>(null);
   const [customHero, setCustomHero] = useState<PageHeroOverride | null>(null);
   const [overlay, setOverlay] = useState(55);
+  const [focusX, setFocusX] = useState(50);
+  const [focusY, setFocusY] = useState(50);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -88,6 +91,8 @@ export function HeaderImageModal({
         const hit = map[normalizedPath] ?? null;
         setCustomHero(hit);
         setOverlay(typeof hit?.overlay === "number" ? hit.overlay : 55);
+        setFocusX(typeof hit?.focusX === "number" ? hit.focusX : 50);
+        setFocusY(typeof hit?.focusY === "number" ? hit.focusY : 50);
         setLoading(false);
       });
     }
@@ -187,17 +192,21 @@ export function HeaderImageModal({
         setStatus("Uploaded and set as this page's header image.");
       } else {
         if (staff.mode === "php") {
-          const res = await phpUploadPageHero({ path: normalizedPath, file, overlay });
+          const res = await phpUploadPageHero({ path: normalizedPath, file, overlay, focusX: 50, focusY: 50 });
           setCustomHero(res.hero);
+          setFocusX(typeof res.hero.focusX === "number" ? res.hero.focusX : 50);
+          setFocusY(typeof res.hero.focusY === "number" ? res.hero.focusY : 50);
           notifyPageHeroUpdated(res.heroes);
         } else {
           const res = await uploadPageHero({
-            data: { path: normalizedPath, data: await readAsDataUrl(file), overlay },
+            data: { path: normalizedPath, data: await readAsDataUrl(file), overlay, focusX: 50, focusY: 50 },
           });
           setCustomHero(res.hero);
+          setFocusX(typeof res.hero.focusX === "number" ? res.hero.focusX : 50);
+          setFocusY(typeof res.hero.focusY === "number" ? res.hero.focusY : 50);
           notifyPageHeroUpdated(res.heroes);
         }
-        setStatus("Header image updated for this page.");
+        setStatus("Header image updated. Click or drag on the preview below to adjust the focal point.");
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not upload header image.");
@@ -222,15 +231,17 @@ export function HeaderImageModal({
         setStatus(`Dark overlay saved at ${overlay}%.`);
       } else if (customHero) {
         if (staff.mode === "php") {
-          const res = await phpUpdatePageHeroOverlay(normalizedPath, overlay);
+          const res = await phpUpdatePageHeroOverlay(normalizedPath, overlay, { focusX, focusY });
           setCustomHero(res.hero);
           notifyPageHeroUpdated(res.heroes);
         } else {
-          const res = await updatePageHeroOverlay({ data: { path: normalizedPath, overlay } });
+          const res = await updatePageHeroOverlay({
+            data: { path: normalizedPath, overlay, focusX, focusY },
+          });
           setCustomHero(res.hero);
           notifyPageHeroUpdated(res.heroes);
         }
-        setStatus(`Dark overlay saved at ${overlay}%.`);
+        setStatus(`Saved framing (${focusX}% × ${focusY}%) and dark overlay (${overlay}%).`);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save overlay setting.");
@@ -255,6 +266,8 @@ export function HeaderImageModal({
         notifyPageHeroUpdated(res.heroes);
       }
       setOverlay(55);
+      setFocusX(50);
+      setFocusY(50);
       setStatus("Restored the default header image for this page.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not restore default header image.");
@@ -354,22 +367,26 @@ export function HeaderImageModal({
                 onClick={() => void saveOverlay()}
                 className="min-h-9 border border-line px-3 font-sans text-xs font-semibold uppercase tracking-wide text-ink hover:border-pfeifer hover:text-pfeifer disabled:opacity-40"
               >
-                Save overlay
+                {gallery ? "Save overlay" : "Save framing & overlay"}
               </button>
             </div>
           ) : null}
 
           {!gallery && customHero ? (
-            <div>
-              <p className="font-sans text-xs font-bold uppercase tracking-[0.12em] text-muted">
-                Current custom header image
-              </p>
-              <img
-                src={withBase(customHero.url)}
-                alt="Current custom page header"
-                className="mt-2 aspect-16/9 w-full border border-line object-cover"
-              />
-            </div>
+            <FocalPointPicker
+              src={withBase(customHero.url)}
+              alt="Current custom page header"
+              focusX={focusX}
+              focusY={focusY}
+              onChange={({ focusX: nextX, focusY: nextY }) => {
+                setFocusX(nextX);
+                setFocusY(nextY);
+              }}
+              aspect="banner"
+              overlay={overlay}
+              showViewportToggle
+              disabled={busy}
+            />
           ) : null}
 
           {gallery ? (

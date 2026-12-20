@@ -26,6 +26,8 @@ export function PageHero({
   const customHero = usePageHeroOverride(pathname, !isServicePage);
   const effectiveImage = customHero?.url || image;
   const effectiveOverlay = typeof customHero?.overlay === "number" ? customHero.overlay : overlay;
+  const focusX = typeof customHero?.focusX === "number" ? customHero.focusX : 50;
+  const focusY = typeof customHero?.focusY === "number" ? customHero.focusY : 50;
   const wash = Math.max(0, Math.min(80, effectiveOverlay)) / 100;
   return (
     <section className="relative min-h-[70vh] overflow-hidden bg-charcoal">
@@ -35,6 +37,7 @@ export function PageHero({
         <img
           src={withBase(effectiveImage)}
           alt={alt}
+          style={{ objectPosition: `${focusX}% ${focusY}%` }}
           className="absolute inset-0 size-full object-cover"
         />
       )}

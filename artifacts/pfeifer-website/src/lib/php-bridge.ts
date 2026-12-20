@@ -261,10 +261,14 @@ export async function phpUploadPageHero(data: {
   path: string;
   file: File;
   overlay?: number;
+  focusX?: number;
+  focusY?: number;
 }): Promise<{ path: string; hero: PageHeroOverride; heroes: PageHeroMap }> {
   const form = new FormData();
   form.set("path", data.path);
   if (typeof data.overlay === "number") form.set("overlay", String(Math.round(data.overlay)));
+  if (typeof data.focusX === "number") form.set("focusX", String(Math.round(data.focusX)));
+  if (typeof data.focusY === "number") form.set("focusY", String(Math.round(data.focusY)));
   form.append("file", data.file, data.file.name);
   return phpJson<{ path: string; hero: PageHeroOverride; heroes: PageHeroMap }>(
     "/api/bridge/page-hero-upload.php",
@@ -287,7 +291,11 @@ export async function phpResetPageHero(path: string): Promise<{
   );
 }
 
-export async function phpUpdatePageHeroOverlay(path: string, overlay: number): Promise<{
+export async function phpUpdatePageHeroOverlay(
+  path: string,
+  overlay: number,
+  focus?: { focusX?: number; focusY?: number },
+): Promise<{
   path: string;
   hero: PageHeroOverride | null;
   heroes: PageHeroMap;
@@ -297,7 +305,12 @@ export async function phpUpdatePageHeroOverlay(path: string, overlay: number): P
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ path, overlay }),
+      body: JSON.stringify({
+        path,
+        overlay,
+        ...(typeof focus?.focusX === "number" ? { focusX: Math.round(focus.focusX) } : {}),
+        ...(typeof focus?.focusY === "number" ? { focusY: Math.round(focus.focusY) } : {}),
+      }),
     },
   );
 }
@@ -353,11 +366,14 @@ export async function phpUploadInlinePhoto(
   slotId: InlinePhotoSlotId,
   file: File,
   alt?: string,
+  focus?: { focusX?: number; focusY?: number },
 ): Promise<{ manifest: InlinePhotoManifest }> {
   const form = new FormData();
   form.append("slotId", slotId);
   form.append("file", file, file.name);
   if (alt?.trim()) form.append("alt", alt.trim());
+  if (typeof focus?.focusX === "number") form.append("focusX", String(Math.round(focus.focusX)));
+  if (typeof focus?.focusY === "number") form.append("focusY", String(Math.round(focus.focusY)));
   return phpJson<{ manifest: InlinePhotoManifest }>("/api/bridge/inline-photo-upload.php", {
     method: "POST",
     body: form,
@@ -368,11 +384,18 @@ export async function phpAssignInlinePhoto(
   slotId: InlinePhotoSlotId,
   src: string,
   alt?: string,
+  focus?: { focusX?: number; focusY?: number },
 ): Promise<{ manifest: InlinePhotoManifest }> {
   return phpJson<{ manifest: InlinePhotoManifest }>("/api/bridge/inline-photo-upload.php", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ slotId, src, alt: alt?.trim() || undefined }),
+    body: JSON.stringify({
+      slotId,
+      src,
+      alt: alt?.trim() || undefined,
+      ...(typeof focus?.focusX === "number" ? { focusX: Math.round(focus.focusX) } : {}),
+      ...(typeof focus?.focusY === "number" ? { focusY: Math.round(focus.focusY) } : {}),
+    }),
   });
 }
 

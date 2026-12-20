@@ -45,6 +45,9 @@ export function InlinePhotoPlaceholder({
       ? `${withBase(resolved.src)}?v=${encodeURIComponent(resolved.updatedAt)}`
       : withBase(resolved?.src ?? fallbackSrc!);
 
+    const focusX = typeof resolved?.focusX === "number" ? resolved.focusX : 50;
+    const focusY = typeof resolved?.focusY === "number" ? resolved.focusY : 50;
+
     return (
       <>
         <figure
@@ -55,6 +58,7 @@ export function InlinePhotoPlaceholder({
             alt={resolved?.alt || label}
             loading="lazy"
             decoding="async"
+            style={{ objectPosition: `${focusX}% ${focusY}%` }}
             className="size-full object-cover"
           />
           {canSwap ? (

@@ -37,6 +37,12 @@ if (str_contains($contentType, 'application/json')) {
         if ($alt !== '') {
             $entry['alt'] = substr($alt, 0, 240);
         }
+        if (isset($body['focusX']) && is_numeric($body['focusX'])) {
+            $entry['focusX'] = max(0, min(100, (int) round((float) $body['focusX'])));
+        }
+        if (isset($body['focusY']) && is_numeric($body['focusY'])) {
+            $entry['focusY'] = max(0, min(100, (int) round((float) $body['focusY'])));
+        }
     }
 
     try {
@@ -106,6 +112,12 @@ $entry = [
 $alt = trim((string) ($_POST['alt'] ?? ''));
 if ($alt !== '') {
     $entry['alt'] = substr($alt, 0, 240);
+}
+if (isset($_POST['focusX']) && is_numeric($_POST['focusX'])) {
+    $entry['focusX'] = max(0, min(100, (int) round((float) $_POST['focusX'])));
+}
+if (isset($_POST['focusY']) && is_numeric($_POST['focusY'])) {
+    $entry['focusY'] = max(0, min(100, (int) round((float) $_POST['focusY'])));
 }
 
 try {

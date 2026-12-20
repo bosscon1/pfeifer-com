@@ -90,6 +90,14 @@ async function readManifestFromDisk(): Promise<InlinePhotoManifest> {
             ? entry.updatedAt
             : new Date().toISOString(),
         source: entry.source === "library" ? "library" : "upload",
+        focusX:
+          typeof entry.focusX === "number"
+            ? Math.max(0, Math.min(100, Math.round(entry.focusX)))
+            : undefined,
+        focusY:
+          typeof entry.focusY === "number"
+            ? Math.max(0, Math.min(100, Math.round(entry.focusY)))
+            : undefined,
       };
     }
     return valid;
@@ -177,6 +185,8 @@ export const uploadInlinePhoto = createServerFn({ method: "POST" })
       slotId: z.string().min(1).max(80),
       data: z.string().min(32),
       alt: z.string().max(240).optional(),
+      focusX: z.number().min(0).max(100).optional(),
+      focusY: z.number().min(0).max(100).optional(),
     }),
   )
   .handler(async ({ data, context }) => {
@@ -204,6 +214,10 @@ export const uploadInlinePhoto = createServerFn({ method: "POST" })
       alt: data.alt?.trim() || undefined,
       updatedAt: new Date().toISOString(),
       source: "upload",
+      focusX:
+        typeof data.focusX === "number" ? Math.max(0, Math.min(100, Math.round(data.focusX))) : 50,
+      focusY:
+        typeof data.focusY === "number" ? Math.max(0, Math.min(100, Math.round(data.focusY))) : 50,
     };
     manifest[data.slotId] = entry;
     await writeManifestToDisk(manifest);
@@ -217,6 +231,8 @@ export const assignInlinePhoto = createServerFn({ method: "POST" })
       slotId: z.string().min(1).max(80),
       src: z.string().min(1).max(240),
       alt: z.string().max(240).optional(),
+      focusX: z.number().min(0).max(100).optional(),
+      focusY: z.number().min(0).max(100).optional(),
     }),
   )
   .handler(async ({ data, context }) => {
@@ -235,6 +251,10 @@ export const assignInlinePhoto = createServerFn({ method: "POST" })
       alt: data.alt?.trim() || undefined,
       updatedAt: new Date().toISOString(),
       source: "library",
+      focusX:
+        typeof data.focusX === "number" ? Math.max(0, Math.min(100, Math.round(data.focusX))) : 50,
+      focusY:
+        typeof data.focusY === "number" ? Math.max(0, Math.min(100, Math.round(data.focusY))) : 50,
     };
     manifest[data.slotId] = entry;
     await writeManifestToDisk(manifest);

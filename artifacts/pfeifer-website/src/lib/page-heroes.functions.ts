@@ -9,6 +9,8 @@ import { assertStaffUser } from "@/lib/assert-staff";
 export type PageHeroOverride = {
   url: string;
   overlay?: number;
+  focusX?: number;
+  focusY?: number;
 };
 
 export type PageHeroMap = Record<string, PageHeroOverride>;
@@ -65,6 +67,8 @@ export const uploadPageHero = createServerFn({ method: "POST" })
       path: z.string().min(1).max(160),
       data: z.string().min(32),
       overlay: z.number().min(0).max(80).optional(),
+      focusX: z.number().min(0).max(100).optional(),
+      focusY: z.number().min(0).max(100).optional(),
     }),
   )
   .handler(async ({ data, context }) => {
@@ -78,7 +82,9 @@ export const uploadPageHero = createServerFn({ method: "POST" })
 
     const map = await readManifest();
     const overlay = typeof data.overlay === "number" ? Math.max(0, Math.min(80, Math.round(data.overlay))) : 55;
-    map[path] = { url: `/images/page-heroes/${filename}`, overlay };
+    const focusX = typeof data.focusX === "number" ? Math.max(0, Math.min(100, Math.round(data.focusX))) : 50;
+    const focusY = typeof data.focusY === "number" ? Math.max(0, Math.min(100, Math.round(data.focusY))) : 50;
+    map[path] = { url: `/images/page-heroes/${filename}`, overlay, focusX, focusY };
     await writeManifest(map);
     return { path, hero: map[path]!, heroes: map };
   });
@@ -89,6 +95,8 @@ export const updatePageHeroOverlay = createServerFn({ method: "POST" })
     z.object({
       path: z.string().min(1).max(160),
       overlay: z.number().min(0).max(80),
+      focusX: z.number().min(0).max(100).optional(),
+      focusY: z.number().min(0).max(100).optional(),
     }),
   )
   .handler(async ({ data, context }) => {
@@ -96,7 +104,17 @@ export const updatePageHeroOverlay = createServerFn({ method: "POST" })
     const path = normalizePath(data.path);
     const map = await readManifest();
     if (map[path]) {
-      map[path] = { ...map[path]!, overlay: Math.max(0, Math.min(80, Math.round(data.overlay))) };
+      const next: PageHeroOverride = {
+        ...map[path]!,
+        overlay: Math.max(0, Math.min(80, Math.round(data.overlay))),
+      };
+      if (typeof data.focusX === "number") {
+        next.focusX = Math.max(0, Math.min(100, Math.round(data.focusX)));
+      }
+      if (typeof data.focusY === "number") {
+        next.focusY = Math.max(0, Math.min(100, Math.round(data.focusY)));
+      }
+      map[path] = next;
       await writeManifest(map);
     }
     return { path, hero: map[path] ?? null, heroes: map };

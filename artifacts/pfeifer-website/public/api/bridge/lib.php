@@ -602,6 +602,12 @@ function bridge_read_inline_photos(?mysqli $db): array
         if (isset($entry['alt']) && is_string($entry['alt']) && trim($entry['alt']) !== '') {
             $clean['alt'] = trim($entry['alt']);
         }
+        if (isset($entry['focusX']) && is_numeric($entry['focusX'])) {
+            $clean['focusX'] = max(0, min(100, (int) round((float) $entry['focusX'])));
+        }
+        if (isset($entry['focusY']) && is_numeric($entry['focusY'])) {
+            $clean['focusY'] = max(0, min(100, (int) round((float) $entry['focusY'])));
+        }
         $out[$normSlot] = $clean;
     }
     return $out;

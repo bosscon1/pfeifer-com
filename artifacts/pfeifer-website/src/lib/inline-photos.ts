@@ -23,6 +23,8 @@ export type InlinePhotoEntry = {
   alt?: string;
   updatedAt: string;
   source: "upload" | "library";
+  focusX?: number;
+  focusY?: number;
 };
 
 export type InlinePhotoManifest = Record<string, InlinePhotoEntry>;
@@ -32,6 +34,8 @@ export type ResolvedInlinePhoto = {
   alt: string;
   isOverride: boolean;
   updatedAt?: string;
+  focusX?: number;
+  focusY?: number;
 };
 
 export const INLINE_PHOTO_SLOTS = [
@@ -446,6 +450,8 @@ export function resolveInlinePhoto(
       alt: override.alt?.trim() || slot?.defaultAlt || fallbackAlt || slot?.label || "",
       isOverride: true,
       updatedAt: override.updatedAt,
+      focusX: typeof override.focusX === "number" ? override.focusX : undefined,
+      focusY: typeof override.focusY === "number" ? override.focusY : undefined,
     };
   }
   if (slot?.defaultSrc && isSafeLocalImagePath(slot.defaultSrc)) {

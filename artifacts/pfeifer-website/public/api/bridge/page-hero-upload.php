@@ -25,8 +25,16 @@ if (str_contains($contentType, 'application/json')) {
         $heroes = bridge_read_page_heroes($db);
         if (!empty($body['reset'])) {
             unset($heroes[$path]);
-        } elseif (isset($heroes[$path]) && array_key_exists('overlay', $body)) {
-            $heroes[$path]['overlay'] = max(0, min(80, (int) $body['overlay']));
+        } elseif (isset($heroes[$path])) {
+            if (array_key_exists('overlay', $body) && is_numeric($body['overlay'])) {
+                $heroes[$path]['overlay'] = max(0, min(80, (int) round((float) $body['overlay'])));
+            }
+            if (array_key_exists('focusX', $body) && is_numeric($body['focusX'])) {
+                $heroes[$path]['focusX'] = max(0, min(100, (int) round((float) $body['focusX'])));
+            }
+            if (array_key_exists('focusY', $body) && is_numeric($body['focusY'])) {
+                $heroes[$path]['focusY'] = max(0, min(100, (int) round((float) $body['focusY'])));
+            }
         }
         $ok = bridge_write_page_heroes($db, $heroes);
         $db->close();
@@ -83,12 +91,18 @@ if (!move_uploaded_file($tmp, $dest)) {
 $overlay = isset($_POST['overlay']) && is_numeric($_POST['overlay'])
     ? max(0, min(80, (int) $_POST['overlay']))
     : 55;
+$focusX = isset($_POST['focusX']) && is_numeric($_POST['focusX'])
+    ? max(0, min(100, (int) round((float) $_POST['focusX'])))
+    : 50;
+$focusY = isset($_POST['focusY']) && is_numeric($_POST['focusY'])
+    ? max(0, min(100, (int) round((float) $_POST['focusY'])))
+    : 50;
 $url = bridge_media_url('page-heroes/' . $filename);
 
 try {
     $db = bridge_db();
     $heroes = bridge_read_page_heroes($db);
-    $heroes[$path] = ['url' => $url, 'overlay' => $overlay];
+    $heroes[$path] = ['url' => $url, 'overlay' => $overlay, 'focusX' => $focusX, 'focusY' => $focusY];
     $ok = bridge_write_page_heroes($db, $heroes);
     $db->close();
 } catch (Throwable $e) {
