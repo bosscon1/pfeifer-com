@@ -61,6 +61,7 @@ function DeckingPage() {
         </p>
 
         <InlinePhotoPlaceholder
+          slotId="decking-kdat-lumber"
           label="Kiln-Dried After Treatment (KDAT) Lumber photo"
           reference="2025/05/kdat-lumber-1024x576.jpg"
           aspect="16/9"

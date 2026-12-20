@@ -16,6 +16,7 @@ export const Route = createFileRoute("/grantville-ga/")({
       county="Coweta County"
       title="Remodeling & Construction Services in Grantville, GA"
       lede="At PfeiferBuild, we provide dependable remodeling and construction services across Grantville and Coweta County. Whether you’re updating your kitchen, expanding your home, or investing in a full renovation, our experienced team delivers quality, value, and attention to detail."
+      photoSlotId="city-grantville"
       photoLabel="Grantville, GA inline project photo"
       photoReference="2025/04/Copy-of-20250421_132127-1024x768.jpg"
       whyParagraphs={[

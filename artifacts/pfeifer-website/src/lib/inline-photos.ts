@@ -1,0 +1,400 @@
+export type InlinePhotoAspect = "4/3" | "16/9" | "1/1";
+
+export type InlinePhotoGroup =
+  | "Homepage"
+  | "About & Team"
+  | "City Pages"
+  | "Service & Materials Pages";
+
+export type InlinePhotoSlot = {
+  id: InlinePhotoSlotId;
+  group: InlinePhotoGroup;
+  page: string;
+  pageLabel: string;
+  label: string;
+  reference: string;
+  aspect: InlinePhotoAspect;
+  defaultSrc?: string;
+  defaultAlt?: string;
+};
+
+export type InlinePhotoEntry = {
+  src: string;
+  alt?: string;
+  updatedAt: string;
+  source: "upload" | "library";
+};
+
+export type InlinePhotoManifest = Record<string, InlinePhotoEntry>;
+
+export type ResolvedInlinePhoto = {
+  src: string;
+  alt: string;
+  isOverride: boolean;
+  updatedAt?: string;
+};
+
+export const INLINE_PHOTO_SLOTS = [
+  // Homepage
+  {
+    id: "home-story",
+    group: "Homepage",
+    page: "/",
+    pageLabel: "Homepage",
+    label: "The Pfeifer Building Co. Story — Featured photo",
+    reference: "2025/02/IMG_2152025112250.png",
+    aspect: "4/3",
+    defaultSrc: "/images/pfeifer-top-500-newspaper.webp",
+    defaultAlt:
+      "Newspaper feature recognizing Pfeifer Building Company among the top 500 remodelers in the country, with founder Duey Pfeifer",
+  },
+  {
+    id: "home-team-duey",
+    group: "Homepage",
+    page: "/",
+    pageLabel: "Homepage",
+    label: "Duey Pfeifer portrait",
+    reference: "2025/02/466047163_10229615828073549_2886962570054559265_n-1024x1024.jpg",
+    aspect: "1/1",
+  },
+  {
+    id: "home-team-brooks",
+    group: "Homepage",
+    page: "/",
+    pageLabel: "Homepage",
+    label: "Brooks Pfeifer portrait",
+    reference: "2025/02/467243144_10227117843468135_7115367060810748680_n-e1739652407837.jpg",
+    aspect: "1/1",
+  },
+  {
+    id: "home-team-brian",
+    group: "Homepage",
+    page: "/",
+    pageLabel: "Homepage",
+    label: "Brian Selleck portrait",
+    reference: "2025/02/20220606_192316-scaled-e1739652465851-1024x872.jpg",
+    aspect: "1/1",
+  },
+  {
+    id: "home-team-tricia",
+    group: "Homepage",
+    page: "/",
+    pageLabel: "Homepage",
+    label: "Tricia Heard portrait",
+    reference: "2025/03/IMG_0158-768x1024.jpg",
+    aspect: "1/1",
+  },
+  {
+    id: "home-porch-before",
+    group: "Homepage",
+    page: "/",
+    pageLabel: "Homepage",
+    label: "Recent Covered Porch — Before photo",
+    reference: "2025/10/20250916_124852-scaled.jpg",
+    aspect: "4/3",
+  },
+  {
+    id: "home-porch-after",
+    group: "Homepage",
+    page: "/",
+    pageLabel: "Homepage",
+    label: "Recent Covered Porch — After photo",
+    reference: "2025/10/20251021_090428-scaled.jpg",
+    aspect: "4/3",
+  },
+
+  // About & Team
+  {
+    id: "about-top-500",
+    group: "About & Team",
+    page: "/about/",
+    pageLabel: "About",
+    label: "About Pfeifer — Newspaper / Top 500 recognition photo",
+    reference: "2025/02/IMG_2152025112250-1024x797.png",
+    aspect: "4/3",
+    defaultSrc: "/images/pfeifer-top-500-newspaper.webp",
+    defaultAlt:
+      "Newspaper feature recognizing Pfeifer Building Company among the top 500 remodelers in the country, with founder Duey Pfeifer",
+  },
+  {
+    id: "about-project",
+    group: "About & Team",
+    page: "/about/",
+    pageLabel: "About",
+    label: "About Pfeifer — Company project photo",
+    reference: "2025/01/2019-08-27-12.55.46-1024x576.jpg",
+    aspect: "4/3",
+  },
+  {
+    id: "about-team-duey",
+    group: "About & Team",
+    page: "/about/",
+    pageLabel: "About",
+    label: "Duane (Duey) Pfeifer portrait",
+    reference:
+      "2025/02/149026783_10221298170057297_4362922297850853594_n-e1739653028783-1024x904.jpg",
+    aspect: "1/1",
+  },
+  {
+    id: "about-team-brooks",
+    group: "About & Team",
+    page: "/about/",
+    pageLabel: "About",
+    label: "Brooks Pfeifer portrait",
+    reference:
+      "2025/02/68670985_10215274325227581_9209729197793083392_n-e1739653703839.jpg",
+    aspect: "1/1",
+  },
+  {
+    id: "about-team-brian",
+    group: "About & Team",
+    page: "/about/",
+    pageLabel: "About",
+    label: "Brian Selleck portrait",
+    reference: "2025/02/20220610_174836-scaled-e1739653353936-922x1024.jpg",
+    aspect: "1/1",
+  },
+  {
+    id: "about-team-tricia",
+    group: "About & Team",
+    page: "/about/",
+    pageLabel: "About",
+    label: "Tricia Heard portrait",
+    reference: "2025/03/IMG_0158-768x1024.jpg",
+    aspect: "1/1",
+  },
+
+  // City Pages
+  {
+    id: "city-peachtree-city",
+    group: "City Pages",
+    page: "/peachtree-city-ga/",
+    pageLabel: "Peachtree City, GA",
+    label: "Peachtree City, GA inline project photo",
+    reference: "2025/08/20250709_165010-1024x768.jpg",
+    aspect: "4/3",
+  },
+  {
+    id: "city-tyrone",
+    group: "City Pages",
+    page: "/tyrone-ga/",
+    pageLabel: "Tyrone, GA",
+    label: "Tyrone, GA inline project photo",
+    reference: "2025/05/20250709_120755-1024x768.jpg",
+    aspect: "4/3",
+  },
+  {
+    id: "city-fayetteville",
+    group: "City Pages",
+    page: "/fayetteville-ga/",
+    pageLabel: "Fayetteville, GA",
+    label: "Fayetteville, GA inline project photo",
+    reference: "2025/04/20250421_143253-1024x768.jpg",
+    aspect: "4/3",
+  },
+  {
+    id: "city-brooks",
+    group: "City Pages",
+    page: "/brooks-ga/",
+    pageLabel: "Brooks, GA",
+    label: "Brooks, GA inline project photo",
+    reference: "2025/02/20161111_125348-1-698x1024.jpg",
+    aspect: "4/3",
+  },
+  {
+    id: "city-newnan",
+    group: "City Pages",
+    page: "/newnan-ga/",
+    pageLabel: "Newnan, GA",
+    label: "Newnan, GA inline project photo",
+    reference: "2025/04/JM-RICH.jpg",
+    aspect: "4/3",
+  },
+  {
+    id: "city-senoia",
+    group: "City Pages",
+    page: "/senoia-ga/",
+    pageLabel: "Senoia, GA",
+    label: "Senoia, GA inline project photo",
+    reference: "2025/04/20220905_165503-768x1024.jpg",
+    aspect: "4/3",
+  },
+  {
+    id: "city-grantville",
+    group: "City Pages",
+    page: "/grantville-ga/",
+    pageLabel: "Grantville, GA",
+    label: "Grantville, GA inline project photo",
+    reference: "2025/04/Copy-of-20250421_132127-1024x768.jpg",
+    aspect: "4/3",
+  },
+
+  // Service & Materials Pages
+  {
+    id: "garages-new-detached",
+    group: "Service & Materials Pages",
+    page: "/detached-garages/",
+    pageLabel: "Detached Garages",
+    label: "New Detached Garages inline photo",
+    reference: "2025/02/20160914_141330-1024x768.jpg",
+    aspect: "4/3",
+  },
+  {
+    id: "garages-single-story",
+    group: "Service & Materials Pages",
+    page: "/detached-garages/",
+    pageLabel: "Detached Garages",
+    label: "New Single-Story Garages inline photo",
+    reference: "2025/02/20130712_150253-1024x768.jpg",
+    aspect: "4/3",
+  },
+  {
+    id: "garages-bonus-room",
+    group: "Service & Materials Pages",
+    page: "/detached-garages/",
+    pageLabel: "Detached Garages",
+    label: "Garage with Bonus Room inline photo",
+    reference: "2025/02/20250123_085812-1024x768.jpg",
+    aspect: "4/3",
+  },
+  {
+    id: "porches-before",
+    group: "Service & Materials Pages",
+    page: "/covered-porches-by-pfeifer/",
+    pageLabel: "Covered Porches",
+    label: "Covered porch — Before photo",
+    reference: "2025/10/20250409_091118-scaled.jpg",
+    aspect: "4/3",
+  },
+  {
+    id: "porches-after",
+    group: "Service & Materials Pages",
+    page: "/covered-porches-by-pfeifer/",
+    pageLabel: "Covered Porches",
+    label: "Covered porch — After photo",
+    reference: "2025/10/20250731_162901-scaled.jpg",
+    aspect: "4/3",
+  },
+  {
+    id: "decking-kdat-lumber",
+    group: "Service & Materials Pages",
+    page: "/decking-and-handrails/",
+    pageLabel: "Decking & Handrails",
+    label: "Kiln-Dried After Treatment (KDAT) Lumber photo",
+    reference: "2025/05/kdat-lumber-1024x576.jpg",
+    aspect: "16/9",
+  },
+  {
+    id: "full-home-project",
+    group: "Service & Materials Pages",
+    page: "/full-home-remodels/",
+    pageLabel: "Full Home Remodels",
+    label: "Full Home Remodels — Project photo",
+    reference: "2025/04/full-home-remodel-project.jpg",
+    aspect: "4/3",
+  },
+] as const;
+
+export type InlinePhotoSlotId = (typeof INLINE_PHOTO_SLOTS)[number]["id"];
+
+export const INLINE_PHOTO_GROUPS: readonly InlinePhotoGroup[] = [
+  "Homepage",
+  "About & Team",
+  "City Pages",
+  "Service & Materials Pages",
+];
+
+const SLOT_BY_ID = new Map<string, InlinePhotoSlot>(
+  INLINE_PHOTO_SLOTS.map((slot) => [slot.id, slot]),
+);
+
+export function isInlinePhotoSlotId(value: string): value is InlinePhotoSlotId {
+  return SLOT_BY_ID.has(value);
+}
+
+export function getInlinePhotoSlot(slotId: string): InlinePhotoSlot | undefined {
+  return SLOT_BY_ID.get(slotId);
+}
+
+export function isSafeLocalImagePath(src: string): boolean {
+  if (!src.startsWith("/images/")) return false;
+  if (src.includes("..") || src.includes("\\") || src.includes("?") || src.includes("#")) {
+    return false;
+  }
+  return /\.(jpe?g|png|webp)$/i.test(src);
+}
+
+export function resolveInlinePhoto(
+  slotId: InlinePhotoSlotId | undefined,
+  manifest: InlinePhotoManifest,
+  fallbackAlt?: string,
+): ResolvedInlinePhoto | null {
+  if (!slotId) return null;
+  const slot = SLOT_BY_ID.get(slotId);
+  const override = manifest[slotId];
+  if (override && isSafeLocalImagePath(override.src)) {
+    return {
+      src: override.src,
+      alt: override.alt?.trim() || slot?.defaultAlt || fallbackAlt || slot?.label || "",
+      isOverride: true,
+      updatedAt: override.updatedAt,
+    };
+  }
+  if (slot?.defaultSrc && isSafeLocalImagePath(slot.defaultSrc)) {
+    return {
+      src: slot.defaultSrc,
+      alt: slot.defaultAlt || fallbackAlt || slot.label,
+      isOverride: false,
+    };
+  }
+  return null;
+}
+
+export const INLINE_PHOTOS_UPDATED_EVENT = "pfeifer:inline-photos-updated";
+
+export function notifyInlinePhotosUpdated(manifest: InlinePhotoManifest): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(
+    new CustomEvent<InlinePhotoManifest>(INLINE_PHOTOS_UPDATED_EVENT, { detail: manifest }),
+  );
+}
+
+export async function prepareInlinePhotoDataUrl(file: File, maxEdge = 1600): Promise<string> {
+  const rawDataUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error(`Could not read ${file.name}.`));
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.readAsDataURL(file);
+  });
+
+  if (typeof document === "undefined" || typeof Image === "undefined") {
+    return rawDataUrl;
+  }
+
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("Could not decode image."));
+      el.src = rawDataUrl;
+    });
+
+    const longest = Math.max(img.naturalWidth, img.naturalHeight);
+    if (!longest || (longest <= maxEdge && file.size <= 1_200_000)) {
+      return rawDataUrl;
+    }
+
+    const scale = longest > maxEdge ? maxEdge / longest : 1;
+    const width = Math.max(1, Math.round(img.naturalWidth * scale));
+    const height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return rawDataUrl;
+    ctx.drawImage(img, 0, 0, width, height);
+    return canvas.toDataURL("image/jpeg", 0.85);
+  } catch {
+    return rawDataUrl;
+  }
+}

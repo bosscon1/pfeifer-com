@@ -36,7 +36,11 @@ function Page() {
         {
           heading: firstHeading?.text ?? "Full Home Remodels: Transforming Your Living Space",
           photo: firstPhoto
-            ? { label: "Full Home Remodels — Project photo", reference: firstPhoto.reference }
+            ? {
+                slotId: "full-home-project",
+                label: "Full Home Remodels — Project photo",
+                reference: firstPhoto.reference,
+              }
             : undefined,
           paragraphs,
         },

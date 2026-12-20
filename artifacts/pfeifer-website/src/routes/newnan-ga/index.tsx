@@ -16,6 +16,7 @@ export const Route = createFileRoute("/newnan-ga/")({
       county="Coweta County"
       title="Remodeling & Construction Services in Newnan, GA"
       lede="Welcome to PfeiferBuild — your trusted construction and remodeling partner in Newnan, the thriving hub of Coweta County. With over 25 years of experience, we specialize in custom renovations, additions, and full builds that reflect the growing city’s blend of historic charm and modern design."
+      photoSlotId="city-newnan"
       photoLabel="Newnan, GA inline project photo"
       photoReference="2025/04/JM-RICH.jpg"
       whyParagraphs={[

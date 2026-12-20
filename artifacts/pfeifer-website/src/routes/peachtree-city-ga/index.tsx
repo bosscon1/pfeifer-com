@@ -16,6 +16,7 @@ export const Route = createFileRoute("/peachtree-city-ga/")({
       county="Fayette County"
       title="Remodeling & Construction Services in Peachtree City, GA"
       lede="Welcome to PfeiferBuild — your trusted remodeling and construction company serving Peachtree City (Fayette County). Whether you’re looking to renovate a kitchen, add an extension, or repair structural damage, our local team brings over 25 years of experience to every project."
+      photoSlotId="city-peachtree-city"
       photoLabel="Peachtree City, GA inline project photo"
       photoReference="2025/08/20250709_165010-1024x768.jpg"
       whyParagraphs={[

@@ -16,6 +16,7 @@ export const Route = createFileRoute("/brooks-ga/")({
       county="Fayette County"
       title="Remodeling & Construction Services in Brooks, GA"
       lede="At PfeiferBuild, we’re proud to bring professional construction and remodeling services to Brooks, one of Fayette County’s most charming communities. With decades of experience, we help homeowners enhance their properties while preserving the small-town feel that makes Brooks special."
+      photoSlotId="city-brooks"
       photoLabel="Brooks, GA inline project photo"
       photoReference="2025/02/20161111_125348-1-698x1024.jpg"
       whyParagraphs={[

@@ -16,6 +16,7 @@ export const Route = createFileRoute("/senoia-ga/")({
       county="Coweta County"
       title="Remodeling & Construction Services in Senoia, GA"
       lede="Welcome to PfeiferBuild, your go-to remodeling and construction company in Senoia, a growing Coweta County city known for its Southern charm and cinematic history. Whether you’re restoring a historic home or adding modern flair, our experienced team delivers results that last."
+      photoSlotId="city-senoia"
       photoLabel="Senoia, GA inline project photo"
       photoReference="2025/04/20220905_165503-768x1024.jpg"
       whyParagraphs={[

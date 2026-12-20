@@ -39,6 +39,7 @@ function Page() {
         {
           heading: "New Detached Garages",
           photo: {
+            slotId: "garages-new-detached",
             label: "New Detached Garages inline photo",
             reference: "2025/02/20160914_141330-1024x768.jpg",
           },
@@ -69,6 +70,7 @@ function Page() {
         {
           heading: "New Single-Story Garages",
           photo: {
+            slotId: "garages-single-story",
             label: "New Single-Story Garages inline photo",
             reference: "2025/02/20130712_150253-1024x768.jpg",
           },
@@ -77,6 +79,7 @@ function Page() {
         {
           heading: "Build a Garage with Bonus Room",
           photo: {
+            slotId: "garages-bonus-room",
             label: "Garage with Bonus Room inline photo",
             reference: "2025/02/20250123_085812-1024x768.jpg",
           },

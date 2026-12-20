@@ -16,6 +16,7 @@ export const Route = createFileRoute("/tyrone-ga/")({
       county="Fayette County"
       title="Remodeling & Construction Services in Tyrone, GA"
       lede="Welcome to PfeiferBuild, providing professional remodeling and construction services throughout Tyrone and greater Fayette County. Whether you’re refreshing your kitchen, expanding your home, or modernizing an older space, our local team delivers precision, craftsmanship, and reliability."
+      photoSlotId="city-tyrone"
       photoLabel="Tyrone, GA inline project photo"
       photoReference="2025/05/20250709_120755-1024x768.jpg"
       whyParagraphs={[

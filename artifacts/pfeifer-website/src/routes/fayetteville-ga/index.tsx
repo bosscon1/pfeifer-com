@@ -16,6 +16,7 @@ export const Route = createFileRoute("/fayetteville-ga/")({
       county="Fayette County"
       title="Remodeling & Construction Services in Fayetteville, GA"
       lede="Welcome to PfeiferBuild — your trusted remodeling and construction company serving Fayetteville, the heart of Fayette County. From kitchen and bathroom renovations to full-scale additions and restorations, our team brings over 25 years of craftsmanship and local expertise to every project."
+      photoSlotId="city-fayetteville"
       photoLabel="Fayetteville, GA inline project photo"
       photoReference="2025/04/20250421_143253-1024x768.jpg"
       whyParagraphs={[

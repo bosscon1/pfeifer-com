@@ -3,6 +3,7 @@ import { CtaBand } from "@/components/cta-band";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
 import { SERVICES, SITE } from "@/data/site";
+import type { InlinePhotoSlotId } from "@/lib/inline-photos";
 
 export type CityHighlight = {
   lead: string;
@@ -17,6 +18,7 @@ export function CityPage({
   why,
   whyParagraphs,
   highlights,
+  photoSlotId,
   photoLabel,
   photoReference,
 }: {
@@ -27,6 +29,7 @@ export function CityPage({
   why?: string;
   whyParagraphs?: string[];
   highlights?: CityHighlight[];
+  photoSlotId?: InlinePhotoSlotId;
   photoLabel?: string;
   photoReference?: string;
 }) {
@@ -53,6 +56,7 @@ export function CityPage({
 
         {photoLabel ? (
           <InlinePhotoPlaceholder
+            slotId={photoSlotId}
             label={photoLabel}
             reference={photoReference}
           />

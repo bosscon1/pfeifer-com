@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AdminInlinePhotosPanel } from "@/components/admin-inline-photos";
 import { AdminShell } from "@/components/admin-shell";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import {
@@ -61,6 +62,7 @@ function AdminPhotos() {
   const [note, setNote] = useState("");
   const [overlay, setOverlay] = useState(55);
   const [liveReady, setLiveReady] = useState(!isLivePfeiferHost());
+  const [activeTab, setActiveTab] = useState<"galleries" | "inline">("galleries");
   const [pendingDelete, setPendingDelete] = useState<{
     category: string;
     name: string;
@@ -333,10 +335,40 @@ function AdminPhotos() {
   }
 
   return (
-    <AdminShell title="Photo galleries">
+    <AdminShell title="Photo galleries & page photos">
       <div className="max-w-2xl">
         <LiveSetupNotice onStatus={(row) => setLiveReady(!isLivePfeiferHost() || phpBridgeReady(row))} />
       </div>
+
+      <div className="mt-6 flex gap-2 border-b border-line pb-3">
+        <button
+          type="button"
+          onClick={() => setActiveTab("galleries")}
+          className={`min-h-10 border px-4 font-sans text-xs font-bold uppercase tracking-wide ${
+            activeTab === "galleries"
+              ? "border-pfeifer bg-pfeifer text-paper"
+              : "border-line bg-paper text-ink hover:border-pfeifer"
+          }`}
+        >
+          Gallery folders
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("inline")}
+          className={`min-h-10 border px-4 font-sans text-xs font-bold uppercase tracking-wide ${
+            activeTab === "inline"
+              ? "border-pfeifer bg-pfeifer text-paper"
+              : "border-line bg-paper text-ink hover:border-pfeifer"
+          }`}
+        >
+          Inline page photos
+        </button>
+      </div>
+
+      {activeTab === "inline" ? (
+        <AdminInlinePhotosPanel />
+      ) : (
+      <>
       <p className="mt-6 max-w-2xl text-sm text-muted">
         Upload job photos here. Each file becomes a large JPEG (long edge 1600px, watermark) and a
         clean thumb (800px). Files land in{" "}
@@ -649,6 +681,8 @@ function AdminPhotos() {
           </div>
           );
         })}
+      </>
+      )}
 
       <p className="mt-8 text-sm">
         <Link to="/admin/" className="text-pfeifer">

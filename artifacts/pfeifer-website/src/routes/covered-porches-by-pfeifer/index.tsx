@@ -77,10 +77,12 @@ function Page() {
           beforeAfter: {
             intro: "Use the diamond-shaped slider in the center of the photos, and swipe left and right to see the before and after overlay.",
             before: {
+              slotId: "porches-before",
               label: "Covered porch — Before photo",
               reference: "2025/10/20250409_091118-scaled.jpg",
             },
             after: {
+              slotId: "porches-after",
               label: "Covered porch — After photo",
               reference: "2025/10/20250731_162901-scaled.jpg",
             },

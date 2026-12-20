@@ -54,9 +54,10 @@ function AdminHome() {
           <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-pfeifer">
             Ready
           </p>
-          <h2 className="mt-2 font-display text-2xl text-ink">Photo galleries</h2>
+          <h2 className="mt-2 font-display text-2xl text-ink">Photo galleries &amp; page photos</h2>
           <p className="mt-2 text-sm text-muted">
-            List folders and upload job photos. Each file is resized, named, and watermarked.
+            Manage service galleries and swap inline placeholder photos for team portraits, city
+            pages, and project highlights.
           </p>
         </Link>
         <div className="border border-line bg-paper p-5 opacity-70">

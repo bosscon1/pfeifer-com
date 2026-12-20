@@ -41,11 +41,13 @@ function About() {
 
         <div className="my-8 grid gap-4 sm:grid-cols-2">
           <InlinePhotoPlaceholder
+            slotId="about-top-500"
             label="About Pfeifer — Newspaper / Top 500 recognition photo"
             reference="2025/02/IMG_2152025112250-1024x797.png"
             className="my-0"
           />
           <InlinePhotoPlaceholder
+            slotId="about-project"
             label="About Pfeifer — Company project photo"
             reference="2025/01/2019-08-27-12.55.46-1024x576.jpg"
             className="my-0"
@@ -69,6 +71,7 @@ function About() {
             {TEAM.map((m) => (
               <article key={m.name} className="border border-line bg-paper p-6">
                 <InlinePhotoPlaceholder
+                  slotId={m.aboutSlotId}
                   label={`${m.name} portrait`}
                   reference={m.photoReference}
                   aspect="1/1"

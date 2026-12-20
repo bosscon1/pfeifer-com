@@ -117,6 +117,7 @@ function Home() {
       <section className="bg-paper py-16">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-2 md:items-center">
           <InlinePhotoPlaceholder
+            slotId="home-story"
             label="The Pfeifer Building Co. Story — Featured photo"
             reference="2025/02/IMG_2152025112250.png"
             className="my-0"
@@ -220,6 +221,7 @@ function Home() {
             {TEAM.map((m) => (
               <article key={m.name} className="border border-line p-5">
                 <InlinePhotoPlaceholder
+                  slotId={m.homeSlotId}
                   label={`${m.shortName} portrait`}
                   reference={m.homePhotoReference}
                   aspect="1/1"
@@ -280,11 +282,13 @@ function Home() {
           </p>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             <InlinePhotoPlaceholder
+              slotId="home-porch-before"
               label="Recent Covered Porch — Before photo"
               reference="2025/10/20250916_124852-scaled.jpg"
               className="my-0"
             />
             <InlinePhotoPlaceholder
+              slotId="home-porch-after"
               label="Recent Covered Porch — After photo"
               reference="2025/10/20251021_090428-scaled.jpg"
               className="my-0"

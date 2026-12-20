@@ -9,6 +9,7 @@ import type { LightboxPhoto } from "@/components/lightbox";
 import type { GalleryCategory } from "@/lib/gallery";
 import { loadGalleryAlbum, type GalleryAlbum } from "@/lib/gallery.functions";
 import { GALLERY_UPDATED_EVENT, galleryForPathname } from "@/lib/gallery-routes";
+import type { InlinePhotoSlotId } from "@/lib/inline-photos";
 import { isLivePfeiferHost, phpLoadPublicGalleryAlbum } from "@/lib/php-bridge";
 
 export type ServiceSection = {
@@ -17,12 +18,12 @@ export type ServiceSection = {
   paragraphs?: string[];
   bullets?: Array<{ lead?: string; text: string }>;
   faqs?: Array<{ q: string; a: string }>;
-  photo?: { label: string; reference?: string };
+  photo?: { slotId?: InlinePhotoSlotId; label: string; reference?: string };
   beforeAfter?: {
     title?: string;
     intro?: string;
-    before: { label: string; reference?: string };
-    after: { label: string; reference?: string };
+    before: { slotId?: InlinePhotoSlotId; label: string; reference?: string };
+    after: { slotId?: InlinePhotoSlotId; label: string; reference?: string };
   };
 };
 
@@ -114,6 +115,7 @@ export function ServicePage({
           <section key={s.heading} className="mb-10">
             {s.photo ? (
               <InlinePhotoPlaceholder
+                slotId={s.photo.slotId}
                 label={s.photo.label}
                 reference={s.photo.reference}
               />
@@ -155,11 +157,13 @@ export function ServicePage({
                 ) : null}
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <InlinePhotoPlaceholder
+                    slotId={s.beforeAfter.before.slotId}
                     label={s.beforeAfter.before.label}
                     reference={s.beforeAfter.before.reference}
                     className="my-0"
                   />
                   <InlinePhotoPlaceholder
+                    slotId={s.beforeAfter.after.slotId}
                     label={s.beforeAfter.after.label}
                     reference={s.beforeAfter.after.reference}
                     className="my-0"

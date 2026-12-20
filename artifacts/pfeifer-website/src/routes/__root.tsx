@@ -1,12 +1,22 @@
 import { createRootRoute, HeadContent, Outlet, Scripts, isRedirect, redirect } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
+import { InlinePhotosProvider } from "@/components/inline-photos-provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { SiteLayout } from "@/components/site-layout";
+import { loadInlinePhotoManifest } from "@/lib/inline-photos.functions";
 import { lookupPublishedRedirect } from "@/lib/url-redirects.functions";
 import { NotFoundPage } from "@/components/not-found-page";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
+  loader: async () => {
+    try {
+      const inlinePhotos = await loadInlinePhotoManifest();
+      return { inlinePhotos };
+    } catch {
+      return { inlinePhotos: {} };
+    }
+  },
   beforeLoad: async ({ location }) => {
     const path = location.pathname;
     if (path.startsWith("/admin") || path.startsWith("/login") || path.startsWith("/api")) return;
@@ -38,7 +48,12 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
     ],
   }),
-  component: () => (
+  component: RootDocument,
+});
+
+function RootDocument() {
+  const { inlinePhotos } = Route.useLoaderData();
+  return (
     <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>
         <HeadContent />
@@ -46,12 +61,14 @@ export const Route = createRootRoute({
       <body>
         <PreviewHostBridge />
         <AuthProvider>
-          <SiteLayout>
-            <Outlet />
-          </SiteLayout>
+          <InlinePhotosProvider initialManifest={inlinePhotos}>
+            <SiteLayout>
+              <Outlet />
+            </SiteLayout>
+          </InlinePhotosProvider>
         </AuthProvider>
         <Scripts />
       </body>
     </html>
-  ),
-});
+  );
+}
