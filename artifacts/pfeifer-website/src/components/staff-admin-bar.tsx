@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type For
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   CheckCircle2,
+  ChevronDown,
   Image as ImageIcon,
   Images,
   LayoutDashboard,
@@ -79,6 +80,7 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
 
   const [modalMode, setModalMode] = useState<UploadMode | null>(null);
   const [headerModalOpen, setHeaderModalOpen] = useState(false);
+  const [photosMenuOpen, setPhotosMenuOpen] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
   const [city, setCity] = useState("");
   const [what, setWhat] = useState("");
@@ -89,14 +91,34 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
   const [error, setError] = useState("");
   const [summary, setSummary] = useState<{ saved: number; failed: string[] } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const photosMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setModalMode(null);
     setHeaderModalOpen(false);
+    setPhotosMenuOpen(false);
     setFiles([]);
     setError("");
     setSummary(null);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!photosMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (photosMenuRef.current && !photosMenuRef.current.contains(e.target as Node)) {
+        setPhotosMenuOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPhotosMenuOpen(false);
+    };
+    window.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [photosMenuOpen]);
 
   useEffect(() => {
     if (!modalMode) return;
@@ -236,45 +258,101 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
       >
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-2 px-4 text-xs">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <span className="inline-flex shrink-0 items-center gap-1.5 font-sans font-bold uppercase tracking-[0.12em] text-paper">
+            <Link
+              to="/admin/"
+              className="inline-flex shrink-0 items-center gap-1.5 font-sans font-bold uppercase tracking-[0.12em] text-paper no-underline transition-colors hover:text-sky-200"
+              title="Go to admin dashboard"
+            >
               <Shield className="size-3.5 text-sky-300" />
               <span className="hidden sm:inline">Pfeifer Admin</span>
               <span className="sm:hidden">Admin</span>
-            </span>
+            </Link>
 
-            {gallery ? (
-              <div className="flex items-center gap-1.5 border-l border-white/15 pl-2 sm:gap-2 sm:pl-3">
-                <span className="hidden text-paper/70 md:inline">
-                  Gallery: <strong className="font-semibold text-paper">{gallery.label}</strong>
-                </span>
-                <button
-                  type="button"
-                  onClick={() => openModal("single")}
-                  className="inline-flex h-7 items-center gap-1.5 bg-pfeifer px-2.5 font-sans text-xs font-semibold text-paper transition-colors hover:bg-pfeifer-dark"
-                >
-                  <Upload className="size-3.5" />
-                  <span>Upload photo</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openModal("batch")}
-                  className="inline-flex h-7 items-center gap-1.5 border border-white/30 bg-white/10 px-2.5 font-sans text-xs font-semibold text-paper transition-colors hover:bg-white/20"
-                >
-                  <Images className="size-3.5" />
-                  <span>Batch upload</span>
-                </button>
-              </div>
-            ) : null}
+            <div ref={photosMenuRef} className="relative border-l border-white/15 pl-2 sm:pl-3">
+              <button
+                type="button"
+                aria-expanded={photosMenuOpen}
+                aria-haspopup="menu"
+                onClick={() => setPhotosMenuOpen((open) => !open)}
+                className={`inline-flex h-7 items-center gap-1.5 border px-2.5 font-sans text-xs font-bold uppercase tracking-[0.08em] text-paper transition-colors ${
+                  photosMenuOpen
+                    ? "border-sky-300/60 bg-pfeifer"
+                    : "border-white/25 bg-white/10 hover:bg-white/20"
+                }`}
+              >
+                <Images className="size-3.5" />
+                <span>Photos</span>
+                <ChevronDown
+                  className={`size-3.5 transition-transform duration-150 ${
+                    photosMenuOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setHeaderModalOpen(true)}
-              title="Change the hero header image on this page"
-              className="inline-flex h-7 items-center gap-1.5 border border-white/30 bg-white/10 px-2.5 font-sans text-xs font-semibold text-paper transition-colors hover:bg-white/20"
-            >
-              <ImageIcon className="size-3.5" />
-              <span className="hidden sm:inline">Header image</span>
-            </button>
+              {photosMenuOpen ? (
+                <div
+                  role="menu"
+                  aria-label="Photo management options"
+                  className="absolute left-2 top-full z-[70] mt-1.5 w-60 border border-white/15 bg-charcoal py-1.5 text-paper shadow-xl sm:left-3"
+                >
+                  {gallery ? (
+                    <>
+                      <div className="px-3 py-1 font-sans text-[0.65rem] font-bold uppercase tracking-[0.14em] text-paper/60">
+                        {gallery.label} gallery
+                      </div>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setPhotosMenuOpen(false);
+                          openModal("single");
+                        }}
+                        className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs font-medium text-paper transition-colors hover:bg-pfeifer"
+                      >
+                        <Upload className="size-3.5 shrink-0 text-sky-300" />
+                        <span>Upload photo</span>
+                      </button>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setPhotosMenuOpen(false);
+                          openModal("batch");
+                        }}
+                        className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs font-medium text-paper transition-colors hover:bg-pfeifer"
+                      >
+                        <Images className="size-3.5 shrink-0 text-sky-300" />
+                        <span>Batch upload</span>
+                      </button>
+                      <div className="my-1 border-t border-white/15" />
+                    </>
+                  ) : null}
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setPhotosMenuOpen(false);
+                      setHeaderModalOpen(true);
+                    }}
+                    className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs font-medium text-paper transition-colors hover:bg-pfeifer"
+                  >
+                    <ImageIcon className="size-3.5 shrink-0 text-sky-300" />
+                    <span>Header image</span>
+                  </button>
+
+                  <Link
+                    to="/admin/photos/"
+                    role="menuitem"
+                    onClick={() => setPhotosMenuOpen(false)}
+                    className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs font-medium text-paper no-underline transition-colors hover:bg-pfeifer"
+                  >
+                    <Images className="size-3.5 shrink-0 text-sky-300" />
+                    <span>All galleries &amp; page photos</span>
+                  </Link>
+                </div>
+              ) : null}
+            </div>
           </div>
 
           <div className="flex shrink-0 items-center gap-3">
@@ -291,13 +369,6 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
               <RefreshCw className={`size-3.5 ${clearingCache ? "animate-spin" : ""}`} />
               <span className="hidden sm:inline">{clearingCache ? "Clearing..." : "Clear cache"}</span>
             </button>
-            <Link
-              to="/admin/photos/"
-              className="hidden items-center gap-1 text-paper/85 no-underline hover:text-paper sm:inline-flex"
-            >
-              <Images className="size-3.5" />
-              <span>All galleries</span>
-            </Link>
             <Link
               to="/admin/"
               className="inline-flex items-center gap-1 text-paper/85 no-underline hover:text-paper"
