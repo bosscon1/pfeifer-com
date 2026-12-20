@@ -149,19 +149,26 @@ export function ReviewBanner() {
   }
 
   return (
-    <section className="overflow-hidden border-y border-line bg-cream" aria-label="Google reviews">
+    <section
+      className="relative isolate overflow-hidden border-y border-white/20 bg-gradient-to-br from-[#00265c] via-pfeifer to-[#1d6ad3] text-paper"
+      aria-label="Google reviews"
+    >
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.14),transparent_55%)]"
+        aria-hidden="true"
+      />
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
         <div className="flex flex-wrap items-center gap-3">
           <GoogleMark />
-          <p className="font-sans text-sm font-bold uppercase tracking-[0.14em] text-ink">
+          <p className="font-sans text-sm font-bold uppercase tracking-[0.14em] text-paper">
             {REVIEW_SUMMARY.label}
           </p>
           <Stars />
-          <p className="text-sm text-muted">Based on {REVIEW_SUMMARY.count} Google reviews</p>
+          <p className="text-sm text-paper/85">Based on {REVIEW_SUMMARY.count} Google reviews</p>
         </div>
         <a
           href={REVIEW_SUMMARY.href}
-          className="font-sans text-xs font-bold uppercase tracking-wide text-pfeifer no-underline hover:text-pfeifer-dark"
+          className="font-sans text-xs font-bold uppercase tracking-wide text-sky-100 underline decoration-white/50 underline-offset-4 hover:text-white"
           target="_blank"
           rel="noreferrer"
         >
@@ -201,7 +208,7 @@ export function ReviewBanner() {
           <>
             <button
               type="button"
-              className="absolute left-2 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center border border-line bg-paper text-ink shadow-sm sm:inline-flex"
+              className="absolute left-2 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center border border-white/50 bg-paper text-ink shadow-sm sm:inline-flex"
               aria-label="Previous reviews"
               onClick={() => jump(-1)}
             >
@@ -209,7 +216,7 @@ export function ReviewBanner() {
             </button>
             <button
               type="button"
-              className="absolute right-2 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center border border-line bg-paper text-ink shadow-sm sm:inline-flex"
+              className="absolute right-2 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center border border-white/50 bg-paper text-ink shadow-sm sm:inline-flex"
               aria-label="Next reviews"
               onClick={() => jump(1)}
             >
