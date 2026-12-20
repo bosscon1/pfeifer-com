@@ -136,15 +136,13 @@ function Contact() {
               </div>
 
               <div className="mt-8 grid items-stretch gap-6 md:grid-cols-2">
-                <div className="overflow-hidden border border-white/25 bg-paper">
-                  <div className="aspect-[4/3] w-full">
-                    <iframe
-                      title="Map to Pfeifer Building Company in Tyrone, GA"
-                      src={GOOGLE_MAPS_EMBED_SRC}
-                      referrerPolicy="no-referrer-when-downgrade"
-                      className="size-full border-0"
-                    />
-                  </div>
+                <div className="aspect-[4/3] w-full overflow-hidden border border-white/25 bg-paper">
+                  <iframe
+                    title="Map to Pfeifer Building Company in Tyrone, GA"
+                    src={GOOGLE_MAPS_EMBED_SRC}
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="size-full border-0"
+                  />
                 </div>
 
                 <InlinePhotoPlaceholder
@@ -152,7 +150,7 @@ function Contact() {
                   label="Tyrone Office Storefront"
                   reference="1415 Senoia Road, Suite B — upload via admin"
                   aspect="4/3"
-                  className="my-0 bg-paper text-ink"
+                  className="!my-0 size-full bg-paper text-ink"
                 />
               </div>
             </div>
