@@ -9,7 +9,6 @@ type NavLinkItem = { href: string; label: string; hash?: string };
 
 const companyLinks: NavLinkItem[] = [
   { href: "/about/", label: "About" },
-  { href: "/get-started/", label: "Get started" },
   { href: "/login/", label: "Staff admin sign in" },
 ];
 const portfolioLinks: NavLinkItem[] = [
@@ -231,7 +230,7 @@ export function SiteHeader({ hasAdminBar = false }: { hasAdminBar?: boolean } = 
               Get in touch
             </Link>
             <Link
-              to="/get-started/"
+              to="/contact/"
               className="ml-2 inline-flex min-h-11 items-center border border-paper px-4 font-sans text-[0.75rem] font-bold uppercase tracking-[0.14em] text-paper no-underline hover:bg-paper hover:text-pfeifer"
             >
               Get started
@@ -268,7 +267,7 @@ export function SiteHeader({ hasAdminBar = false }: { hasAdminBar?: boolean } = 
                 </Link>
               ))}
               <Link
-                to="/get-started/"
+                to="/contact/"
                 className="mt-2 inline-flex min-h-11 items-center justify-center bg-paper font-sans text-sm font-bold uppercase tracking-wide text-pfeifer no-underline"
               >
                 Get started

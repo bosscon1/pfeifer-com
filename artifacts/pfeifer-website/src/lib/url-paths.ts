@@ -23,7 +23,7 @@ export function isHiddenPath(path: string) {
 
 /** Paths this rebuild already serves as real pages. */
 export function listLivePaths(): string[] {
-  const set = new Set<string>(["/", "/blog/", "/portfolio/", "/get-started/", "/contact/", "/about/"]);
+  const set = new Set<string>(["/", "/blog/", "/portfolio/", "/contact/", "/about/"]);
   for (const s of SERVICES) set.add(normalizePath(s.href));
   for (const c of CITIES) set.add(normalizePath(c.href));
   for (const a of ARTICLES) set.add(normalizePath(a.href));
@@ -48,7 +48,8 @@ export const SEEDED_REDIRECTS: { from: string; to: string }[] = [
   { from: "/home/", to: "/" },
   { from: "/company/", to: "/about/" },
   { from: "/get-in-touch/", to: "/contact/" },
-  { from: "/start-here/", to: "/get-started/" },
+  { from: "/get-started/", to: "/contact/" },
+  { from: "/start-here/", to: "/contact/" },
   { from: "/services/", to: "/category/services/" },
   { from: "/decks/", to: "/decks-by-pfeifer/" },
   { from: "/deck/", to: "/decks-by-pfeifer/" },
@@ -157,7 +158,7 @@ export function suggestDestination(fromPath: string, live: string[]): string | n
     [/blog|feed|article|news/, "/blog/"],
     [/contact|get-in-touch/, "/contact/"],
     [/about|company|team|author/, "/about/"],
-    [/get-started|start-here|bid|quote/, "/get-started/"],
+    [/get-started|start-here|bid|quote/, "/contact/"],
   ];
   for (const [re, dest] of rules) {
     if (re.test(tokens) && live.includes(dest)) return dest;

@@ -23,6 +23,9 @@ export const Route = createRootRoute({
   },
   beforeLoad: async ({ location }) => {
     const path = location.pathname;
+    if (path === "/get-started" || path === "/get-started/") {
+      throw redirect({ to: "/contact/", statusCode: 301 });
+    }
     if (path.startsWith("/admin") || path.startsWith("/login") || path.startsWith("/api")) return;
     try {
       const dest = await lookupPublishedRedirect({ data: { path } });

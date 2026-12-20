@@ -27,7 +27,7 @@ export function CtaBand({
             Call {SITE.phone}
           </a>
           <Link
-            to="/get-started/"
+            to="/contact/"
             className="inline-flex min-h-12 items-center border border-paper px-5 font-sans text-sm font-bold uppercase tracking-wide text-paper no-underline"
           >
             Request a bid

@@ -692,7 +692,7 @@ export const CATALOG_ARTICLES: Article[] = [
       s("What it is not", "It is not a blank check. Scope is still a scope. If you want a number you can compare, we will walk the house and write it."),
     ],
     related: [
-      { href: "/get-started/", label: "Get started" },
+      { href: "/contact/", label: "Get started" },
       { href: "/about/", label: "About" },
     ],
   }),
@@ -742,7 +742,7 @@ export const CATALOG_ARTICLES: Article[] = [
     ],
     related: [
       { href: "/category/services/", label: "Services" },
-      { href: "/get-started/", label: "Get started" },
+      { href: "/contact/", label: "Get started" },
     ],
   }),
   post({

@@ -60,7 +60,6 @@ import { Route as FrequentlyAskedQuestionsIndexRouteImport } from './routes/freq
 import { Route as FullHomeRemodelsIndexRouteImport } from './routes/full-home-remodels/index'
 import { Route as FunctionalKitchenIndexRouteImport } from './routes/functional-kitchen/index'
 import { Route as GarageWithRoomIndexRouteImport } from './routes/garage-with-room/index'
-import { Route as GetStartedIndexRouteImport } from './routes/get-started/index'
 import { Route as GrantvilleGaIndexRouteImport } from './routes/grantville-ga/index'
 import { Route as GuestSuiteAdditionsIndexRouteImport } from './routes/guest-suite-additions/index'
 import { Route as HistoricHomesIndexRouteImport } from './routes/historic-homes/index'
@@ -411,11 +410,6 @@ const FunctionalKitchenIndexRoute = FunctionalKitchenIndexRouteImport.update({
 const GarageWithRoomIndexRoute = GarageWithRoomIndexRouteImport.update({
   id: '/garage-with-room/',
   path: '/garage-with-room/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GetStartedIndexRoute = GetStartedIndexRouteImport.update({
-  id: '/get-started/',
-  path: '/get-started/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GrantvilleGaIndexRoute = GrantvilleGaIndexRouteImport.update({
@@ -905,7 +899,6 @@ export interface FileRoutesByFullPath {
   '/full-home-remodels/': typeof FullHomeRemodelsIndexRoute
   '/functional-kitchen/': typeof FunctionalKitchenIndexRoute
   '/garage-with-room/': typeof GarageWithRoomIndexRoute
-  '/get-started/': typeof GetStartedIndexRoute
   '/grantville-ga/': typeof GrantvilleGaIndexRoute
   '/guest-suite-additions/': typeof GuestSuiteAdditionsIndexRoute
   '/historic-homes/': typeof HistoricHomesIndexRoute
@@ -1040,7 +1033,6 @@ export interface FileRoutesByTo {
   '/full-home-remodels': typeof FullHomeRemodelsIndexRoute
   '/functional-kitchen': typeof FunctionalKitchenIndexRoute
   '/garage-with-room': typeof GarageWithRoomIndexRoute
-  '/get-started': typeof GetStartedIndexRoute
   '/grantville-ga': typeof GrantvilleGaIndexRoute
   '/guest-suite-additions': typeof GuestSuiteAdditionsIndexRoute
   '/historic-homes': typeof HistoricHomesIndexRoute
@@ -1176,7 +1168,6 @@ export interface FileRoutesById {
   '/full-home-remodels/': typeof FullHomeRemodelsIndexRoute
   '/functional-kitchen/': typeof FunctionalKitchenIndexRoute
   '/garage-with-room/': typeof GarageWithRoomIndexRoute
-  '/get-started/': typeof GetStartedIndexRoute
   '/grantville-ga/': typeof GrantvilleGaIndexRoute
   '/guest-suite-additions/': typeof GuestSuiteAdditionsIndexRoute
   '/historic-homes/': typeof HistoricHomesIndexRoute
@@ -1313,7 +1304,6 @@ export interface FileRouteTypes {
     | '/full-home-remodels/'
     | '/functional-kitchen/'
     | '/garage-with-room/'
-    | '/get-started/'
     | '/grantville-ga/'
     | '/guest-suite-additions/'
     | '/historic-homes/'
@@ -1448,7 +1438,6 @@ export interface FileRouteTypes {
     | '/full-home-remodels'
     | '/functional-kitchen'
     | '/garage-with-room'
-    | '/get-started'
     | '/grantville-ga'
     | '/guest-suite-additions'
     | '/historic-homes'
@@ -1583,7 +1572,6 @@ export interface FileRouteTypes {
     | '/full-home-remodels/'
     | '/functional-kitchen/'
     | '/garage-with-room/'
-    | '/get-started/'
     | '/grantville-ga/'
     | '/guest-suite-additions/'
     | '/historic-homes/'
@@ -1719,7 +1707,6 @@ export interface RootRouteChildren {
   FullHomeRemodelsIndexRoute: typeof FullHomeRemodelsIndexRoute
   FunctionalKitchenIndexRoute: typeof FunctionalKitchenIndexRoute
   GarageWithRoomIndexRoute: typeof GarageWithRoomIndexRoute
-  GetStartedIndexRoute: typeof GetStartedIndexRoute
   GrantvilleGaIndexRoute: typeof GrantvilleGaIndexRoute
   GuestSuiteAdditionsIndexRoute: typeof GuestSuiteAdditionsIndexRoute
   HistoricHomesIndexRoute: typeof HistoricHomesIndexRoute
@@ -2160,13 +2147,6 @@ declare module '@tanstack/react-router' {
       path: '/garage-with-room'
       fullPath: '/garage-with-room/'
       preLoaderRoute: typeof GarageWithRoomIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/get-started/': {
-      id: '/get-started/'
-      path: '/get-started'
-      fullPath: '/get-started/'
-      preLoaderRoute: typeof GetStartedIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/grantville-ga/': {
@@ -2792,7 +2772,6 @@ const rootRouteChildren: RootRouteChildren = {
   FullHomeRemodelsIndexRoute: FullHomeRemodelsIndexRoute,
   FunctionalKitchenIndexRoute: FunctionalKitchenIndexRoute,
   GarageWithRoomIndexRoute: GarageWithRoomIndexRoute,
-  GetStartedIndexRoute: GetStartedIndexRoute,
   GrantvilleGaIndexRoute: GrantvilleGaIndexRoute,
   GuestSuiteAdditionsIndexRoute: GuestSuiteAdditionsIndexRoute,
   HistoricHomesIndexRoute: HistoricHomesIndexRoute,

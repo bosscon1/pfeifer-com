@@ -21,7 +21,8 @@ Redirect 301 /home-2/ /
 Redirect 301 /home-3/ /
 Redirect 301 /company/ /about/
 Redirect 301 /get-in-touch/ /contact/
-Redirect 301 /start-here/ /get-started/
+Redirect 301 /get-started/ /contact/
+Redirect 301 /start-here/ /contact/
 Redirect 301 /services/ /category/services/
 Redirect 301 /decks/ /decks-by-pfeifer/
 Redirect 301 /deck/ /decks-by-pfeifer/
