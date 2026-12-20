@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { BidForm } from "@/components/bid-form";
 import { CtaBand } from "@/components/cta-band";
 import { FinancingSection } from "@/components/financing-section";
@@ -43,15 +43,11 @@ function Contact() {
             <h2 className="shrink-0 font-display text-3xl font-semibold text-ink sm:text-4xl">
               Call or email us
             </h2>
-            <p className="max-w-xl text-base leading-relaxed text-muted md:text-right">
+            <p className="max-w-xl text-left text-base leading-relaxed text-muted">
               Speak directly with our Tyrone office team to talk through your remodel, addition, or
               outdoor living project.
             </p>
           </div>
-          <p className="mt-3 inline-flex items-center gap-2 text-sm text-muted">
-            <Clock className="size-4 shrink-0 text-pfeifer" />
-            <span>{contact.hours}</span>
-          </p>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <a
