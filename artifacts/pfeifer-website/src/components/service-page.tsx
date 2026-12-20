@@ -5,6 +5,7 @@ import { CtaBand } from "@/components/cta-band";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
 import { PhotoGrid } from "@/components/photo-grid";
+import { ReviewBanner } from "@/components/review-banner";
 import { SixReasons } from "@/components/six-reasons";
 import type { LightboxPhoto } from "@/components/lightbox";
 import type { GalleryCategory } from "@/lib/gallery";
@@ -196,6 +197,7 @@ export function ServicePage({
           </section>
         ))}
       </article>
+      <ReviewBanner />
       <PhotoGrid
         items={effectivePhotos}
         layout={effectiveLayout}
