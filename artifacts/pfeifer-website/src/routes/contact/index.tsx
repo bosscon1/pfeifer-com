@@ -96,27 +96,25 @@ function Contact() {
       {/* Section 2: Visit us */}
       <section className="bg-paper py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="relative overflow-hidden bg-gradient-to-r from-[#00173b] via-pfeifer to-[#2d85eb] p-6 text-paper sm:p-10">
+          <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
+            Visit us
+          </h2>
+          <div className="relative mt-6 overflow-hidden bg-gradient-to-r from-[#00173b] via-pfeifer to-[#2d85eb] p-6 text-paper sm:p-10">
             <div
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(186,230,253,0.28),transparent_48%)]"
               aria-hidden="true"
             />
             <div className="relative">
-              <div className="flex flex-wrap items-end justify-between gap-6">
-                <div>
-                  <h2 className="font-display text-3xl font-semibold text-paper sm:text-4xl">
-                    Visit us
-                  </h2>
-                  <div className="mt-4 flex items-start gap-3">
-                    <MapPin className="mt-1 size-5 shrink-0 text-sky-200" />
-                    <div>
-                      <p className="font-display text-xl font-bold text-paper sm:text-2xl">
-                        {contact.addressLine}
-                      </p>
-                      <p className="font-display text-lg font-medium text-sky-100 sm:text-xl">
-                        {contact.cityLine}
-                      </p>
-                    </div>
+              <div className="flex flex-wrap items-center justify-between gap-6">
+                <div className="flex items-start gap-3">
+                  <MapPin className="mt-1 size-5 shrink-0 text-sky-200" />
+                  <div>
+                    <p className="font-display text-xl font-bold text-paper sm:text-2xl">
+                      {contact.addressLine}
+                    </p>
+                    <p className="font-display text-lg font-medium text-sky-100 sm:text-xl">
+                      {contact.cityLine}
+                    </p>
                   </div>
                 </div>
                 <a
