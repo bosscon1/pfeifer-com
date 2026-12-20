@@ -92,61 +92,73 @@ export const CITIES = [
 
 export const TEAM = [
   {
-    name: "Duey Pfeifer",
-    role: "Founder / Design & Estimating Consultant",
+    name: "Duane (Duey) Pfeifer",
+    shortName: "Duey Pfeifer",
+    role: "Founder/Design & Estimating Consultant",
     initials: "DP",
-    bio: "Maryland native who moved to Peachtree City in 1987 to work for Ravin Homes, building hundreds of new houses across Fayette and Coweta. When the area built out, he started Pfeifer Building Company in 1997 to improve the homes already here.",
+    photoReference: "2025/02/149026783_10221298170057297_4362922297850853594_n-e1739653028783-1024x904.jpg",
+    homePhotoReference: "2025/02/466047163_10229615828073549_2886962570054559265_n-1024x1024.jpg",
+    bio: "Originally a Maryland native, Duey moved south to Peachtree City in 1987 to work for Ravin Homes. They built hundreds of new homes in the 80’s & 90’s throughout Fayette & Coweta counties. As the Peachtree City area started to build out, Duey saw a need for improving existing homes. He decided to start Pfeifer Building Company in 1997, focusing on remodeling & renovation work.",
   },
   {
     name: "Brooks Pfeifer",
+    shortName: "Brooks Pfeifer",
     role: "Senior Project Manager",
     initials: "BP",
-    bio: "Clemson class of 2013, Psychology, honors. Grew up working summers for the family company and joined full-time in 2014. He manages crews he worked beside as a kid. Part owner.",
+    photoReference: "2025/02/68670985_10215274325227581_9209729197793083392_n-e1739653703839.jpg",
+    homePhotoReference: "2025/02/467243144_10227117843468135_7115367060810748680_n-e1739652407837.jpg",
+    bio: "A 2013 Clemson graduate and proud Tiger alum, Brooks majored in Psychology and graduated with honors. After growing up working summers for the family business, Brooks would eventually return to join Pfeifer B.C. full-time in 2014. He found it to be an easy transition, & would end up managing the same personnel he had grown up working beside. Brooks is part owner.",
   },
   {
     name: "Brian Selleck",
+    shortName: "Brian Selleck",
     role: "General Manager",
     initials: "BS",
-    bio: "Entire career in construction — pouring concrete, building homes, and commercial buildings. Helps keep jobs moving from the office through the jobsite.",
+    photoReference: "2025/02/20220610_174836-scaled-e1739653353936-922x1024.jpg",
+    homePhotoReference: "2025/02/20220606_192316-scaled-e1739652465851-1024x872.jpg",
+    bio: "Brian has spent his entire career in the construction industry, pouring concrete, building homes and commercial buildings.",
   },
   {
     name: "Tricia Heard",
+    shortName: "Tricia Heard",
     role: "Office Manager",
     initials: "TH",
-    bio: "Runs the office — calls, email, insurance certificates, payroll, and the rest of the work that keeps a GC shop honest. Often accompanied by her Heeler, Darla.",
+    photoReference: "2025/03/IMG_0158-768x1024.jpg",
+    homePhotoReference: "2025/03/IMG_0158-768x1024.jpg",
+    bio: "Tricia does the hardest job at Pfeifer, she runs the office. Often accompanied by her Heeler dog Darla, she handles incoming calls, emails, insurance certificates, payroll, and all the other things it takes to run an office that we’re not capable of.",
   },
 ] as const;
 
 export const REASONS = [
   {
     n: "01",
-    title: "Licensed and insured",
-    body: "Licensed Georgia general contractors. We pull permits. We carry $3 million in liability insurance and will send a certificate on request.",
+    title: "Licensed and Insured",
+    body: "We are licensed General Contractors, capable of pulling any necessary permits. We carry 3 million dollars of liability insurance, and will provide a certificate on request.",
   },
   {
     n: "02",
-    title: "30 years of experience",
-    body: "Most contractors have not seen the mistakes we already paid to learn. We know how to do the work you actually want done.",
+    title: "30 Years Experience",
+    body: "The fact is, most contractors don’t have the experience Pfeifer does… experience that can avoid costly mistakes. We know how to do what you want to do.",
   },
   {
     n: "03",
-    title: "Five-star reviews",
-    body: "Everybody has reviews. Odds are we have more. They are a fair picture of how we treat customers after the contract is signed.",
+    title: "Five Star Reviews",
+    body: "Everybody has reviews. Chances are, we have more. Reviews are a great indicator of how a contractor will treat a customer.",
   },
   {
     n: "04",
-    title: "Permits and drawings",
-    body: "We handle your design, CAD drawings, and permits, so you can focus on the things that matter to you.",
+    title: "Transparent Pricing",
+    body: "Pfeifer uses a cost-plus model, which ensures transparency and warranty protection. You’ll have peace of mind that there are no tricks or bait-and-switches.",
   },
   {
     n: "05",
-    title: "Local and trusted",
-    body: "Based in Tyrone. We stay in Fayette and Coweta — close to our suppliers and the people we build for.",
+    title: "Local and Trusted",
+    body: "Pfeifer Building Company is based in Tyrone, GA and we like to stay in Fayette and Coweta Counties, close to our suppliers and our customer base.",
   },
   {
     n: "06",
-    title: "Exceptional quality",
-    body: "Master carpenters and tradesmen on the install. Industry knowledge, not a crew that showed up from a listing site.",
+    title: "Exceptional Quality",
+    body: "We use Master Carpenters and Tradesmen for our installations. We have the industry knowledge and experience you are looking for. Give us a try.",
   },
 ] as const;
 

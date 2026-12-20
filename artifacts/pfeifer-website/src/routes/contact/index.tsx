@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BidForm } from "@/components/bid-form";
+import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { SixReasons } from "@/components/six-reasons";
 import { SITE } from "@/data/site";
@@ -9,7 +10,8 @@ export const Route = createFileRoute("/contact/")({
   head: () =>
     routeHead({
       title: "Get in Touch",
-      description: "Contact Pfeifer Building Company in Tyrone, GA. Call 770-487-1380 or email office@pfeiferbuild.com.",
+      description:
+        "Contact Pfeifer Building Company in Tyrone, GA. Call 770-487-1380 or email office@pfeiferbuild.com.",
       path: "/contact/",
     }),
   component: Contact,
@@ -24,24 +26,24 @@ function Contact() {
         alt="Tyrone office area garage project"
         eyebrow="Tyrone office"
         title="Get in Touch"
-        lede="There are several ways to reach us. The office is open 9am–5pm weekdays. Your project manager is available by phone or text when you need them."
+        lede="There are many ways you can get in touch with us. Our office is available by phone from 9am to 5pm on weekdays, although your project manager is available via phone or text anytime you need them. You can also contact the office at 770-487-1380 or email at office@pfeiferbuild.com. You may also use the form below to reach out. We are ready to assist."
       />
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-2">
         <div>
-          <h2 className="font-display text-2xl text-ink">Contact us</h2>
-          <p className="mt-4 text-muted">
-            {SITE.addressLine}
+          <h2 className="font-display text-2xl text-ink">Contact Us</h2>
+          <p className="mt-4 font-semibold uppercase tracking-wide text-ink">
+            1415 senoia road ste b
             <br />
-            {SITE.cityLine}
+            tyrone ga 30290
           </p>
           <p className="mt-4">
             <a href={SITE.phoneHref} className="font-semibold text-pfeifer no-underline">
-              {SITE.phone}
+              770.487.1380
             </a>
           </p>
           <p className="mt-2">
-            <a href={SITE.emailHref} className="text-pfeifer no-underline">
-              {SITE.email}
+            <a href={SITE.emailHref} className="font-semibold text-pfeifer no-underline">
+              office@pfeiferbuild.com
             </a>
           </p>
           <p className="mt-6">
@@ -51,13 +53,17 @@ function Contact() {
               target="_blank"
               rel="noreferrer"
             >
-              Get directions
+              Get Directions
             </a>
           </p>
         </div>
         <BidForm />
       </section>
       <SixReasons />
+      <CtaBand
+        title="Let’s build something together"
+        body="Connect with us to explore how Pfeifer can make your vision a reality. Join us in shaping the future."
+      />
     </main>
   );
 }

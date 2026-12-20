@@ -18,19 +18,34 @@ function Page() {
       image="/images/addition.jpg"
       eyebrow="Expand the house you have"
       title="Home Additions by Pfeifer"
-      lede="Seamless room additions, second stories, mother-in-law suites, sunrooms, and full expansions — 30+ years in Fayette and Coweta."
+      lede="Build your dream House Addition with Pfeifer"
       sections={[
         {
-          heading: "What we add",
-          body: "Second-story additions, in-law suites and ADUs, sunrooms and four-season rooms, covered and screened porches, master suite expansions, family rooms, garage additions with bonus rooms, kitchen extensions and bump-outs.",
+          heading: "Home Addition Builders & Remodelers",
+          body: "Looking for reliable home addition contractor near you? Look no further, check out Pfeifer Building Company. We specialize in seamless room additions, second-story additions, mother-in-law suites, sunrooms, and full house expansions. We have 30+ years serving Fayette and Coweta Counties, in Georgia. Pfeifer is a Fully licensed and Insured Georgia Contractor → zero risk to you.",
         },
         {
-          heading: "Design-build, matched to the house",
-          body: "One team from sketches through final inspection. The addition should look like it always belonged there — roofline, siding, and trim — not a box bolted on in 2026.",
+          heading: "Popular home additions we build:",
+          bullets: [
+            { text: "Second-Story Additions" },
+            { text: "In-Law Suites & ADUs" },
+            { text: "Sunrooms & Four-Season Rooms" },
+            { text: "Covered Porches & Screened Porches" },
+            { text: "Master Suite Expansions" },
+            { text: "Family Room / Great Room Additions" },
+            { text: "Garage Additions with Bonus Rooms" },
+            { text: "Kitchen Extensions & Bump-Outs" },
+          ],
         },
         {
-          heading: "Licensed, insured, warrantied",
-          body: "Georgia general contractor. Permits, $3 million liability, workmanship warranty. Cost-plus so the numbers stay visible.",
+          heading: "Why homeowners choose us:",
+          bullets: [
+            { lead: "One-Stop Design-Build Team", text: "– From concept sketches to final inspection" },
+            { lead: "Architecturally Matched", text: "– Your addition blends perfectly with your existing home" },
+            { lead: "Fixed Pricing & Clear Timelines", text: "– No surprises, no endless delays" },
+            { lead: "Fully Licensed & Insured", text: "– Peace of mind on every project" },
+            { lead: "Workmanship Warranty", text: "– We stand behind every nail and beam" },
+          ],
         },
       ]}
       photos={[

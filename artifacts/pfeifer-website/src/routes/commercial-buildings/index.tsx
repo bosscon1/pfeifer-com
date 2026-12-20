@@ -18,19 +18,19 @@ function Page() {
       image="/images/commercial.jpg"
       eyebrow="Commercial GC"
       title="Commercial Construction"
-      lede="Build the next commercial project with a licensed Georgia general contractor who already knows the county, the fire marshall, and ADA."
+      lede="Build your next commercial project with Pfeifer"
       sections={[
         {
           heading: "Commercial buildings and structures",
-          body: "A business cannot live in the garage forever. New buildings, expansions, or investment work — we GC the job.",
+          body: "Any new business can’t operate out of the garage forever. Whether you’re starting a new business, expanding your existing footprint, or building as an investment, let Pfeifer Building Company GC your new commercial build.",
         },
         {
-          heading: "Commercial experience matters",
-          body: "Plenty of remodelers are not licensed as a Georgia GC. Even fewer belong on commercial work. Fire codes, ADA, health department, and environmental review are a different animal from a kitchen.",
+          heading: "Commercial building experience matters.",
+          body: "Many building and remodeling companies are not licensed as a General Contractor in the state of Georgia, and even the ones that carry a license are unlikely to be qualified to handle Commercial work, because commercial contracting is a whole different animal. Pfeifer can handle your project from architectural and civil design thru certificate of occupancy.",
         },
         {
-          heading: "Tenant buildouts",
-          body: "We deal with city and county building departments, health departments, and the fire marshall. That is the work. The finishes come after the reviews.",
+          heading: "Commercial renovations and remodels",
+          body: "Commercial tenants often need to make adjustments to the space they will be occupying, and we would be happy to assist with your tenant improvements and tenant buildouts. We have experience in dealing with the county, city, and town building departments, health departments, and Fire Marshall. We understand fire codes, ADA compliant construction, and environmental concerns.",
         },
       ]}
       photos={[

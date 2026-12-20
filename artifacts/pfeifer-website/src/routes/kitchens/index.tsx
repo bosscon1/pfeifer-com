@@ -18,19 +18,19 @@ function Page() {
       image="/images/kitchen.jpg"
       eyebrow="Interiors"
       title="Kitchen Remodels"
-      lede="Upgrade and update the room you actually live in."
+      lede="Upgrade and Update your Kitchen with Pfeifer"
       sections={[
         {
-          heading: "Kitchen renovations",
-          body: "The kitchen is the most used room in the house. Outdated finishes and a bad layout waste that space. A remodel is not just prettier cabinets — it is how the room works every morning.",
+          heading: "Kitchen Renovations & Kitchen Remodelers",
+          body: "Pfeifer understands that your kitchen is the most used room in the house. Kitchen remodeling is a truly great way to beautify one of the most important rooms in your house and create a new, beautiful space in your home that you’re bound to appreciate.",
         },
         {
-          heading: "Countertops, cabinets, tile, appliances, and finishes",
-          body: "We work with leading cabinet manufacturers and local tile suppliers, plus quality countertop fabricators in Atlanta, so you have a real selection of finishes and function — not one catalog.",
+          heading: "Countertops, Cabinets, Tile, Appliances, and Finishes",
+          body: "Most likely you want your kitchen redone because the space isn’t optimal, and part of that is because the finishes are outdated. Pfeifer has the answer to your kitchen problem. We work with the leading cabinet manufacturers in the area, to offer the greatest choice in finishes and functionality. We work with local tile suppliers and the best quality countertop fabricators in Atlanta so that we can offer our clients the greatest selection.",
         },
         {
-          heading: "Trusted kitchen installer in Peachtree City",
-          body: "Modern, farmhouse, or something in between. We manage the job from the first idea through the last punch list so the kitchen is both beautiful and practical.",
+          heading: "Pfeifer is your trusted Kitchen Installer in Atlanta",
+          body: "Ready to transform your kitchen in Peachtree City, GA? Pfeifer Building Company is your go-to for a stunning kitchen renovation! We specialize in creating spaces that match your personal style, whether you dream of a modern, minimalist kitchen, a charming farmhouse vibe, or a completely unique design. Our team manages every aspect from the initial idea to the final touches, ensuring a kitchen that’s both beautiful and practical.",
         },
       ]}
       photos={[

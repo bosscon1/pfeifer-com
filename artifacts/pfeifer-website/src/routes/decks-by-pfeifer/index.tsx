@@ -50,19 +50,19 @@ function Page() {
       overlay={album.overlay}
       eyebrow="Outdoor living"
       title="Decks by Pfeifer"
-      lede="Build a new deck or remodel the one you have. Wood rebuilds, composite, KDAT, covered decks, stairs, and rails."
+      lede="Build your dream deck or remodel your deck with Pfeifer"
       sections={[
         {
-          heading: "Rebuild wood decks",
-          body: "Pfeifer often has more decks under construction at one time than many contractors build in a year. Wood decks are a large part of the shop. We have crews dedicated to demolition and rebuilds across Fayette and Coweta.",
+          heading: "Rebuild Wood Decks",
+          body: "Pfeifer Building Company has more decks currently under construction at one time than many contractors build in an entire year. Wood decks are a huge part of what we do, and we have several guys dedicated to the demolition and rebuilding of decks across Fayette and Coweta Counties.",
         },
         {
-          heading: "Composite deck installer",
-          body: "Composite is popular because it does not split, splinter, rot, or need the same yearly upkeep as raw wood. As a leading Trex installer in Fayette and Coweta, we also install TimberTech, MoistureShield, and other local boards when they fit the job.",
+          heading: "Composite Deck Installer",
+          body: "Composite decking material is the new thing in deck building. But why is composite material so popular and why should you consider it? As one of the leading installer of Trex in Fayette and Coweta counties, we can tell you. Composite deck material, whether you go with Trex, TimberTech, Moisture Shield, or any other local composite material, the benefits are mostly the same: Its maintenance free, it won’t split or splinter, and it won’t rot or decay.",
         },
         {
-          heading: "Peachtree City’s deck contractor",
-          body: "We install most composite brands and pressure-treated KDAT. Covered decks are routine. If the structure is sound, we salvage it and replace boards, stairs, and handrails instead of tearing the whole thing down.",
+          heading: "Pfeifer is Peachtree City’s most trusted Deck Contractor",
+          body: "We have perfected the art of building decks. We are familiar and have been trained to install most composite brands, and we are well versed in pressure treated KDAT decking board installs. Want a covered deck? We have you covered on that too. Want to rehab your existing deck, without tearing it down and starting from scratch? No problem – a lot of our deck business comes from salvaging the deck structure and installing new boards, stairs, and handrails.",
         },
       ]}
       photos={album.photos.length ? album.photos : FALLBACK_PHOTOS}

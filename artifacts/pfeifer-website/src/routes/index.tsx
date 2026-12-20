@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/cta-band";
 import { HeroVideo } from "@/components/hero-video";
+import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { ReviewBanner } from "@/components/review-banner";
 import { SERVICES, SITE, TEAM } from "@/data/site";
 import { withBase } from "@/lib/preview-base";
@@ -88,13 +89,13 @@ function Home() {
             Fayette & Coweta Counties · Since 1997
           </p>
           <h1 className="mt-3 font-display text-4xl leading-tight md:text-6xl">
-            Transform your space with Pfeifer.
+            Transform Your Space with Pfeifer.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-cream/90 md:text-lg">
             Pfeifer Building Company has served the Fayette and Coweta County area for almost 30
             years. In that time we have installed thousands of decks, kitchens, bathrooms, detached
-            garages, home additions, and more. Trust your property to the carpenters, painters, and
-            tradesmen here.
+            garages, home additions, and more. Trust your property to the expert carpenters,
+            painters, and tradesmen here at Pfeifer Building Company.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
@@ -115,34 +116,28 @@ function Home() {
 
       <section className="bg-paper py-16">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-2 md:items-center">
-          <img
-            src={withBase("/images/pfeifer-top-500-newspaper.webp")}
-            srcSet={`${withBase("/images/pfeifer-top-500-newspaper-600.webp")} 600w, ${withBase("/images/pfeifer-top-500-newspaper.webp")} 1200w`}
-            sizes="(min-width: 768px) 560px, calc(100vw - 32px)"
-            width={1200}
-            height={934}
-            loading="lazy"
-            decoding="async"
-            alt="December 18, 2013 newspaper article recognizing Pfeifer among the top 500 remodelers in the country, featuring Duey Pfeifer"
-            className="h-auto w-full"
+          <InlinePhotoPlaceholder
+            label="The Pfeifer Building Co. Story — Featured photo"
+            reference="2025/02/IMG_2152025112250.png"
+            className="my-0"
           />
           <div>
             <p className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-pfeifer">
-              The Pfeifer Building Co. story
+              Our Story
             </p>
             <h2 className="mt-2 font-display text-3xl text-ink md:text-4xl">
-              Founded in 1997 by homebuilders who stayed local
+              The Pfeifer Building Co. Story
             </h2>
             <p className="mt-4 leading-relaxed text-muted">
-              Duey Pfeifer started the company after years building new houses for Ravin Homes. As
-              Peachtree City filled in, the work shifted to improving the homes already here. Quality
-              and customer service — not a revolving door of crews — is still the point.
+              Founded in 1997 by Homebuilders with a passion for home renovation, Pfeifer Building
+              Company began its journey to redefine the home renovation and remodeling industry in
+              Fayette and Coweta Counties, focusing on quality and customer service.
             </p>
             <Link
               to="/about/"
               className="mt-6 inline-flex min-h-11 items-center gap-2 font-sans text-sm font-bold uppercase tracking-wide text-pfeifer no-underline"
             >
-              Read more <ArrowRight className="size-4" />
+              READ MORE <ArrowRight className="size-4" />
             </Link>
           </div>
         </div>
@@ -151,11 +146,11 @@ function Home() {
       <section className="bg-cream py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-display text-3xl text-ink md:text-4xl">
-            Services provided by Pfeifer Building Company
+            Services Provided by Pfeifer Building Company
           </h2>
           <p className="mt-3 max-w-2xl text-muted">
-            If your project is not listed, ask. We will tell you if we can take it. Click a category
-            for the gallery and the details.
+            If your project category isn’t listed, no worries! Have a chat with us and we’ll let you
+            know if we can tackle your project. Click on each category to see the full photo gallery.
           </p>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((s) => (
@@ -182,26 +177,28 @@ function Home() {
 
       <section className="bg-charcoal py-16 text-cream">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl text-paper">Numbers that still mean something</h2>
+          <h2 className="font-display text-3xl text-paper">Numbers speak for themselves.</h2>
           <p className="mt-3 max-w-2xl text-cream/75">
-            Pfeifer Building Company has been around a long time, and we will still be here. Choose
-            the company that follows through.
+            Pfeifer Building Company has been around for a long time, and we’ll still be here for
+            awhile. Choose the company you can trust to follow through with your next project.
           </p>
           <div className="mt-10 grid gap-8 sm:grid-cols-3">
             <div>
-              <p className="font-display text-5xl text-paper">1500+</p>
+              <p className="font-display text-5xl text-paper">&gt;1500</p>
               <p className="mt-2 text-sm text-cream/75">
-                Satisfied customers in Fayette and Coweta Counties alone.
+                Over 1500 satisfied customers in Fayette and Coweta Counties alone, and growing every
+                day.
               </p>
             </div>
             <div>
               <p className="font-display text-5xl text-paper">98%</p>
-              <p className="mt-2 text-sm text-cream/75">Customer satisfaction rate.</p>
+              <p className="mt-2 text-sm text-cream/75">98% Customer satisfaction rate.</p>
             </div>
             <div>
               <p className="font-display text-5xl text-paper">500+</p>
               <p className="mt-2 text-sm text-cream/75">
-                Construction permits pulled in Peachtree City in the last 10 years.
+                Construction Permits pulled by Pfeifer in Peachtree City alone, and that’s just in
+                the last 10 years.
               </p>
             </div>
           </div>
@@ -212,18 +209,23 @@ function Home() {
 
       <section className="bg-paper py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl text-ink">Meet the Pfeifer team</h2>
+          <h2 className="font-display text-3xl text-ink">Meet The Pfeifer Team</h2>
           <p className="mt-3 max-w-2xl text-muted">
-            From Duey’s design and estimating to Brooks on the jobs and Brian in the office, it is
-            the same people you will talk to next month.
+            Our experienced team brings together a diverse range of skills and expertise to deliver
+            exceptional results for your next construction or remodeling project. From creative
+            visionaries like Duey Pfeifer to meticulous strategists like Brooks, we work seamlessly
+            together to meet and exceed our clients’ expectations.
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {TEAM.map((m) => (
               <article key={m.name} className="border border-line p-5">
-                <div className="flex size-14 items-center justify-center bg-pfeifer font-display text-lg text-paper">
-                  {m.initials}
-                </div>
-                <h3 className="mt-4 font-display text-xl text-ink">{m.name}</h3>
+                <InlinePhotoPlaceholder
+                  label={`${m.shortName} portrait`}
+                  reference={m.homePhotoReference}
+                  aspect="1/1"
+                  className="my-0"
+                />
+                <h3 className="mt-4 font-display text-xl text-ink">{m.shortName}</h3>
                 <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-pfeifer">
                   {m.role}
                 </p>
@@ -236,26 +238,28 @@ function Home() {
 
       <section className="bg-cream py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl text-ink">Our process is simple</h2>
+          <h2 className="font-display text-3xl text-ink">Our process is simple.</h2>
           <p className="mt-3 max-w-2xl text-muted">
-            After 30 years we have ironed out the wrinkles. It starts with communication.
+            Experience a streamlined approach from start to finish. After 30 years of experience in
+            the construction industry, we’ve smoothed the edges and ironed out the wrinkles in the
+            process. It all starts with communication.
           </p>
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {[
               {
                 n: "01",
-                t: "Initial consultation",
-                b: "Talk through the idea with a project manager so the plan actually matches the house and the budget.",
+                t: "Initial Consultation",
+                b: "Discuss your ideas and preferences with our Project Managers so we can begin to make a plan that fits your ideas.",
               },
               {
                 n: "02",
-                t: "Design & planning",
-                b: "We design the project, pull permits, and coordinate the trades before anyone swings a hammer.",
+                t: "Design & Planning",
+                b: "Pfeifer will design your project, pull any necessary permits, and coordinate all aspects of the job.",
               },
               {
                 n: "03",
-                t: "Construction",
-                b: "Materials, inspections, and install to spec. Then we get you through the last punch list.",
+                t: "Construction Phase",
+                b: "Our skilled employees and contractors will order any materials, call in any inspections, install your project to spec, and get the job done.",
               },
             ].map((s) => (
               <li key={s.n} className="border border-line bg-paper p-6">
@@ -270,11 +274,21 @@ function Home() {
 
       <section className="bg-paper py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl text-ink">Recent covered porch</h2>
-          <p className="mt-2 text-muted">Before-and-after style work we do every season in Peachtree City.</p>
+          <h2 className="font-display text-3xl text-ink">Recent Covered Porch (before and after)</h2>
+          <p className="mt-2 text-muted">
+            Recent Deck and Covered Porch renovation in Peachtree City, GA
+          </p>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <img src={withBase("/images/porch.jpg")} alt="Screened porch addition looking onto a Georgia yard" className="aspect-16/10 w-full object-cover" />
-            <img src={withBase("/images/hero-deck.jpg")} alt="Composite deck with white railings" className="aspect-16/10 w-full object-cover" />
+            <InlinePhotoPlaceholder
+              label="Recent Covered Porch — Before photo"
+              reference="2025/10/20250916_124852-scaled.jpg"
+              className="my-0"
+            />
+            <InlinePhotoPlaceholder
+              label="Recent Covered Porch — After photo"
+              reference="2025/10/20251021_090428-scaled.jpg"
+              className="my-0"
+            />
           </div>
         </div>
       </section>

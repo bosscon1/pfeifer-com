@@ -1,14 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { routeHead } from "@/lib/seo";
 import { CtaBand } from "@/components/cta-band";
+import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
 import { TEAM } from "@/data/site";
+import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about/")({
   head: () =>
     routeHead({
       title: "About Pfeifer Building Company",
-      description: "Pfeifer Building Company has renovated kitchens, bathrooms, garages, additions, and decks in Fayette and Coweta Counties since 1997.",
+      description:
+        "Pfeifer Building Company has renovated kitchens, bathrooms, garages, additions, and decks in Fayette and Coweta Counties since 1997.",
       path: "/about/",
     }),
   component: About,
@@ -22,7 +24,7 @@ function About() {
         alt="Georgia home remodeled by Pfeifer Building Company"
         eyebrow="Company"
         title="About Pfeifer Building Company"
-        lede="28 years of exceptional craftsmanship in Fayette and Coweta Counties."
+        lede="28 Years of Exceptional Craftsmanship."
       />
       <article className="mx-auto max-w-3xl px-4 py-14">
         <p className="text-lg leading-relaxed text-ink">
@@ -31,26 +33,48 @@ function About() {
           craftsmanship and customer satisfaction.
         </p>
         <p className="mt-5 leading-relaxed text-muted">
-          Founded as a small team dedicated to the work, Pfeifer grew into a name homeowners in
-          south metro Atlanta actually recognize — primarily Fayette and Coweta. We serve
-          residential clients, commercial and industrial customers, and government municipalities.
+          Founded In 1997, Pfeifer Building Company began as a small team dedicated to
+          craftsmanship. As the decades passed, Pfeifer grew into the top name in home
+          improvement-remodeling throughout the south Metro Atlanta area, primarily Fayette &amp;
+          Coweta Counties.
+        </p>
+
+        <div className="my-8 grid gap-4 sm:grid-cols-2">
+          <InlinePhotoPlaceholder
+            label="About Pfeifer — Newspaper / Top 500 recognition photo"
+            reference="2025/02/IMG_2152025112250-1024x797.png"
+            className="my-0"
+          />
+          <InlinePhotoPlaceholder
+            label="About Pfeifer — Company project photo"
+            reference="2025/01/2019-08-27-12.55.46-1024x576.jpg"
+            className="my-0"
+          />
+        </div>
+
+        <p className="mt-5 leading-relaxed text-muted">
+          Pfeifer Building Company has served a diverse range of clients, including residential
+          clients, commercial and industrial customers, and government municipalities.
         </p>
         <p className="mt-5 leading-relaxed text-muted">
-          Trade magazines have listed the company among the top 500 building companies nationally,
-          and we have received awards for construction and customer service. We do not put a license
-          number on this page; ask the office if you need paperwork.
+          Recognized among the top 500 building companies nationally by several trade magazines,
+          Pfeifer Building Company has received multiple awards for excellence in construction and
+          customer service.
         </p>
       </article>
       <section className="bg-cream py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl text-ink">The people you will deal with</h2>
+          <h2 className="font-display text-3xl text-ink">Meet the Team</h2>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             {TEAM.map((m) => (
               <article key={m.name} className="border border-line bg-paper p-6">
-                <div className="flex size-14 items-center justify-center bg-pfeifer font-display text-lg text-paper">
-                  {m.initials}
-                </div>
-                <h3 className="mt-4 font-display text-2xl">{m.name}</h3>
+                <InlinePhotoPlaceholder
+                  label={`${m.name} portrait`}
+                  reference={m.photoReference}
+                  aspect="1/1"
+                  className="my-0 max-w-xs"
+                />
+                <h3 className="mt-4 font-display text-2xl text-ink">{m.name}</h3>
                 <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-pfeifer">
                   {m.role}
                 </p>
@@ -60,7 +84,7 @@ function About() {
           </div>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand title="Contact us today for an estimate!" />
     </main>
   );
 }

@@ -18,19 +18,43 @@ function Page() {
       image="/images/basement.jpg"
       eyebrow="Below grade"
       title="Basement Remodels by Pfeifer"
-      lede="Turn wasted square footage into a family room, theater, bar, office, or guest suite."
+      lede="Transform your Basement with Pfeifer"
       sections={[
         {
-          heading: "Why finish it",
-          body: "A professionally finished basement adds comfort and usable space. Moisture-resistant materials, climate, and a layout that matches how you actually live — gym, playroom, wet bar, or theater.",
+          heading: "Expert Basement Finishing Contractors Specializing in Basement Remodeling, Renovations, and Additions.",
+          body: "Are you tired of your dark, unfinished basement collecting dust? Imagine turning that wasted space into a beautiful family room, home theater, luxury bar, home office, or even a guest suite. As leading basement remodelers and basement contractors, Pfeifer Building Company specializes in high-quality basement renovation projects that add value, comfort, and functionality to your home.",
         },
         {
-          heading: "Design through punch list",
-          body: "We handle design, permits, and the trades. Cost-plus pricing. Workmanship warranty. No mystery allowances.",
+          heading: "Why Choose Us as Your Contractors to Finish a Basement?",
+          body: "With years of experience as dedicated remodel basement contractors and basement addition contractors, we deliver exceptional results tailored to your vision and budget. We handle everything from initial design to final touches, ensuring a stress-free basement reno process.",
+          bullets: [
+            {
+              lead: "Expert Craftsmanship:",
+              text: "Our team of skilled basement finishing contractors uses premium, moisture-resistant materials to create durable, mold-free spaces perfect for any basement environment.",
+            },
+            {
+              lead: "Custom Designs:",
+              text: "Whether it’s a full basement renovation, simple finishing, or an expansive addition, we create spaces you’ll love – home gyms, playrooms, wet bars, theaters, and more.",
+            },
+            {
+              lead: "On-Time & On-Budget:",
+              text: "We pride ourselves on transparent pricing, timely completion, and no hidden surprises.",
+            },
+            {
+              lead: "Increased Home Value:",
+              text: "A professionally finished basement is one of the best investments, often recouping 70%+ of costs while adding usable square footage.",
+            },
+          ],
         },
         {
-          heading: "Local basement work",
-          body: "Peachtree City, Fayetteville, Tyrone, and the rest of Fayette and Coweta. Below-grade work in Georgia means moisture first, then the pretty stuff.",
+          heading: "Our Services Include:",
+          bullets: [
+            { lead: "One-Stop Design-Build Team", text: "– From concept sketches to final inspection." },
+            { lead: "Architecturally Matched", text: "– Your addition blends perfectly with your existing home." },
+            { lead: "Fixed Pricing & Clear Timelines", text: "– No surprises, no endless delays." },
+            { lead: "Fully Licensed & Insured", text: "– Peace of mind on every project." },
+            { lead: "Workmanship Warranty", text: "– We stand behind every nail and beam." },
+          ],
         },
       ]}
       photos={[

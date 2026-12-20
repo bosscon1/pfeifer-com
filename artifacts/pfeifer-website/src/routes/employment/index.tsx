@@ -1,14 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { routeHead } from "@/lib/seo";
 import { CtaBand } from "@/components/cta-band";
+import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
 import { SITE } from "@/data/site";
+import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/employment/")({
   head: () =>
     routeHead({
       title: "Employment",
-      description: "Work at Pfeifer Building Company in Tyrone, GA — carpenters, trades, and office roles for a Fayette and Coweta GC.",
+      description:
+        "Employment opportunities at Pfeifer Building Company in Tyrone, GA — carpenters, tradesmen, and project staff.",
       path: "/employment/",
     }),
   component: Page,
@@ -21,28 +23,30 @@ function Page() {
         image="/images/full-home.jpg"
         alt="Pfeifer jobsite in Fayette County"
         title="Employment"
-        lede="We hire people who want to stay in Fayette and Coweta and do the work correctly."
+        lede="Interested in joining Pfeifer Building Company? Apply below or contact our office."
       />
       <article className="mx-auto max-w-3xl px-4 py-14">
-        <h2 className="font-display text-2xl text-ink">Working here</h2>
-        <p className="mt-4 leading-relaxed text-muted">
-          Pfeifer Building Company is a licensed Georgia general contractor based in Tyrone. The
-          shop is residential and commercial work in two counties — decks, kitchens, baths,
-          garages, additions, and the occasional commercial building. We are not a traveling crew
-          and we are not a hiring mill.
-        </p>
-        <p className="mt-4 leading-relaxed text-muted">
-          We are not advertising a specific opening on this page. If you are a carpenter,
-          tradesman, or project person who already lives in the area and wants to work for a
-          company that has been here since 1997, send a short note and a resume to{" "}
-          <a href={SITE.emailHref}>{SITE.email}</a> or call {SITE.phone}. We will tell you honestly
-          whether there is a seat.
+        <InlinePhotoPlaceholder
+          label="Embedded Google Forms Employment Application"
+          reference="Google Forms embed from pfeiferbuild.com/employment/"
+          aspect="16/9"
+        />
+        <p className="mt-6 leading-relaxed text-muted">
+          You can also send a resume or note to{" "}
+          <a href={SITE.emailHref} className="text-pfeifer no-underline hover:underline">
+            {SITE.email}
+          </a>{" "}
+          or call{" "}
+          <a href={SITE.phoneHref} className="text-pfeifer no-underline hover:underline">
+            {SITE.phone}
+          </a>
+          .
         </p>
         <p className="mt-4 text-sm text-muted">
           Office: {SITE.addressLine}, {SITE.cityLine}
         </p>
       </article>
-      <CtaBand title="Questions about the shop?" />
+      <CtaBand title="Questions about employment?" />
     </main>
   );
 }

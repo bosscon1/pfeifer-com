@@ -18,19 +18,19 @@ function Page() {
       image="/images/bathroom.jpg"
       eyebrow="Interiors"
       title="Bathroom Remodels"
-      lede="Upgrade fixtures and finishes so guests are not afraid of the hall bath."
+      lede="Upgrade and Update your Bathroom with Pfeifer"
       sections={[
         {
-          heading: "Bathroom renovations",
-          body: "A bathroom is not most people’s favorite room, but outdated tile and a rolling plastic shower door make a house feel tired. Time to replace lime-green tile with a pan and tile that last.",
+          heading: "Bathroom Renovations & Bathroom Remodelers",
+          body: "A Bathroom may not be most people’s favorite room to spend time in, but nothing strikes fear into the hearts of your guests than underperforming bathroom fixtures and outdated finishes. Time to update the lime green tile and rolling plastic shower divider with modern fixtures and designer finishes.",
         },
         {
-          heading: "What actually goes wrong",
-          body: "The room is small. The trades are not. Demo is the easy part. Moving a light, converting copper stub-outs to PEX without relying on push-fit fittings, and getting a shower pan right are where jobs go sideways. Tile looks easy on television. It is not practice work.",
+          heading: "Important issues to consider with bathroom remodels",
+          body: "Bathroom renovations are no joke. The room may be small, but there are many individual trades involved and everything must work in sync for the outcome to be beautiful and long-lasting. Demo is the easy part. It’s when the light fixture needs to be moved and you need to convert the copper stub outs to PEX without the use of sharkbite fittings that things can begin to spiral out of control. Tile looks easy on TV but shower pan installs are as much an art as a science, so I don’t suggest you practice on yourself, or hire your neighbors ‘guy’ unless they are a licensed general contractor..",
         },
         {
-          heading: "Licensed GC, local work",
-          body: "We work almost exclusively in Fayette and Coweta. Chances are we have already built in your neighborhood. Call and we will put a quote together.",
+          heading: "Pfeifer is your trusted Bathroom Installer in Atlanta",
+          body: "We are your licensed general contractor capable of designing and bringing your new bathroom to life. Don’t take our word for it… just check out the hundreds of bathroom photos below. We work almost exclusively in Fayette and Coweta counties, so chances are that Pfeifer Building Company has done work in your neighborhood, and maybe even your neighbor. Give us a call and let us put a quote together for you today.",
         },
       ]}
       photos={[

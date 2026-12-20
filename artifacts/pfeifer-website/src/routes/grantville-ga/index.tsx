@@ -14,9 +14,28 @@ export const Route = createFileRoute("/grantville-ga/")({
     <CityPage
       city="Grantville"
       county="Coweta County"
-      title="Remodeling & construction services in Grantville, GA"
-      lede="Dependable remodeling and construction services across Grantville and Coweta County — whether you are updating your kitchen, expanding your home, or investing in a full renovation."
-      why="As a smaller community, Grantville deserves a contractor who values personalized service and local expertise. We understand Coweta County building codes, soil conditions, and projects that complement your neighborhood’s scale and character. Licensed, insured, and trusted for kitchen and bathroom upgrades, additions and new construction, and full remodeling and restorations."
+      title="Remodeling & Construction Services in Grantville, GA"
+      lede="At PfeiferBuild, we provide dependable remodeling and construction services across Grantville and Coweta County. Whether you’re updating your kitchen, expanding your home, or investing in a full renovation, our experienced team delivers quality, value, and attention to detail."
+      photoLabel="Grantville, GA inline project photo"
+      photoReference="2025/04/Copy-of-20250421_132127-1024x768.jpg"
+      whyParagraphs={[
+        "As a smaller community, Grantville deserves a contractor who values personalized service and local expertise. We understand regional building codes, soil conditions, and the importance of projects that complement your neighborhood’s scale and character.",
+        "We’re fully licensed, insured, and trusted throughout Coweta County — with a track record built on consistent craftsmanship and honest communication.",
+      ]}
+      highlights={[
+        {
+          lead: "Kitchen & Bathroom Upgrades",
+          body: "thoughtful, functional designs",
+        },
+        {
+          lead: "Additions & New Construction",
+          body: "expand your space with confidence",
+        },
+        {
+          lead: "Remodeling & Restorations",
+          body: "enhance curb appeal and livability",
+        },
+      ]}
     />
   ),
 });

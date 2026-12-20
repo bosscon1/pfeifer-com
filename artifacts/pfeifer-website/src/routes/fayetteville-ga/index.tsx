@@ -1,21 +1,41 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { routeHead } from "@/lib/seo";
 import { CityPage } from "@/components/city-page";
+import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/fayetteville-ga/")({
   head: () =>
     routeHead({
       title: "Fayetteville, GA",
-      description: "Remodeling and construction in Fayetteville, GA — kitchens, baths, additions, and restorations by Pfeifer Building Company.",
+      description:
+        "Remodeling and construction in Fayetteville, GA — kitchens, baths, additions, and restorations by Pfeifer Building Company.",
       path: "/fayetteville-ga/",
     }),
   component: () => (
     <CityPage
       city="Fayetteville"
       county="Fayette County"
-      title="Remodeling & construction services in Fayetteville, GA"
-      lede="From kitchen and bathroom renovations to full-scale additions, more than 25 years of craftsmanship in the heart of Fayette County."
-      why="We know Fayetteville — historic downtown and the newer neighborhoods expanding across the county seat. City building codes, zoning, and a mix of old and new houses. Licensed and insured. We serve homeowners and businesses across Fayette County, including Peachtree City, Tyrone, and Brooks. Referrals, five-star reviews, and people we still talk to after the punch list."
+      title="Remodeling & Construction Services in Fayetteville, GA"
+      lede="Welcome to PfeiferBuild — your trusted remodeling and construction company serving Fayetteville, the heart of Fayette County. From kitchen and bathroom renovations to full-scale additions and restorations, our team brings over 25 years of craftsmanship and local expertise to every project."
+      photoLabel="Fayetteville, GA inline project photo"
+      photoReference="2025/04/20250421_143253-1024x768.jpg"
+      whyParagraphs={[
+        "We know Fayetteville — from its historic downtown charm to the newer neighborhoods expanding across the county seat. Our local knowledge means we understand city building codes, zoning requirements, and design styles that complement Fayetteville’s unique blend of old and new.",
+        "Fully licensed and insured, PfeiferBuild proudly serves homeowners and businesses across Fayette County, including Peachtree City, Tyrone, and Brooks. Our work is backed by strong community referrals, five-star reviews, and long-term client relationships built on trust.",
+      ]}
+      highlights={[
+        {
+          lead: "Kitchen & Bathroom Renovations",
+          body: "functional, stylish updates for modern living",
+        },
+        {
+          lead: "Additions & New Builds",
+          body: "seamless expansion that fits your property",
+        },
+        {
+          lead: "Remodeling & Restorations",
+          body: "preserve character while improving comfort",
+        },
+      ]}
     />
   ),
 });

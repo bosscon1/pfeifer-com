@@ -40,19 +40,51 @@ function Page() {
       overlay={album.overlay}
       eyebrow="Outdoor living"
       title="Covered Porches by Pfeifer"
-      lede="Build a covered or screened porch you will actually sit on — shade, rain, and fewer gnats, tied into the house you already own."
+      lede="Build your dream covered porch with Pfeifer"
       sections={[
         {
-          heading: "Screen porch builders & remodelers",
-          body: "We design and build custom outdoor rooms across Fayette and Coweta that let you use the backyard without bugs, weather, or debris. Screen an existing porch or build new with a real roof. Both are weekly work for this shop.",
+          heading: "Screen Porch Builders & Remodelers",
+          body: "We are your trusted experts in crafting beautiful, functional screened porches that elevate your home’s comfort and style. Serving Fayette and Coweta counties, we design and build custom outdoor spaces that let you enjoy the beauty of nature without the hassle of bugs, weather, or debris.",
         },
         {
-          heading: "Covered porch contractors",
-          body: "A professionally built covered porch adds usable square footage and curb appeal. We tailor modern or traditional details to the house. Materials we actually use: KDAT, cedar, Fypon, Hardie — chosen so the porch still looks right with minimal upkeep.",
+          heading: "Covered Porch Contractors",
+          body: "A new covered porch offers the following benefits:",
+          bullets: [
+            {
+              lead: "1)",
+              text: "Relax in a bug-free, weather-protected space perfect for family gatherings, morning coffee, or quiet evenings.",
+            },
+            {
+              lead: "2) Increased Home Value:",
+              text: "A professionally built covered screened porch adds functional square footage and boosts curb appeal.",
+            },
+            {
+              lead: "3) Custom Designs:",
+              text: "From modern to rustic, we tailor every covered porch to match your home’s style and your unique vision.",
+            },
+            {
+              lead: "4) Low Maintenance:",
+              text: "High-quality materials like KDAT, Cedar, Fypon, and Hardieboard to ensure your porch stays beautiful with minimal upkeep.",
+            },
+          ],
         },
         {
-          heading: "Peachtree City’s screened porch contractor",
-          body: "We produce drawings for HOA, city, or county submittal. Fireplace, tongue-and-groove ceilings, LED, heaters, fans, and TV outlets are part of the build, not a change-order at the end. Trim and flashing that last in Georgia weather.",
+          heading: "Pfeifer is Peachtree City’s most trusted Screened Porch Contractor",
+          body: "We have perfected the art of building screened and covered porches over the years, and we’re ready to assist you in the design and implementation of your next porch project. We utilize the latest software in our design process, allowing us to produce renderings for you to see and for submittal to your HOA, city, or county municipality. We can also build your fireplace, install tongue and groove in the ceiling, wire the porch with electrical for LED lights, heaters, fans, and TV outlets. We know how to trim with the latest materials to leave you with an outdoor screened porch that will last, and you can be proud of.",
+        },
+        {
+          heading: "Before & after",
+          beforeAfter: {
+            intro: "Use the diamond-shaped slider in the center of the photos, and swipe left and right to see the before and after overlay.",
+            before: {
+              label: "Covered porch — Before photo",
+              reference: "2025/10/20250409_091118-scaled.jpg",
+            },
+            after: {
+              label: "Covered porch — After photo",
+              reference: "2025/10/20250731_162901-scaled.jpg",
+            },
+          },
         },
       ]}
       photos={album.photos.length ? album.photos : FALLBACK}

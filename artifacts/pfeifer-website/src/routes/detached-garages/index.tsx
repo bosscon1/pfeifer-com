@@ -34,19 +34,53 @@ function Page() {
       overlay={album.overlay}
       eyebrow="Outbuildings"
       title="Detached Garages by Pfeifer"
-      lede="More storage, a shop, or a bonus room — without crowding the house you already have."
+      lede="Tired of feeling cramped in your home? Pfeifer Building Company specializes in creating beautiful and functional spaces that enhance your property and lifestyle. Whether you need more storage, a dedicated workspace, or extra room for your growing family, we have the perfect solution for you."
       sections={[
         {
-          heading: "New detached garages",
-          body: "RV garages, hobby shops, contractor buildings, even work for the film industry. We take the job from permit application through certificate of occupancy. Mechanic pits in the slab and lifts are work we have already done.",
+          heading: "New Detached Garages",
+          photo: {
+            label: "New Detached Garages inline photo",
+            reference: "2025/02/20160914_141330-1024x768.jpg",
+          },
+          body: "We can maximize your lot space and give you the room you need to expand and relax. We’ve built new RV garages, garages for hobbyists, garages for contractors, the film industry and more. Pfeifer Building Company can handle the entire construction Process from permit application to Certificate of Occupancy. We’ve installed mechanic pits into concrete slabs for auto enthusiasts, and even lifts for our customers. When it comes to detached garages, you will need a company who understands the permit process from start to finish.",
+          faqs: [
+            {
+              q: "How long does a attached/detached garage take to build?",
+              a: "First all design documents (and permits, if necessary) need to be completed, and materials ordered. Most of the time, a survey must be done. Once the work commences, most detached garage installs take 6-10 weeks, depending on the scope of the work being done. This would include foundation work, framing, roof, exterior cladding, rough electrical, sheetrock, painting, and doors and windows.",
+            },
+            {
+              q: "Will Pfeifer pull the permit or do I have to do it myself?",
+              a: "We will pull all required permits on your behalf.",
+            },
+            {
+              q: "What time should I expect you at my house?",
+              a: "Our crews will arrive at different times, but typically not before 830am and not after 4pm.",
+            },
+            {
+              q: "Does Pfeifer require a deposit?",
+              a: "Typically, yes. The deposit kicks off the permitting process and allows us to allocate resources to your project for design, ordering materials, and scheduling.",
+            },
+            {
+              q: "Can I make changes along the way in the construction process?",
+              a: "Absolutely! We want you to be completely satisfied with your new garage project, so we welcome any changes or adjustments you’d like to make along the way.",
+            },
+          ],
         },
         {
-          heading: "Single-story and attached",
-          body: "Classic attached garages, pole barns, and single-car additions. Lot size and setbacks sometimes make an attached garage easier to permit than a detached one. We will tell you which.",
+          heading: "New Single-Story Garages",
+          photo: {
+            label: "New Single-Story Garages inline photo",
+            reference: "2025/02/20130712_150253-1024x768.jpg",
+          },
+          body: "From classic attached garages to versatile pole barns, we design and build structures that perfectly match your needs and style. Choose from a variety of sizes, materials, and features to create the ultimate storage and workspace. A popular option is building a single car garage that attaches to your home. Depending on your lot size and setbacks, sometimes an attached garage is more beneficial and easier to permit than a detached garage.",
         },
         {
-          heading: "Garage with bonus room",
-          body: "Park below, office or living space above — often the cheapest way to add isolated square footage. We have attached these to an existing wood deck so the house and garage read as one.",
+          heading: "Build a Garage with Bonus Room",
+          photo: {
+            label: "Garage with Bonus Room inline photo",
+            reference: "2025/02/20250123_085812-1024x768.jpg",
+          },
+          body: "One of the best budget friendly options to solve your space issues is to build a new attached or detached garage with a bonus room. In this photo, the homeowner will be parking below and using the upstairs as a much needed home office space, isolated from the rest of the house. The best part is that Pfeifer constructed this garage to attach to the home via the existing wood deck.",
         },
       ]}
       photos={album.photos}

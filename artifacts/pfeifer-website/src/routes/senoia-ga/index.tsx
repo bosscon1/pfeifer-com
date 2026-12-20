@@ -1,21 +1,41 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { routeHead } from "@/lib/seo";
 import { CityPage } from "@/components/city-page";
+import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/senoia-ga/")({
   head: () =>
     routeHead({
       title: "Senoia, GA",
-      description: "Remodeling and construction in Senoia, GA — historic homes, kitchens, additions, and new work by Pfeifer Building Company.",
+      description:
+        "Remodeling and construction in Senoia, GA — historic homes, kitchens, additions, and new work by Pfeifer Building Company.",
       path: "/senoia-ga/",
     }),
   component: () => (
     <CityPage
       city="Senoia"
       county="Coweta County"
-      title="Remodeling & construction services in Senoia, GA"
-      lede="Senoia is a growing Coweta County city with Southern charm and a cinematic main street. Restorations and modern work both belong here."
-      why="Heritage architecture and new development in the same town. We bring permitting, finish carpentry, and a crew that already drives Senoia Road. Kitchen and bath remodels, additions, and historic work that respects the house. Local, responsive, and still here after the job."
+      title="Remodeling & Construction Services in Senoia, GA"
+      lede="Welcome to PfeiferBuild, your go-to remodeling and construction company in Senoia, a growing Coweta County city known for its Southern charm and cinematic history. Whether you’re restoring a historic home or adding modern flair, our experienced team delivers results that last."
+      photoLabel="Senoia, GA inline project photo"
+      photoReference="2025/04/20220905_165503-768x1024.jpg"
+      whyParagraphs={[
+        "Senoia’s mix of heritage architecture and new development calls for a contractor who understands both. PfeiferBuild brings a blend of technical skill and design sensibility that fits Senoia’s distinctive character.",
+        "From permitting to finish carpentry, we handle projects with professionalism and care — and our clients appreciate our local reliability and responsive communication.",
+      ]}
+      highlights={[
+        {
+          lead: "Kitchen & Bath Remodeling",
+          body: "designed around your lifestyle",
+        },
+        {
+          lead: "Additions & Custom Homes",
+          body: "built with precision and pride",
+        },
+        {
+          lead: "Historic Renovations",
+          body: "respect the past while enhancing your space",
+        },
+      ]}
     />
   ),
 });
