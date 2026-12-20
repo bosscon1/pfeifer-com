@@ -23,6 +23,12 @@ function Page() {
         {
           heading: "Kitchen Renovations & Kitchen Remodelers",
           body: "Pfeifer understands that your kitchen is the most used room in the house. Kitchen remodeling is a truly great way to beautify one of the most important rooms in your house and create a new, beautiful space in your home that you’re bound to appreciate.",
+          photo: {
+            slotId: "kitchens-remodel",
+            label: "Kitchen renovation project",
+            reference: "Kitchen remodeling project photography",
+            fallbackSrc: "/images/kitchen.jpg",
+          },
         },
         {
           heading: "Countertops, Cabinets, Tile, Appliances, and Finishes",

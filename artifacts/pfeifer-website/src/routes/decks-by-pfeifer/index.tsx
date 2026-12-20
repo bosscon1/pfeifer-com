@@ -55,14 +55,32 @@ function Page() {
         {
           heading: "Rebuild Wood Decks",
           body: "Pfeifer Building Company has more decks currently under construction at one time than many contractors build in an entire year. Wood decks are a huge part of what we do, and we have several guys dedicated to the demolition and rebuilding of decks across Fayette and Coweta Counties.",
+          photo: {
+            slotId: "decks-wood-rebuild",
+            label: "Wood deck rebuild in Fayette or Coweta County",
+            reference: "Deck rebuild project photography",
+            fallbackSrc: "/images/deck-stairs.jpg",
+          },
         },
         {
           heading: "Composite Deck Installer",
           body: "Composite decking material is the new thing in deck building. But why is composite material so popular and why should you consider it? As one of the leading installer of Trex in Fayette and Coweta counties, we can tell you. Composite deck material, whether you go with Trex, TimberTech, Moisture Shield, or any other local composite material, the benefits are mostly the same: Its maintenance free, it won’t split or splinter, and it won’t rot or decay.",
+          photo: {
+            slotId: "decks-composite-install",
+            label: "Composite deck installation by Pfeifer Building Company",
+            reference: "Composite deck project photography",
+            fallbackSrc: "/images/hero-deck.jpg",
+          },
         },
         {
           heading: "Pfeifer is Peachtree City’s most trusted Deck Contractor",
           body: "We have perfected the art of building decks. We are familiar and have been trained to install most composite brands, and we are well versed in pressure treated KDAT decking board installs. Want a covered deck? We have you covered on that too. Want to rehab your existing deck, without tearing it down and starting from scratch? No problem – a lot of our deck business comes from salvaging the deck structure and installing new boards, stairs, and handrails.",
+          photo: {
+            slotId: "decks-covered-project",
+            label: "Completed covered deck and outdoor living project",
+            reference: "Covered deck project photography",
+            fallbackSrc: "/images/porch.jpg",
+          },
         },
       ]}
       photos={album.photos.length ? album.photos : FALLBACK_PHOTOS}

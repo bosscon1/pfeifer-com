@@ -23,6 +23,12 @@ function Page() {
         {
           heading: "Commercial buildings and structures",
           body: "Any new business can’t operate out of the garage forever. Whether you’re starting a new business, expanding your existing footprint, or building as an investment, let Pfeifer Building Company GC your new commercial build.",
+          photo: {
+            slotId: "commercial-building",
+            label: "Commercial construction project",
+            reference: "Commercial building project photography",
+            fallbackSrc: "/images/commercial.jpg",
+          },
         },
         {
           heading: "Commercial building experience matters.",

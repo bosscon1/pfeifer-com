@@ -41,6 +41,12 @@ function Page() {
         {
           heading: "Pool houses and cabanas",
           body: "From a changing room at the water’s edge to a full pool house with a bath and kitchen. We have built these in Peachtree City, Fayetteville, and across Fayette and Coweta. Stucco, stone, and roofing that read as part of the house, not a kit dropped in the yard.",
+          photo: {
+            slotId: "poolhouse-project",
+            label: "Pool house and cabana project",
+            reference: "Pool house project photography",
+            fallbackSrc: HERO,
+          },
         },
         {
           heading: "Outdoor kitchen and bath",

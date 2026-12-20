@@ -1,2 +1,3 @@
 - [Pfeifer static publishing](pfeifer-static-publishing.md) — use the dedicated prerender build; Replit serves dist/client and requires a root index.html.
 - [Service card images](service-card-images.md) — homepage service photos must match the corresponding category-page header photos.
+- [Service page editorial layout](service-page-editorial-layout.md) — pair service copy with staggered, admin-swappable project photos and restrained graphic rules.

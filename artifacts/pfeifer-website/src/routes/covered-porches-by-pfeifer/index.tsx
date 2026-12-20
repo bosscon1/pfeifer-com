@@ -45,6 +45,12 @@ function Page() {
         {
           heading: "Screen Porch Builders & Remodelers",
           body: "We are your trusted experts in crafting beautiful, functional screened porches that elevate your home’s comfort and style. Serving Fayette and Coweta counties, we design and build custom outdoor spaces that let you enjoy the beauty of nature without the hassle of bugs, weather, or debris.",
+          photo: {
+            slotId: "porches-screened",
+            label: "Screened porch project",
+            reference: "Covered porch project photography",
+            fallbackSrc: "/images/porch.jpg",
+          },
         },
         {
           heading: "Covered Porch Contractors",

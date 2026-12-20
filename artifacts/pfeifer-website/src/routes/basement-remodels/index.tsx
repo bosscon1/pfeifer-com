@@ -23,6 +23,12 @@ function Page() {
         {
           heading: "Expert Basement Finishing Contractors Specializing in Basement Remodeling, Renovations, and Additions.",
           body: "Are you tired of your dark, unfinished basement collecting dust? Imagine turning that wasted space into a beautiful family room, home theater, luxury bar, home office, or even a guest suite. As leading basement remodelers and basement contractors, Pfeifer Building Company specializes in high-quality basement renovation projects that add value, comfort, and functionality to your home.",
+          photo: {
+            slotId: "basements-remodel",
+            label: "Finished basement project",
+            reference: "Basement renovation project photography",
+            fallbackSrc: "/images/basement.jpg",
+          },
         },
         {
           heading: "Why Choose Us as Your Contractors to Finish a Basement?",

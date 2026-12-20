@@ -40,6 +40,7 @@ function Page() {
                 slotId: "full-home-project",
                 label: "Full Home Remodels — Project photo",
                 reference: firstPhoto.reference,
+                fallbackSrc: "/images/full-home.jpg",
               }
             : undefined,
           paragraphs,

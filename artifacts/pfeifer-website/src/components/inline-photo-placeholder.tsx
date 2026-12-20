@@ -14,12 +14,14 @@ export function InlinePhotoPlaceholder({
   slotId,
   label,
   reference,
+  fallbackSrc,
   aspect = "4/3",
   className = "",
 }: {
   slotId?: InlinePhotoSlotId;
   label: string;
   reference?: string;
+  fallbackSrc?: string;
   aspect?: InlinePhotoAspect;
   className?: string;
 }) {
@@ -38,10 +40,10 @@ export function InlinePhotoPlaceholder({
 
   const canSwap = Boolean(staff && slotId && staff.mode === "preview");
 
-  if (resolved) {
-    const imgUrl = resolved.updatedAt
+  if (resolved || fallbackSrc) {
+    const imgUrl = resolved?.updatedAt
       ? `${withBase(resolved.src)}?v=${encodeURIComponent(resolved.updatedAt)}`
-      : withBase(resolved.src);
+      : withBase(resolved?.src ?? fallbackSrc!);
 
     return (
       <>
@@ -50,7 +52,7 @@ export function InlinePhotoPlaceholder({
         >
           <img
             src={imgUrl}
-            alt={resolved.alt || label}
+            alt={resolved?.alt || label}
             loading="lazy"
             decoding="async"
             className="size-full object-cover"

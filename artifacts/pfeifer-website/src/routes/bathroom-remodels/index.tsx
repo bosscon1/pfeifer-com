@@ -23,6 +23,12 @@ function Page() {
         {
           heading: "Bathroom Renovations & Bathroom Remodelers",
           body: "A Bathroom may not be most people’s favorite room to spend time in, but nothing strikes fear into the hearts of your guests than underperforming bathroom fixtures and outdated finishes. Time to update the lime green tile and rolling plastic shower divider with modern fixtures and designer finishes.",
+          photo: {
+            slotId: "bathrooms-remodel",
+            label: "Bathroom renovation project",
+            reference: "Bathroom remodeling project photography",
+            fallbackSrc: "/images/bathroom.jpg",
+          },
         },
         {
           heading: "Important issues to consider with bathroom remodels",

@@ -19,7 +19,12 @@ export type ServiceSection = {
   paragraphs?: string[];
   bullets?: Array<{ lead?: string; text: string }>;
   faqs?: Array<{ q: string; a: string }>;
-  photo?: { slotId?: InlinePhotoSlotId; label: string; reference?: string };
+  photo?: {
+    slotId?: InlinePhotoSlotId;
+    label: string;
+    reference?: string;
+    fallbackSrc?: string;
+  };
   beforeAfter?: {
     title?: string;
     intro?: string;
@@ -111,59 +116,83 @@ export function ServicePage({
         title={title}
         lede={lede}
       />
-      <article className="mx-auto max-w-3xl px-4 py-14">
-        {sections.map((s) => (
-          <section key={s.heading} className="mb-10">
+      <article className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+        {sections.map((s, index) => (
+          <section
+            key={s.heading}
+            className={`relative grid gap-7 border-b border-line/90 py-9 first:pt-0 last:border-b-0 md:grid-cols-12 md:gap-10 md:py-12 ${
+              s.photo ? "items-center" : "md:grid-cols-1"
+            }`}
+          >
+            <div className={s.photo ? "md:col-span-7" : "md:col-span-12"}>
+              <div className="mb-3 flex items-center gap-3" aria-hidden="true">
+                <span className="h-px w-10 bg-pfeifer" />
+                <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-pfeifer">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <h2 className="max-w-2xl font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl">
+                {s.heading}
+              </h2>
+              {s.body ? (
+                <p className="mt-4 max-w-2xl text-base leading-8 text-muted">{s.body}</p>
+              ) : null}
+              {s.paragraphs?.map((p) => (
+                <p key={p.slice(0, 40)} className="mt-3 max-w-2xl text-base leading-8 text-muted">
+                  {p}
+                </p>
+              ))}
+              {s.bullets && s.bullets.length > 0 ? (
+                <ul className="mt-5 space-y-2.5 border-l-2 border-pfeifer/40 pl-5">
+                  {s.bullets.map((b) => (
+                    <li key={`${b.lead ?? ""}-${b.text.slice(0, 30)}`} className="text-base leading-relaxed text-muted">
+                      {b.lead ? <strong className="text-ink">{b.lead}</strong> : null}
+                      {b.lead ? " " : ""}
+                      {b.text}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {s.faqs && s.faqs.length > 0 ? (
+                <dl className="mt-6 divide-y divide-line border-y border-line">
+                  {s.faqs.map((faq) => (
+                    <div key={faq.q} className="py-4">
+                      <dt className="font-sans text-base font-bold text-ink">{faq.q}</dt>
+                      <dd className="mt-2 text-base leading-relaxed text-muted">{faq.a}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
+              {s.beforeAfter ? (
+                <div className="mt-6">
+                  {s.beforeAfter.intro ? (
+                    <p className="text-base leading-relaxed text-muted">{s.beforeAfter.intro}</p>
+                  ) : null}
+                  <BeforeAfterSlider
+                    before={s.beforeAfter.before}
+                    after={s.beforeAfter.after}
+                    className="mt-4"
+                    gridClassName="grid gap-4 sm:grid-cols-2"
+                  />
+                </div>
+              ) : null}
+            </div>
             {s.photo ? (
-              <InlinePhotoPlaceholder
-                slotId={s.photo.slotId}
-                label={s.photo.label}
-                reference={s.photo.reference}
-              />
-            ) : null}
-            <h2 className="font-display text-2xl text-ink">{s.heading}</h2>
-            {s.body ? (
-              <p className="mt-3 text-base leading-relaxed text-muted">{s.body}</p>
-            ) : null}
-            {s.paragraphs?.map((p) => (
-              <p key={p.slice(0, 40)} className="mt-3 text-base leading-relaxed text-muted">
-                {p}
-              </p>
-            ))}
-            {s.bullets && s.bullets.length > 0 ? (
-              <ul className="mt-4 space-y-2.5 border-l-2 border-pfeifer/40 pl-5">
-                {s.bullets.map((b) => (
-                  <li key={`${b.lead ?? ""}-${b.text.slice(0, 30)}`} className="text-base leading-relaxed text-muted">
-                    {b.lead ? <strong className="text-ink">{b.lead}</strong> : null}
-                    {b.lead ? " " : ""}
-                    {b.text}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {s.faqs && s.faqs.length > 0 ? (
-              <dl className="mt-6 divide-y divide-line border-y border-line">
-                {s.faqs.map((faq) => (
-                  <div key={faq.q} className="py-4">
-                    <dt className="font-sans text-base font-bold text-ink">{faq.q}</dt>
-                    <dd className="mt-2 text-base leading-relaxed text-muted">{faq.a}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
-            {s.beforeAfter ? (
-              <div className="mt-6">
-                {s.beforeAfter.intro ? (
-                  <p className="text-base leading-relaxed text-muted">{s.beforeAfter.intro}</p>
-                ) : null}
-                <BeforeAfterSlider
-                  before={s.beforeAfter.before}
-                  after={s.beforeAfter.after}
-                  className="mt-4"
-                  gridClassName="grid gap-4 sm:grid-cols-2"
+              <div
+                className={`md:col-span-5 ${
+                  index % 2 === 0 ? "md:translate-y-2" : "md:translate-y-7"
+                }`}
+              >
+                <InlinePhotoPlaceholder
+                  slotId={s.photo.slotId}
+                  label={s.photo.label}
+                  reference={s.photo.reference}
+                  fallbackSrc={s.photo.fallbackSrc}
+                  className="my-0 shadow-[12px_12px_0_0_rgba(0,74,173,0.08)]"
                 />
               </div>
             ) : null}
+            <div className="absolute bottom-0 left-0 h-[2px] w-16 bg-pfeifer/75" aria-hidden="true" />
           </section>
         ))}
       </article>
