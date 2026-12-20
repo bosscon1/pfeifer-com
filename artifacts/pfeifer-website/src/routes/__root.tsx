@@ -1,8 +1,10 @@
+import { useEffect } from "react";
 import { createRootRoute, HeadContent, Outlet, Scripts, isRedirect, redirect } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { InlinePhotosProvider } from "@/components/inline-photos-provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { SiteLayout } from "@/components/site-layout";
+import { installErrorLogListeners } from "@/lib/error-log";
 import { loadInlinePhotoManifest } from "@/lib/inline-photos.functions";
 import { lookupPublishedRedirect } from "@/lib/url-redirects.functions";
 import { NotFoundPage } from "@/components/not-found-page";
@@ -53,6 +55,7 @@ export const Route = createRootRoute({
 
 function RootDocument() {
   const { inlinePhotos } = Route.useLoaderData();
+  useEffect(() => installErrorLogListeners(), []);
   return (
     <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>

@@ -66,6 +66,19 @@ function AdminHome() {
             pages, and project highlights.
           </p>
         </Link>
+        <Link
+          to="/admin/errors/"
+          className="border border-line bg-paper p-5 no-underline hover:border-pfeifer"
+        >
+          <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-pfeifer">
+            Ready
+          </p>
+          <h2 className="mt-2 font-display text-2xl text-ink">Error log</h2>
+          <p className="mt-2 text-sm text-muted">
+            View recent browser and server errors and copy a formatted report to share for
+            troubleshooting.
+          </p>
+        </Link>
         <div className="flex flex-col justify-between border border-line bg-paper p-5">
           <div>
             <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-pfeifer">

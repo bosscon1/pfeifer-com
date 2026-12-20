@@ -275,3 +275,36 @@ export async function phpUpdatePageHeroOverlay(path: string, overlay: number): P
     },
   );
 }
+
+export type PhpErrorLogResult = {
+  ok: boolean;
+  source?: string | null;
+  lines: string[];
+  updatedAt?: string;
+  note?: string;
+  error?: string;
+};
+
+export async function phpFetchErrorLog(): Promise<PhpErrorLogResult> {
+  try {
+    const res = await fetch("/api/bridge/error-log.php", {
+      credentials: "include",
+      cache: "no-store",
+    });
+    const text = await res.text();
+    if (!text.trim().startsWith("{")) {
+      return { ok: false, lines: [], error: "PHP error log endpoint did not return JSON." };
+    }
+    const body = JSON.parse(text) as Partial<PhpErrorLogResult>;
+    return {
+      ok: Boolean(body.ok && res.ok),
+      source: body.source ?? null,
+      lines: Array.isArray(body.lines) ? body.lines : [],
+      updatedAt: body.updatedAt,
+      note: body.note,
+      error: body.error,
+    };
+  } catch {
+    return { ok: false, lines: [], error: "Could not reach /api/bridge/error-log.php." };
+  }
+}

@@ -16,6 +16,7 @@ import { Route as AboutIndexRouteImport } from './routes/about/index'
 import { Route as AddingAPergolaIndexRouteImport } from './routes/adding-a-pergola/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminContactRouteImport } from './routes/admin/contact'
+import { Route as AdminErrorsRouteImport } from './routes/admin/errors'
 import { Route as AdminPhotosRouteImport } from './routes/admin/photos'
 import { Route as AdminRedirectsRouteImport } from './routes/admin/redirects'
 import { Route as AdminSignInRouteImport } from './routes/admin/sign-in'
@@ -175,6 +176,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
 const AdminContactRoute = AdminContactRouteImport.update({
   id: '/admin/contact',
   path: '/admin/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminErrorsRoute = AdminErrorsRouteImport.update({
+  id: '/admin/errors',
+  path: '/admin/errors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminPhotosRoute = AdminPhotosRouteImport.update({
@@ -851,6 +857,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/admin/contact': typeof AdminContactRoute
+  '/admin/errors': typeof AdminErrorsRoute
   '/admin/photos': typeof AdminPhotosRoute
   '/admin/redirects': typeof AdminRedirectsRoute
   '/admin/sign-in': typeof AdminSignInRoute
@@ -985,6 +992,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/admin/contact': typeof AdminContactRoute
+  '/admin/errors': typeof AdminErrorsRoute
   '/admin/photos': typeof AdminPhotosRoute
   '/admin/redirects': typeof AdminRedirectsRoute
   '/admin/sign-in': typeof AdminSignInRoute
@@ -1120,6 +1128,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/admin/contact': typeof AdminContactRoute
+  '/admin/errors': typeof AdminErrorsRoute
   '/admin/photos': typeof AdminPhotosRoute
   '/admin/redirects': typeof AdminRedirectsRoute
   '/admin/sign-in': typeof AdminSignInRoute
@@ -1256,6 +1265,7 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/admin/contact'
+    | '/admin/errors'
     | '/admin/photos'
     | '/admin/redirects'
     | '/admin/sign-in'
@@ -1390,6 +1400,7 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/admin/contact'
+    | '/admin/errors'
     | '/admin/photos'
     | '/admin/redirects'
     | '/admin/sign-in'
@@ -1524,6 +1535,7 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/admin/contact'
+    | '/admin/errors'
     | '/admin/photos'
     | '/admin/redirects'
     | '/admin/sign-in'
@@ -1659,6 +1671,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LoginRoute: typeof LoginRoute
   AdminContactRoute: typeof AdminContactRoute
+  AdminErrorsRoute: typeof AdminErrorsRoute
   AdminPhotosRoute: typeof AdminPhotosRoute
   AdminRedirectsRoute: typeof AdminRedirectsRoute
   AdminSignInRoute: typeof AdminSignInRoute
@@ -1839,6 +1852,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/contact'
       fullPath: '/admin/contact'
       preLoaderRoute: typeof AdminContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/errors': {
+      id: '/admin/errors'
+      path: '/admin/errors'
+      fullPath: '/admin/errors'
+      preLoaderRoute: typeof AdminErrorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/photos': {
@@ -2723,6 +2743,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LoginRoute: LoginRoute,
   AdminContactRoute: AdminContactRoute,
+  AdminErrorsRoute: AdminErrorsRoute,
   AdminPhotosRoute: AdminPhotosRoute,
   AdminRedirectsRoute: AdminRedirectsRoute,
   AdminSignInRoute: AdminSignInRoute,
