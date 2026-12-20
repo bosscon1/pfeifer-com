@@ -153,7 +153,7 @@ export function BidForm() {
           <select
             name="project_type"
             className="mt-1 min-h-11 w-full border border-line bg-cream px-3 font-normal"
-            defaultValue="Deck"
+            defaultValue={PROJECT_TYPES[0]}
           >
             {PROJECT_TYPES.map((t) => (
               <option key={t} value={t}>

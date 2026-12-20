@@ -182,13 +182,19 @@ export const REASONS = [
 ] as const;
 
 export const PROJECT_TYPES = [
-  "Deck",
-  "Kitchen",
-  "Bath",
-  "Garage",
   "Addition",
   "Basement",
+  "Bathroom",
   "Commercial",
+  "Covered Porch",
+  "Deck",
+  "Detached Garage",
+  "Exterior Repair",
+  "Four Seasons Room",
+  "Hardscape",
+  "Interior Remodel",
+  "Interior Repair",
+  "Kitchen",
   "Other",
 ] as const;
 
