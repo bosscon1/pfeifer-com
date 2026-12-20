@@ -185,6 +185,15 @@ export const INLINE_PHOTO_SLOTS = [
     reference: "Project Manager portrait — upload via admin",
     aspect: "1/1",
   },
+  {
+    id: "contact-storefront",
+    group: "About & Team",
+    page: "/contact/",
+    pageLabel: "Contact",
+    label: "Tyrone Office — Storefront photo",
+    reference: "1415 Senoia Road, Suite B — upload via admin",
+    aspect: "4/3",
+  },
 
   // City Pages
   {
