@@ -167,7 +167,11 @@ export function ServicePage({
           </section>
         ))}
       </article>
-      <PhotoGrid items={effectivePhotos} layout={effectiveLayout} />
+      <PhotoGrid
+        items={effectivePhotos}
+        layout={effectiveLayout}
+        photosPerPage={liveAlbum?.photosPerPage}
+      />
       <SixReasons />
       <CtaBand />
     </main>

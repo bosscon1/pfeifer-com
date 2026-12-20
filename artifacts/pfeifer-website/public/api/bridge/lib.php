@@ -349,3 +349,59 @@ function bridge_category(string $value): ?string
 {
     return in_array($value, BRIDGE_CATEGORIES, true) ? $value : null;
 }
+
+const BRIDGE_DEFAULT_PHOTOS_PER_PAGE = 12;
+const BRIDGE_GLOBAL_SETTINGS_KEY = '__global__';
+
+function bridge_clamp_photos_per_page(mixed $value): int
+{
+    if (!is_numeric($value)) {
+        return BRIDGE_DEFAULT_PHOTOS_PER_PAGE;
+    }
+    return max(3, min(60, (int) round((float) $value)));
+}
+
+function bridge_read_photos_per_page(?mysqli $db): int
+{
+    if (!($db instanceof mysqli)) {
+        return BRIDGE_DEFAULT_PHOTOS_PER_PAGE;
+    }
+    $stmt = $db->prepare('select sort_order from gallery_settings where category = ? limit 1');
+    if (!$stmt) {
+        return BRIDGE_DEFAULT_PHOTOS_PER_PAGE;
+    }
+    $key = BRIDGE_GLOBAL_SETTINGS_KEY;
+    $stmt->bind_param('s', $key);
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    if (!$row || !isset($row['sort_order'])) {
+        return BRIDGE_DEFAULT_PHOTOS_PER_PAGE;
+    }
+    $decoded = json_decode((string) $row['sort_order'], true);
+    if (is_array($decoded) && array_key_exists('photosPerPage', $decoded)) {
+        return bridge_clamp_photos_per_page($decoded['photosPerPage']);
+    }
+    return BRIDGE_DEFAULT_PHOTOS_PER_PAGE;
+}
+
+function bridge_write_photos_per_page(mysqli $db, int $count): bool
+{
+    $clamped = bridge_clamp_photos_per_page($count);
+    $payload = json_encode(['photosPerPage' => $clamped], JSON_UNESCAPED_SLASHES);
+    if (!is_string($payload)) {
+        return false;
+    }
+    $stmt = $db->prepare(
+        'insert into gallery_settings (category, sort_order) values (?, ?)
+         on duplicate key update sort_order = values(sort_order)'
+    );
+    if (!$stmt) {
+        return false;
+    }
+    $key = BRIDGE_GLOBAL_SETTINGS_KEY;
+    $stmt->bind_param('ss', $key, $payload);
+    $ok = $stmt->execute();
+    $stmt->close();
+    return (bool) $ok;
+}

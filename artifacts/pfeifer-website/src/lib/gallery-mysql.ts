@@ -146,6 +146,41 @@ export function mysqlConfigured(): boolean {
   return loadConfig() !== null;
 }
 
+const GLOBAL_SETTINGS_KEY = "__global__";
+
+export async function readGlobalPhotosPerPage(): Promise<number | null> {
+  const db = await getPool();
+  if (!db) return null;
+  try {
+    await ensureTable(db);
+    const [rows] = await db.query<mysql.RowDataPacket[]>(
+      `select sort_order from gallery_settings where category = ? limit 1`,
+      [GLOBAL_SETTINGS_KEY],
+    );
+    const raw = rows[0]?.sort_order;
+    const parsed = typeof raw === "string" ? (JSON.parse(raw) as unknown) : raw;
+    if (parsed && typeof parsed === "object" && "photosPerPage" in parsed) {
+      const value = Number((parsed as { photosPerPage?: unknown }).photosPerPage);
+      if (Number.isFinite(value)) return value;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export async function writeGlobalPhotosPerPage(photosPerPage: number): Promise<void> {
+  const db = await getPool();
+  if (!db) return;
+  await ensureTable(db);
+  await db.query(
+    `insert into gallery_settings (category, sort_order)
+     values (?, ?)
+     on duplicate key update sort_order = values(sort_order)`,
+    [GLOBAL_SETTINGS_KEY, JSON.stringify({ photosPerPage })],
+  );
+}
+
 export async function pingGalleryMysql(): Promise<{ ok: boolean; database?: string; error?: string }> {
   const cfg = loadConfig();
   if (!cfg) return { ok: false, error: "Not configured" };

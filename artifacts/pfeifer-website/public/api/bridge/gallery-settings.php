@@ -14,14 +14,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
     $category = bridge_category((string) ($_GET['category'] ?? ''));
     if (!$category) {
         $rows = [];
-        $result = $db->query('select category, featured, sort_order, overlay, video, video_none from gallery_settings');
+        $result = $db->query("select category, featured, sort_order, overlay, video, video_none from gallery_settings where category <> '__global__'");
         if ($result) {
             while ($row = $result->fetch_assoc()) {
                 $rows[] = bridge_row($row);
             }
         }
+        $photosPerPage = bridge_read_photos_per_page($db);
         $db->close();
-        bridge_json(['ok' => true, 'folders' => $rows]);
+        bridge_json(['ok' => true, 'folders' => $rows, 'photosPerPage' => $photosPerPage]);
     }
     $stmt = $db->prepare('select category, featured, sort_order, overlay, video, video_none from gallery_settings where category = ?');
     $stmt->bind_param('s', $category);
@@ -42,6 +43,17 @@ $body = is_string($raw) ? json_decode($raw, true) : null;
 if (!is_array($body)) {
     bridge_json(['ok' => false, 'error' => 'Send JSON.'], 400);
 }
+
+if (array_key_exists('photosPerPage', $body) && (!isset($body['category']) || $body['category'] === '' || $body['category'] === BRIDGE_GLOBAL_SETTINGS_KEY)) {
+    $photosPerPage = bridge_clamp_photos_per_page($body['photosPerPage']);
+    $ok = bridge_write_photos_per_page($db, $photosPerPage);
+    $db->close();
+    if (!$ok) {
+        bridge_json(['ok' => false, 'error' => 'Could not save gallery pagination setting.'], 500);
+    }
+    bridge_json(['ok' => true, 'photosPerPage' => $photosPerPage]);
+}
+
 $category = bridge_category((string) ($body['category'] ?? ''));
 if (!$category) {
     bridge_json(['ok' => false, 'error' => 'Unknown gallery.'], 400);

@@ -63,6 +63,7 @@ function bridge_public_album(?mysqli $db, string $category): array
         'overlay' => (int) ($folder['overlay'] ?? 55),
         'videoUrl' => $folder['videoUrl'] ?? null,
         'photos' => $photos,
+        'photosPerPage' => bridge_read_photos_per_page($db),
     ];
 }
 

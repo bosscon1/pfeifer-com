@@ -37,6 +37,17 @@ export function slugPart(value: string): string {
     .slice(0, 48);
 }
 
+export const DEFAULT_GALLERY_PHOTOS_PER_PAGE = 12;
+export const MIN_GALLERY_PHOTOS_PER_PAGE = 3;
+export const MAX_GALLERY_PHOTOS_PER_PAGE = 60;
+export const GALLERY_PAGE_SIZE_PRESETS = [6, 9, 12, 18, 24] as const;
+
+export function clampPhotosPerPage(value: unknown): number {
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n)) return DEFAULT_GALLERY_PHOTOS_PER_PAGE;
+  return Math.max(MIN_GALLERY_PHOTOS_PER_PAGE, Math.min(MAX_GALLERY_PHOTOS_PER_PAGE, Math.round(n)));
+}
+
 export function galleryStem(city: string, what: string, n: number): string {
   const pad = String(n).padStart(2, "0");
   const cityPart = slugPart(city);

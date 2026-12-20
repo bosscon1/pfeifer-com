@@ -8,7 +8,9 @@ import {
   phpBridgeReady,
   phpDeleteGalleryPhoto,
   phpDeleteGalleryVideo,
+  phpGetGalleryPreferences,
   phpListGalleryFolders,
+  phpSaveGalleryPreferences,
   phpSaveGallerySettings,
   phpUploadGalleryPhotos,
   phpUploadGalleryVideo,
@@ -17,14 +19,24 @@ import { LiveSetupNotice } from "@/components/live-setup-notice";
 import {
   deleteGalleryPhoto,
   deleteGalleryVideo,
+  getGalleryPreferences,
   listGalleryFolders,
   saveGalleryAlbum,
   saveGalleryHero,
+  saveGalleryPreferences,
   uploadGalleryPhotos,
   uploadGalleryVideo,
   type GalleryFolder,
 } from "@/lib/gallery.functions";
-import { GALLERY_CATEGORIES, galleryLabel } from "@/lib/gallery";
+import {
+  clampPhotosPerPage,
+  DEFAULT_GALLERY_PHOTOS_PER_PAGE,
+  GALLERY_CATEGORIES,
+  GALLERY_PAGE_SIZE_PRESETS,
+  galleryLabel,
+  MAX_GALLERY_PHOTOS_PER_PAGE,
+  MIN_GALLERY_PHOTOS_PER_PAGE,
+} from "@/lib/gallery";
 
 export const Route = createFileRoute("/admin/photos")({
   head: () => ({
@@ -61,6 +73,9 @@ function AdminPhotos() {
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const [overlay, setOverlay] = useState(55);
+  const [photosPerPage, setPhotosPerPage] = useState(DEFAULT_GALLERY_PHOTOS_PER_PAGE);
+  const [savingPageSize, setSavingPageSize] = useState(false);
+  const [pageSizeNote, setPageSizeNote] = useState("");
   const [liveReady, setLiveReady] = useState(!isLivePfeiferHost());
   const [activeTab, setActiveTab] = useState<"galleries" | "inline">("galleries");
   const [pendingDelete, setPendingDelete] = useState<{
@@ -118,9 +133,10 @@ function AdminPhotos() {
   }, [deletePhase]);
 
   useEffect(() => {
-    if (isPending || !userId) return;
+    if (!isLivePfeiferHost() && (isPending || !userId)) return;
     let live = true;
     const list = isLivePfeiferHost() ? phpListGalleryFolders() : listGalleryFolders();
+    const prefs = isLivePfeiferHost() ? phpGetGalleryPreferences() : getGalleryPreferences();
     void list
       .then((rows) => {
         if (!live) return;
@@ -132,10 +148,37 @@ function AdminPhotos() {
         setError(err instanceof Error ? err.message : "Could not list folders.");
         setBusy(null);
       });
+    void prefs
+      .then((p) => {
+        if (!live) return;
+        setPhotosPerPage(clampPhotosPerPage(p.photosPerPage));
+      })
+      .catch(() => {
+        /* keep default 12 */
+      });
     return () => {
       live = false;
     };
   }, [isPending, userId]);
+
+  async function onSavePhotosPerPage(nextCount: number) {
+    const clamped = clampPhotosPerPage(nextCount);
+    setPhotosPerPage(clamped);
+    setSavingPageSize(true);
+    setError("");
+    setPageSizeNote("");
+    try {
+      const saved = isLivePfeiferHost()
+        ? await phpSaveGalleryPreferences(clamped)
+        : await saveGalleryPreferences({ data: { photosPerPage: clamped } });
+      setPhotosPerPage(clampPhotosPerPage(saved.photosPerPage));
+      setPageSizeNote(`Saved: galleries now show ${saved.photosPerPage} photos per page site-wide.`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save gallery pagination setting.");
+    } finally {
+      setSavingPageSize(false);
+    }
+  }
 
   function showFolder(prev: GalleryFolder[], category: string, featured: string, order: string[]) {
     return prev.map((f) => {
@@ -376,6 +419,68 @@ function AdminPhotos() {
         SiteGround as <code>public_html/images/galleries/</code>. This does not change the live
         WordPress site.
       </p>
+
+      <section className="mt-6 border border-line bg-paper p-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-xl">
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-pfeifer">
+              Site-wide gallery display
+            </p>
+            <h2 className="mt-1 font-display text-xl text-ink">Photos per page</h2>
+            <p className="mt-1 text-sm text-muted">
+              Controls how many photos appear on each page of every service gallery (default{" "}
+              {DEFAULT_GALLERY_PHOTOS_PER_PAGE}). Galleries with fewer photos hide pagination
+              automatically.
+            </p>
+          </div>
+          <form
+            className="flex flex-wrap items-center gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void onSavePhotosPerPage(photosPerPage);
+            }}
+          >
+            <div className="flex items-center gap-1">
+              {GALLERY_PAGE_SIZE_PRESETS.map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  disabled={savingPageSize || !liveReady}
+                  onClick={() => void onSavePhotosPerPage(preset)}
+                  className={`min-h-10 min-w-10 border px-2.5 font-sans text-xs font-bold transition-colors disabled:opacity-40 ${
+                    photosPerPage === preset
+                      ? "border-pfeifer bg-pfeifer text-paper"
+                      : "border-line bg-paper text-ink hover:border-pfeifer"
+                  }`}
+                >
+                  {preset}
+                </button>
+              ))}
+            </div>
+            <label className="sr-only" htmlFor="photos-per-page-input">
+              Custom photos per page
+            </label>
+            <input
+              id="photos-per-page-input"
+              type="number"
+              min={MIN_GALLERY_PHOTOS_PER_PAGE}
+              max={MAX_GALLERY_PHOTOS_PER_PAGE}
+              value={photosPerPage}
+              disabled={savingPageSize || !liveReady}
+              onChange={(e) => setPhotosPerPage(Number(e.target.value))}
+              className="min-h-10 w-20 border border-line bg-paper px-3 font-sans text-sm text-ink"
+            />
+            <button
+              type="submit"
+              disabled={savingPageSize || !liveReady}
+              className="min-h-10 bg-pfeifer px-4 font-sans text-xs font-bold uppercase tracking-[0.12em] text-paper transition-colors hover:bg-pfeifer-dark disabled:opacity-40"
+            >
+              {savingPageSize ? "Saving..." : "Save"}
+            </button>
+          </form>
+        </div>
+        {pageSizeNote ? <p className="mt-3 text-sm font-medium text-pfeifer">{pageSizeNote}</p> : null}
+      </section>
 
       <form className="mt-8 space-y-4 border border-line bg-paper p-5" onSubmit={(e) => void onUpload(e)}>
         <div className="grid gap-4 sm:grid-cols-3">

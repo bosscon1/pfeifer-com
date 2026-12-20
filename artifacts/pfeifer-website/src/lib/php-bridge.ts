@@ -159,6 +159,23 @@ export async function phpSaveGallerySettings(data: {
   });
 }
 
+export async function phpGetGalleryPreferences(): Promise<{ photosPerPage: number }> {
+  const body = await phpJson<{ photosPerPage?: number }>("/api/bridge/gallery-settings.php", {
+    method: "GET",
+    cache: "no-store",
+  });
+  return { photosPerPage: typeof body.photosPerPage === "number" ? body.photosPerPage : 12 };
+}
+
+export async function phpSaveGalleryPreferences(photosPerPage: number): Promise<{ photosPerPage: number }> {
+  const body = await phpJson<{ photosPerPage?: number }>("/api/bridge/gallery-settings.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ photosPerPage }),
+  });
+  return { photosPerPage: typeof body.photosPerPage === "number" ? body.photosPerPage : photosPerPage };
+}
+
 export async function phpLoadPublicGalleryAlbum(category: string): Promise<GalleryAlbum | null> {
   try {
     const res = await fetch(

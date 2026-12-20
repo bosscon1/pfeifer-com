@@ -8,13 +8,23 @@ import { authMiddleware } from "@/lib/auth/middleware";
 import { assertStaffUser } from "@/lib/assert-staff";
 import { withBase } from "@/lib/preview-base";
 import {
+  clampPhotosPerPage,
+  DEFAULT_GALLERY_PHOTOS_PER_PAGE,
   GALLERY_SLUGS,
   galleryStem,
   isGalleryCategory,
+  MAX_GALLERY_PHOTOS_PER_PAGE,
+  MIN_GALLERY_PHOTOS_PER_PAGE,
   slugPart,
   type GalleryCategory,
 } from "@/lib/gallery";
-import { readGallerySettings, writeGallerySettings, pingGalleryMysql } from "@/lib/gallery-mysql";
+import {
+  pingGalleryMysql,
+  readGallerySettings,
+  readGlobalPhotosPerPage,
+  writeGallerySettings,
+  writeGlobalPhotosPerPage,
+} from "@/lib/gallery-mysql";
 
 const IMAGES = join(process.cwd(), "public/images");
 const GALLERIES = join(IMAGES, "galleries");
@@ -49,7 +59,37 @@ export type GalleryAlbum = {
   overlay: number;
   videoUrl: string | null;
   photos: { src: string; fullSrc: string; alt: string; name: string }[];
+  photosPerPage?: number;
 };
+
+const PREFERENCES_FILE = join(GALLERIES, "preferences.json");
+
+async function readLocalPhotosPerPage(): Promise<number> {
+  try {
+    const raw = JSON.parse(await readFile(PREFERENCES_FILE, "utf8")) as { photosPerPage?: unknown };
+    return clampPhotosPerPage(raw.photosPerPage);
+  } catch {
+    return DEFAULT_GALLERY_PHOTOS_PER_PAGE;
+  }
+}
+
+async function readPhotosPerPage(): Promise<number> {
+  const remote = await readGlobalPhotosPerPage();
+  if (remote !== null) return clampPhotosPerPage(remote);
+  return readLocalPhotosPerPage();
+}
+
+async function writePhotosPerPage(value: number): Promise<number> {
+  const clamped = clampPhotosPerPage(value);
+  await mkdir(GALLERIES, { recursive: true });
+  await writeFile(PREFERENCES_FILE, `${JSON.stringify({ photosPerPage: clamped }, null, 2)}\n`, "utf8");
+  try {
+    await writeGlobalPhotosPerPage(clamped);
+  } catch {
+    /* local preferences.json already persisted */
+  }
+  return clamped;
+}
 
 type Manifest = { featured?: string; order?: string[]; overlay?: number; video?: string | null };
 
@@ -307,7 +347,26 @@ export const loadGalleryAlbum = createServerFn({ method: "GET" })
   .validator(z.object({ category: z.string() }))
   .handler(async ({ data }) => {
     if (!isGalleryCategory(data.category)) throw new Error("Unknown gallery.");
-    return toAlbum(await readFolder(data.category));
+    const [folder, photosPerPage] = await Promise.all([readFolder(data.category), readPhotosPerPage()]);
+    return { ...toAlbum(folder), photosPerPage };
+  });
+
+export const getGalleryPreferences = createServerFn({ method: "GET" }).handler(async () => {
+  const photosPerPage = await readPhotosPerPage();
+  return { photosPerPage };
+});
+
+export const saveGalleryPreferences = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .validator(
+    z.object({
+      photosPerPage: z.number().int().min(MIN_GALLERY_PHOTOS_PER_PAGE).max(MAX_GALLERY_PHOTOS_PER_PAGE),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    await assertStaffUser(context.userId);
+    const photosPerPage = await writePhotosPerPage(data.photosPerPage);
+    return { photosPerPage };
   });
 
 export const saveGalleryAlbum = createServerFn({ method: "POST" })
