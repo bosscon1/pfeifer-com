@@ -2,9 +2,9 @@ import { useEffect, useRef, useState, type TransitionEvent } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { REVIEW_SUMMARY, REVIEWS } from "@/data/reviews";
 
-function GoogleMark() {
+function GoogleMark({ className = "size-5" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
       <path
         fill="#4285F4"
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -25,11 +25,11 @@ function GoogleMark() {
   );
 }
 
-function Stars() {
+function Stars({ sizeClass = "size-3.5" }: { sizeClass?: string }) {
   return (
     <span className="inline-flex gap-0.5 text-star" aria-label="5 out of 5 stars">
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} className="size-3.5 fill-current" />
+        <Star key={i} className={`${sizeClass} fill-current`} />
       ))}
     </span>
   );
@@ -157,18 +157,20 @@ export function ReviewBanner() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_85%_15%,rgba(186,230,253,0.28),transparent_48%)]"
         aria-hidden="true"
       />
-      <div className="mx-auto mb-5 flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <GoogleMark />
-          <p className="font-sans text-sm font-bold uppercase tracking-[0.14em] text-paper">
+      <div className="mx-auto mb-6 flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4">
+        <div className="flex flex-wrap items-center gap-3.5">
+          <GoogleMark className="size-7" />
+          <p className="font-sans text-xl font-bold uppercase tracking-[0.14em] text-paper sm:text-2xl">
             {REVIEW_SUMMARY.label}
           </p>
-          <Stars />
-          <p className="text-sm text-paper/85">Based on {REVIEW_SUMMARY.count} Google reviews</p>
+          <Stars sizeClass="size-5" />
+          <p className="text-base text-paper/90 sm:text-lg">
+            Based on {REVIEW_SUMMARY.count} Google reviews
+          </p>
         </div>
         <a
           href={REVIEW_SUMMARY.href}
-          className="font-sans text-xs font-bold uppercase tracking-wide text-sky-100 underline decoration-white/50 underline-offset-4 hover:text-white"
+          className="font-sans text-sm font-bold uppercase tracking-wide text-sky-100 underline decoration-white/50 underline-offset-4 hover:text-white"
           target="_blank"
           rel="noreferrer"
         >
