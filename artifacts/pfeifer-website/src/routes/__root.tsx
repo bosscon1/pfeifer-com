@@ -3,6 +3,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts, isRedirect, redirect } f
 import { AuthProvider } from "@/lib/auth/provider";
 import { InlinePhotosProvider } from "@/components/inline-photos-provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { SiteContactProvider } from "@/components/site-contact-provider";
 import { SiteLayout } from "@/components/site-layout";
 import { installErrorLogListeners } from "@/lib/error-log";
 import { loadInlinePhotoManifest } from "@/lib/inline-photos.functions";
@@ -64,11 +65,13 @@ function RootDocument() {
       <body>
         <PreviewHostBridge />
         <AuthProvider>
-          <InlinePhotosProvider initialManifest={inlinePhotos}>
-            <SiteLayout>
-              <Outlet />
-            </SiteLayout>
-          </InlinePhotosProvider>
+          <SiteContactProvider>
+            <InlinePhotosProvider initialManifest={inlinePhotos}>
+              <SiteLayout>
+                <Outlet />
+              </SiteLayout>
+            </InlinePhotosProvider>
+          </SiteContactProvider>
         </AuthProvider>
         <Scripts />
       </body>

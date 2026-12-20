@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
-import { SITE } from "@/data/site";
+import { useSiteContact } from "@/components/site-contact-provider";
 import { routeHead } from "@/lib/seo";
 
 const FAQS = [
@@ -43,6 +43,7 @@ export const Route = createFileRoute("/frequently-asked-questions/")({
 });
 
 function FaqPage() {
+  const contact = useSiteContact();
   return (
     <main>
       <PageHero
@@ -50,7 +51,7 @@ function FaqPage() {
         alt="Remodeled home in Fayette County, Georgia"
         eyebrow="FAQ"
         title="Frequently Asked Questions"
-        lede="Have a question? Contact us or email office@pfeiferbuild.com and we’ll get back to you usually within 24 hours."
+        lede={`Have a question? Contact us or email ${contact.email} and we’ll get back to you usually within 24 hours.`}
       />
       <article className="mx-auto max-w-3xl px-4 py-14">
         <p className="leading-relaxed text-muted">
@@ -59,8 +60,8 @@ function FaqPage() {
             Click here
           </Link>{" "}
           to ask a question or email us at{" "}
-          <a href={SITE.emailHref} className="text-pfeifer no-underline hover:underline">
-            {SITE.email}
+          <a href={contact.emailHref} className="text-pfeifer no-underline hover:underline">
+            {contact.email}
           </a>{" "}
           and we’ll get back to you usually within 24 hours.
         </p>

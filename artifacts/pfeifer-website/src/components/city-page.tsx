@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { CtaBand } from "@/components/cta-band";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
-import { SERVICES, SITE } from "@/data/site";
+import { useSiteContact } from "@/components/site-contact-provider";
+import { SERVICES } from "@/data/site";
 import type { InlinePhotoSlotId } from "@/lib/inline-photos";
 
 export type CityHighlight = {
@@ -33,6 +34,7 @@ export function CityPage({
   photoLabel?: string;
   photoReference?: string;
 }) {
+  const contact = useSiteContact();
   const paragraphs = whyParagraphs ?? (why ? [why] : []);
 
   return (
@@ -101,8 +103,8 @@ export function CityPage({
                 Phone
               </dt>
               <dd className="mt-1">
-                <a href={SITE.phoneHref} className="text-pfeifer no-underline hover:underline">
-                  770.487.1380
+                <a href={contact.phoneHref} className="text-pfeifer no-underline hover:underline">
+                  {contact.phone}
                 </a>
               </dd>
             </div>
@@ -111,8 +113,8 @@ export function CityPage({
                 Email
               </dt>
               <dd className="mt-1">
-                <a href={SITE.emailHref} className="text-pfeifer no-underline hover:underline">
-                  office@pfeiferbuild.com
+                <a href={contact.emailHref} className="text-pfeifer no-underline hover:underline">
+                  {contact.email}
                 </a>
               </dd>
             </div>

@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { useSiteContact } from "@/components/site-contact-provider";
 import { CITIES, SERVICES, SITE } from "@/data/site";
 import { Logo } from "@/components/logo";
 
 export function SiteFooter() {
+  const contact = useSiteContact();
   return (
     <footer className="bg-charcoal text-cream">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-4">
@@ -77,27 +79,27 @@ export function SiteFooter() {
           </h2>
           <ul className="mt-3 space-y-3 text-sm text-cream/80">
             <li>
-              <a href={SITE.mapsHref} className="inline-flex gap-2 no-underline hover:text-paper" target="_blank" rel="noreferrer">
+              <a href={contact.mapsHref} className="inline-flex gap-2 no-underline hover:text-paper" target="_blank" rel="noreferrer">
                 <MapPin className="mt-0.5 size-4 shrink-0" />
-                {SITE.addressLine}
+                {contact.addressLine}
                 <br />
-                {SITE.cityLine}
+                {contact.cityLine}
               </a>
             </li>
             <li>
-              <a href={SITE.phoneHref} className="inline-flex items-center gap-2 font-semibold text-paper no-underline">
+              <a href={contact.phoneHref} className="inline-flex items-center gap-2 font-semibold text-paper no-underline">
                 <Phone className="size-4" />
-                {SITE.phone}
+                {contact.phone}
               </a>
             </li>
             <li>
-              <a href={SITE.emailHref} className="inline-flex items-center gap-2 no-underline hover:text-paper">
+              <a href={contact.emailHref} className="inline-flex items-center gap-2 no-underline hover:text-paper">
                 <Mail className="size-4" />
-                {SITE.email}
+                {contact.email}
               </a>
             </li>
           </ul>
-          <p className="mt-4 text-xs text-cream/60">{SITE.hours}</p>
+          <p className="mt-4 text-xs text-cream/60">{contact.hours}</p>
         </div>
       </div>
       <div className="border-t border-paper/10">

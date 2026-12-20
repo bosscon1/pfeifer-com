@@ -424,3 +424,37 @@ export async function phpListLibraryPhotos(): Promise<LibraryPhotoItem[]> {
   }
   return items;
 }
+
+export type PhpSiteContactPayload = {
+  phone: string;
+  email: string;
+  addressLine: string;
+  cityLine: string;
+  hours: string;
+  serviceArea: string;
+  updatedAt: string | null;
+  updatedBy: string | null;
+};
+
+export async function phpLoadPublicSiteContact(): Promise<PhpSiteContactPayload | null> {
+  try {
+    const res = await fetch("/api/bridge/site-contact.php", { cache: "no-store" });
+    const text = await res.text();
+    if (!res.ok || !text.trim().startsWith("{")) return null;
+    const body = JSON.parse(text) as { ok?: boolean; contact?: PhpSiteContactPayload };
+    return body.ok && body.contact ? body.contact : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function phpSaveSiteContact(
+  data: Partial<Omit<PhpSiteContactPayload, "updatedAt" | "updatedBy">> & { email: string },
+): Promise<PhpSiteContactPayload> {
+  const body = await phpJson<{ contact: PhpSiteContactPayload }>("/api/bridge/site-contact.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  return body.contact;
+}

@@ -428,6 +428,7 @@ const BRIDGE_DEFAULT_PHOTOS_PER_PAGE = 12;
 const BRIDGE_GLOBAL_SETTINGS_KEY = '__global__';
 const BRIDGE_PAGE_HEROES_KEY = '__page_heroes__';
 const BRIDGE_INLINE_PHOTOS_KEY = '__inline_photos__';
+const BRIDGE_SITE_CONTACT_KEY = '__site_contact__';
 
 function bridge_normalize_page_path(string $path): ?string
 {
@@ -635,4 +636,108 @@ function bridge_write_inline_photos(mysqli $db, array $manifest): bool
         bridge_cache_write('inline-photos', $manifest);
     }
     return (bool) $ok;
+}
+
+/** @return array{phone:string,email:string,addressLine:string,cityLine:string,hours:string,serviceArea:string,updatedAt:?string,updatedBy:?string} */
+function bridge_default_site_contact(): array
+{
+    return [
+        'phone' => '770-487-1380',
+        'email' => 'office@pfeiferbuild.com',
+        'addressLine' => '1415 Senoia Road, Suite B',
+        'cityLine' => 'Tyrone, GA 30290',
+        'hours' => 'Office 9am–4pm weekdays. Project managers by phone or text as needed.',
+        'serviceArea' => 'Fayette and Coweta Counties — Peachtree City, Tyrone, Fayetteville, Brooks, Newnan, and Senoia',
+        'updatedAt' => null,
+        'updatedBy' => null,
+    ];
+}
+
+/** @return array{phone:string,email:string,addressLine:string,cityLine:string,hours:string,serviceArea:string,updatedAt:?string,updatedBy:?string} */
+function bridge_normalize_site_contact(array $raw): array
+{
+    $defaults = bridge_default_site_contact();
+    $email = is_string($raw['email'] ?? null) ? trim($raw['email']) : '';
+    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $email = $defaults['email'];
+    }
+    return [
+        'phone' => is_string($raw['phone'] ?? null) && trim($raw['phone']) !== '' ? substr(trim($raw['phone']), 0, 40) : $defaults['phone'],
+        'email' => substr($email, 0, 160),
+        'addressLine' => is_string($raw['addressLine'] ?? null) && trim($raw['addressLine']) !== '' ? substr(trim($raw['addressLine']), 0, 120) : $defaults['addressLine'],
+        'cityLine' => is_string($raw['cityLine'] ?? null) && trim($raw['cityLine']) !== '' ? substr(trim($raw['cityLine']), 0, 120) : $defaults['cityLine'],
+        'hours' => is_string($raw['hours'] ?? null) && trim($raw['hours']) !== '' ? substr(trim($raw['hours']), 0, 200) : $defaults['hours'],
+        'serviceArea' => is_string($raw['serviceArea'] ?? null) && trim($raw['serviceArea']) !== '' ? substr(trim($raw['serviceArea']), 0, 300) : $defaults['serviceArea'],
+        'updatedAt' => is_string($raw['updatedAt'] ?? null) && trim($raw['updatedAt']) !== '' ? trim($raw['updatedAt']) : null,
+        'updatedBy' => is_string($raw['updatedBy'] ?? null) && trim($raw['updatedBy']) !== '' ? trim($raw['updatedBy']) : null,
+    ];
+}
+
+/** @return array{phone:string,email:string,addressLine:string,cityLine:string,hours:string,serviceArea:string,updatedAt:?string,updatedBy:?string} */
+function bridge_read_site_contact(?mysqli $db): array
+{
+    if (!($db instanceof mysqli)) {
+        $cached = bridge_cache_read('site-contact');
+        return bridge_normalize_site_contact($cached ?? []);
+    }
+    $stmt = $db->prepare('select sort_order from gallery_settings where category = ? limit 1');
+    if (!$stmt) {
+        return bridge_default_site_contact();
+    }
+    $key = BRIDGE_SITE_CONTACT_KEY;
+    $stmt->bind_param('s', $key);
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    if (!$row || !isset($row['sort_order'])) {
+        return bridge_default_site_contact();
+    }
+    $decoded = json_decode((string) $row['sort_order'], true);
+    return bridge_normalize_site_contact(is_array($decoded) ? $decoded : []);
+}
+
+function bridge_write_site_contact(mysqli $db, array $contact): bool
+{
+    $normalized = bridge_normalize_site_contact($contact);
+    $payload = json_encode($normalized, JSON_UNESCAPED_SLASHES);
+    if (!is_string($payload)) {
+        return false;
+    }
+    $stmt = $db->prepare(
+        'insert into gallery_settings (category, sort_order) values (?, ?)
+         on duplicate key update sort_order = values(sort_order)'
+    );
+    if (!$stmt) {
+        return false;
+    }
+    $key = BRIDGE_SITE_CONTACT_KEY;
+    $stmt->bind_param('ss', $key, $payload);
+    $ok = $stmt->execute();
+    $stmt->close();
+    if ($ok) {
+        bridge_cache_write('site-contact', $normalized);
+    }
+    return (bool) $ok;
+}
+
+function bridge_active_admin_email(): string
+{
+    $cached = bridge_cache_read('site-contact');
+    if ($cached !== null) {
+        return bridge_normalize_site_contact($cached)['email'];
+    }
+    $db = null;
+    try {
+        $db = bridge_db();
+        $contact = bridge_read_site_contact($db);
+        $db->close();
+        bridge_cache_write('site-contact', $contact);
+        return $contact['email'];
+    } catch (Throwable $e) {
+        if ($db instanceof mysqli) {
+            $db->close();
+        }
+        bridge_log($e);
+        return bridge_default_site_contact()['email'];
+    }
 }

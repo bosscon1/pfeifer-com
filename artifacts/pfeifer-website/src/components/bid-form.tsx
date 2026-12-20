@@ -1,12 +1,17 @@
 import { useState, type FormEvent } from "react";
-import { PROJECT_TYPES, SITE } from "@/data/site";
+import { useSiteContact } from "@/components/site-contact-provider";
+import { PROJECT_TYPES } from "@/data/site";
+import { recordClientError } from "@/lib/error-log";
+import { isLivePfeiferHost } from "@/lib/php-bridge";
 
 export function BidForm() {
-  const [status, setStatus] = useState<"idle" | "ok" | "err">("idle");
+  const contact = useSiteContact();
+  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
   const [message, setMessage] = useState("");
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "sending") return;
     const form = e.currentTarget;
     const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
@@ -17,9 +22,59 @@ export function BidForm() {
       setMessage("Please include your name and a phone number or email.");
       return;
     }
-    // Preview / JS path: show success. On SiteGround without JS, the form POSTs to contact.php.
+
+    if (isLivePfeiferHost()) {
+      setStatus("sending");
+      setMessage("");
+      try {
+        const res = await fetch("/contact.php", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: data,
+        });
+        const text = await res.text();
+        let body: { ok?: boolean; message?: string; error?: string } | null = null;
+        try {
+          body = JSON.parse(text) as { ok?: boolean; message?: string; error?: string };
+        } catch {
+          body = null;
+        }
+        if (!res.ok || !body?.ok) {
+          const errMsg =
+            body?.error ||
+            `Could not send right now. Please call ${contact.phone} or email ${contact.email}.`;
+          recordClientError({
+            source: "manual",
+            message: `/contact.php (${res.status}): ${errMsg}`,
+          });
+          setStatus("err");
+          setMessage(errMsg);
+          return;
+        }
+        setStatus("ok");
+        setMessage(
+          body.message ||
+            `Thanks. We have your request. Call ${contact.phone} if you need us sooner.`,
+        );
+        form.reset();
+      } catch (err) {
+        const errMsg =
+          err instanceof Error ? err.message : "Network error sending contact form.";
+        recordClientError({
+          source: "manual",
+          message: `/contact.php: ${errMsg}`,
+        });
+        setStatus("err");
+        setMessage(`Could not reach the server. Please call ${contact.phone} or email ${contact.email}.`);
+      }
+      return;
+    }
+
+    // Preview workspace path (no PHP mail server in Replit preview).
     setStatus("ok");
-    setMessage("Thanks. We have your request. Call 770-487-1380 if you need us sooner.");
+    setMessage(
+      `Preview submission recorded (live site sends to ${contact.email}). Call ${contact.phone} if you need us sooner.`,
+    );
     form.reset();
   }
 
@@ -124,13 +179,13 @@ export function BidForm() {
       )}
       <button
         type="submit"
-        className="mt-6 inline-flex min-h-12 items-center bg-pfeifer px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark"
+        disabled={status === "sending"}
+        className="mt-6 inline-flex min-h-12 items-center bg-pfeifer px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:opacity-50"
       >
-        Send request
+        {status === "sending" ? "Sending…" : "Send request"}
       </button>
       <p className="mt-3 text-xs text-muted">
-        Goes to {SITE.email}. Or call {SITE.phone}. If PHP mail is not available, point the form
-        action at a Formspree endpoint.
+        Goes to {contact.email}. Or call {contact.phone}.
       </p>
     </form>
   );

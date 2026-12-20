@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
-import { CITIES, SERVICES, SITE } from "@/data/site";
+import { CITIES, SERVICES } from "@/data/site";
 import { Logo } from "@/components/logo";
+import { useSiteContact } from "@/components/site-contact-provider";
 
 type NavLinkItem = { href: string; label: string; hash?: string };
 
@@ -90,6 +91,7 @@ function Drop({
 }
 
 export function SiteHeader({ hasAdminBar = false }: { hasAdminBar?: boolean } = {}) {
+  const contact = useSiteContact();
   const { pathname, hash } = useLocation({ select: (l) => ({ pathname: l.pathname, hash: l.hash }) });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDrop, setOpenDrop] = useState<string | null>(null);
@@ -160,27 +162,27 @@ export function SiteHeader({ hasAdminBar = false }: { hasAdminBar?: boolean } = 
         <div className={`overflow-hidden ${scrolled ? "pointer-events-none" : ""}`}>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4 py-1.5 text-xs sm:justify-end">
           <a
-            href={SITE.mapsHref}
+            href={contact.mapsHref}
             className="inline-flex min-h-8 items-center gap-1.5 text-paper/90 no-underline hover:text-paper"
             target="_blank"
             rel="noreferrer"
           >
             <MapPin className="size-3.5" />
-            {SITE.addressLine} {SITE.cityLine}
+            {contact.addressLine} {contact.cityLine}
           </a>
           <a
-            href={SITE.phoneHref}
+            href={contact.phoneHref}
             className="inline-flex min-h-8 items-center gap-1.5 font-semibold text-paper no-underline"
           >
             <Phone className="size-3.5" />
-            {SITE.phone}
+            {contact.phone}
           </a>
           <a
-            href={SITE.emailHref}
+            href={contact.emailHref}
             className="inline-flex min-h-8 items-center gap-1.5 text-paper/90 no-underline hover:text-paper"
           >
             <Mail className="size-3.5" />
-            {SITE.email}
+            {contact.email}
           </a>
         </div>
         </div>

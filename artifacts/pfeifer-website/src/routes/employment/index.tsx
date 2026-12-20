@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand } from "@/components/cta-band";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
-import { SITE } from "@/data/site";
+import { useSiteContact } from "@/components/site-contact-provider";
 import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/employment/")({
@@ -17,6 +17,7 @@ export const Route = createFileRoute("/employment/")({
 });
 
 function Page() {
+  const contact = useSiteContact();
   return (
     <main>
       <PageHero
@@ -33,17 +34,17 @@ function Page() {
         />
         <p className="mt-6 leading-relaxed text-muted">
           You can also send a resume or note to{" "}
-          <a href={SITE.emailHref} className="text-pfeifer no-underline hover:underline">
-            {SITE.email}
+          <a href={contact.emailHref} className="text-pfeifer no-underline hover:underline">
+            {contact.email}
           </a>{" "}
           or call{" "}
-          <a href={SITE.phoneHref} className="text-pfeifer no-underline hover:underline">
-            {SITE.phone}
+          <a href={contact.phoneHref} className="text-pfeifer no-underline hover:underline">
+            {contact.phone}
           </a>
           .
         </p>
         <p className="mt-4 text-sm text-muted">
-          Office: {SITE.addressLine}, {SITE.cityLine}
+          Office: {contact.addressLine}, {contact.cityLine}
         </p>
       </article>
       <CtaBand title="Questions about employment?" />

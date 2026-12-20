@@ -5,8 +5,8 @@ import { CtaBand } from "@/components/cta-band";
 import { FinancingSection } from "@/components/financing-section";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
+import { useSiteContact } from "@/components/site-contact-provider";
 import { SixReasons } from "@/components/six-reasons";
-import { SITE } from "@/data/site";
 import { orgJsonLd, routeHead } from "@/lib/seo";
 
 const GOOGLE_MAPS_EMBED_SRC =
@@ -24,6 +24,7 @@ export const Route = createFileRoute("/contact/")({
 });
 
 function Contact() {
+  const contact = useSiteContact();
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: orgJsonLd() }} />
@@ -50,13 +51,13 @@ function Contact() {
             </div>
             <p className="inline-flex items-center gap-2 text-sm text-muted">
               <Clock className="size-4 shrink-0 text-pfeifer" />
-              <span>{SITE.hours}</span>
+              <span>{contact.hours}</span>
             </p>
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <a
-              href={SITE.phoneHref}
+              href={contact.phoneHref}
               className="group flex items-start gap-5 border border-line bg-cream/60 p-6 no-underline transition-colors hover:border-pfeifer hover:bg-cream sm:p-8"
             >
               <div className="flex size-12 shrink-0 items-center justify-center bg-pfeifer text-paper">
@@ -67,7 +68,7 @@ function Contact() {
                   Call the office
                 </p>
                 <p className="mt-2 font-display text-2xl font-bold text-ink group-hover:text-pfeifer sm:text-3xl">
-                  {SITE.phone}
+                  {contact.phone}
                 </p>
                 <p className="mt-2 text-sm text-muted">
                   Weekdays 9am–4pm · Project managers available by phone or text
@@ -76,7 +77,7 @@ function Contact() {
             </a>
 
             <a
-              href={SITE.emailHref}
+              href={contact.emailHref}
               className="group flex items-start gap-5 border border-line bg-cream/60 p-6 no-underline transition-colors hover:border-pfeifer hover:bg-cream sm:p-8"
             >
               <div className="flex size-12 shrink-0 items-center justify-center bg-pfeifer text-paper">
@@ -87,7 +88,7 @@ function Contact() {
                   Email us
                 </p>
                 <p className="mt-2 break-all font-display text-2xl font-bold text-ink group-hover:text-pfeifer sm:text-3xl">
-                  {SITE.email}
+                  {contact.email}
                 </p>
                 <p className="mt-2 text-sm text-muted">
                   Send plans, photos, or questions anytime — we respond promptly
@@ -116,16 +117,16 @@ function Contact() {
                     <MapPin className="mt-1 size-5 shrink-0 text-sky-200" />
                     <div>
                       <p className="font-display text-xl font-bold text-paper sm:text-2xl">
-                        {SITE.addressLine}
+                        {contact.addressLine}
                       </p>
                       <p className="font-display text-lg font-medium text-sky-100 sm:text-xl">
-                        {SITE.cityLine}
+                        {contact.cityLine}
                       </p>
                     </div>
                   </div>
                 </div>
                 <a
-                  href={SITE.mapsHref}
+                  href={contact.mapsHref}
                   className="inline-flex min-h-11 items-center gap-2 bg-paper px-5 font-sans text-xs font-bold uppercase tracking-wide text-pfeifer no-underline transition-colors hover:bg-cream"
                   target="_blank"
                   rel="noreferrer"

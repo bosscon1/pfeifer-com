@@ -3,6 +3,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { RefreshCw } from "lucide-react";
 import { AdminShell } from "@/components/admin-shell";
 import { LiveSetupNotice } from "@/components/live-setup-notice";
+import { useSiteContact } from "@/components/site-contact-provider";
+import { SITE } from "@/data/site";
 import { BUILD_INFO, formatBuildDate } from "@/lib/build-info";
 import { clearSiteAndBrowserCache } from "@/lib/clear-cache";
 
@@ -17,6 +19,8 @@ export const Route = createFileRoute("/admin/")({
 });
 
 function AdminHome() {
+  const contact = useSiteContact();
+  const isEmailOverridden = contact.email.toLowerCase() !== SITE.email.toLowerCase();
   const [clearingCache, setClearingCache] = useState(false);
 
   return (
@@ -38,7 +42,17 @@ function AdminHome() {
           </p>
           <h2 className="mt-2 font-display text-2xl text-ink">Contact and office</h2>
           <p className="mt-2 text-sm text-muted">
-            Phone, email, address, hours, and the service-area sentence used across the site.
+            Phone, admin email (site displays &amp; form recipient), address, hours, and service
+            area.
+          </p>
+          <p
+            className={`mt-3 inline-block border px-2 py-0.5 font-mono text-xs ${
+              isEmailOverridden
+                ? "border-amber-300 bg-amber-50 text-amber-900"
+                : "border-line bg-cream/60 text-ink"
+            }`}
+          >
+            Active email: {contact.email}
           </p>
         </Link>
         <Link
