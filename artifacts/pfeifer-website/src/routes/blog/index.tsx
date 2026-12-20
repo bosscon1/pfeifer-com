@@ -1,19 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { BlogShell } from "@/components/blog-listing";
 import { blogArticles, pageSlice } from "@/data/taxonomy";
 
 export const Route = createFileRoute("/blog/")({
-  head: () => ({
-    meta: [
-      { title: "Articles, News, and Events | Pfeifer Building Company" },
-      {
-        name: "description",
-        content:
-          "Notes on decks, porches, kitchens, baths, garages, and remodeling in Fayette and Coweta Counties.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/blog/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Articles, News, and Events | Pfeifer Building Company",
+      description: "Notes on decks, porches, kitchens, baths, garages, and remodeling in Fayette and Coweta Counties.",
+      path: "/blog/",
+    }),
   component: BlogIndex,
 });
 

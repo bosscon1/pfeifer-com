@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { CityPage } from "@/components/city-page";
 
 export const Route = createFileRoute("/newnan-ga/")({
-  head: () => ({
-    meta: [
-      { title: "Newnan, GA" },
-      {
-        name: "description",
-        content:
-          "Custom renovations, additions, and builds in Newnan and Coweta County by Pfeifer Building Company.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/newnan-ga/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Newnan, GA",
+      description: "Custom renovations, additions, and builds in Newnan and Coweta County by Pfeifer Building Company.",
+      path: "/newnan-ga/",
+    }),
   component: () => (
     <CityPage
       city="Newnan"

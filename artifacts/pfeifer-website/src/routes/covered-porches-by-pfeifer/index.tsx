@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 import { loadGalleryAlbum } from "@/lib/gallery.functions";
 
@@ -9,17 +10,12 @@ const FALLBACK = [
 ];
 
 export const Route = createFileRoute("/covered-porches-by-pfeifer/")({
-  head: () => ({
-    meta: [
-      { title: "Covered Porches by Pfeifer" },
-      {
-        name: "description",
-        content:
-          "Covered and screened porches in Peachtree City, Tyrone, and across Fayette and Coweta Counties. Fireplaces, T&G ceilings, and HOA drawings.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/covered-porches-by-pfeifer/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Covered Porches by Pfeifer",
+      description: "Covered and screened porches in Peachtree City, Tyrone, and across Fayette and Coweta Counties. Fireplaces, T&G ceilings, and HOA drawings.",
+      path: "/covered-porches-by-pfeifer/",
+    }),
   loader: async () => {
     try {
       return await loadGalleryAlbum({ data: { category: "porches" } });

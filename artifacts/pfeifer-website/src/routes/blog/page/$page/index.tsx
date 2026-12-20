@@ -1,6 +1,7 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { BlogShell } from "@/components/blog-listing";
 import { blogArticles, pageCount, pageSlice } from "@/data/taxonomy";
+import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/page/$page/")({
   beforeLoad: ({ params }) => {
@@ -10,16 +11,12 @@ export const Route = createFileRoute("/blog/page/$page/")({
     const total = blogArticles().length;
     if (n > pageCount(total)) throw notFound();
   },
-  head: ({ params }) => ({
-    meta: [
-      { title: `Articles, page ${params.page} | Pfeifer Building Company` },
-      {
-        name: "description",
-        content: `Blog page ${params.page} — remodeling notes from Pfeifer Building Company in Fayette and Coweta Counties.`,
-      },
-    ],
-    links: [{ rel: "canonical", href: `https://pfeiferbuild.com/blog/page/${params.page}/` }],
-  }),
+  head: ({ params }) =>
+    routeHead({
+      title: `Articles, page ${params.page} | Pfeifer Building Company`,
+      description: `Blog page ${params.page} — remodeling notes from Pfeifer Building Company in Fayette and Coweta Counties.`,
+      path: `/blog/page/${params.page}/`,
+    }),
   component: BlogPaged,
 });
 

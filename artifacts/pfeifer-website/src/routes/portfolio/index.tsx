@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { SERVICES } from "@/data/site";
@@ -9,17 +10,12 @@ const extra = [
 ];
 
 export const Route = createFileRoute("/portfolio/")({
-  head: () => ({
-    meta: [
-      { title: "Portfolio | Pfeifer Building Company" },
-      {
-        name: "description",
-        content:
-          "Project gallery — decks, kitchens, baths, garages, additions, and basements in Fayette and Coweta Counties.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/portfolio/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Portfolio | Pfeifer Building Company",
+      description: "Project gallery — decks, kitchens, baths, garages, additions, and basements in Fayette and Coweta Counties.",
+      path: "/portfolio/",
+    }),
   component: Portfolio,
 });
 

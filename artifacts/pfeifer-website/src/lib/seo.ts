@@ -1,5 +1,35 @@
 import { canonical, SITE } from "@/data/site";
 
+export function routeHead(opts: {
+  title: string;
+  description: string;
+  path: string;
+  type?: "website" | "article";
+  image?: string;
+}) {
+  const url = canonical(opts.path);
+  const imagePath = opts.image ?? "/images/full-home.jpg";
+  const imageUrl = imagePath.startsWith("http")
+    ? imagePath
+    : `${SITE.canonicalOrigin}${imagePath.startsWith("/") ? imagePath : `/${imagePath}`}`;
+  return {
+    meta: [
+      { title: opts.title },
+      { name: "description", content: opts.description },
+      { property: "og:site_name", content: SITE.name },
+      { property: "og:type", content: opts.type ?? "website" },
+      { property: "og:title", content: opts.title },
+      { property: "og:description", content: opts.description },
+      { property: "og:url", content: url },
+      { property: "og:image", content: imageUrl },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: opts.title },
+      { name: "twitter:description", content: opts.description },
+    ],
+    links: [{ rel: "canonical", href: url }],
+  };
+}
+
 export function pageHead(opts: {
   title: string;
   description: string;

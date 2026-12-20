@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { CityPage } from "@/components/city-page";
 
 export const Route = createFileRoute("/tyrone-ga/")({
-  head: () => ({
-    meta: [
-      { title: "Tyrone, GA" },
-      {
-        name: "description",
-        content:
-          "Pfeifer Building Company is based in Tyrone, GA. Remodeling and construction throughout Fayette County.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/tyrone-ga/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Tyrone, GA",
+      description: "Pfeifer Building Company is based in Tyrone, GA. Remodeling and construction throughout Fayette County.",
+      path: "/tyrone-ga/",
+    }),
   component: () => (
     <CityPage
       city="Tyrone"

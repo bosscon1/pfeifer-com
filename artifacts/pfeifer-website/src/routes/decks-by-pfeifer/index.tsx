@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/service-page";
 import { loadGalleryAlbum } from "@/lib/gallery.functions";
+import { routeHead } from "@/lib/seo";
 
 const FALLBACK_PHOTOS = [
   { src: "/images/hero-deck.jpg", alt: "Elevated composite deck with white railings" },
@@ -9,20 +10,22 @@ const FALLBACK_PHOTOS = [
 ];
 
 export const Route = createFileRoute("/decks-by-pfeifer/")({
-  head: () => ({
-    meta: [
-      { title: "Decks by Pfeifer" },
-      {
-        name: "description",
-        content:
-          "Deck rebuilds, Trex and composite, KDAT, and covered decks in Peachtree City, Tyrone, and across Fayette and Coweta Counties.",
-      },
-    ],
-    links: [
-      { rel: "canonical", href: "https://pfeiferbuild.com/decks-by-pfeifer/" },
-      { rel: "preload", as: "image", href: "/images/hero-decks.jpg" },
-    ],
-  }),
+  head: () => {
+    const base = routeHead({
+      title: "Decks by Pfeifer",
+      description:
+        "Deck rebuilds, Trex and composite, KDAT, and covered decks in Peachtree City, Tyrone, and across Fayette and Coweta Counties.",
+      path: "/decks-by-pfeifer/",
+      image: "/images/hero-decks.jpg",
+    });
+    return {
+      ...base,
+      links: [
+        ...base.links,
+        { rel: "preload", as: "image", href: "/images/hero-decks.jpg" },
+      ],
+    };
+  },
   loader: async () => {
     try {
       return await loadGalleryAlbum({ data: { category: "decks" } });

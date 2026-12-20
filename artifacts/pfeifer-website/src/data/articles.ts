@@ -1,5 +1,6 @@
 import { MORE_ARTICLES } from "@/data/more-articles";
 import { CATALOG_ARTICLES } from "@/data/catalog-articles";
+import { RECENT_ARTICLES } from "@/data/recent-articles";
 import { ARTICLE_META } from "@/data/article-meta";
 import type { Article } from "@/data/article-types";
 
@@ -376,6 +377,7 @@ export const ARTICLES: Article[] = [
       { href: "/peachtree-city-homeowners-guide/", label: "PTC outdoor living guide" },
     ],
   },
+  ...RECENT_ARTICLES,
   ...MORE_ARTICLES,
   ...CATALOG_ARTICLES,
 ].map((a) => {

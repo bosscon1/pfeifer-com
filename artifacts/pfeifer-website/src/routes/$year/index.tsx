@@ -2,22 +2,19 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { articlesByYear, uniqueMonths } from "@/data/taxonomy";
+import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/$year/")({
   beforeLoad: ({ params }) => {
     if (!/^\d{4}$/.test(params.year)) throw notFound();
     if (articlesByYear(params.year).length === 0) throw notFound();
   },
-  head: ({ params }) => ({
-    meta: [
-      { title: `${params.year} articles | Pfeifer Building Company` },
-      {
-        name: "description",
-        content: `Articles from ${params.year} by Pfeifer Building Company in Fayette and Coweta Counties.`,
-      },
-    ],
-    links: [{ rel: "canonical", href: `https://pfeiferbuild.com/${params.year}/` }],
-  }),
+  head: ({ params }) =>
+    routeHead({
+      title: `${params.year} articles | Pfeifer Building Company`,
+      description: `Articles from ${params.year} by Pfeifer Building Company in Fayette and Coweta Counties.`,
+      path: `/${params.year}/`,
+    }),
   component: YearArchive,
 });
 

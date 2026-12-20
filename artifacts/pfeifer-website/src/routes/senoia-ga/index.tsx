@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { CityPage } from "@/components/city-page";
 
 export const Route = createFileRoute("/senoia-ga/")({
-  head: () => ({
-    meta: [
-      { title: "Senoia, GA" },
-      { name: "description", content: "Remodeling and construction in Senoia, GA — historic homes, kitchens, additions, and new work by Pfeifer Building Company." },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/senoia-ga/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Senoia, GA",
+      description: "Remodeling and construction in Senoia, GA — historic homes, kitchens, additions, and new work by Pfeifer Building Company.",
+      path: "/senoia-ga/",
+    }),
   component: () => (
     <CityPage
       city="Senoia"

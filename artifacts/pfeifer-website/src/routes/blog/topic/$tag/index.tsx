@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { BlogShell } from "@/components/blog-listing";
 import { articlesByTag, isTag, TAG_LABEL } from "@/data/taxonomy";
+import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/topic/$tag/")({
   beforeLoad: ({ params }) => {
@@ -8,16 +9,11 @@ export const Route = createFileRoute("/blog/topic/$tag/")({
   },
   head: ({ params }) => {
     const label = isTag(params.tag) ? TAG_LABEL[params.tag] : params.tag;
-    return {
-      meta: [
-        { title: `${label} articles | Pfeifer Building Company` },
-        {
-          name: "description",
-          content: `Articles tagged ${label} — Pfeifer Building Company in Fayette and Coweta Counties.`,
-        },
-      ],
-      links: [{ rel: "canonical", href: `https://pfeiferbuild.com/blog/topic/${params.tag}/` }],
-    };
+    return routeHead({
+      title: `${label} articles | Pfeifer Building Company`,
+      description: `Articles tagged ${label} — Pfeifer Building Company in Fayette and Coweta Counties.`,
+      path: `/blog/topic/${params.tag}/`,
+    });
   },
   component: TopicPage,
 });

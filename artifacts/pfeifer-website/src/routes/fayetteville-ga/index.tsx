@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { CityPage } from "@/components/city-page";
 
 export const Route = createFileRoute("/fayetteville-ga/")({
-  head: () => ({
-    meta: [
-      { title: "Fayetteville, GA" },
-      { name: "description", content: "Remodeling and construction in Fayetteville, GA — kitchens, baths, additions, and restorations by Pfeifer Building Company." },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/fayetteville-ga/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Fayetteville, GA",
+      description: "Remodeling and construction in Fayetteville, GA — kitchens, baths, additions, and restorations by Pfeifer Building Company.",
+      path: "/fayetteville-ga/",
+    }),
   component: () => (
     <CityPage
       city="Fayetteville"

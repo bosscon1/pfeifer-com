@@ -50,6 +50,16 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link to="/what-sets-pfeifer-apart/" className="text-sm text-cream/80 no-underline hover:text-paper">
+                What sets Pfeifer apart
+              </Link>
+            </li>
+            <li>
+              <Link to="/frequently-asked-questions/" className="text-sm text-cream/80 no-underline hover:text-paper">
+                FAQ
+              </Link>
+            </li>
+            <li>
               <Link to="/employment/" className="text-sm text-cream/80 no-underline hover:text-paper">
                 Employment
               </Link>
@@ -94,6 +104,14 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-cream/55 sm:flex-row sm:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.legal}. All rights reserved.{" "}
+            <Link to="/privacy-policy/" className="text-cream/65 no-underline hover:text-paper">
+              Privacy Policy
+            </Link>
+            {" · "}
+            <Link to="/terms-of-service/" className="text-cream/65 no-underline hover:text-paper">
+              Terms of Service
+            </Link>
+            {" · "}
             <a href="/internal/fonts/" className="text-cream/40 no-underline hover:text-cream/70">
               Type reference
             </a>

@@ -1,19 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 import { loadGalleryAlbum } from "@/lib/gallery.functions";
 
 export const Route = createFileRoute("/detached-garages/")({
-  head: () => ({
-    meta: [
-      { title: "Detached Garages by Pfeifer" },
-      {
-        name: "description",
-        content:
-          "New detached and attached garages, RV buildings, and bonus rooms above in Fayette and Coweta Counties.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/detached-garages/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Detached Garages by Pfeifer",
+      description: "New detached and attached garages, RV buildings, and bonus rooms above in Fayette and Coweta Counties.",
+      path: "/detached-garages/",
+    }),
   loader: async () => {
     try {
       return await loadGalleryAlbum({ data: { category: "garages" } });

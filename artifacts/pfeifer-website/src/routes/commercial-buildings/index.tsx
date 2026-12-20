@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 
 export const Route = createFileRoute("/commercial-buildings/")({
-  head: () => ({
-    meta: [
-      { title: "Commercial Construction" },
-      {
-        name: "description",
-        content:
-          "Commercial buildings and tenant buildouts in Fayette and Coweta Counties. Licensed Georgia GC — fire, ADA, and county review.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/commercial-buildings/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Commercial Construction",
+      description: "Commercial buildings and tenant buildouts in Fayette and Coweta Counties. Licensed Georgia GC — fire, ADA, and county review.",
+      path: "/commercial-buildings/",
+    }),
   component: Page,
 });
 

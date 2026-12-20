@@ -3,6 +3,7 @@ import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import type { Article } from "@/data/articles";
 import { articleIso, articleTags, blogArticles, TAG_LABEL, type Tag } from "@/data/taxonomy";
+import { routeHead } from "@/lib/seo";
 
 export function ArticlePage({ article }: { article: Article }) {
   const others = blogArticles()
@@ -81,11 +82,11 @@ export function ArticlePage({ article }: { article: Article }) {
 }
 
 export function articleHead(article: Article) {
-  return {
-    meta: [
-      { title: article.titleTag },
-      { name: "description", content: article.description },
-    ],
-    links: [{ rel: "canonical", href: `https://pfeiferbuild.com${article.href}` }],
-  };
+  return routeHead({
+    title: article.titleTag,
+    description: article.description,
+    path: article.href,
+    type: "article",
+    image: article.image,
+  });
 }

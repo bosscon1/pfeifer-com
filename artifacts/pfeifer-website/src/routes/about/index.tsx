@@ -1,20 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { TEAM } from "@/data/site";
 
 export const Route = createFileRoute("/about/")({
-  head: () => ({
-    meta: [
-      { title: "About Pfeifer Building Company" },
-      {
-        name: "description",
-        content:
-          "Pfeifer Building Company has renovated kitchens, bathrooms, garages, additions, and decks in Fayette and Coweta Counties since 1997.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/about/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "About Pfeifer Building Company",
+      description: "Pfeifer Building Company has renovated kitchens, bathrooms, garages, additions, and decks in Fayette and Coweta Counties since 1997.",
+      path: "/about/",
+    }),
   component: About,
 });
 

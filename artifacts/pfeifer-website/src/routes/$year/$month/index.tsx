@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { BlogShell } from "@/components/blog-listing";
 import { articlesByMonth, monthLabel } from "@/data/taxonomy";
+import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/$year/$month/")({
   beforeLoad: ({ params }) => {
@@ -11,22 +12,13 @@ export const Route = createFileRoute("/$year/$month/")({
     if (list.length === 0) throw notFound();
   },
   head: ({ params }) => {
-    const label = monthLabel(params.year, params.month.padStart(2, "0"));
-    return {
-      meta: [
-        { title: `${label} | Pfeifer Building Company` },
-        {
-          name: "description",
-          content: `Articles published in ${label} by Pfeifer Building Company.`,
-        },
-      ],
-      links: [
-        {
-          rel: "canonical",
-          href: `https://pfeiferbuild.com/${params.year}/${params.month.padStart(2, "0")}/`,
-        },
-      ],
-    };
+    const mm = params.month.padStart(2, "0");
+    const label = monthLabel(params.year, mm);
+    return routeHead({
+      title: `${label} | Pfeifer Building Company`,
+      description: `Articles published in ${label} by Pfeifer Building Company.`,
+      path: `/${params.year}/${mm}/`,
+    });
   },
   component: MonthArchive,
 });

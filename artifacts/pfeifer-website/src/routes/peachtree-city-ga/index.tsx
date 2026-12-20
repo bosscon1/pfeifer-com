@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { CityPage } from "@/components/city-page";
 
 export const Route = createFileRoute("/peachtree-city-ga/")({
-  head: () => ({
-    meta: [
-      { title: "Peachtree City, GA" },
-      {
-        name: "description",
-        content:
-          "Remodeling and construction in Peachtree City, Fayette County. Kitchens, additions, decks, and repairs by Pfeifer Building Company.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/peachtree-city-ga/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Peachtree City, GA",
+      description: "Remodeling and construction in Peachtree City, Fayette County. Kitchens, additions, decks, and repairs by Pfeifer Building Company.",
+      path: "/peachtree-city-ga/",
+    }),
   component: () => (
     <CityPage
       city="Peachtree City"

@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 
 export const Route = createFileRoute("/bathroom-remodels/")({
-  head: () => ({
-    meta: [
-      { title: "Bathroom Remodels" },
-      {
-        name: "description",
-        content:
-          "Bathroom renovations in Fayette and Coweta Counties — walk-in showers, tile, plumbing, and licensed general contracting by Pfeifer.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/bathroom-remodels/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Bathroom Remodels",
+      description: "Bathroom renovations in Fayette and Coweta Counties — walk-in showers, tile, plumbing, and licensed general contracting by Pfeifer.",
+      path: "/bathroom-remodels/",
+    }),
   component: Page,
 });
 

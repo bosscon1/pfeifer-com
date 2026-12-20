@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 
 export const Route = createFileRoute("/full-home-remodels/")({
-  head: () => ({
-    meta: [
-      { title: "Full Home Remodels" },
-      {
-        name: "description",
-        content:
-          "Whole-house remodels in Peachtree City, Senoia, and Fayette County — kitchens, baths, systems, and exteriors under one GC.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/full-home-remodels/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Full Home Remodels",
+      description: "Whole-house remodels in Peachtree City, Senoia, and Fayette County — kitchens, baths, systems, and exteriors under one GC.",
+      path: "/full-home-remodels/",
+    }),
   component: Page,
 });
 

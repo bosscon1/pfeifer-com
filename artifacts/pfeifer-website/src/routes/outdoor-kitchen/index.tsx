@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 
 export const Route = createFileRoute("/outdoor-kitchen/")({
-  head: () => ({
-    meta: [
-      { title: "Outdoor Kitchen" },
-      {
-        name: "description",
-        content:
-          "Outdoor kitchens in Peachtree City and Fayette County — grills, counters, and covered structures by Pfeifer Building Company.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/outdoor-kitchen/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Outdoor Kitchen",
+      description: "Outdoor kitchens in Peachtree City and Fayette County — grills, counters, and covered structures by Pfeifer Building Company.",
+      path: "/outdoor-kitchen/",
+    }),
   component: Page,
 });
 

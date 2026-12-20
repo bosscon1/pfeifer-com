@@ -161,6 +161,11 @@ export default defineConfig(({ command, isPreview }) => ({
               { path: "/contact/" },
               { path: "/get-started/" },
               { path: "/decks-by-pfeifer/" },
+              { path: "/grantville-ga/" },
+              { path: "/frequently-asked-questions/" },
+              { path: "/what-sets-pfeifer-apart/" },
+              { path: "/terms-of-service/" },
+              { path: "/privacy-policy/" },
             ],
             spa: { enabled: true },
           }

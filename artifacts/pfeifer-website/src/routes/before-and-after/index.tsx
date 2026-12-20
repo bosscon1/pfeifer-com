@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 
@@ -36,17 +37,12 @@ const jobs = [
 ];
 
 export const Route = createFileRoute("/before-and-after/")({
-  head: () => ({
-    meta: [
-      { title: "Before and After Photos" },
-      {
-        name: "description",
-        content:
-          "Before and after photos of porches, decks, and garages by Pfeifer Building Company in Peachtree City and Fayetteville.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/before-and-after/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Before and After Photos",
+      description: "Before and after photos of porches, decks, and garages by Pfeifer Building Company in Peachtree City and Fayetteville.",
+      path: "/before-and-after/",
+    }),
   component: Page,
 });
 

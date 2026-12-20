@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 
 export const Route = createFileRoute("/sunroom/")({
-  head: () => ({
-    meta: [
-      { title: "Sunroom" },
-      {
-        name: "description",
-        content:
-          "Sunroom additions in Fayette and Coweta Counties — three-season and four-season rooms with insulated glass by Pfeifer Building Company.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/sunroom/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Sunroom",
+      description: "Sunroom additions in Fayette and Coweta Counties — three-season and four-season rooms with insulated glass by Pfeifer Building Company.",
+      path: "/sunroom/",
+    }),
   component: Page,
 });
 

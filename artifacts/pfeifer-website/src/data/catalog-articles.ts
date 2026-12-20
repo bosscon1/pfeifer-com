@@ -20,6 +20,7 @@ const IMG: Record<string, string> = {
 function post(p: {
   href: string;
   title: string;
+  titleTag?: string;
   date: string;
   excerpt: string;
   lede: string;
@@ -31,7 +32,7 @@ function post(p: {
   return {
     href: p.href,
     title: p.title,
-    titleTag: p.title,
+    titleTag: p.titleTag ?? p.title,
     date: p.date,
     excerpt: p.excerpt,
     description: p.excerpt,
@@ -86,6 +87,7 @@ export const CATALOG_ARTICLES: Article[] = [
   post({
     href: "/kitchen-remodeling-2/",
     title: "Kitchen Remodeling",
+    titleTag: "Kitchen Remodeling Guide | Pfeifer Building Company",
     date: "June 24, 2026",
     excerpt: "Cabinets, counters, and a layout you will still like in ten years.",
     lede: "A kitchen remodel in Peachtree City is not a catalog. It is how the room works every morning.",

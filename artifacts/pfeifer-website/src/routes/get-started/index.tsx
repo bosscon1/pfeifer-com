@@ -1,20 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { BidForm } from "@/components/bid-form";
 import { PageHero } from "@/components/page-hero";
 import { SITE } from "@/data/site";
 
 export const Route = createFileRoute("/get-started/")({
-  head: () => ({
-    meta: [
-      { title: "Get Started | Pfeifer Building Company" },
-      {
-        name: "description",
-        content:
-          "Request a bid from Pfeifer Building Company. Tell us the project type and your Fayette or Coweta neighborhood.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/get-started/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Get Started | Pfeifer Building Company",
+      description: "Request a bid from Pfeifer Building Company. Tell us the project type and your Fayette or Coweta neighborhood.",
+      path: "/get-started/",
+    }),
   component: GetStarted,
 });
 

@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 
 export const Route = createFileRoute("/kitchens/")({
-  head: () => ({
-    meta: [
-      { title: "Kitchen Remodels" },
-      {
-        name: "description",
-        content:
-          "Kitchen renovations in Peachtree City and Fayette County — cabinets, quartz, tile, and full remodels by Pfeifer Building Company.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/kitchens/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Kitchen Remodels",
+      description: "Kitchen renovations in Peachtree City and Fayette County — cabinets, quartz, tile, and full remodels by Pfeifer Building Company.",
+      path: "/kitchens/",
+    }),
   component: Page,
 });
 

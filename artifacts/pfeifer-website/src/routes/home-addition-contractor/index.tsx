@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 
 export const Route = createFileRoute("/home-addition-contractor/")({
-  head: () => ({
-    meta: [
-      { title: "Home Additions by Pfeifer" },
-      {
-        name: "description",
-        content:
-          "Room additions, second stories, in-law suites, sunrooms, and porches in Fayette and Coweta Counties.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/home-addition-contractor/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Home Additions by Pfeifer",
+      description: "Room additions, second stories, in-law suites, sunrooms, and porches in Fayette and Coweta Counties.",
+      path: "/home-addition-contractor/",
+    }),
   component: Page,
 });
 

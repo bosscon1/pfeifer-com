@@ -22,6 +22,13 @@ Every public URL below is a real page (not a 404). Canonicals use `https://pfeif
 | `/tyrone-ga/` | `/tyrone-ga/` |
 | `/brooks-ga/` | `/brooks-ga/` |
 | `/newnan-ga/` | `/newnan-ga/` |
+| `/fayetteville-ga/` | `/fayetteville-ga/` |
+| `/senoia-ga/` | `/senoia-ga/` |
+| `/grantville-ga/` | `/grantville-ga/` |
+| `/frequently-asked-questions/` | `/frequently-asked-questions/` |
+| `/what-sets-pfeifer-apart/` | `/what-sets-pfeifer-apart/` |
+| `/terms-of-service/` | `/terms-of-service/` |
+| `/privacy-policy/` | `/privacy-policy/` |
 | `/finished-basement/` | `/finished-basement/` |
 | `/second-story-addition/` | `/second-story-addition/` |
 | `/maximizing-your-square-footage/` | `/maximizing-your-square-footage/` |
@@ -42,4 +49,4 @@ Every public URL below is a real page (not a 404). Canonicals use `https://pfeif
 
 ## 301s in `public/.htaccess`
 
-Common WP leftovers (`/decks/`, `/wp-admin`, `/author/`, `/feed/`, `/gallery/`, city names without `-ga`, etc.) 301 to the closest live page. Add more rows there if Search Console still reports a 404 after cutover — never leave a known service or city URL dead.
+Common WP leftovers (`/decks/`, `/wp-admin`, `/author/`, `/tag/`, `/feed/`, `/gallery/`, city names without `-ga`, duplicate home pages `/home-2/` and `/home-3/`, and WordPress category archives `/category/blogposts/`, `/category/news/`, `/category/uncategorized/` → `/blog/` and `/category/projects/` → `/portfolio/`) 301 to the closest live page. Add more rows there if Search Console still reports a 404 after cutover — never leave a known service or city URL dead.

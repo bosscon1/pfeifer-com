@@ -1,20 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { CITIES, SITE } from "@/data/site";
 
 export const Route = createFileRoute("/service-area/")({
-  head: () => ({
-    meta: [
-      { title: "Current Service Area" },
-      {
-        name: "description",
-        content:
-          "Pfeifer Building Company works in Fayette and Coweta Counties — Peachtree City, Tyrone, Fayetteville, Brooks, Newnan, and Senoia.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/service-area/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Current Service Area",
+      description: "Pfeifer Building Company works in Fayette and Coweta Counties — Peachtree City, Tyrone, Fayetteville, Brooks, Newnan, Senoia, and Grantville.",
+      path: "/service-area/",
+    }),
   component: Page,
 });
 

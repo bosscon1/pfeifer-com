@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 
 export const Route = createFileRoute("/basement-remodels/")({
-  head: () => ({
-    meta: [
-      { title: "Basement Remodels by Pfeifer" },
-      {
-        name: "description",
-        content:
-          "Finish a basement in Peachtree City, Tyrone, or Fayetteville — family rooms, theaters, bars, offices, and guest suites.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/basement-remodels/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Basement Remodels by Pfeifer",
+      description: "Finish a basement in Peachtree City, Tyrone, or Fayetteville — family rooms, theaters, bars, offices, and guest suites.",
+      path: "/basement-remodels/",
+    }),
   component: Page,
 });
 

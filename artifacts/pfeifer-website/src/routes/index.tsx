@@ -6,7 +6,7 @@ import { HeroVideo } from "@/components/hero-video";
 import { ReviewBanner } from "@/components/review-banner";
 import { SERVICES, SITE, TEAM } from "@/data/site";
 import { withBase } from "@/lib/preview-base";
-import { orgJsonLd } from "@/lib/seo";
+import { orgJsonLd, routeHead } from "@/lib/seo";
 import { loadGalleryAlbum } from "@/lib/gallery.functions";
 import { isLivePfeiferHost, phpLoadPublicGalleryAlbums } from "@/lib/php-bridge";
 
@@ -38,20 +38,22 @@ export const Route = createFileRoute("/")({
     );
     return { serviceImages: Object.fromEntries(images) };
   },
-  head: () => ({
-    meta: [
-      { title: "Pfeifer Building Co | Decks, Kitchens, Baths, Garages & More" },
-      {
-        name: "description",
-        content:
-          "Pfeifer Building Company has served Fayette and Coweta Counties since 1997 — decks, kitchens, bathrooms, garages, additions, and more from Tyrone, GA.",
-      },
-    ],
-    links: [
-      { rel: "canonical", href: "https://pfeiferbuild.com/" },
-      { rel: "preload", as: "image", href: withBase("/images/hero-porch.jpg") },
-    ],
-  }),
+  head: () => {
+    const base = routeHead({
+      title: "Pfeifer Building Co | Decks, Kitchens, Baths, Garages & More",
+      description:
+        "Pfeifer Building Company has served Fayette and Coweta Counties since 1997 — decks, kitchens, bathrooms, garages, additions, and more from Tyrone, GA.",
+      path: "/",
+      image: "/images/hero-porch.jpg",
+    });
+    return {
+      ...base,
+      links: [
+        ...base.links,
+        { rel: "preload", as: "image", href: withBase("/images/hero-porch.jpg") },
+      ],
+    };
+  },
   component: Home,
 });
 

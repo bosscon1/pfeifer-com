@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 
@@ -17,17 +18,12 @@ const posts = [
 ];
 
 export const Route = createFileRoute("/category/suppliers/")({
-  head: () => ({
-    meta: [
-      { title: "Suppliers" },
-      {
-        name: "description",
-        content:
-          "Suppliers, brands, and products Pfeifer Building Company uses on Fayette and Coweta jobs — decking, rails, and more.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/category/suppliers/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Suppliers",
+      description: "Suppliers, brands, and products Pfeifer Building Company uses on Fayette and Coweta jobs — decking, rails, and more.",
+      path: "/category/suppliers/",
+    }),
   component: Page,
 });
 

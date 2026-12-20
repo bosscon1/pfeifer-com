@@ -1,21 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 import { loadGalleryAlbum } from "@/lib/gallery.functions";
 
 const HERO = "/images/poolhouses/pfeifer-peachtree-city-pool-house-01.jpg";
 
 export const Route = createFileRoute("/pool-houses-by-pfeifer/")({
-  head: () => ({
-    meta: [
-      { title: "Pool Houses by Pfeifer" },
-      {
-        name: "description",
-        content:
-          "Pool houses, cabanas, pool baths, and outdoor kitchens in Peachtree City, Fayetteville, and across Fayette and Coweta Counties.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/pool-houses-by-pfeifer/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Pool Houses by Pfeifer",
+      description: "Pool houses, cabanas, pool baths, and outdoor kitchens in Peachtree City, Fayetteville, and across Fayette and Coweta Counties.",
+      path: "/pool-houses-by-pfeifer/",
+    }),
   loader: async () => {
     try {
       return await loadGalleryAlbum({ data: { category: "poolhouses" } });

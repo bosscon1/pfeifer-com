@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { CityPage } from "@/components/city-page";
 
 export const Route = createFileRoute("/brooks-ga/")({
-  head: () => ({
-    meta: [
-      { title: "Brooks, GA" },
-      {
-        name: "description",
-        content:
-          "Construction and remodeling in Brooks, Fayette County — additions, repairs, and renovations by Pfeifer Building Company.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/brooks-ga/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Brooks, GA",
+      description: "Construction and remodeling in Brooks, Fayette County — additions, repairs, and renovations by Pfeifer Building Company.",
+      path: "/brooks-ga/",
+    }),
   component: () => (
     <CityPage
       city="Brooks"

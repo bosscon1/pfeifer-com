@@ -1,20 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { SERVICES } from "@/data/site";
 
 export const Route = createFileRoute("/category/services/")({
-  head: () => ({
-    meta: [
-      { title: "Services offered by Pfeifer" },
-      {
-        name: "description",
-        content:
-          "Decks, kitchens, baths, garages, additions, basements, commercial, and full-home remodels in Fayette and Coweta Counties.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/category/services/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Services offered by Pfeifer",
+      description: "Decks, kitchens, baths, garages, additions, basements, commercial, and full-home remodels in Fayette and Coweta Counties.",
+      path: "/category/services/",
+    }),
   component: ServicesIndex,
 });
 

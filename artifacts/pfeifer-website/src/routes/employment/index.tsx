@@ -1,20 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { SITE } from "@/data/site";
 
 export const Route = createFileRoute("/employment/")({
-  head: () => ({
-    meta: [
-      { title: "Employment" },
-      {
-        name: "description",
-        content:
-          "Work at Pfeifer Building Company in Tyrone, GA — carpenters, trades, and office roles for a Fayette and Coweta GC.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/employment/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Employment",
+      description: "Work at Pfeifer Building Company in Tyrone, GA — carpenters, trades, and office roles for a Fayette and Coweta GC.",
+      path: "/employment/",
+    }),
   component: Page,
 });
 

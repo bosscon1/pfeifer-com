@@ -17,6 +17,8 @@ RewriteRule ^(.*)$ /$1/ [L,R=301]
 # WordPress leftovers → live replacements
 Redirect 301 /index.php /
 Redirect 301 /home/ /
+Redirect 301 /home-2/ /
+Redirect 301 /home-3/ /
 Redirect 301 /company/ /about/
 Redirect 301 /get-in-touch/ /contact/
 Redirect 301 /start-here/ /get-started/
@@ -50,9 +52,13 @@ Redirect 301 /sunrooms/ /sunroom/
 Redirect 301 /outdoor-kitchens/ /outdoor-kitchen/
 Redirect 301 /fayetteville/ /fayetteville-ga/
 Redirect 301 /senoia/ /senoia-ga/
+Redirect 301 /grantville/ /grantville-ga/
 
 RewriteRule ^author/ /about/ [R=301,L]
 RewriteRule ^tag/ /blog/ [R=301,L]
 RewriteRule ^category/blogposts/?$ /blog/ [R=301,L]
+RewriteRule ^category/news/?$ /blog/ [R=301,L]
+RewriteRule ^category/uncategorized/?$ /blog/ [R=301,L]
+RewriteRule ^category/projects/?$ /portfolio/ [R=301,L]
 RewriteRule ^wp-login\.php$ / [R=301,L]
 RewriteRule ^wp-admin / [R=301,L]

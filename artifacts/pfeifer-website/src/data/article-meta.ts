@@ -4,6 +4,16 @@ export const ARTICLE_META: Record<
   string,
   { publishedAt: string; tags: Tag[]; inBlog?: boolean }
 > = {
+  "/cozy-winter-basement-remodel/": { publishedAt: "2026-11-16", tags: ["basements", "how-to", "peachtree-city"] },
+  "/colder-months-bathroom-issues/": { publishedAt: "2026-11-16", tags: ["baths", "how-to"] },
+  "/winter-kitchen-remodel/": { publishedAt: "2026-11-16", tags: ["kitchens", "how-to"] },
+  "/your-deck-in-the-winter/": { publishedAt: "2026-11-16", tags: ["decks", "materials", "how-to"] },
+  "/open-concept-kitchen-and-living-room/": { publishedAt: "2026-10-21", tags: ["kitchens", "how-to", "additions"] },
+  "/basement-remodel-ideas/": { publishedAt: "2026-10-21", tags: ["basements", "how-to"] },
+  "/outdoor-fireplace-and-porch-ideas/": { publishedAt: "2026-10-21", tags: ["porches", "outdoor-living"] },
+  "/remodel-timeline-what-to-expect/": { publishedAt: "2026-10-02", tags: ["how-to", "kitchens", "baths"] },
+  "/selecting-residential-contractor/": { publishedAt: "2026-10-02", tags: ["how-to"] },
+  "/planning-a-commercial-construction/": { publishedAt: "2026-09-02", tags: ["commercial", "how-to"] },
   "/peachtree-city-homeowners-guide/": { publishedAt: "2026-08-28", tags: ["peachtree-city", "how-to", "outdoor-living"] },
   "/coweta-county-homeowners-guide/": { publishedAt: "2026-08-28", tags: ["coweta", "how-to", "additions"] },
   "/tenant-buildouts/": { publishedAt: "2026-08-10", tags: ["commercial", "how-to"] },

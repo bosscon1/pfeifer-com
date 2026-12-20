@@ -22,6 +22,7 @@ import { Route as AdminSignInRouteImport } from './routes/admin/sign-in'
 import { Route as AttachedVsDetachedIndexRouteImport } from './routes/attached-vs-detached/index'
 import { Route as BasementFinishingIdeasIndexRouteImport } from './routes/basement-finishing-ideas/index'
 import { Route as BasementFinishingInPeachtreeCityIndexRouteImport } from './routes/basement-finishing-in-peachtree-city/index'
+import { Route as BasementRemodelIdeasIndexRouteImport } from './routes/basement-remodel-ideas/index'
 import { Route as BasementRemodelsIndexRouteImport } from './routes/basement-remodels/index'
 import { Route as BathroomRemodelingIndexRouteImport } from './routes/bathroom-remodeling/index'
 import { Route as BathroomRemodelsIndexRouteImport } from './routes/bathroom-remodels/index'
@@ -33,12 +34,14 @@ import { Route as BuildingADetachedGarageIndexRouteImport } from './routes/build
 import { Route as BuildingAGarageIndexRouteImport } from './routes/building-a-garage/index'
 import { Route as BuildingAnOutdoorKitchenIndexRouteImport } from './routes/building-an-outdoor-kitchen/index'
 import { Route as ChoosingPaintColorsIndexRouteImport } from './routes/choosing-paint-colors/index'
+import { Route as ColderMonthsBathroomIssuesIndexRouteImport } from './routes/colder-months-bathroom-issues/index'
 import { Route as CommercialBuildingsIndexRouteImport } from './routes/commercial-buildings/index'
 import { Route as CommercialProjectsByPfeiferIndexRouteImport } from './routes/commercial-projects-by-pfeifer/index'
 import { Route as CommercialProjectsIndexRouteImport } from './routes/commercial-projects/index'
 import { Route as ContactIndexRouteImport } from './routes/contact/index'
 import { Route as CoveredPorchesByPfeiferIndexRouteImport } from './routes/covered-porches-by-pfeifer/index'
 import { Route as CowetaCountyHomeownersGuideIndexRouteImport } from './routes/coweta-county-homeowners-guide/index'
+import { Route as CozyWinterBasementRemodelIndexRouteImport } from './routes/cozy-winter-basement-remodel/index'
 import { Route as CustomCabinetryShelvingIndexRouteImport } from './routes/custom-cabinetry-shelving/index'
 import { Route as DeckOrPatioIndexRouteImport } from './routes/deck-or-patio/index'
 import { Route as DeckingAndHandrailsIndexRouteImport } from './routes/decking-and-handrails/index'
@@ -52,10 +55,12 @@ import { Route as EnergyEfficientIndexRouteImport } from './routes/energy-effici
 import { Route as ExteriorSidingIndexRouteImport } from './routes/exterior-siding/index'
 import { Route as FayettevilleGaIndexRouteImport } from './routes/fayetteville-ga/index'
 import { Route as FinishedBasementIndexRouteImport } from './routes/finished-basement/index'
+import { Route as FrequentlyAskedQuestionsIndexRouteImport } from './routes/frequently-asked-questions/index'
 import { Route as FullHomeRemodelsIndexRouteImport } from './routes/full-home-remodels/index'
 import { Route as FunctionalKitchenIndexRouteImport } from './routes/functional-kitchen/index'
 import { Route as GarageWithRoomIndexRouteImport } from './routes/garage-with-room/index'
 import { Route as GetStartedIndexRouteImport } from './routes/get-started/index'
+import { Route as GrantvilleGaIndexRouteImport } from './routes/grantville-ga/index'
 import { Route as GuestSuiteAdditionsIndexRouteImport } from './routes/guest-suite-additions/index'
 import { Route as HistoricHomesIndexRouteImport } from './routes/historic-homes/index'
 import { Route as HomeAdditionContractorIndexRouteImport } from './routes/home-addition-contractor/index'
@@ -78,9 +83,11 @@ import { Route as MaximizingYourSquareFootageIndexRouteImport } from './routes/m
 import { Route as ModernSunroomAdditionIndexRouteImport } from './routes/modern-sunroom-addition/index'
 import { Route as NewConstructionIndexRouteImport } from './routes/new-construction/index'
 import { Route as NewnanGaIndexRouteImport } from './routes/newnan-ga/index'
+import { Route as OpenConceptKitchenAndLivingRoomIndexRouteImport } from './routes/open-concept-kitchen-and-living-room/index'
 import { Route as OpenConceptKitchenIndexRouteImport } from './routes/open-concept-kitchen/index'
 import { Route as OpenFloorPlanIndexRouteImport } from './routes/open-floor-plan/index'
 import { Route as OpeningUpYourLivingSpaceIndexRouteImport } from './routes/opening-up-your-living-space/index'
+import { Route as OutdoorFireplaceAndPorchIdeasIndexRouteImport } from './routes/outdoor-fireplace-and-porch-ideas/index'
 import { Route as OutdoorKitchenIndexRouteImport } from './routes/outdoor-kitchen/index'
 import { Route as OutdoorLivingIndexRouteImport } from './routes/outdoor-living/index'
 import { Route as OutdoorPavilionsIndexRouteImport } from './routes/outdoor-pavilions/index'
@@ -89,14 +96,18 @@ import { Route as PeachtreeCityHomeownersGuideIndexRouteImport } from './routes/
 import { Route as PerfectDetachedGarageIndexRouteImport } from './routes/perfect-detached-garage/index'
 import { Route as PerfectDownstairsLivingIndexRouteImport } from './routes/perfect-downstairs-living/index'
 import { Route as PfeiferDoesRepairsIndexRouteImport } from './routes/pfeifer-does-repairs/index'
+import { Route as PlanningACommercialConstructionIndexRouteImport } from './routes/planning-a-commercial-construction/index'
 import { Route as PoolHousesByPfeiferIndexRouteImport } from './routes/pool-houses-by-pfeifer/index'
 import { Route as PoppingTheTopIndexRouteImport } from './routes/popping-the-top/index'
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio/index'
+import { Route as PrivacyPolicyIndexRouteImport } from './routes/privacy-policy/index'
 import { Route as RefugeInKedronHillsIndexRouteImport } from './routes/refuge-in-kedron-hills/index'
+import { Route as RemodelTimelineWhatToExpectIndexRouteImport } from './routes/remodel-timeline-what-to-expect/index'
 import { Route as ResidentialRemodelingIndexRouteImport } from './routes/residential-remodeling/index'
 import { Route as ScreenedAndCoveredPorchIndexRouteImport } from './routes/screened-and-covered-porch/index'
 import { Route as ScreenedInPorchesIndexRouteImport } from './routes/screened-in-porches/index'
 import { Route as SecondStoryAdditionIndexRouteImport } from './routes/second-story-addition/index'
+import { Route as SelectingResidentialContractorIndexRouteImport } from './routes/selecting-residential-contractor/index'
 import { Route as SenoiaGaIndexRouteImport } from './routes/senoia-ga/index'
 import { Route as ServiceAreaIndexRouteImport } from './routes/service-area/index'
 import { Route as SmartStorageIndexRouteImport } from './routes/smart-storage/index'
@@ -104,6 +115,7 @@ import { Route as SomeRecentKitchenProjectsByPfeiferBuildingCompanyIndexRouteImp
 import { Route as StartingABathroomRemodelIndexRouteImport } from './routes/starting-a-bathroom-remodel/index'
 import { Route as SunroomIndexRouteImport } from './routes/sunroom/index'
 import { Route as TenantBuildoutsIndexRouteImport } from './routes/tenant-buildouts/index'
+import { Route as TermsOfServiceIndexRouteImport } from './routes/terms-of-service/index'
 import { Route as TheModernKitchenIndexRouteImport } from './routes/the-modern-kitchen/index'
 import { Route as TheModernMudroomIndexRouteImport } from './routes/the-modern-mudroom/index'
 import { Route as TheRealCostOfDelayingAHomeRepairIndexRouteImport } from './routes/the-real-cost-of-delaying-a-home-repair/index'
@@ -115,8 +127,11 @@ import { Route as UltimateHomeGymIndexRouteImport } from './routes/ultimate-home
 import { Route as WalkInPantriesIndexRouteImport } from './routes/walk-in-pantries/index'
 import { Route as WalkInShowerVsTubIndexRouteImport } from './routes/walk-in-shower-vs-tub/index'
 import { Route as WhatCommercialConstructionActuallyLooksLikeIndexRouteImport } from './routes/what-commercial-construction-actually-looks-like/index'
+import { Route as WhatSetsPfeiferApartIndexRouteImport } from './routes/what-sets-pfeifer-apart/index'
 import { Route as WhyHireLocalIndexRouteImport } from './routes/why-hire-local/index'
 import { Route as WineCellarIndexRouteImport } from './routes/wine-cellar/index'
+import { Route as WinterKitchenRemodelIndexRouteImport } from './routes/winter-kitchen-remodel/index'
+import { Route as YourDeckInTheWinterIndexRouteImport } from './routes/your-deck-in-the-winter/index'
 import { Route as YourDreamPorchIndexRouteImport } from './routes/your-dream-porch/index'
 import { Route as YearMonthIndexRouteImport } from './routes/$year/$month/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -194,6 +209,12 @@ const BasementFinishingInPeachtreeCityIndexRoute =
     path: '/basement-finishing-in-peachtree-city/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BasementRemodelIdeasIndexRoute =
+  BasementRemodelIdeasIndexRouteImport.update({
+    id: '/basement-remodel-ideas/',
+    path: '/basement-remodel-ideas/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BasementRemodelsIndexRoute = BasementRemodelsIndexRouteImport.update({
   id: '/basement-remodels/',
   path: '/basement-remodels/',
@@ -252,6 +273,12 @@ const ChoosingPaintColorsIndexRoute =
     path: '/choosing-paint-colors/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ColderMonthsBathroomIssuesIndexRoute =
+  ColderMonthsBathroomIssuesIndexRouteImport.update({
+    id: '/colder-months-bathroom-issues/',
+    path: '/colder-months-bathroom-issues/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CommercialBuildingsIndexRoute =
   CommercialBuildingsIndexRouteImport.update({
     id: '/commercial-buildings/',
@@ -284,6 +311,12 @@ const CowetaCountyHomeownersGuideIndexRoute =
   CowetaCountyHomeownersGuideIndexRouteImport.update({
     id: '/coweta-county-homeowners-guide/',
     path: '/coweta-county-homeowners-guide/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CozyWinterBasementRemodelIndexRoute =
+  CozyWinterBasementRemodelIndexRouteImport.update({
+    id: '/cozy-winter-basement-remodel/',
+    path: '/cozy-winter-basement-remodel/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const CustomCabinetryShelvingIndexRoute =
@@ -353,6 +386,12 @@ const FinishedBasementIndexRoute = FinishedBasementIndexRouteImport.update({
   path: '/finished-basement/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FrequentlyAskedQuestionsIndexRoute =
+  FrequentlyAskedQuestionsIndexRouteImport.update({
+    id: '/frequently-asked-questions/',
+    path: '/frequently-asked-questions/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FullHomeRemodelsIndexRoute = FullHomeRemodelsIndexRouteImport.update({
   id: '/full-home-remodels/',
   path: '/full-home-remodels/',
@@ -371,6 +410,11 @@ const GarageWithRoomIndexRoute = GarageWithRoomIndexRouteImport.update({
 const GetStartedIndexRoute = GetStartedIndexRouteImport.update({
   id: '/get-started/',
   path: '/get-started/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GrantvilleGaIndexRoute = GrantvilleGaIndexRouteImport.update({
+  id: '/grantville-ga/',
+  path: '/grantville-ga/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuestSuiteAdditionsIndexRoute =
@@ -490,6 +534,12 @@ const NewnanGaIndexRoute = NewnanGaIndexRouteImport.update({
   path: '/newnan-ga/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OpenConceptKitchenAndLivingRoomIndexRoute =
+  OpenConceptKitchenAndLivingRoomIndexRouteImport.update({
+    id: '/open-concept-kitchen-and-living-room/',
+    path: '/open-concept-kitchen-and-living-room/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const OpenConceptKitchenIndexRoute = OpenConceptKitchenIndexRouteImport.update({
   id: '/open-concept-kitchen/',
   path: '/open-concept-kitchen/',
@@ -504,6 +554,12 @@ const OpeningUpYourLivingSpaceIndexRoute =
   OpeningUpYourLivingSpaceIndexRouteImport.update({
     id: '/opening-up-your-living-space/',
     path: '/opening-up-your-living-space/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const OutdoorFireplaceAndPorchIdeasIndexRoute =
+  OutdoorFireplaceAndPorchIdeasIndexRouteImport.update({
+    id: '/outdoor-fireplace-and-porch-ideas/',
+    path: '/outdoor-fireplace-and-porch-ideas/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const OutdoorKitchenIndexRoute = OutdoorKitchenIndexRouteImport.update({
@@ -549,6 +605,12 @@ const PfeiferDoesRepairsIndexRoute = PfeiferDoesRepairsIndexRouteImport.update({
   path: '/pfeifer-does-repairs/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlanningACommercialConstructionIndexRoute =
+  PlanningACommercialConstructionIndexRouteImport.update({
+    id: '/planning-a-commercial-construction/',
+    path: '/planning-a-commercial-construction/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PoolHousesByPfeiferIndexRoute =
   PoolHousesByPfeiferIndexRouteImport.update({
     id: '/pool-houses-by-pfeifer/',
@@ -565,10 +627,21 @@ const PortfolioIndexRoute = PortfolioIndexRouteImport.update({
   path: '/portfolio/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyPolicyIndexRoute = PrivacyPolicyIndexRouteImport.update({
+  id: '/privacy-policy/',
+  path: '/privacy-policy/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RefugeInKedronHillsIndexRoute =
   RefugeInKedronHillsIndexRouteImport.update({
     id: '/refuge-in-kedron-hills/',
     path: '/refuge-in-kedron-hills/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RemodelTimelineWhatToExpectIndexRoute =
+  RemodelTimelineWhatToExpectIndexRouteImport.update({
+    id: '/remodel-timeline-what-to-expect/',
+    path: '/remodel-timeline-what-to-expect/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ResidentialRemodelingIndexRoute =
@@ -592,6 +665,12 @@ const SecondStoryAdditionIndexRoute =
   SecondStoryAdditionIndexRouteImport.update({
     id: '/second-story-addition/',
     path: '/second-story-addition/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SelectingResidentialContractorIndexRoute =
+  SelectingResidentialContractorIndexRouteImport.update({
+    id: '/selecting-residential-contractor/',
+    path: '/selecting-residential-contractor/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SenoiaGaIndexRoute = SenoiaGaIndexRouteImport.update({
@@ -629,6 +708,11 @@ const SunroomIndexRoute = SunroomIndexRouteImport.update({
 const TenantBuildoutsIndexRoute = TenantBuildoutsIndexRouteImport.update({
   id: '/tenant-buildouts/',
   path: '/tenant-buildouts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsOfServiceIndexRoute = TermsOfServiceIndexRouteImport.update({
+  id: '/terms-of-service/',
+  path: '/terms-of-service/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TheModernKitchenIndexRoute = TheModernKitchenIndexRouteImport.update({
@@ -689,6 +773,12 @@ const WhatCommercialConstructionActuallyLooksLikeIndexRoute =
     path: '/what-commercial-construction-actually-looks-like/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const WhatSetsPfeiferApartIndexRoute =
+  WhatSetsPfeiferApartIndexRouteImport.update({
+    id: '/what-sets-pfeifer-apart/',
+    path: '/what-sets-pfeifer-apart/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const WhyHireLocalIndexRoute = WhyHireLocalIndexRouteImport.update({
   id: '/why-hire-local/',
   path: '/why-hire-local/',
@@ -699,6 +789,18 @@ const WineCellarIndexRoute = WineCellarIndexRouteImport.update({
   path: '/wine-cellar/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WinterKitchenRemodelIndexRoute =
+  WinterKitchenRemodelIndexRouteImport.update({
+    id: '/winter-kitchen-remodel/',
+    path: '/winter-kitchen-remodel/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const YourDeckInTheWinterIndexRoute =
+  YourDeckInTheWinterIndexRouteImport.update({
+    id: '/your-deck-in-the-winter/',
+    path: '/your-deck-in-the-winter/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const YourDreamPorchIndexRoute = YourDreamPorchIndexRouteImport.update({
   id: '/your-dream-porch/',
   path: '/your-dream-porch/',
@@ -759,6 +861,7 @@ export interface FileRoutesByFullPath {
   '/attached-vs-detached/': typeof AttachedVsDetachedIndexRoute
   '/basement-finishing-ideas/': typeof BasementFinishingIdeasIndexRoute
   '/basement-finishing-in-peachtree-city/': typeof BasementFinishingInPeachtreeCityIndexRoute
+  '/basement-remodel-ideas/': typeof BasementRemodelIdeasIndexRoute
   '/basement-remodels/': typeof BasementRemodelsIndexRoute
   '/bathroom-remodeling/': typeof BathroomRemodelingIndexRoute
   '/bathroom-remodels/': typeof BathroomRemodelsIndexRoute
@@ -770,12 +873,14 @@ export interface FileRoutesByFullPath {
   '/building-a-garage/': typeof BuildingAGarageIndexRoute
   '/building-an-outdoor-kitchen/': typeof BuildingAnOutdoorKitchenIndexRoute
   '/choosing-paint-colors/': typeof ChoosingPaintColorsIndexRoute
+  '/colder-months-bathroom-issues/': typeof ColderMonthsBathroomIssuesIndexRoute
   '/commercial-buildings/': typeof CommercialBuildingsIndexRoute
   '/commercial-projects-by-pfeifer/': typeof CommercialProjectsByPfeiferIndexRoute
   '/commercial-projects/': typeof CommercialProjectsIndexRoute
   '/contact/': typeof ContactIndexRoute
   '/covered-porches-by-pfeifer/': typeof CoveredPorchesByPfeiferIndexRoute
   '/coweta-county-homeowners-guide/': typeof CowetaCountyHomeownersGuideIndexRoute
+  '/cozy-winter-basement-remodel/': typeof CozyWinterBasementRemodelIndexRoute
   '/custom-cabinetry-shelving/': typeof CustomCabinetryShelvingIndexRoute
   '/deck-or-patio/': typeof DeckOrPatioIndexRoute
   '/decking-and-handrails/': typeof DeckingAndHandrailsIndexRoute
@@ -789,10 +894,12 @@ export interface FileRoutesByFullPath {
   '/exterior-siding/': typeof ExteriorSidingIndexRoute
   '/fayetteville-ga/': typeof FayettevilleGaIndexRoute
   '/finished-basement/': typeof FinishedBasementIndexRoute
+  '/frequently-asked-questions/': typeof FrequentlyAskedQuestionsIndexRoute
   '/full-home-remodels/': typeof FullHomeRemodelsIndexRoute
   '/functional-kitchen/': typeof FunctionalKitchenIndexRoute
   '/garage-with-room/': typeof GarageWithRoomIndexRoute
   '/get-started/': typeof GetStartedIndexRoute
+  '/grantville-ga/': typeof GrantvilleGaIndexRoute
   '/guest-suite-additions/': typeof GuestSuiteAdditionsIndexRoute
   '/historic-homes/': typeof HistoricHomesIndexRoute
   '/home-addition-contractor/': typeof HomeAdditionContractorIndexRoute
@@ -815,9 +922,11 @@ export interface FileRoutesByFullPath {
   '/modern-sunroom-addition/': typeof ModernSunroomAdditionIndexRoute
   '/new-construction/': typeof NewConstructionIndexRoute
   '/newnan-ga/': typeof NewnanGaIndexRoute
+  '/open-concept-kitchen-and-living-room/': typeof OpenConceptKitchenAndLivingRoomIndexRoute
   '/open-concept-kitchen/': typeof OpenConceptKitchenIndexRoute
   '/open-floor-plan/': typeof OpenFloorPlanIndexRoute
   '/opening-up-your-living-space/': typeof OpeningUpYourLivingSpaceIndexRoute
+  '/outdoor-fireplace-and-porch-ideas/': typeof OutdoorFireplaceAndPorchIdeasIndexRoute
   '/outdoor-kitchen/': typeof OutdoorKitchenIndexRoute
   '/outdoor-living/': typeof OutdoorLivingIndexRoute
   '/outdoor-pavilions/': typeof OutdoorPavilionsIndexRoute
@@ -826,14 +935,18 @@ export interface FileRoutesByFullPath {
   '/perfect-detached-garage/': typeof PerfectDetachedGarageIndexRoute
   '/perfect-downstairs-living/': typeof PerfectDownstairsLivingIndexRoute
   '/pfeifer-does-repairs/': typeof PfeiferDoesRepairsIndexRoute
+  '/planning-a-commercial-construction/': typeof PlanningACommercialConstructionIndexRoute
   '/pool-houses-by-pfeifer/': typeof PoolHousesByPfeiferIndexRoute
   '/popping-the-top/': typeof PoppingTheTopIndexRoute
   '/portfolio/': typeof PortfolioIndexRoute
+  '/privacy-policy/': typeof PrivacyPolicyIndexRoute
   '/refuge-in-kedron-hills/': typeof RefugeInKedronHillsIndexRoute
+  '/remodel-timeline-what-to-expect/': typeof RemodelTimelineWhatToExpectIndexRoute
   '/residential-remodeling/': typeof ResidentialRemodelingIndexRoute
   '/screened-and-covered-porch/': typeof ScreenedAndCoveredPorchIndexRoute
   '/screened-in-porches/': typeof ScreenedInPorchesIndexRoute
   '/second-story-addition/': typeof SecondStoryAdditionIndexRoute
+  '/selecting-residential-contractor/': typeof SelectingResidentialContractorIndexRoute
   '/senoia-ga/': typeof SenoiaGaIndexRoute
   '/service-area/': typeof ServiceAreaIndexRoute
   '/smart-storage/': typeof SmartStorageIndexRoute
@@ -841,6 +954,7 @@ export interface FileRoutesByFullPath {
   '/starting-a-bathroom-remodel/': typeof StartingABathroomRemodelIndexRoute
   '/sunroom/': typeof SunroomIndexRoute
   '/tenant-buildouts/': typeof TenantBuildoutsIndexRoute
+  '/terms-of-service/': typeof TermsOfServiceIndexRoute
   '/the-modern-kitchen/': typeof TheModernKitchenIndexRoute
   '/the-modern-mudroom/': typeof TheModernMudroomIndexRoute
   '/the-real-cost-of-delaying-a-home-repair/': typeof TheRealCostOfDelayingAHomeRepairIndexRoute
@@ -852,8 +966,11 @@ export interface FileRoutesByFullPath {
   '/walk-in-pantries/': typeof WalkInPantriesIndexRoute
   '/walk-in-shower-vs-tub/': typeof WalkInShowerVsTubIndexRoute
   '/what-commercial-construction-actually-looks-like/': typeof WhatCommercialConstructionActuallyLooksLikeIndexRoute
+  '/what-sets-pfeifer-apart/': typeof WhatSetsPfeiferApartIndexRoute
   '/why-hire-local/': typeof WhyHireLocalIndexRoute
   '/wine-cellar/': typeof WineCellarIndexRoute
+  '/winter-kitchen-remodel/': typeof WinterKitchenRemodelIndexRoute
+  '/your-deck-in-the-winter/': typeof YourDeckInTheWinterIndexRoute
   '/your-dream-porch/': typeof YourDreamPorchIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/$year/$month/': typeof YearMonthIndexRoute
@@ -878,6 +995,7 @@ export interface FileRoutesByTo {
   '/attached-vs-detached': typeof AttachedVsDetachedIndexRoute
   '/basement-finishing-ideas': typeof BasementFinishingIdeasIndexRoute
   '/basement-finishing-in-peachtree-city': typeof BasementFinishingInPeachtreeCityIndexRoute
+  '/basement-remodel-ideas': typeof BasementRemodelIdeasIndexRoute
   '/basement-remodels': typeof BasementRemodelsIndexRoute
   '/bathroom-remodeling': typeof BathroomRemodelingIndexRoute
   '/bathroom-remodels': typeof BathroomRemodelsIndexRoute
@@ -889,12 +1007,14 @@ export interface FileRoutesByTo {
   '/building-a-garage': typeof BuildingAGarageIndexRoute
   '/building-an-outdoor-kitchen': typeof BuildingAnOutdoorKitchenIndexRoute
   '/choosing-paint-colors': typeof ChoosingPaintColorsIndexRoute
+  '/colder-months-bathroom-issues': typeof ColderMonthsBathroomIssuesIndexRoute
   '/commercial-buildings': typeof CommercialBuildingsIndexRoute
   '/commercial-projects-by-pfeifer': typeof CommercialProjectsByPfeiferIndexRoute
   '/commercial-projects': typeof CommercialProjectsIndexRoute
   '/contact': typeof ContactIndexRoute
   '/covered-porches-by-pfeifer': typeof CoveredPorchesByPfeiferIndexRoute
   '/coweta-county-homeowners-guide': typeof CowetaCountyHomeownersGuideIndexRoute
+  '/cozy-winter-basement-remodel': typeof CozyWinterBasementRemodelIndexRoute
   '/custom-cabinetry-shelving': typeof CustomCabinetryShelvingIndexRoute
   '/deck-or-patio': typeof DeckOrPatioIndexRoute
   '/decking-and-handrails': typeof DeckingAndHandrailsIndexRoute
@@ -908,10 +1028,12 @@ export interface FileRoutesByTo {
   '/exterior-siding': typeof ExteriorSidingIndexRoute
   '/fayetteville-ga': typeof FayettevilleGaIndexRoute
   '/finished-basement': typeof FinishedBasementIndexRoute
+  '/frequently-asked-questions': typeof FrequentlyAskedQuestionsIndexRoute
   '/full-home-remodels': typeof FullHomeRemodelsIndexRoute
   '/functional-kitchen': typeof FunctionalKitchenIndexRoute
   '/garage-with-room': typeof GarageWithRoomIndexRoute
   '/get-started': typeof GetStartedIndexRoute
+  '/grantville-ga': typeof GrantvilleGaIndexRoute
   '/guest-suite-additions': typeof GuestSuiteAdditionsIndexRoute
   '/historic-homes': typeof HistoricHomesIndexRoute
   '/home-addition-contractor': typeof HomeAdditionContractorIndexRoute
@@ -934,9 +1056,11 @@ export interface FileRoutesByTo {
   '/modern-sunroom-addition': typeof ModernSunroomAdditionIndexRoute
   '/new-construction': typeof NewConstructionIndexRoute
   '/newnan-ga': typeof NewnanGaIndexRoute
+  '/open-concept-kitchen-and-living-room': typeof OpenConceptKitchenAndLivingRoomIndexRoute
   '/open-concept-kitchen': typeof OpenConceptKitchenIndexRoute
   '/open-floor-plan': typeof OpenFloorPlanIndexRoute
   '/opening-up-your-living-space': typeof OpeningUpYourLivingSpaceIndexRoute
+  '/outdoor-fireplace-and-porch-ideas': typeof OutdoorFireplaceAndPorchIdeasIndexRoute
   '/outdoor-kitchen': typeof OutdoorKitchenIndexRoute
   '/outdoor-living': typeof OutdoorLivingIndexRoute
   '/outdoor-pavilions': typeof OutdoorPavilionsIndexRoute
@@ -945,14 +1069,18 @@ export interface FileRoutesByTo {
   '/perfect-detached-garage': typeof PerfectDetachedGarageIndexRoute
   '/perfect-downstairs-living': typeof PerfectDownstairsLivingIndexRoute
   '/pfeifer-does-repairs': typeof PfeiferDoesRepairsIndexRoute
+  '/planning-a-commercial-construction': typeof PlanningACommercialConstructionIndexRoute
   '/pool-houses-by-pfeifer': typeof PoolHousesByPfeiferIndexRoute
   '/popping-the-top': typeof PoppingTheTopIndexRoute
   '/portfolio': typeof PortfolioIndexRoute
+  '/privacy-policy': typeof PrivacyPolicyIndexRoute
   '/refuge-in-kedron-hills': typeof RefugeInKedronHillsIndexRoute
+  '/remodel-timeline-what-to-expect': typeof RemodelTimelineWhatToExpectIndexRoute
   '/residential-remodeling': typeof ResidentialRemodelingIndexRoute
   '/screened-and-covered-porch': typeof ScreenedAndCoveredPorchIndexRoute
   '/screened-in-porches': typeof ScreenedInPorchesIndexRoute
   '/second-story-addition': typeof SecondStoryAdditionIndexRoute
+  '/selecting-residential-contractor': typeof SelectingResidentialContractorIndexRoute
   '/senoia-ga': typeof SenoiaGaIndexRoute
   '/service-area': typeof ServiceAreaIndexRoute
   '/smart-storage': typeof SmartStorageIndexRoute
@@ -960,6 +1088,7 @@ export interface FileRoutesByTo {
   '/starting-a-bathroom-remodel': typeof StartingABathroomRemodelIndexRoute
   '/sunroom': typeof SunroomIndexRoute
   '/tenant-buildouts': typeof TenantBuildoutsIndexRoute
+  '/terms-of-service': typeof TermsOfServiceIndexRoute
   '/the-modern-kitchen': typeof TheModernKitchenIndexRoute
   '/the-modern-mudroom': typeof TheModernMudroomIndexRoute
   '/the-real-cost-of-delaying-a-home-repair': typeof TheRealCostOfDelayingAHomeRepairIndexRoute
@@ -971,8 +1100,11 @@ export interface FileRoutesByTo {
   '/walk-in-pantries': typeof WalkInPantriesIndexRoute
   '/walk-in-shower-vs-tub': typeof WalkInShowerVsTubIndexRoute
   '/what-commercial-construction-actually-looks-like': typeof WhatCommercialConstructionActuallyLooksLikeIndexRoute
+  '/what-sets-pfeifer-apart': typeof WhatSetsPfeiferApartIndexRoute
   '/why-hire-local': typeof WhyHireLocalIndexRoute
   '/wine-cellar': typeof WineCellarIndexRoute
+  '/winter-kitchen-remodel': typeof WinterKitchenRemodelIndexRoute
+  '/your-deck-in-the-winter': typeof YourDeckInTheWinterIndexRoute
   '/your-dream-porch': typeof YourDreamPorchIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/$year/$month': typeof YearMonthIndexRoute
@@ -998,6 +1130,7 @@ export interface FileRoutesById {
   '/attached-vs-detached/': typeof AttachedVsDetachedIndexRoute
   '/basement-finishing-ideas/': typeof BasementFinishingIdeasIndexRoute
   '/basement-finishing-in-peachtree-city/': typeof BasementFinishingInPeachtreeCityIndexRoute
+  '/basement-remodel-ideas/': typeof BasementRemodelIdeasIndexRoute
   '/basement-remodels/': typeof BasementRemodelsIndexRoute
   '/bathroom-remodeling/': typeof BathroomRemodelingIndexRoute
   '/bathroom-remodels/': typeof BathroomRemodelsIndexRoute
@@ -1009,12 +1142,14 @@ export interface FileRoutesById {
   '/building-a-garage/': typeof BuildingAGarageIndexRoute
   '/building-an-outdoor-kitchen/': typeof BuildingAnOutdoorKitchenIndexRoute
   '/choosing-paint-colors/': typeof ChoosingPaintColorsIndexRoute
+  '/colder-months-bathroom-issues/': typeof ColderMonthsBathroomIssuesIndexRoute
   '/commercial-buildings/': typeof CommercialBuildingsIndexRoute
   '/commercial-projects-by-pfeifer/': typeof CommercialProjectsByPfeiferIndexRoute
   '/commercial-projects/': typeof CommercialProjectsIndexRoute
   '/contact/': typeof ContactIndexRoute
   '/covered-porches-by-pfeifer/': typeof CoveredPorchesByPfeiferIndexRoute
   '/coweta-county-homeowners-guide/': typeof CowetaCountyHomeownersGuideIndexRoute
+  '/cozy-winter-basement-remodel/': typeof CozyWinterBasementRemodelIndexRoute
   '/custom-cabinetry-shelving/': typeof CustomCabinetryShelvingIndexRoute
   '/deck-or-patio/': typeof DeckOrPatioIndexRoute
   '/decking-and-handrails/': typeof DeckingAndHandrailsIndexRoute
@@ -1028,10 +1163,12 @@ export interface FileRoutesById {
   '/exterior-siding/': typeof ExteriorSidingIndexRoute
   '/fayetteville-ga/': typeof FayettevilleGaIndexRoute
   '/finished-basement/': typeof FinishedBasementIndexRoute
+  '/frequently-asked-questions/': typeof FrequentlyAskedQuestionsIndexRoute
   '/full-home-remodels/': typeof FullHomeRemodelsIndexRoute
   '/functional-kitchen/': typeof FunctionalKitchenIndexRoute
   '/garage-with-room/': typeof GarageWithRoomIndexRoute
   '/get-started/': typeof GetStartedIndexRoute
+  '/grantville-ga/': typeof GrantvilleGaIndexRoute
   '/guest-suite-additions/': typeof GuestSuiteAdditionsIndexRoute
   '/historic-homes/': typeof HistoricHomesIndexRoute
   '/home-addition-contractor/': typeof HomeAdditionContractorIndexRoute
@@ -1054,9 +1191,11 @@ export interface FileRoutesById {
   '/modern-sunroom-addition/': typeof ModernSunroomAdditionIndexRoute
   '/new-construction/': typeof NewConstructionIndexRoute
   '/newnan-ga/': typeof NewnanGaIndexRoute
+  '/open-concept-kitchen-and-living-room/': typeof OpenConceptKitchenAndLivingRoomIndexRoute
   '/open-concept-kitchen/': typeof OpenConceptKitchenIndexRoute
   '/open-floor-plan/': typeof OpenFloorPlanIndexRoute
   '/opening-up-your-living-space/': typeof OpeningUpYourLivingSpaceIndexRoute
+  '/outdoor-fireplace-and-porch-ideas/': typeof OutdoorFireplaceAndPorchIdeasIndexRoute
   '/outdoor-kitchen/': typeof OutdoorKitchenIndexRoute
   '/outdoor-living/': typeof OutdoorLivingIndexRoute
   '/outdoor-pavilions/': typeof OutdoorPavilionsIndexRoute
@@ -1065,14 +1204,18 @@ export interface FileRoutesById {
   '/perfect-detached-garage/': typeof PerfectDetachedGarageIndexRoute
   '/perfect-downstairs-living/': typeof PerfectDownstairsLivingIndexRoute
   '/pfeifer-does-repairs/': typeof PfeiferDoesRepairsIndexRoute
+  '/planning-a-commercial-construction/': typeof PlanningACommercialConstructionIndexRoute
   '/pool-houses-by-pfeifer/': typeof PoolHousesByPfeiferIndexRoute
   '/popping-the-top/': typeof PoppingTheTopIndexRoute
   '/portfolio/': typeof PortfolioIndexRoute
+  '/privacy-policy/': typeof PrivacyPolicyIndexRoute
   '/refuge-in-kedron-hills/': typeof RefugeInKedronHillsIndexRoute
+  '/remodel-timeline-what-to-expect/': typeof RemodelTimelineWhatToExpectIndexRoute
   '/residential-remodeling/': typeof ResidentialRemodelingIndexRoute
   '/screened-and-covered-porch/': typeof ScreenedAndCoveredPorchIndexRoute
   '/screened-in-porches/': typeof ScreenedInPorchesIndexRoute
   '/second-story-addition/': typeof SecondStoryAdditionIndexRoute
+  '/selecting-residential-contractor/': typeof SelectingResidentialContractorIndexRoute
   '/senoia-ga/': typeof SenoiaGaIndexRoute
   '/service-area/': typeof ServiceAreaIndexRoute
   '/smart-storage/': typeof SmartStorageIndexRoute
@@ -1080,6 +1223,7 @@ export interface FileRoutesById {
   '/starting-a-bathroom-remodel/': typeof StartingABathroomRemodelIndexRoute
   '/sunroom/': typeof SunroomIndexRoute
   '/tenant-buildouts/': typeof TenantBuildoutsIndexRoute
+  '/terms-of-service/': typeof TermsOfServiceIndexRoute
   '/the-modern-kitchen/': typeof TheModernKitchenIndexRoute
   '/the-modern-mudroom/': typeof TheModernMudroomIndexRoute
   '/the-real-cost-of-delaying-a-home-repair/': typeof TheRealCostOfDelayingAHomeRepairIndexRoute
@@ -1091,8 +1235,11 @@ export interface FileRoutesById {
   '/walk-in-pantries/': typeof WalkInPantriesIndexRoute
   '/walk-in-shower-vs-tub/': typeof WalkInShowerVsTubIndexRoute
   '/what-commercial-construction-actually-looks-like/': typeof WhatCommercialConstructionActuallyLooksLikeIndexRoute
+  '/what-sets-pfeifer-apart/': typeof WhatSetsPfeiferApartIndexRoute
   '/why-hire-local/': typeof WhyHireLocalIndexRoute
   '/wine-cellar/': typeof WineCellarIndexRoute
+  '/winter-kitchen-remodel/': typeof WinterKitchenRemodelIndexRoute
+  '/your-deck-in-the-winter/': typeof YourDeckInTheWinterIndexRoute
   '/your-dream-porch/': typeof YourDreamPorchIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/$year/$month/': typeof YearMonthIndexRoute
@@ -1119,6 +1266,7 @@ export interface FileRouteTypes {
     | '/attached-vs-detached/'
     | '/basement-finishing-ideas/'
     | '/basement-finishing-in-peachtree-city/'
+    | '/basement-remodel-ideas/'
     | '/basement-remodels/'
     | '/bathroom-remodeling/'
     | '/bathroom-remodels/'
@@ -1130,12 +1278,14 @@ export interface FileRouteTypes {
     | '/building-a-garage/'
     | '/building-an-outdoor-kitchen/'
     | '/choosing-paint-colors/'
+    | '/colder-months-bathroom-issues/'
     | '/commercial-buildings/'
     | '/commercial-projects-by-pfeifer/'
     | '/commercial-projects/'
     | '/contact/'
     | '/covered-porches-by-pfeifer/'
     | '/coweta-county-homeowners-guide/'
+    | '/cozy-winter-basement-remodel/'
     | '/custom-cabinetry-shelving/'
     | '/deck-or-patio/'
     | '/decking-and-handrails/'
@@ -1149,10 +1299,12 @@ export interface FileRouteTypes {
     | '/exterior-siding/'
     | '/fayetteville-ga/'
     | '/finished-basement/'
+    | '/frequently-asked-questions/'
     | '/full-home-remodels/'
     | '/functional-kitchen/'
     | '/garage-with-room/'
     | '/get-started/'
+    | '/grantville-ga/'
     | '/guest-suite-additions/'
     | '/historic-homes/'
     | '/home-addition-contractor/'
@@ -1175,9 +1327,11 @@ export interface FileRouteTypes {
     | '/modern-sunroom-addition/'
     | '/new-construction/'
     | '/newnan-ga/'
+    | '/open-concept-kitchen-and-living-room/'
     | '/open-concept-kitchen/'
     | '/open-floor-plan/'
     | '/opening-up-your-living-space/'
+    | '/outdoor-fireplace-and-porch-ideas/'
     | '/outdoor-kitchen/'
     | '/outdoor-living/'
     | '/outdoor-pavilions/'
@@ -1186,14 +1340,18 @@ export interface FileRouteTypes {
     | '/perfect-detached-garage/'
     | '/perfect-downstairs-living/'
     | '/pfeifer-does-repairs/'
+    | '/planning-a-commercial-construction/'
     | '/pool-houses-by-pfeifer/'
     | '/popping-the-top/'
     | '/portfolio/'
+    | '/privacy-policy/'
     | '/refuge-in-kedron-hills/'
+    | '/remodel-timeline-what-to-expect/'
     | '/residential-remodeling/'
     | '/screened-and-covered-porch/'
     | '/screened-in-porches/'
     | '/second-story-addition/'
+    | '/selecting-residential-contractor/'
     | '/senoia-ga/'
     | '/service-area/'
     | '/smart-storage/'
@@ -1201,6 +1359,7 @@ export interface FileRouteTypes {
     | '/starting-a-bathroom-remodel/'
     | '/sunroom/'
     | '/tenant-buildouts/'
+    | '/terms-of-service/'
     | '/the-modern-kitchen/'
     | '/the-modern-mudroom/'
     | '/the-real-cost-of-delaying-a-home-repair/'
@@ -1212,8 +1371,11 @@ export interface FileRouteTypes {
     | '/walk-in-pantries/'
     | '/walk-in-shower-vs-tub/'
     | '/what-commercial-construction-actually-looks-like/'
+    | '/what-sets-pfeifer-apart/'
     | '/why-hire-local/'
     | '/wine-cellar/'
+    | '/winter-kitchen-remodel/'
+    | '/your-deck-in-the-winter/'
     | '/your-dream-porch/'
     | '/api/auth/$'
     | '/$year/$month/'
@@ -1238,6 +1400,7 @@ export interface FileRouteTypes {
     | '/attached-vs-detached'
     | '/basement-finishing-ideas'
     | '/basement-finishing-in-peachtree-city'
+    | '/basement-remodel-ideas'
     | '/basement-remodels'
     | '/bathroom-remodeling'
     | '/bathroom-remodels'
@@ -1249,12 +1412,14 @@ export interface FileRouteTypes {
     | '/building-a-garage'
     | '/building-an-outdoor-kitchen'
     | '/choosing-paint-colors'
+    | '/colder-months-bathroom-issues'
     | '/commercial-buildings'
     | '/commercial-projects-by-pfeifer'
     | '/commercial-projects'
     | '/contact'
     | '/covered-porches-by-pfeifer'
     | '/coweta-county-homeowners-guide'
+    | '/cozy-winter-basement-remodel'
     | '/custom-cabinetry-shelving'
     | '/deck-or-patio'
     | '/decking-and-handrails'
@@ -1268,10 +1433,12 @@ export interface FileRouteTypes {
     | '/exterior-siding'
     | '/fayetteville-ga'
     | '/finished-basement'
+    | '/frequently-asked-questions'
     | '/full-home-remodels'
     | '/functional-kitchen'
     | '/garage-with-room'
     | '/get-started'
+    | '/grantville-ga'
     | '/guest-suite-additions'
     | '/historic-homes'
     | '/home-addition-contractor'
@@ -1294,9 +1461,11 @@ export interface FileRouteTypes {
     | '/modern-sunroom-addition'
     | '/new-construction'
     | '/newnan-ga'
+    | '/open-concept-kitchen-and-living-room'
     | '/open-concept-kitchen'
     | '/open-floor-plan'
     | '/opening-up-your-living-space'
+    | '/outdoor-fireplace-and-porch-ideas'
     | '/outdoor-kitchen'
     | '/outdoor-living'
     | '/outdoor-pavilions'
@@ -1305,14 +1474,18 @@ export interface FileRouteTypes {
     | '/perfect-detached-garage'
     | '/perfect-downstairs-living'
     | '/pfeifer-does-repairs'
+    | '/planning-a-commercial-construction'
     | '/pool-houses-by-pfeifer'
     | '/popping-the-top'
     | '/portfolio'
+    | '/privacy-policy'
     | '/refuge-in-kedron-hills'
+    | '/remodel-timeline-what-to-expect'
     | '/residential-remodeling'
     | '/screened-and-covered-porch'
     | '/screened-in-porches'
     | '/second-story-addition'
+    | '/selecting-residential-contractor'
     | '/senoia-ga'
     | '/service-area'
     | '/smart-storage'
@@ -1320,6 +1493,7 @@ export interface FileRouteTypes {
     | '/starting-a-bathroom-remodel'
     | '/sunroom'
     | '/tenant-buildouts'
+    | '/terms-of-service'
     | '/the-modern-kitchen'
     | '/the-modern-mudroom'
     | '/the-real-cost-of-delaying-a-home-repair'
@@ -1331,8 +1505,11 @@ export interface FileRouteTypes {
     | '/walk-in-pantries'
     | '/walk-in-shower-vs-tub'
     | '/what-commercial-construction-actually-looks-like'
+    | '/what-sets-pfeifer-apart'
     | '/why-hire-local'
     | '/wine-cellar'
+    | '/winter-kitchen-remodel'
+    | '/your-deck-in-the-winter'
     | '/your-dream-porch'
     | '/api/auth/$'
     | '/$year/$month'
@@ -1357,6 +1534,7 @@ export interface FileRouteTypes {
     | '/attached-vs-detached/'
     | '/basement-finishing-ideas/'
     | '/basement-finishing-in-peachtree-city/'
+    | '/basement-remodel-ideas/'
     | '/basement-remodels/'
     | '/bathroom-remodeling/'
     | '/bathroom-remodels/'
@@ -1368,12 +1546,14 @@ export interface FileRouteTypes {
     | '/building-a-garage/'
     | '/building-an-outdoor-kitchen/'
     | '/choosing-paint-colors/'
+    | '/colder-months-bathroom-issues/'
     | '/commercial-buildings/'
     | '/commercial-projects-by-pfeifer/'
     | '/commercial-projects/'
     | '/contact/'
     | '/covered-porches-by-pfeifer/'
     | '/coweta-county-homeowners-guide/'
+    | '/cozy-winter-basement-remodel/'
     | '/custom-cabinetry-shelving/'
     | '/deck-or-patio/'
     | '/decking-and-handrails/'
@@ -1387,10 +1567,12 @@ export interface FileRouteTypes {
     | '/exterior-siding/'
     | '/fayetteville-ga/'
     | '/finished-basement/'
+    | '/frequently-asked-questions/'
     | '/full-home-remodels/'
     | '/functional-kitchen/'
     | '/garage-with-room/'
     | '/get-started/'
+    | '/grantville-ga/'
     | '/guest-suite-additions/'
     | '/historic-homes/'
     | '/home-addition-contractor/'
@@ -1413,9 +1595,11 @@ export interface FileRouteTypes {
     | '/modern-sunroom-addition/'
     | '/new-construction/'
     | '/newnan-ga/'
+    | '/open-concept-kitchen-and-living-room/'
     | '/open-concept-kitchen/'
     | '/open-floor-plan/'
     | '/opening-up-your-living-space/'
+    | '/outdoor-fireplace-and-porch-ideas/'
     | '/outdoor-kitchen/'
     | '/outdoor-living/'
     | '/outdoor-pavilions/'
@@ -1424,14 +1608,18 @@ export interface FileRouteTypes {
     | '/perfect-detached-garage/'
     | '/perfect-downstairs-living/'
     | '/pfeifer-does-repairs/'
+    | '/planning-a-commercial-construction/'
     | '/pool-houses-by-pfeifer/'
     | '/popping-the-top/'
     | '/portfolio/'
+    | '/privacy-policy/'
     | '/refuge-in-kedron-hills/'
+    | '/remodel-timeline-what-to-expect/'
     | '/residential-remodeling/'
     | '/screened-and-covered-porch/'
     | '/screened-in-porches/'
     | '/second-story-addition/'
+    | '/selecting-residential-contractor/'
     | '/senoia-ga/'
     | '/service-area/'
     | '/smart-storage/'
@@ -1439,6 +1627,7 @@ export interface FileRouteTypes {
     | '/starting-a-bathroom-remodel/'
     | '/sunroom/'
     | '/tenant-buildouts/'
+    | '/terms-of-service/'
     | '/the-modern-kitchen/'
     | '/the-modern-mudroom/'
     | '/the-real-cost-of-delaying-a-home-repair/'
@@ -1450,8 +1639,11 @@ export interface FileRouteTypes {
     | '/walk-in-pantries/'
     | '/walk-in-shower-vs-tub/'
     | '/what-commercial-construction-actually-looks-like/'
+    | '/what-sets-pfeifer-apart/'
     | '/why-hire-local/'
     | '/wine-cellar/'
+    | '/winter-kitchen-remodel/'
+    | '/your-deck-in-the-winter/'
     | '/your-dream-porch/'
     | '/api/auth/$'
     | '/$year/$month/'
@@ -1477,6 +1669,7 @@ export interface RootRouteChildren {
   AttachedVsDetachedIndexRoute: typeof AttachedVsDetachedIndexRoute
   BasementFinishingIdeasIndexRoute: typeof BasementFinishingIdeasIndexRoute
   BasementFinishingInPeachtreeCityIndexRoute: typeof BasementFinishingInPeachtreeCityIndexRoute
+  BasementRemodelIdeasIndexRoute: typeof BasementRemodelIdeasIndexRoute
   BasementRemodelsIndexRoute: typeof BasementRemodelsIndexRoute
   BathroomRemodelingIndexRoute: typeof BathroomRemodelingIndexRoute
   BathroomRemodelsIndexRoute: typeof BathroomRemodelsIndexRoute
@@ -1488,12 +1681,14 @@ export interface RootRouteChildren {
   BuildingAGarageIndexRoute: typeof BuildingAGarageIndexRoute
   BuildingAnOutdoorKitchenIndexRoute: typeof BuildingAnOutdoorKitchenIndexRoute
   ChoosingPaintColorsIndexRoute: typeof ChoosingPaintColorsIndexRoute
+  ColderMonthsBathroomIssuesIndexRoute: typeof ColderMonthsBathroomIssuesIndexRoute
   CommercialBuildingsIndexRoute: typeof CommercialBuildingsIndexRoute
   CommercialProjectsByPfeiferIndexRoute: typeof CommercialProjectsByPfeiferIndexRoute
   CommercialProjectsIndexRoute: typeof CommercialProjectsIndexRoute
   ContactIndexRoute: typeof ContactIndexRoute
   CoveredPorchesByPfeiferIndexRoute: typeof CoveredPorchesByPfeiferIndexRoute
   CowetaCountyHomeownersGuideIndexRoute: typeof CowetaCountyHomeownersGuideIndexRoute
+  CozyWinterBasementRemodelIndexRoute: typeof CozyWinterBasementRemodelIndexRoute
   CustomCabinetryShelvingIndexRoute: typeof CustomCabinetryShelvingIndexRoute
   DeckOrPatioIndexRoute: typeof DeckOrPatioIndexRoute
   DeckingAndHandrailsIndexRoute: typeof DeckingAndHandrailsIndexRoute
@@ -1507,10 +1702,12 @@ export interface RootRouteChildren {
   ExteriorSidingIndexRoute: typeof ExteriorSidingIndexRoute
   FayettevilleGaIndexRoute: typeof FayettevilleGaIndexRoute
   FinishedBasementIndexRoute: typeof FinishedBasementIndexRoute
+  FrequentlyAskedQuestionsIndexRoute: typeof FrequentlyAskedQuestionsIndexRoute
   FullHomeRemodelsIndexRoute: typeof FullHomeRemodelsIndexRoute
   FunctionalKitchenIndexRoute: typeof FunctionalKitchenIndexRoute
   GarageWithRoomIndexRoute: typeof GarageWithRoomIndexRoute
   GetStartedIndexRoute: typeof GetStartedIndexRoute
+  GrantvilleGaIndexRoute: typeof GrantvilleGaIndexRoute
   GuestSuiteAdditionsIndexRoute: typeof GuestSuiteAdditionsIndexRoute
   HistoricHomesIndexRoute: typeof HistoricHomesIndexRoute
   HomeAdditionContractorIndexRoute: typeof HomeAdditionContractorIndexRoute
@@ -1533,9 +1730,11 @@ export interface RootRouteChildren {
   ModernSunroomAdditionIndexRoute: typeof ModernSunroomAdditionIndexRoute
   NewConstructionIndexRoute: typeof NewConstructionIndexRoute
   NewnanGaIndexRoute: typeof NewnanGaIndexRoute
+  OpenConceptKitchenAndLivingRoomIndexRoute: typeof OpenConceptKitchenAndLivingRoomIndexRoute
   OpenConceptKitchenIndexRoute: typeof OpenConceptKitchenIndexRoute
   OpenFloorPlanIndexRoute: typeof OpenFloorPlanIndexRoute
   OpeningUpYourLivingSpaceIndexRoute: typeof OpeningUpYourLivingSpaceIndexRoute
+  OutdoorFireplaceAndPorchIdeasIndexRoute: typeof OutdoorFireplaceAndPorchIdeasIndexRoute
   OutdoorKitchenIndexRoute: typeof OutdoorKitchenIndexRoute
   OutdoorLivingIndexRoute: typeof OutdoorLivingIndexRoute
   OutdoorPavilionsIndexRoute: typeof OutdoorPavilionsIndexRoute
@@ -1544,14 +1743,18 @@ export interface RootRouteChildren {
   PerfectDetachedGarageIndexRoute: typeof PerfectDetachedGarageIndexRoute
   PerfectDownstairsLivingIndexRoute: typeof PerfectDownstairsLivingIndexRoute
   PfeiferDoesRepairsIndexRoute: typeof PfeiferDoesRepairsIndexRoute
+  PlanningACommercialConstructionIndexRoute: typeof PlanningACommercialConstructionIndexRoute
   PoolHousesByPfeiferIndexRoute: typeof PoolHousesByPfeiferIndexRoute
   PoppingTheTopIndexRoute: typeof PoppingTheTopIndexRoute
   PortfolioIndexRoute: typeof PortfolioIndexRoute
+  PrivacyPolicyIndexRoute: typeof PrivacyPolicyIndexRoute
   RefugeInKedronHillsIndexRoute: typeof RefugeInKedronHillsIndexRoute
+  RemodelTimelineWhatToExpectIndexRoute: typeof RemodelTimelineWhatToExpectIndexRoute
   ResidentialRemodelingIndexRoute: typeof ResidentialRemodelingIndexRoute
   ScreenedAndCoveredPorchIndexRoute: typeof ScreenedAndCoveredPorchIndexRoute
   ScreenedInPorchesIndexRoute: typeof ScreenedInPorchesIndexRoute
   SecondStoryAdditionIndexRoute: typeof SecondStoryAdditionIndexRoute
+  SelectingResidentialContractorIndexRoute: typeof SelectingResidentialContractorIndexRoute
   SenoiaGaIndexRoute: typeof SenoiaGaIndexRoute
   ServiceAreaIndexRoute: typeof ServiceAreaIndexRoute
   SmartStorageIndexRoute: typeof SmartStorageIndexRoute
@@ -1559,6 +1762,7 @@ export interface RootRouteChildren {
   StartingABathroomRemodelIndexRoute: typeof StartingABathroomRemodelIndexRoute
   SunroomIndexRoute: typeof SunroomIndexRoute
   TenantBuildoutsIndexRoute: typeof TenantBuildoutsIndexRoute
+  TermsOfServiceIndexRoute: typeof TermsOfServiceIndexRoute
   TheModernKitchenIndexRoute: typeof TheModernKitchenIndexRoute
   TheModernMudroomIndexRoute: typeof TheModernMudroomIndexRoute
   TheRealCostOfDelayingAHomeRepairIndexRoute: typeof TheRealCostOfDelayingAHomeRepairIndexRoute
@@ -1570,8 +1774,11 @@ export interface RootRouteChildren {
   WalkInPantriesIndexRoute: typeof WalkInPantriesIndexRoute
   WalkInShowerVsTubIndexRoute: typeof WalkInShowerVsTubIndexRoute
   WhatCommercialConstructionActuallyLooksLikeIndexRoute: typeof WhatCommercialConstructionActuallyLooksLikeIndexRoute
+  WhatSetsPfeiferApartIndexRoute: typeof WhatSetsPfeiferApartIndexRoute
   WhyHireLocalIndexRoute: typeof WhyHireLocalIndexRoute
   WineCellarIndexRoute: typeof WineCellarIndexRoute
+  WinterKitchenRemodelIndexRoute: typeof WinterKitchenRemodelIndexRoute
+  YourDeckInTheWinterIndexRoute: typeof YourDeckInTheWinterIndexRoute
   YourDreamPorchIndexRoute: typeof YourDreamPorchIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   YearMonthIndexRoute: typeof YearMonthIndexRoute
@@ -1676,6 +1883,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BasementFinishingInPeachtreeCityIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/basement-remodel-ideas/': {
+      id: '/basement-remodel-ideas/'
+      path: '/basement-remodel-ideas'
+      fullPath: '/basement-remodel-ideas/'
+      preLoaderRoute: typeof BasementRemodelIdeasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/basement-remodels/': {
       id: '/basement-remodels/'
       path: '/basement-remodels'
@@ -1753,6 +1967,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChoosingPaintColorsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/colder-months-bathroom-issues/': {
+      id: '/colder-months-bathroom-issues/'
+      path: '/colder-months-bathroom-issues'
+      fullPath: '/colder-months-bathroom-issues/'
+      preLoaderRoute: typeof ColderMonthsBathroomIssuesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/commercial-buildings/': {
       id: '/commercial-buildings/'
       path: '/commercial-buildings'
@@ -1793,6 +2014,13 @@ declare module '@tanstack/react-router' {
       path: '/coweta-county-homeowners-guide'
       fullPath: '/coweta-county-homeowners-guide/'
       preLoaderRoute: typeof CowetaCountyHomeownersGuideIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cozy-winter-basement-remodel/': {
+      id: '/cozy-winter-basement-remodel/'
+      path: '/cozy-winter-basement-remodel'
+      fullPath: '/cozy-winter-basement-remodel/'
+      preLoaderRoute: typeof CozyWinterBasementRemodelIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/custom-cabinetry-shelving/': {
@@ -1886,6 +2114,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FinishedBasementIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/frequently-asked-questions/': {
+      id: '/frequently-asked-questions/'
+      path: '/frequently-asked-questions'
+      fullPath: '/frequently-asked-questions/'
+      preLoaderRoute: typeof FrequentlyAskedQuestionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/full-home-remodels/': {
       id: '/full-home-remodels/'
       path: '/full-home-remodels'
@@ -1912,6 +2147,13 @@ declare module '@tanstack/react-router' {
       path: '/get-started'
       fullPath: '/get-started/'
       preLoaderRoute: typeof GetStartedIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grantville-ga/': {
+      id: '/grantville-ga/'
+      path: '/grantville-ga'
+      fullPath: '/grantville-ga/'
+      preLoaderRoute: typeof GrantvilleGaIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guest-suite-additions/': {
@@ -2068,6 +2310,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewnanGaIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/open-concept-kitchen-and-living-room/': {
+      id: '/open-concept-kitchen-and-living-room/'
+      path: '/open-concept-kitchen-and-living-room'
+      fullPath: '/open-concept-kitchen-and-living-room/'
+      preLoaderRoute: typeof OpenConceptKitchenAndLivingRoomIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/open-concept-kitchen/': {
       id: '/open-concept-kitchen/'
       path: '/open-concept-kitchen'
@@ -2087,6 +2336,13 @@ declare module '@tanstack/react-router' {
       path: '/opening-up-your-living-space'
       fullPath: '/opening-up-your-living-space/'
       preLoaderRoute: typeof OpeningUpYourLivingSpaceIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/outdoor-fireplace-and-porch-ideas/': {
+      id: '/outdoor-fireplace-and-porch-ideas/'
+      path: '/outdoor-fireplace-and-porch-ideas'
+      fullPath: '/outdoor-fireplace-and-porch-ideas/'
+      preLoaderRoute: typeof OutdoorFireplaceAndPorchIdeasIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/outdoor-kitchen/': {
@@ -2145,6 +2401,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PfeiferDoesRepairsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/planning-a-commercial-construction/': {
+      id: '/planning-a-commercial-construction/'
+      path: '/planning-a-commercial-construction'
+      fullPath: '/planning-a-commercial-construction/'
+      preLoaderRoute: typeof PlanningACommercialConstructionIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pool-houses-by-pfeifer/': {
       id: '/pool-houses-by-pfeifer/'
       path: '/pool-houses-by-pfeifer'
@@ -2166,11 +2429,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortfolioIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-policy/': {
+      id: '/privacy-policy/'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy/'
+      preLoaderRoute: typeof PrivacyPolicyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/refuge-in-kedron-hills/': {
       id: '/refuge-in-kedron-hills/'
       path: '/refuge-in-kedron-hills'
       fullPath: '/refuge-in-kedron-hills/'
       preLoaderRoute: typeof RefugeInKedronHillsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/remodel-timeline-what-to-expect/': {
+      id: '/remodel-timeline-what-to-expect/'
+      path: '/remodel-timeline-what-to-expect'
+      fullPath: '/remodel-timeline-what-to-expect/'
+      preLoaderRoute: typeof RemodelTimelineWhatToExpectIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/residential-remodeling/': {
@@ -2199,6 +2476,13 @@ declare module '@tanstack/react-router' {
       path: '/second-story-addition'
       fullPath: '/second-story-addition/'
       preLoaderRoute: typeof SecondStoryAdditionIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/selecting-residential-contractor/': {
+      id: '/selecting-residential-contractor/'
+      path: '/selecting-residential-contractor'
+      fullPath: '/selecting-residential-contractor/'
+      preLoaderRoute: typeof SelectingResidentialContractorIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/senoia-ga/': {
@@ -2248,6 +2532,13 @@ declare module '@tanstack/react-router' {
       path: '/tenant-buildouts'
       fullPath: '/tenant-buildouts/'
       preLoaderRoute: typeof TenantBuildoutsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-of-service/': {
+      id: '/terms-of-service/'
+      path: '/terms-of-service'
+      fullPath: '/terms-of-service/'
+      preLoaderRoute: typeof TermsOfServiceIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/the-modern-kitchen/': {
@@ -2327,6 +2618,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatCommercialConstructionActuallyLooksLikeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/what-sets-pfeifer-apart/': {
+      id: '/what-sets-pfeifer-apart/'
+      path: '/what-sets-pfeifer-apart'
+      fullPath: '/what-sets-pfeifer-apart/'
+      preLoaderRoute: typeof WhatSetsPfeiferApartIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/why-hire-local/': {
       id: '/why-hire-local/'
       path: '/why-hire-local'
@@ -2339,6 +2637,20 @@ declare module '@tanstack/react-router' {
       path: '/wine-cellar'
       fullPath: '/wine-cellar/'
       preLoaderRoute: typeof WineCellarIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/winter-kitchen-remodel/': {
+      id: '/winter-kitchen-remodel/'
+      path: '/winter-kitchen-remodel'
+      fullPath: '/winter-kitchen-remodel/'
+      preLoaderRoute: typeof WinterKitchenRemodelIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/your-deck-in-the-winter/': {
+      id: '/your-deck-in-the-winter/'
+      path: '/your-deck-in-the-winter'
+      fullPath: '/your-deck-in-the-winter/'
+      preLoaderRoute: typeof YourDeckInTheWinterIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/your-dream-porch/': {
@@ -2422,6 +2734,7 @@ const rootRouteChildren: RootRouteChildren = {
   BasementFinishingIdeasIndexRoute: BasementFinishingIdeasIndexRoute,
   BasementFinishingInPeachtreeCityIndexRoute:
     BasementFinishingInPeachtreeCityIndexRoute,
+  BasementRemodelIdeasIndexRoute: BasementRemodelIdeasIndexRoute,
   BasementRemodelsIndexRoute: BasementRemodelsIndexRoute,
   BathroomRemodelingIndexRoute: BathroomRemodelingIndexRoute,
   BathroomRemodelsIndexRoute: BathroomRemodelsIndexRoute,
@@ -2433,12 +2746,14 @@ const rootRouteChildren: RootRouteChildren = {
   BuildingAGarageIndexRoute: BuildingAGarageIndexRoute,
   BuildingAnOutdoorKitchenIndexRoute: BuildingAnOutdoorKitchenIndexRoute,
   ChoosingPaintColorsIndexRoute: ChoosingPaintColorsIndexRoute,
+  ColderMonthsBathroomIssuesIndexRoute: ColderMonthsBathroomIssuesIndexRoute,
   CommercialBuildingsIndexRoute: CommercialBuildingsIndexRoute,
   CommercialProjectsByPfeiferIndexRoute: CommercialProjectsByPfeiferIndexRoute,
   CommercialProjectsIndexRoute: CommercialProjectsIndexRoute,
   ContactIndexRoute: ContactIndexRoute,
   CoveredPorchesByPfeiferIndexRoute: CoveredPorchesByPfeiferIndexRoute,
   CowetaCountyHomeownersGuideIndexRoute: CowetaCountyHomeownersGuideIndexRoute,
+  CozyWinterBasementRemodelIndexRoute: CozyWinterBasementRemodelIndexRoute,
   CustomCabinetryShelvingIndexRoute: CustomCabinetryShelvingIndexRoute,
   DeckOrPatioIndexRoute: DeckOrPatioIndexRoute,
   DeckingAndHandrailsIndexRoute: DeckingAndHandrailsIndexRoute,
@@ -2452,10 +2767,12 @@ const rootRouteChildren: RootRouteChildren = {
   ExteriorSidingIndexRoute: ExteriorSidingIndexRoute,
   FayettevilleGaIndexRoute: FayettevilleGaIndexRoute,
   FinishedBasementIndexRoute: FinishedBasementIndexRoute,
+  FrequentlyAskedQuestionsIndexRoute: FrequentlyAskedQuestionsIndexRoute,
   FullHomeRemodelsIndexRoute: FullHomeRemodelsIndexRoute,
   FunctionalKitchenIndexRoute: FunctionalKitchenIndexRoute,
   GarageWithRoomIndexRoute: GarageWithRoomIndexRoute,
   GetStartedIndexRoute: GetStartedIndexRoute,
+  GrantvilleGaIndexRoute: GrantvilleGaIndexRoute,
   GuestSuiteAdditionsIndexRoute: GuestSuiteAdditionsIndexRoute,
   HistoricHomesIndexRoute: HistoricHomesIndexRoute,
   HomeAdditionContractorIndexRoute: HomeAdditionContractorIndexRoute,
@@ -2478,9 +2795,13 @@ const rootRouteChildren: RootRouteChildren = {
   ModernSunroomAdditionIndexRoute: ModernSunroomAdditionIndexRoute,
   NewConstructionIndexRoute: NewConstructionIndexRoute,
   NewnanGaIndexRoute: NewnanGaIndexRoute,
+  OpenConceptKitchenAndLivingRoomIndexRoute:
+    OpenConceptKitchenAndLivingRoomIndexRoute,
   OpenConceptKitchenIndexRoute: OpenConceptKitchenIndexRoute,
   OpenFloorPlanIndexRoute: OpenFloorPlanIndexRoute,
   OpeningUpYourLivingSpaceIndexRoute: OpeningUpYourLivingSpaceIndexRoute,
+  OutdoorFireplaceAndPorchIdeasIndexRoute:
+    OutdoorFireplaceAndPorchIdeasIndexRoute,
   OutdoorKitchenIndexRoute: OutdoorKitchenIndexRoute,
   OutdoorLivingIndexRoute: OutdoorLivingIndexRoute,
   OutdoorPavilionsIndexRoute: OutdoorPavilionsIndexRoute,
@@ -2490,14 +2811,20 @@ const rootRouteChildren: RootRouteChildren = {
   PerfectDetachedGarageIndexRoute: PerfectDetachedGarageIndexRoute,
   PerfectDownstairsLivingIndexRoute: PerfectDownstairsLivingIndexRoute,
   PfeiferDoesRepairsIndexRoute: PfeiferDoesRepairsIndexRoute,
+  PlanningACommercialConstructionIndexRoute:
+    PlanningACommercialConstructionIndexRoute,
   PoolHousesByPfeiferIndexRoute: PoolHousesByPfeiferIndexRoute,
   PoppingTheTopIndexRoute: PoppingTheTopIndexRoute,
   PortfolioIndexRoute: PortfolioIndexRoute,
+  PrivacyPolicyIndexRoute: PrivacyPolicyIndexRoute,
   RefugeInKedronHillsIndexRoute: RefugeInKedronHillsIndexRoute,
+  RemodelTimelineWhatToExpectIndexRoute: RemodelTimelineWhatToExpectIndexRoute,
   ResidentialRemodelingIndexRoute: ResidentialRemodelingIndexRoute,
   ScreenedAndCoveredPorchIndexRoute: ScreenedAndCoveredPorchIndexRoute,
   ScreenedInPorchesIndexRoute: ScreenedInPorchesIndexRoute,
   SecondStoryAdditionIndexRoute: SecondStoryAdditionIndexRoute,
+  SelectingResidentialContractorIndexRoute:
+    SelectingResidentialContractorIndexRoute,
   SenoiaGaIndexRoute: SenoiaGaIndexRoute,
   ServiceAreaIndexRoute: ServiceAreaIndexRoute,
   SmartStorageIndexRoute: SmartStorageIndexRoute,
@@ -2506,6 +2833,7 @@ const rootRouteChildren: RootRouteChildren = {
   StartingABathroomRemodelIndexRoute: StartingABathroomRemodelIndexRoute,
   SunroomIndexRoute: SunroomIndexRoute,
   TenantBuildoutsIndexRoute: TenantBuildoutsIndexRoute,
+  TermsOfServiceIndexRoute: TermsOfServiceIndexRoute,
   TheModernKitchenIndexRoute: TheModernKitchenIndexRoute,
   TheModernMudroomIndexRoute: TheModernMudroomIndexRoute,
   TheRealCostOfDelayingAHomeRepairIndexRoute:
@@ -2519,8 +2847,11 @@ const rootRouteChildren: RootRouteChildren = {
   WalkInShowerVsTubIndexRoute: WalkInShowerVsTubIndexRoute,
   WhatCommercialConstructionActuallyLooksLikeIndexRoute:
     WhatCommercialConstructionActuallyLooksLikeIndexRoute,
+  WhatSetsPfeiferApartIndexRoute: WhatSetsPfeiferApartIndexRoute,
   WhyHireLocalIndexRoute: WhyHireLocalIndexRoute,
   WineCellarIndexRoute: WineCellarIndexRoute,
+  WinterKitchenRemodelIndexRoute: WinterKitchenRemodelIndexRoute,
+  YourDeckInTheWinterIndexRoute: YourDeckInTheWinterIndexRoute,
   YourDreamPorchIndexRoute: YourDreamPorchIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   YearMonthIndexRoute: YearMonthIndexRoute,

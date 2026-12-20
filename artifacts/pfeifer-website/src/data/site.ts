@@ -87,6 +87,7 @@ export const CITIES = [
   { href: "/brooks-ga/", name: "Brooks" },
   { href: "/newnan-ga/", name: "Newnan" },
   { href: "/senoia-ga/", name: "Senoia" },
+  { href: "/grantville-ga/", name: "Grantville" },
 ] as const;
 
 export const TEAM = [

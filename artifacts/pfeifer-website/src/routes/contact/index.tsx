@@ -3,20 +3,15 @@ import { BidForm } from "@/components/bid-form";
 import { PageHero } from "@/components/page-hero";
 import { SixReasons } from "@/components/six-reasons";
 import { SITE } from "@/data/site";
-import { orgJsonLd } from "@/lib/seo";
+import { orgJsonLd, routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact/")({
-  head: () => ({
-    meta: [
-      { title: "Get in Touch" },
-      {
-        name: "description",
-        content:
-          "Contact Pfeifer Building Company in Tyrone, GA. Call 770-487-1380 or email office@pfeiferbuild.com.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://pfeiferbuild.com/contact/" }],
-  }),
+  head: () =>
+    routeHead({
+      title: "Get in Touch",
+      description: "Contact Pfeifer Building Company in Tyrone, GA. Call 770-487-1380 or email office@pfeiferbuild.com.",
+      path: "/contact/",
+    }),
   component: Contact,
 });
 
