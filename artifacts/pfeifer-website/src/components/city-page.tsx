@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/cta-band";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
@@ -229,55 +229,6 @@ export function CityPage({
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* Section 3: Local Office Contact (White Paper — neutral buffer before blue CtaBand) */}
-      <section className="bg-paper py-14 sm:py-16">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">Contact Us</h2>
-          <p className="mt-2 text-base text-muted">
-            Here’s how you can contact us for any questions or concerns.
-          </p>
-          <dl className="mt-6 grid gap-5 sm:grid-cols-3">
-            <div className="border border-line bg-cream/60 p-5">
-              <dt className="inline-flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-wide text-pfeifer">
-                <MapPin className="size-4" />
-                Address
-              </dt>
-              <dd className="mt-2 text-sm text-ink">
-                {contact.addressLine}, {contact.cityLine}
-              </dd>
-            </div>
-            <div className="border border-line bg-cream/60 p-5">
-              <dt className="inline-flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-wide text-pfeifer">
-                <Phone className="size-4" />
-                Phone
-              </dt>
-              <dd className="mt-2 text-sm">
-                <a
-                  href={contact.phoneHref}
-                  className="font-semibold text-ink no-underline hover:text-pfeifer hover:underline"
-                >
-                  {contact.phone}
-                </a>
-              </dd>
-            </div>
-            <div className="border border-line bg-cream/60 p-5">
-              <dt className="inline-flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-wide text-pfeifer">
-                <Mail className="size-4" />
-                Email
-              </dt>
-              <dd className="mt-2 text-sm">
-                <a
-                  href={contact.emailHref}
-                  className="break-all font-semibold text-ink no-underline hover:text-pfeifer hover:underline"
-                >
-                  {contact.email}
-                </a>
-              </dd>
-            </div>
-          </dl>
         </div>
       </section>
 
