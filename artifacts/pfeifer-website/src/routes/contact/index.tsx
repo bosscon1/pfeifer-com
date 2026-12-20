@@ -32,7 +32,7 @@ function Contact() {
         alt="Tyrone office area garage project"
         eyebrow="Tyrone office"
         title="Get in Touch"
-        lede="There are many ways you can get in touch with us. Our office is available by phone from 9am to 5pm on weekdays, although your project manager is available via phone or text anytime you need them. We are ready to assist."
+        lede="There are many ways you can get in touch with us. Our office is available by phone from 9am to 4pm on weekdays, although your project manager is available via phone or text anytime you need them. We are ready to assist."
       />
 
       {/* Section 1: Call or Email Us */}
@@ -76,7 +76,7 @@ function Contact() {
                   {SITE.phone}
                 </p>
                 <p className="mt-2 text-sm text-muted">
-                  Weekdays 9am–5pm · Project managers available by phone or text
+                  Weekdays 9am–4pm · Project managers available by phone or text
                 </p>
               </div>
             </a>

@@ -11,7 +11,7 @@ export const SITE = {
   cityLine: "Tyrone, GA 30290",
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=1415+Senoia+Road+Suite+B+Tyrone+GA+30290",
-  hours: "Office 9am–5pm weekdays. Project managers by phone or text as needed.",
+  hours: "Office 9am–4pm weekdays. Project managers by phone or text as needed.",
   canonicalOrigin: "https://pfeiferbuild.com",
   serviceArea:
     "Fayette and Coweta Counties — Peachtree City, Tyrone, Fayetteville, Brooks, Newnan, and Senoia",
