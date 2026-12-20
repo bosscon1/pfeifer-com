@@ -222,9 +222,9 @@ function Home() {
             visionaries like Duey Pfeifer to meticulous strategists like Brooks, we work seamlessly
             together to meet and exceed our clients’ expectations.
           </p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {TEAM.map((m) => (
-              <article key={m.name} className="border border-line p-5">
+              <article key={m.name} className="border border-line p-4">
                 <InlinePhotoPlaceholder
                   slotId={m.homeSlotId}
                   label={`${m.shortName} portrait`}

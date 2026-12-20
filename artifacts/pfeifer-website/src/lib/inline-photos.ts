@@ -85,6 +85,15 @@ export const INLINE_PHOTO_SLOTS = [
     aspect: "1/1",
   },
   {
+    id: "home-team-project-manager",
+    group: "Homepage",
+    page: "/",
+    pageLabel: "Homepage",
+    label: "Project Manager portrait",
+    reference: "Project Manager portrait — upload via admin",
+    aspect: "1/1",
+  },
+  {
     id: "home-porch-before",
     group: "Homepage",
     page: "/",
@@ -161,6 +170,15 @@ export const INLINE_PHOTO_SLOTS = [
     pageLabel: "About",
     label: "Tricia Heard portrait",
     reference: "2025/03/IMG_0158-768x1024.jpg",
+    aspect: "1/1",
+  },
+  {
+    id: "about-team-project-manager",
+    group: "About & Team",
+    page: "/about/",
+    pageLabel: "About",
+    label: "Project Manager portrait",
+    reference: "Project Manager portrait — upload via admin",
     aspect: "1/1",
   },
 

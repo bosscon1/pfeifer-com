@@ -135,6 +135,17 @@ export const TEAM = [
     homePhotoReference: "2025/03/IMG_0158-768x1024.jpg",
     bio: "Tricia does the hardest job at Pfeifer, she runs the office. Often accompanied by her Heeler dog Darla, she handles incoming calls, emails, insurance certificates, payroll, and all the other things it takes to run an office that we’re not capable of.",
   },
+  {
+    name: "Project Manager",
+    shortName: "Project Manager",
+    role: "Project Manager",
+    initials: "PM",
+    homeSlotId: "home-team-project-manager" as const,
+    aboutSlotId: "about-team-project-manager" as const,
+    photoReference: "Project Manager portrait — upload via admin",
+    homePhotoReference: "Project Manager portrait — upload via admin",
+    bio: "Oversees scheduling, quality control, and day-to-day project coordination across Fayette and Coweta Counties. Name and full bio coming soon.",
+  },
 ] as const;
 
 export const REASONS = [
