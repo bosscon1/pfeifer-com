@@ -38,7 +38,7 @@ export function InlinePhotoPlaceholder({
         ? "aspect-square"
         : "aspect-[4/3]";
 
-  const canSwap = Boolean(staff && slotId && staff.mode === "preview");
+  const canSwap = Boolean(staff && slotId);
 
   if (resolved || fallbackSrc) {
     const imgUrl = resolved?.updatedAt

@@ -83,6 +83,14 @@ try {
         bridge_json(['ok' => true, 'heroes' => $heroes]);
     }
 
+    if (isset($_GET['inline_photos']) && $_GET['inline_photos'] === '1') {
+        $manifest = bridge_read_inline_photos($db);
+        if ($db instanceof mysqli) {
+            $db->close();
+        }
+        bridge_json(['ok' => true, 'manifest' => $manifest]);
+    }
+
     $requested = trim((string) ($_GET['category'] ?? ''));
     if ($requested !== '') {
         $category = bridge_category($requested);

@@ -13,7 +13,6 @@ import {
   type InlinePhotoGroup,
   type InlinePhotoSlotId,
 } from "@/lib/inline-photos";
-import { isLivePfeiferHost } from "@/lib/php-bridge";
 import { withBase } from "@/lib/preview-base";
 
 type StatusFilter = "all" | "needs-photo" | "populated";
@@ -24,7 +23,6 @@ export function AdminInlinePhotosPanel() {
   const [groupFilter, setGroupFilter] = useState<InlinePhotoGroup | "all">("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [activeSlot, setActiveSlot] = useState<InlinePhotoSlotId | null>(null);
-  const liveHost = isLivePfeiferHost();
 
   const stats = useMemo(() => {
     let populated = 0;
@@ -71,14 +69,6 @@ export function AdminInlinePhotosPanel() {
           </p>
         </div>
       </div>
-
-      {liveHost ? (
-        <div className="border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-          Inline photo swaps save directly into <code>public/images/inline/</code> in the workspace
-          before running the static build. Use the workspace preview admin to upload or assign
-          inline photos.
-        </div>
-      ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
@@ -194,9 +184,8 @@ export function AdminInlinePhotosPanel() {
                     <div className="shrink-0">
                       <button
                         type="button"
-                        disabled={liveHost}
                         onClick={() => setActiveSlot(slot.id)}
-                        className="inline-flex min-h-10 items-center gap-1.5 border border-pfeifer bg-pfeifer px-4 font-sans text-xs font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:opacity-40"
+                        className="inline-flex min-h-10 items-center gap-1.5 border border-pfeifer bg-pfeifer px-4 font-sans text-xs font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark"
                       >
                         <Upload className="size-3.5" />
                         {resolved ? "Swap photo" : "Add photo"}

@@ -15,6 +15,13 @@ import {
   uploadInlinePhoto,
   type LibraryPhotoItem,
 } from "@/lib/inline-photos.functions";
+import {
+  isLivePfeiferHost,
+  phpAssignInlinePhoto,
+  phpListLibraryPhotos,
+  phpResetInlinePhoto,
+  phpUploadInlinePhoto,
+} from "@/lib/php-bridge";
 import { withBase } from "@/lib/preview-base";
 
 type SwapMode = "upload" | "library";
@@ -68,7 +75,8 @@ export function InlinePhotoSwapModal({
   useEffect(() => {
     if (mode !== "library" || libraryLoaded) return;
     let active = true;
-    void listLocalPhotoLibrary()
+    const loader = isLivePfeiferHost() ? phpListLibraryPhotos() : listLocalPhotoLibrary();
+    void loader
       .then((items) => {
         if (!active) return;
         setLibrary(items);
@@ -123,16 +131,22 @@ export function InlinePhotoSwapModal({
     setError("");
     setSuccess("");
     try {
-      const dataUrl = await prepareInlinePhotoDataUrl(file);
-      const res = await uploadInlinePhoto({
-        data: {
-          slotId,
-          data: dataUrl,
-          alt: alt.trim() || undefined,
-        },
-      });
-      setFile(null);
-      applyManifest(res.manifest, "Photo uploaded and updated on the page.");
+      if (isLivePfeiferHost()) {
+        const res = await phpUploadInlinePhoto(slotId, file, alt.trim() || undefined);
+        setFile(null);
+        applyManifest(res.manifest, "Photo uploaded and updated live on the site.");
+      } else {
+        const dataUrl = await prepareInlinePhotoDataUrl(file);
+        const res = await uploadInlinePhoto({
+          data: {
+            slotId,
+            data: dataUrl,
+            alt: alt.trim() || undefined,
+          },
+        });
+        setFile(null);
+        applyManifest(res.manifest, "Photo uploaded and updated on the page.");
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed.");
     } finally {
@@ -146,13 +160,15 @@ export function InlinePhotoSwapModal({
     setError("");
     setSuccess("");
     try {
-      const res = await assignInlinePhoto({
-        data: {
-          slotId,
-          src: selectedLibrarySrc,
-          alt: alt.trim() || undefined,
-        },
-      });
+      const res = isLivePfeiferHost()
+        ? await phpAssignInlinePhoto(slotId, selectedLibrarySrc, alt.trim() || undefined)
+        : await assignInlinePhoto({
+            data: {
+              slotId,
+              src: selectedLibrarySrc,
+              alt: alt.trim() || undefined,
+            },
+          });
       applyManifest(res.manifest, "Photo assigned and updated on the page.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not assign that photo.");
@@ -167,7 +183,9 @@ export function InlinePhotoSwapModal({
     setError("");
     setSuccess("");
     try {
-      const res = await clearInlinePhoto({ data: { slotId } });
+      const res = isLivePfeiferHost()
+        ? await phpResetInlinePhoto(slotId)
+        : await clearInlinePhoto({ data: { slotId } });
       setFile(null);
       applyManifest(
         res.manifest,

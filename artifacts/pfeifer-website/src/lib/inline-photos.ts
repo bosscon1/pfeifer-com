@@ -425,7 +425,7 @@ export function getInlinePhotoSlot(slotId: string): InlinePhotoSlot | undefined 
 }
 
 export function isSafeLocalImagePath(src: string): boolean {
-  if (!src.startsWith("/images/")) return false;
+  if (!src.startsWith("/images/") && !src.startsWith("/uploads/")) return false;
   if (src.includes("..") || src.includes("\\") || src.includes("?") || src.includes("#")) {
     return false;
   }

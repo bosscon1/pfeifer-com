@@ -6,6 +6,7 @@ import {
   type InlinePhotoSlotId,
   type ResolvedInlinePhoto,
 } from "@/lib/inline-photos";
+import { isLivePfeiferHost, phpLoadPublicInlinePhotos } from "@/lib/php-bridge";
 import { withBase } from "@/lib/preview-base";
 
 type InlinePhotosContextValue = {
@@ -33,16 +34,23 @@ export function InlinePhotosProvider({
 
   useEffect(() => {
     let active = true;
-    void fetch(withBase("/images/inline/manifest.json"), { cache: "no-store" })
+    const loadStatic = fetch(withBase("/images/inline/manifest.json"), { cache: "no-store" })
       .then((res) => (res.ok ? (res.json() as Promise<InlinePhotoManifest>) : null))
-      .then((data) => {
-        if (active && data && typeof data === "object" && !Array.isArray(data)) {
-          setManifest(data);
-        }
-      })
-      .catch(() => {
-        /* keep initial manifest */
-      });
+      .catch(() => null);
+    const loadLive = isLivePfeiferHost() ? phpLoadPublicInlinePhotos() : Promise.resolve(null);
+
+    void Promise.all([loadStatic, loadLive]).then(([staticData, liveData]) => {
+      if (!active) return;
+      const merged: InlinePhotoManifest = {
+        ...(staticData && typeof staticData === "object" && !Array.isArray(staticData)
+          ? staticData
+          : {}),
+        ...(liveData && typeof liveData === "object" && !Array.isArray(liveData) ? liveData : {}),
+      };
+      if (Object.keys(merged).length > 0) {
+        setManifest(merged);
+      }
+    });
 
     const onUpdated = (event: Event) => {
       const detail = (event as CustomEvent<InlinePhotoManifest>).detail;

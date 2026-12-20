@@ -132,7 +132,7 @@ export function BeforeAfterSlider({
   const beforeUrl = buildImageUrl(resolvedBefore.src, resolvedBefore.updatedAt);
   const afterUrl = buildImageUrl(resolvedAfter.src, resolvedAfter.updatedAt);
   const roundedPosition = Math.round(position);
-  const canSwap = Boolean(staff && staff.mode === "preview" && (before.slotId || after.slotId));
+  const canSwap = Boolean(staff && (before.slotId || after.slotId));
 
   return (
     <div className={`${className} ${sliderClassName}`.trim()}>

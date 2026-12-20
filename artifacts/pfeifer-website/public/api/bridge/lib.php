@@ -353,6 +353,7 @@ function bridge_category(string $value): ?string
 const BRIDGE_DEFAULT_PHOTOS_PER_PAGE = 12;
 const BRIDGE_GLOBAL_SETTINGS_KEY = '__global__';
 const BRIDGE_PAGE_HEROES_KEY = '__page_heroes__';
+const BRIDGE_INLINE_PHOTOS_KEY = '__inline_photos__';
 
 function bridge_normalize_page_path(string $path): ?string
 {
@@ -460,6 +461,90 @@ function bridge_write_photos_per_page(mysqli $db, int $count): bool
         return false;
     }
     $key = BRIDGE_GLOBAL_SETTINGS_KEY;
+    $stmt->bind_param('ss', $key, $payload);
+    $ok = $stmt->execute();
+    $stmt->close();
+    return (bool) $ok;
+}
+
+function bridge_normalize_slot_id(string $slotId): ?string
+{
+    $trimmed = strtolower(trim($slotId));
+    if (!preg_match('/^[a-z0-9][a-z0-9-]{1,63}$/', $trimmed)) {
+        return null;
+    }
+    return $trimmed;
+}
+
+function bridge_is_safe_inline_src(string $src): bool
+{
+    if (!str_starts_with($src, '/images/') && !str_starts_with($src, '/uploads/')) {
+        return false;
+    }
+    if (str_contains($src, '..') || str_contains($src, '\\') || str_contains($src, '?') || str_contains($src, '#')) {
+        return false;
+    }
+    return (bool) preg_match('/\.(jpe?g|png|webp)$/i', $src);
+}
+
+/** @return array<string, array{src: string, alt?: string, updatedAt: string}> */
+function bridge_read_inline_photos(?mysqli $db): array
+{
+    if (!($db instanceof mysqli)) {
+        return [];
+    }
+    $stmt = $db->prepare('select sort_order from gallery_settings where category = ? limit 1');
+    if (!$stmt) {
+        return [];
+    }
+    $key = BRIDGE_INLINE_PHOTOS_KEY;
+    $stmt->bind_param('s', $key);
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    if (!$row || !isset($row['sort_order'])) {
+        return [];
+    }
+    $decoded = json_decode((string) $row['sort_order'], true);
+    if (!is_array($decoded)) {
+        return [];
+    }
+    $out = [];
+    foreach ($decoded as $slotId => $entry) {
+        $normSlot = is_string($slotId) ? bridge_normalize_slot_id($slotId) : null;
+        if (!$normSlot || !is_array($entry) || empty($entry['src']) || !is_string($entry['src'])) {
+            continue;
+        }
+        if (!bridge_is_safe_inline_src($entry['src'])) {
+            continue;
+        }
+        $clean = [
+            'src' => $entry['src'],
+            'updatedAt' => is_string($entry['updatedAt'] ?? null) ? $entry['updatedAt'] : date('c'),
+        ];
+        if (isset($entry['alt']) && is_string($entry['alt']) && trim($entry['alt']) !== '') {
+            $clean['alt'] = trim($entry['alt']);
+        }
+        $out[$normSlot] = $clean;
+    }
+    return $out;
+}
+
+/** @param array<string, array{src: string, alt?: string, updatedAt: string}> $manifest */
+function bridge_write_inline_photos(mysqli $db, array $manifest): bool
+{
+    $payload = json_encode($manifest, JSON_UNESCAPED_SLASHES);
+    if (!is_string($payload)) {
+        return false;
+    }
+    $stmt = $db->prepare(
+        'insert into gallery_settings (category, sort_order) values (?, ?)
+         on duplicate key update sort_order = values(sort_order)'
+    );
+    if (!$stmt) {
+        return false;
+    }
+    $key = BRIDGE_INLINE_PHOTOS_KEY;
     $stmt->bind_param('ss', $key, $payload);
     $ok = $stmt->execute();
     $stmt->close();

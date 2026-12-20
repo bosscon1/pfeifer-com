@@ -1,4 +1,6 @@
 import type { GalleryAlbum, GalleryFolder } from "@/lib/gallery.functions";
+import type { InlinePhotoManifest, InlinePhotoSlotId } from "@/lib/inline-photos";
+import type { LibraryPhotoItem } from "@/lib/inline-photos.functions";
 import type { PageHeroMap, PageHeroOverride } from "@/lib/page-heroes.functions";
 
 export type PhpBridgeUser = { email: string; name: string };
@@ -307,4 +309,71 @@ export async function phpFetchErrorLog(): Promise<PhpErrorLogResult> {
   } catch {
     return { ok: false, lines: [], error: "Could not reach /api/bridge/error-log.php." };
   }
+}
+
+export async function phpLoadPublicInlinePhotos(): Promise<InlinePhotoManifest | null> {
+  try {
+    const res = await fetch("/api/bridge/gallery-public.php?inline_photos=1", {
+      cache: "no-store",
+    });
+    const text = await res.text();
+    if (!res.ok || !text.trim().startsWith("{")) return null;
+    const body = JSON.parse(text) as { ok?: boolean; manifest?: InlinePhotoManifest };
+    return body.ok && body.manifest ? body.manifest : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function phpUploadInlinePhoto(
+  slotId: InlinePhotoSlotId,
+  file: File,
+  alt?: string,
+): Promise<{ manifest: InlinePhotoManifest }> {
+  const form = new FormData();
+  form.append("slotId", slotId);
+  form.append("file", file, file.name);
+  if (alt?.trim()) form.append("alt", alt.trim());
+  return phpJson<{ manifest: InlinePhotoManifest }>("/api/bridge/inline-photo-upload.php", {
+    method: "POST",
+    body: form,
+  });
+}
+
+export async function phpAssignInlinePhoto(
+  slotId: InlinePhotoSlotId,
+  src: string,
+  alt?: string,
+): Promise<{ manifest: InlinePhotoManifest }> {
+  return phpJson<{ manifest: InlinePhotoManifest }>("/api/bridge/inline-photo-upload.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ slotId, src, alt: alt?.trim() || undefined }),
+  });
+}
+
+export async function phpResetInlinePhoto(
+  slotId: InlinePhotoSlotId,
+): Promise<{ manifest: InlinePhotoManifest }> {
+  return phpJson<{ manifest: InlinePhotoManifest }>("/api/bridge/inline-photo-upload.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ slotId, reset: true }),
+  });
+}
+
+export async function phpListLibraryPhotos(): Promise<LibraryPhotoItem[]> {
+  const folders = await phpListGalleryFolders();
+  const items: LibraryPhotoItem[] = [];
+  for (const folder of folders) {
+    for (const file of folder.files) {
+      if (file.kind !== "large") continue;
+      items.push({
+        src: file.url,
+        name: file.name,
+        folder: folder.category,
+      });
+    }
+  }
+  return items;
 }
