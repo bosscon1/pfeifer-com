@@ -12,6 +12,7 @@ export const Route = createFileRoute("/brooks-ga/")({
     }),
   component: () => (
     <CityPage
+      variant="banded"
       city="Brooks"
       county="Fayette County"
       title="Remodeling & Construction Services in Brooks, GA"
