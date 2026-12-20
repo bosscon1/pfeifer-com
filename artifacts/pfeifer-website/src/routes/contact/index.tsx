@@ -39,21 +39,19 @@ function Contact() {
       {/* Section 1: Call or Email Us */}
       <section className="bg-paper pb-8 pt-14 sm:pb-10 sm:pt-16">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
-                Call or email us
-              </h2>
-              <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
-                Speak directly with our Tyrone office team to talk through your remodel, addition, or
-                outdoor living project.
-              </p>
-            </div>
-            <p className="inline-flex items-center gap-2 text-sm text-muted">
-              <Clock className="size-4 shrink-0 text-pfeifer" />
-              <span>{contact.hours}</span>
+          <div className="flex flex-col gap-3 md:flex-row md:items-baseline md:justify-between md:gap-8">
+            <h2 className="shrink-0 font-display text-3xl font-semibold text-ink sm:text-4xl">
+              Call or email us
+            </h2>
+            <p className="max-w-xl text-base leading-relaxed text-muted md:text-right">
+              Speak directly with our Tyrone office team to talk through your remodel, addition, or
+              outdoor living project.
             </p>
           </div>
+          <p className="mt-3 inline-flex items-center gap-2 text-sm text-muted">
+            <Clock className="size-4 shrink-0 text-pfeifer" />
+            <span>{contact.hours}</span>
+          </p>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <a
