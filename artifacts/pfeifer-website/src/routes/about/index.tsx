@@ -79,8 +79,8 @@ function About() {
                   aspect="1/1"
                   className="mx-auto !my-0 w-full max-w-xs"
                 />
-                <h3 className="mt-4 font-display text-2xl text-ink">{m.name}</h3>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-pfeifer">
+                <h3 className="mt-4 text-center font-display text-2xl text-ink">{m.name}</h3>
+                <p className="mt-1 text-center text-xs font-semibold uppercase tracking-wide text-pfeifer">
                   {m.role}
                 </p>
                 <p className="mt-3 leading-relaxed text-muted">{m.bio}</p>
