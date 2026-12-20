@@ -258,7 +258,7 @@ export const updateUrlRedirect = createServerFn({ method: "POST" })
     `;
     const row = current[0];
     if (!row) throw new Error("Row not found.");
-    let toPath = data.toPath === null ? null : data.toPath ? normalizePath(data.toPath) : row.to_path;
+    const toPath = data.toPath === null ? null : data.toPath ? normalizePath(data.toPath) : row.to_path;
     if (toPath) {
       if (!live.has(toPath)) throw new Error("Destination must be a live page on this site.");
       if (toPath === row.from_path) throw new Error("A path cannot redirect to itself.");
