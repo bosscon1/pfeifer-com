@@ -22,6 +22,7 @@ export function CityPage({
   photoSlotId,
   photoLabel,
   photoReference,
+  photoCaption,
   largePhoto = false,
 }: {
   city: string;
@@ -34,6 +35,7 @@ export function CityPage({
   photoSlotId?: InlinePhotoSlotId;
   photoLabel?: string;
   photoReference?: string;
+  photoCaption?: string;
   largePhoto?: boolean;
 }) {
   const paragraphs = whyParagraphs ?? (why ? [why] : []);
@@ -98,6 +100,9 @@ export function CityPage({
                       : "my-0 shadow-[12px_12px_0_0_rgba(0,74,173,0.08)]"
                   }
                 />
+                {photoCaption ? (
+                  <p className="mt-3 text-center text-xs text-muted">{photoCaption}</p>
+                ) : null}
               </div>
             ) : null}
           </div>

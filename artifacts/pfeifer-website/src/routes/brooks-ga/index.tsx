@@ -19,6 +19,7 @@ export const Route = createFileRoute("/brooks-ga/")({
       photoSlotId="city-brooks"
       photoLabel="Brooks, GA inline project photo"
       photoReference="2025/02/20161111_125348-1-698x1024.jpg"
+      photoCaption="Fayette County, GA"
       largePhoto
       whyParagraphs={[
         "Our team understands the unique character of smaller communities like Brooks — where homes blend space, privacy, and Southern charm. We focus on thoughtful design, energy efficiency, and craftsmanship that complements the surrounding area. Every project receives our full attention, with personalized service, clear communication, and dependable timelines from start to finish.",
