@@ -8,7 +8,17 @@ import { isLivePfeiferHost, phpLoadPublicTurnstile } from "@/lib/php-bridge";
 import { defaultPublicTurnstile, type PublicTurnstileConfig } from "@/lib/turnstile";
 import { getPublicTurnstileConfig } from "@/lib/turnstile.functions";
 
-export function BidForm() {
+export function BidForm({ variant = "default" }: { variant?: "default" | "blueGradient" }) {
+  const isBlue = variant === "blueGradient";
+  const labelClass = isBlue
+    ? "block text-sm font-semibold text-paper"
+    : "block text-sm font-semibold text-ink";
+  const inputClass = isBlue
+    ? "mt-1 min-h-11 w-full border border-white/30 bg-paper px-3 font-normal text-ink placeholder:text-muted/75 focus:border-sky-200 focus:outline-none"
+    : "mt-1 min-h-11 w-full border border-line bg-cream px-3 font-normal";
+  const textareaClass = isBlue
+    ? "mt-1 w-full border border-white/30 bg-paper px-3 py-2 font-normal text-ink placeholder:text-muted/75 focus:border-sky-200 focus:outline-none"
+    : "mt-1 w-full border border-line bg-cream px-3 py-2 font-normal";
   const contact = useSiteContact();
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
   const [message, setMessage] = useState("");
@@ -132,9 +142,20 @@ export function BidForm() {
       method="post"
       action="/contact.php"
       onSubmit={(e) => void onSubmit(e)}
-      className="border border-line bg-paper p-6 md:p-8"
+      className={
+        isBlue
+          ? "relative overflow-hidden border border-white/20 bg-gradient-to-br from-[#00173b] via-pfeifer to-[#2d85eb] p-6 text-paper shadow-[0_18px_40px_rgba(0,42,102,0.18)] md:p-8"
+          : "border border-line bg-paper p-6 md:p-8"
+      }
       noValidate
     >
+      {isBlue ? (
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_12%,rgba(186,230,253,0.28),transparent_50%)]"
+          aria-hidden="true"
+        />
+      ) : null}
+      <div className="relative">
       <div className="sr-only" aria-hidden="true">
         <label>
           Website
@@ -142,32 +163,36 @@ export function BidForm() {
         </label>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block text-sm font-semibold text-ink">
+        <label className={labelClass}>
           Name
           <input
             name="name"
             required
             autoComplete="name"
-            className="mt-1 min-h-11 w-full border border-line bg-cream px-3 font-normal"
+            className={inputClass}
           />
         </label>
         <div>
-          <label className="block text-sm font-semibold text-ink">
+          <label className={labelClass}>
             Phone
             <input
               name="phone"
               type="tel"
               autoComplete="tel"
-              className="mt-1 min-h-11 w-full border border-line bg-cream px-3 font-normal"
+              className={inputClass}
             />
           </label>
-          <label className="mt-2.5 flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-muted">
+          <label
+            className={`mt-2.5 flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed ${
+              isBlue ? "text-sky-100/90" : "text-muted"
+            }`}
+          >
             <input
               type="checkbox"
               name="sms_consent"
               value="yes"
               defaultChecked
-              className="mt-0.5 size-4 shrink-0 accent-pfeifer"
+              className={`mt-0.5 size-4 shrink-0 ${isBlue ? "accent-sky-300" : "accent-pfeifer"}`}
             />
             <span>
               I agree to receive text messages and phone calls from Pfeifer Building Company.
@@ -175,28 +200,28 @@ export function BidForm() {
             </span>
           </label>
         </div>
-        <label className="block text-sm font-semibold text-ink">
+        <label className={labelClass}>
           Email
           <input
             name="email"
             type="email"
             autoComplete="email"
-            className="mt-1 min-h-11 w-full border border-line bg-cream px-3 font-normal"
+            className={inputClass}
           />
         </label>
-        <label className="block text-sm font-semibold text-ink">
+        <label className={labelClass}>
           City / neighborhood
           <input
             name="city"
-            className="mt-1 min-h-11 w-full border border-line bg-cream px-3 font-normal"
+            className={inputClass}
             placeholder="Peachtree City, Tyrone, Newnan…"
           />
         </label>
-        <label className="block text-sm font-semibold text-ink">
+        <label className={labelClass}>
           Project type
           <select
             name="project_type"
-            className="mt-1 min-h-11 w-full border border-line bg-cream px-3 font-normal"
+            className={inputClass}
             defaultValue={PROJECT_TYPES[0]}
           >
             {PROJECT_TYPES.map((t) => (
@@ -206,29 +231,45 @@ export function BidForm() {
             ))}
           </select>
         </label>
-        <fieldset className="text-sm font-semibold text-ink">
+        <fieldset className={`text-sm font-semibold ${isBlue ? "text-paper" : "text-ink"}`}>
           <legend>Preferred contact</legend>
           <div className="mt-2 flex flex-wrap gap-4 font-normal">
             <label className="inline-flex min-h-11 items-center gap-2">
-              <input type="radio" name="preferred" value="phone" defaultChecked />
+              <input
+                type="radio"
+                name="preferred"
+                value="phone"
+                defaultChecked
+                className={isBlue ? "accent-sky-300" : "accent-pfeifer"}
+              />
               Phone
             </label>
             <label className="inline-flex min-h-11 items-center gap-2">
-              <input type="radio" name="preferred" value="email" />
+              <input
+                type="radio"
+                name="preferred"
+                value="email"
+                className={isBlue ? "accent-sky-300" : "accent-pfeifer"}
+              />
               Email
             </label>
             <label className="inline-flex min-h-11 items-center gap-2">
-              <input type="radio" name="preferred" value="text" />
+              <input
+                type="radio"
+                name="preferred"
+                value="text"
+                className={isBlue ? "accent-sky-300" : "accent-pfeifer"}
+              />
               Text
             </label>
           </div>
         </fieldset>
-        <label className="block text-sm font-semibold text-ink sm:col-span-2">
+        <label className={`${labelClass} sm:col-span-2`}>
           Message
           <textarea
             name="message"
             rows={5}
-            className="mt-1 w-full border border-line bg-cream px-3 py-2 font-normal"
+            className={textareaClass}
             placeholder="What do you want built, and where?"
           />
         </label>
@@ -246,7 +287,9 @@ export function BidForm() {
             onError={(err) => setTurnstileError(err)}
           />
           {turnstileError ? (
-            <p className="mt-1 text-xs text-red-700">{turnstileError}</p>
+            <p className={`mt-1 text-xs ${isBlue ? "text-red-200" : "text-red-700"}`}>
+              {turnstileError}
+            </p>
           ) : null}
         </div>
       ) : null}
@@ -255,7 +298,11 @@ export function BidForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex min-h-12 items-center gap-2 bg-pfeifer px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:cursor-not-allowed disabled:opacity-75"
+          className={
+            isBlue
+              ? "inline-flex min-h-12 items-center gap-2 bg-paper px-6 font-sans text-sm font-bold uppercase tracking-wide text-pfeifer shadow-sm transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-75"
+              : "inline-flex min-h-12 items-center gap-2 bg-pfeifer px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:cursor-not-allowed disabled:opacity-75"
+          }
         >
           {status === "sending" ? (
             <>
@@ -286,6 +333,7 @@ export function BidForm() {
             <span>{message}</span>
           </div>
         ) : null}
+      </div>
       </div>
     </form>
   );

@@ -161,7 +161,7 @@ function Contact() {
             up to schedule a conversation.
           </p>
           <div className="mt-8">
-            <BidForm />
+            <BidForm variant="blueGradient" />
           </div>
         </div>
       </section>
