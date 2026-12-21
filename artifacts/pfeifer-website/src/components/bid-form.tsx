@@ -1,14 +1,36 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { useSiteContact } from "@/components/site-contact-provider";
+import { TurnstileWidget } from "@/components/turnstile-widget";
 import { PROJECT_TYPES } from "@/data/site";
 import { recordClientError } from "@/lib/error-log";
-import { isLivePfeiferHost } from "@/lib/php-bridge";
+import { isLivePfeiferHost, phpLoadPublicTurnstile } from "@/lib/php-bridge";
+import { defaultPublicTurnstile, type PublicTurnstileConfig } from "@/lib/turnstile";
+import { getPublicTurnstileConfig } from "@/lib/turnstile.functions";
 
 export function BidForm() {
   const contact = useSiteContact();
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
   const [message, setMessage] = useState("");
+  const [turnstile, setTurnstile] = useState<PublicTurnstileConfig>(defaultPublicTurnstile);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileError, setTurnstileError] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    const loader = isLivePfeiferHost()
+      ? phpLoadPublicTurnstile()
+      : getPublicTurnstileConfig().catch(() => null);
+    void loader.then((cfg) => {
+      if (active && cfg) setTurnstile(cfg);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const turnstileActive = Boolean(turnstile.enabled && turnstile.siteKey);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -22,6 +44,16 @@ export function BidForm() {
       setStatus("err");
       setMessage("Please include your name and a phone number or email.");
       return;
+    }
+
+    if (turnstileActive) {
+      const token = turnstileToken || String(data.get("cf-turnstile-response") ?? "").trim();
+      if (!token) {
+        setStatus("err");
+        setMessage("Please wait for the human verification check to complete before sending.");
+        return;
+      }
+      data.set("cf-turnstile-response", token);
     }
 
     setStatus("sending");
@@ -51,6 +83,10 @@ export function BidForm() {
           });
           setStatus("err");
           setMessage(errMsg);
+          if (turnstileActive) {
+            setTurnstileToken("");
+            setTurnstileResetKey((k) => k + 1);
+          }
           return;
         }
         setStatus("ok");
@@ -59,6 +95,10 @@ export function BidForm() {
             `Request sent — thank you! We’ve received your message and will follow up shortly.`,
         );
         form.reset();
+        if (turnstileActive) {
+          setTurnstileToken("");
+          setTurnstileResetKey((k) => k + 1);
+        }
       } catch (err) {
         const errMsg =
           err instanceof Error ? err.message : "Network error sending contact form.";
@@ -81,6 +121,10 @@ export function BidForm() {
       `Request sent (preview mode — live site emails ${contact.email}${contact.ccEmails ? `, CC: ${contact.ccEmails}` : ""}). Call ${contact.phone} if you need us sooner.`,
     );
     form.reset();
+    if (turnstileActive) {
+      setTurnstileToken("");
+      setTurnstileResetKey((k) => k + 1);
+    }
   }
 
   return (
@@ -189,6 +233,23 @@ export function BidForm() {
           />
         </label>
       </div>
+
+      {turnstileActive ? (
+        <div className="mt-5">
+          <TurnstileWidget
+            siteKey={turnstile.siteKey}
+            resetKey={turnstileResetKey}
+            onToken={(tok) => {
+              setTurnstileToken(tok);
+              if (tok) setTurnstileError("");
+            }}
+            onError={(err) => setTurnstileError(err)}
+          />
+          {turnstileError ? (
+            <p className="mt-1 text-xs text-red-700">{turnstileError}</p>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <button

@@ -429,6 +429,7 @@ const BRIDGE_GLOBAL_SETTINGS_KEY = '__global__';
 const BRIDGE_PAGE_HEROES_KEY = '__page_heroes__';
 const BRIDGE_INLINE_PHOTOS_KEY = '__inline_photos__';
 const BRIDGE_SITE_CONTACT_KEY = '__site_contact__';
+const BRIDGE_TURNSTILE_KEY = '__turnstile__';
 
 function bridge_normalize_page_path(string $path): ?string
 {
@@ -781,4 +782,252 @@ function bridge_active_site_contact(): array
         bridge_log($e);
         return bridge_default_site_contact();
     }
+}
+
+/** @return array{enabled:bool,siteKey:string,secretKey:string,updatedAt:?string,updatedBy:?string} */
+function bridge_default_turnstile(): array
+{
+    $envSite = defined('TURNSTILE_SITE_KEY') ? trim((string) TURNSTILE_SITE_KEY) : '';
+    $envSecret = defined('TURNSTILE_SECRET_KEY') ? trim((string) TURNSTILE_SECRET_KEY) : '';
+    return [
+        'enabled' => $envSite !== '' && $envSecret !== '',
+        'siteKey' => $envSite,
+        'secretKey' => $envSecret,
+        'updatedAt' => null,
+        'updatedBy' => null,
+    ];
+}
+
+function bridge_mask_secret(string $secret): string
+{
+    $len = strlen($secret);
+    if ($len === 0) {
+        return '';
+    }
+    if ($len <= 6) {
+        return str_repeat('•', $len);
+    }
+    return str_repeat('•', min(12, $len - 4)) . substr($secret, -4);
+}
+
+/** @return array{enabled:bool,siteKey:string,hasSecret:bool,secretMask:string,updatedAt:?string,updatedBy:?string} */
+function bridge_turnstile_admin_view(array $cfg): array
+{
+    $secret = is_string($cfg['secretKey'] ?? null) ? trim($cfg['secretKey']) : '';
+    return [
+        'enabled' => (bool) ($cfg['enabled'] ?? false),
+        'siteKey' => is_string($cfg['siteKey'] ?? null) ? trim($cfg['siteKey']) : '',
+        'hasSecret' => $secret !== '',
+        'secretMask' => bridge_mask_secret($secret),
+        'updatedAt' => is_string($cfg['updatedAt'] ?? null) && trim($cfg['updatedAt']) !== '' ? trim($cfg['updatedAt']) : null,
+        'updatedBy' => is_string($cfg['updatedBy'] ?? null) && trim($cfg['updatedBy']) !== '' ? trim($cfg['updatedBy']) : null,
+    ];
+}
+
+/** @return array{enabled:bool,siteKey:string} */
+function bridge_turnstile_public_view(array $cfg): array
+{
+    $siteKey = is_string($cfg['siteKey'] ?? null) ? trim($cfg['siteKey']) : '';
+    $hasSecret = isset($cfg['hasSecret'])
+        ? (bool) $cfg['hasSecret']
+        : (is_string($cfg['secretKey'] ?? null) && trim($cfg['secretKey']) !== '');
+    return [
+        'enabled' => (bool) ($cfg['enabled'] ?? false) && $siteKey !== '' && $hasSecret,
+        'siteKey' => $siteKey,
+    ];
+}
+
+/** @return array{enabled:bool,siteKey:string,secretKey:string,updatedAt:?string,updatedBy:?string} */
+function bridge_read_turnstile(?mysqli $db): array
+{
+    $defaults = bridge_default_turnstile();
+    if (!($db instanceof mysqli)) {
+        return $defaults;
+    }
+    $stmt = $db->prepare('select sort_order from gallery_settings where category = ? limit 1');
+    if (!$stmt) {
+        return $defaults;
+    }
+    $key = BRIDGE_TURNSTILE_KEY;
+    $stmt->bind_param('s', $key);
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    if (!$row || !isset($row['sort_order'])) {
+        return $defaults;
+    }
+    $decoded = json_decode((string) $row['sort_order'], true);
+    if (!is_array($decoded)) {
+        return $defaults;
+    }
+    $siteKey = is_string($decoded['siteKey'] ?? null) ? trim($decoded['siteKey']) : $defaults['siteKey'];
+    $secretKey = is_string($decoded['secretKey'] ?? null) ? trim($decoded['secretKey']) : $defaults['secretKey'];
+    return [
+        'enabled' => array_key_exists('enabled', $decoded) ? (bool) $decoded['enabled'] : ($siteKey !== '' && $secretKey !== ''),
+        'siteKey' => substr($siteKey, 0, 200),
+        'secretKey' => substr($secretKey, 0, 200),
+        'updatedAt' => is_string($decoded['updatedAt'] ?? null) && trim($decoded['updatedAt']) !== '' ? trim($decoded['updatedAt']) : null,
+        'updatedBy' => is_string($decoded['updatedBy'] ?? null) && trim($decoded['updatedBy']) !== '' ? trim($decoded['updatedBy']) : null,
+    ];
+}
+
+function bridge_write_turnstile(mysqli $db, array $cfg): bool
+{
+    $normalized = [
+        'enabled' => (bool) ($cfg['enabled'] ?? false),
+        'siteKey' => substr(trim((string) ($cfg['siteKey'] ?? '')), 0, 200),
+        'secretKey' => substr(trim((string) ($cfg['secretKey'] ?? '')), 0, 200),
+        'updatedAt' => is_string($cfg['updatedAt'] ?? null) ? trim($cfg['updatedAt']) : date('c'),
+        'updatedBy' => is_string($cfg['updatedBy'] ?? null) ? trim($cfg['updatedBy']) : null,
+    ];
+    $payload = json_encode($normalized, JSON_UNESCAPED_SLASHES);
+    if (!is_string($payload)) {
+        return false;
+    }
+    $stmt = $db->prepare(
+        'insert into gallery_settings (category, sort_order) values (?, ?)
+         on duplicate key update sort_order = values(sort_order)'
+    );
+    if (!$stmt) {
+        return false;
+    }
+    $key = BRIDGE_TURNSTILE_KEY;
+    $stmt->bind_param('ss', $key, $payload);
+    $ok = $stmt->execute();
+    $stmt->close();
+    if ($ok) {
+        // Cache ONLY public siteKey/enabled — never write secretKey to web-readable disk cache.
+        bridge_cache_write('turnstile-public', bridge_turnstile_public_view($normalized));
+    }
+    return (bool) $ok;
+}
+
+/** @return array{enabled:bool,siteKey:string,secretKey:string,updatedAt:?string,updatedBy:?string} */
+function bridge_active_turnstile_server(): array
+{
+    $db = null;
+    try {
+        $db = bridge_db();
+        $cfg = bridge_read_turnstile($db);
+        $db->close();
+        return $cfg;
+    } catch (Throwable $e) {
+        if ($db instanceof mysqli) {
+            $db->close();
+        }
+        bridge_log($e);
+        return bridge_default_turnstile();
+    }
+}
+
+/**
+ * Verifies a Cloudflare Turnstile response token against Cloudflare's siteverify API.
+ * @return array{ok:bool,hostname:?string,challengeTs:?string,errorCodes:list<string>,error:?string}
+ */
+function bridge_verify_turnstile_token(string $secretKey, string $token, ?string $remoteIp = null): array
+{
+    $secret = trim($secretKey);
+    $response = trim($token);
+    if ($secret === '') {
+        return [
+            'ok' => false,
+            'hostname' => null,
+            'challengeTs' => null,
+            'errorCodes' => ['missing-input-secret'],
+            'error' => 'Turnstile secret key is not configured.',
+        ];
+    }
+    if ($response === '') {
+        return [
+            'ok' => false,
+            'hostname' => null,
+            'challengeTs' => null,
+            'errorCodes' => ['missing-input-response'],
+            'error' => 'Missing Turnstile verification token.',
+        ];
+    }
+
+    $fields = [
+        'secret' => $secret,
+        'response' => $response,
+    ];
+    if ($remoteIp !== null && trim($remoteIp) !== '') {
+        $fields['remoteip'] = trim($remoteIp);
+    }
+    $encoded = http_build_query($fields);
+    $url = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+    $raw = false;
+    $transportErr = null;
+
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        if ($ch !== false) {
+            curl_setopt_array($ch, [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => $encoded,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 10,
+                CURLOPT_CONNECTTIMEOUT => 5,
+                CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded'],
+            ]);
+            $raw = curl_exec($ch);
+            if ($raw === false) {
+                $transportErr = curl_error($ch) ?: 'cURL error contacting Cloudflare.';
+            }
+            curl_close($ch);
+        }
+    } else {
+        $ctx = stream_context_create([
+            'http' => [
+                'method' => 'POST',
+                'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
+                'content' => $encoded,
+                'timeout' => 10,
+                'ignore_errors' => true,
+            ],
+        ]);
+        $raw = @file_get_contents($url, false, $ctx);
+        if ($raw === false) {
+            $transportErr = 'Could not reach Cloudflare siteverify endpoint.';
+        }
+    }
+
+    if (!is_string($raw) || trim($raw) === '') {
+        return [
+            'ok' => false,
+            'hostname' => null,
+            'challengeTs' => null,
+            'errorCodes' => ['network-error'],
+            'error' => $transportErr ?? 'Empty response from Cloudflare Turnstile.',
+        ];
+    }
+
+    $decoded = json_decode($raw, true);
+    if (!is_array($decoded)) {
+        return [
+            'ok' => false,
+            'hostname' => null,
+            'challengeTs' => null,
+            'errorCodes' => ['bad-response'],
+            'error' => 'Invalid JSON returned by Cloudflare Turnstile.',
+        ];
+    }
+
+    $codes = [];
+    if (is_array($decoded['error-codes'] ?? null)) {
+        foreach ($decoded['error-codes'] as $c) {
+            if (is_string($c) && $c !== '') {
+                $codes[] = $c;
+            }
+        }
+    }
+
+    $ok = (bool) ($decoded['success'] ?? false);
+    return [
+        'ok' => $ok,
+        'hostname' => is_string($decoded['hostname'] ?? null) ? $decoded['hostname'] : null,
+        'challengeTs' => is_string($decoded['challenge_ts'] ?? null) ? $decoded['challenge_ts'] : null,
+        'errorCodes' => $codes,
+        'error' => $ok ? null : ($codes !== [] ? implode(', ', $codes) : 'Verification failed.'),
+    ];
 }

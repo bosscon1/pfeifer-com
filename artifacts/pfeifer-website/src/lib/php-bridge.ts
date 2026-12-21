@@ -3,6 +3,11 @@ import { recordClientError } from "@/lib/error-log";
 import type { InlinePhotoManifest, InlinePhotoSlotId } from "@/lib/inline-photos";
 import type { LibraryPhotoItem } from "@/lib/inline-photos.functions";
 import type { PageHeroMap, PageHeroOverride } from "@/lib/page-heroes.functions";
+import type {
+  AdminTurnstileConfig,
+  PublicTurnstileConfig,
+  TurnstileVerifyResult,
+} from "@/lib/turnstile";
 
 export type PhpBridgeUser = { email: string; name: string };
 let phpCsrf: string | null = null;
@@ -458,4 +463,56 @@ export async function phpSaveSiteContact(
     body: JSON.stringify(data),
   });
   return body.contact;
+}
+
+export async function phpLoadPublicTurnstile(): Promise<PublicTurnstileConfig | null> {
+  try {
+    const res = await fetch("/api/bridge/turnstile.php", { cache: "no-store" });
+    const text = await res.text();
+    if (!res.ok || !text.trim().startsWith("{")) return null;
+    const body = JSON.parse(text) as { ok?: boolean; turnstile?: PublicTurnstileConfig };
+    return body.ok && body.turnstile ? body.turnstile : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function phpLoadAdminTurnstile(): Promise<AdminTurnstileConfig | null> {
+  try {
+    const res = await fetch("/api/bridge/turnstile.php", {
+      credentials: "include",
+      cache: "no-store",
+    });
+    const text = await res.text();
+    if (!res.ok || !text.trim().startsWith("{")) return null;
+    const body = JSON.parse(text) as { ok?: boolean; turnstile?: AdminTurnstileConfig };
+    return body.ok && body.turnstile ? body.turnstile : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function phpSaveTurnstile(data: {
+  enabled: boolean;
+  siteKey: string;
+  secretKey?: string;
+  clearSecret?: boolean;
+}): Promise<AdminTurnstileConfig> {
+  const body = await phpJson<{ turnstile: AdminTurnstileConfig }>("/api/bridge/turnstile.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "save", ...data }),
+  });
+  return body.turnstile;
+}
+
+export async function phpVerifyTurnstile(data: {
+  secretKey?: string;
+  token?: string;
+}): Promise<TurnstileVerifyResult> {
+  return phpJson<TurnstileVerifyResult>("/api/bridge/turnstile.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "verify", ...data }),
+  });
 }

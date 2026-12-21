@@ -95,6 +95,37 @@ if ($name === '' || ($phone === '' && $email === '')) {
     );
 }
 
+if (function_exists('bridge_active_turnstile_server') && function_exists('bridge_verify_turnstile_token')) {
+    $turnstile = bridge_active_turnstile_server();
+    if (!empty($turnstile['enabled']) && $turnstile['siteKey'] !== '' && $turnstile['secretKey'] !== '') {
+        $cfToken = field('cf-turnstile-response', 4096);
+        if ($cfToken === '') {
+            if (wants_json()) {
+                respond_json(['ok' => false, 'error' => 'Please complete the human verification check and try again.'], 400);
+            }
+            page(
+                'Verification required',
+                '<h1>Verification required</h1><p>Please complete the human verification check on the contact form and try again.</p><a class="btn" href="/contact/">Back to the form</a>'
+            );
+        }
+        $check = bridge_verify_turnstile_token(
+            $turnstile['secretKey'],
+            $cfToken,
+            isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : null
+        );
+        if (!$check['ok']) {
+            error_log('[pfeifer contact.php] Turnstile verification failed: ' . ($check['error'] ?? 'unknown'));
+            if (wants_json()) {
+                respond_json(['ok' => false, 'error' => 'Human verification failed. Please refresh the check and try again.'], 400);
+            }
+            page(
+                'Verification failed',
+                '<h1>Verification failed</h1><p>We could not verify the anti-spam check. Please return to the form and try again.</p><a class="btn" href="/contact/">Try again</a>'
+            );
+        }
+    }
+}
+
 $to = function_exists('bridge_active_admin_email')
     ? bridge_active_admin_email()
     : 'office@pfeiferbuild.com';
