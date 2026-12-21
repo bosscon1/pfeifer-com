@@ -1,4 +1,4 @@
-import { canonical, SITE } from "@/data/site";
+import { canonical, SITE, SITE_SAME_AS } from "@/data/site";
 
 export function routeHead(opts: {
   title: string;
@@ -99,10 +99,7 @@ export function orgJsonLd() {
       },
     ],
     areaServed: DEFAULT_AREA_SERVED,
-    sameAs: [
-      "https://www.facebook.com/pfeiferbuild",
-      "https://www.instagram.com/pfeiferbuild",
-    ],
+    sameAs: [...SITE_SAME_AS],
   });
 }
 

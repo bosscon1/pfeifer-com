@@ -207,6 +207,12 @@ export function canonical(path: string) {
   return `${SITE.canonicalOrigin}${p === "//" ? "/" : p}`;
 }
 
+export const SITE_SAME_AS = [
+  "https://www.facebook.com/pfeiferbuild",
+  "https://www.instagram.com/pfeiferbuild",
+  "https://www.google.com/maps/place?q=place_id:ChIJXyXbrgTp9IgRJTihogS5dHQ",
+] as const;
+
 export const jsonLd = {
   "@context": "https://schema.org",
   "@type": "GeneralContractor",
@@ -242,8 +248,5 @@ export const jsonLd = {
     { "@type": "AdministrativeArea", name: "Fayette County, GA" },
     { "@type": "AdministrativeArea", name: "Coweta County, GA" },
   ],
-  sameAs: [
-    "https://www.facebook.com/pfeiferbuild",
-    "https://www.instagram.com/pfeiferbuild",
-  ],
+  sameAs: [...SITE_SAME_AS],
 };
