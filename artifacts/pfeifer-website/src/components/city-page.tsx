@@ -23,7 +23,6 @@ export function CityPage({
   photoLabel,
   photoReference,
   photoCaption,
-  largePhoto = false,
 }: {
   city: string;
   county: string;
@@ -36,9 +35,9 @@ export function CityPage({
   photoLabel?: string;
   photoReference?: string;
   photoCaption?: string;
-  largePhoto?: boolean;
 }) {
   const paragraphs = whyParagraphs ?? (why ? [why] : []);
+  const caption = photoCaption ?? `${county}, GA`;
 
   return (
     <main>
@@ -54,7 +53,7 @@ export function CityPage({
       <section className="bg-paper py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className={`grid gap-10 ${photoLabel ? "items-center lg:grid-cols-12" : "max-w-3xl"}`}>
-            <div className={photoLabel ? (largePhoto ? "lg:col-span-6" : "lg:col-span-7") : ""}>
+            <div className={photoLabel ? "lg:col-span-6" : ""}>
               <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
                 {county}
               </p>
@@ -89,19 +88,15 @@ export function CityPage({
             </div>
 
             {photoLabel ? (
-              <div className={largePhoto ? "lg:col-span-6" : "lg:col-span-5"}>
+              <div className="lg:col-span-6">
                 <InlinePhotoPlaceholder
                   slotId={photoSlotId}
                   label={photoLabel}
                   reference={photoReference}
-                  className={
-                    largePhoto
-                      ? "my-0 shadow-[12px_12px_0_0_rgba(0,74,173,0.08)] lg:aspect-auto lg:h-[428px] lg:w-full"
-                      : "my-0 shadow-[12px_12px_0_0_rgba(0,74,173,0.08)]"
-                  }
+                  className="my-0 shadow-[12px_12px_0_0_rgba(0,74,173,0.08)] lg:aspect-auto lg:h-[428px] lg:w-full"
                 />
-                {photoCaption ? (
-                  <p className="mt-4 text-center text-base font-medium text-muted">{photoCaption}</p>
+                {caption ? (
+                  <p className="mt-4 text-center text-base font-medium text-muted">{caption}</p>
                 ) : null}
               </div>
             ) : null}
