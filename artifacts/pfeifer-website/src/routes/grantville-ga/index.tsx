@@ -5,9 +5,9 @@ import { routeHead } from "@/lib/seo";
 export const Route = createFileRoute("/grantville-ga/")({
   head: () =>
     routeHead({
-      title: "Grantville, GA | Pfeifer Building Company",
+      title: "Remodeling & Construction in Grantville, GA | Pfeifer Building",
       description:
-        "Remodeling and construction services in Grantville, GA and Coweta County — kitchens, bathrooms, additions, and restorations by Pfeifer Building Company.",
+        "Pfeifer Building Company provides home additions, detached garages, porches, decks, and remodeling in Grantville, GA and Coweta County since 1997.",
       path: "/grantville-ga/",
     }),
   component: () => (
@@ -15,26 +15,26 @@ export const Route = createFileRoute("/grantville-ga/")({
       city="Grantville"
       county="Coweta County"
       title="Remodeling & Construction Services in Grantville, GA"
-      lede="At Pfeifer Building Company, we provide dependable remodeling and construction services across Grantville and Coweta County. Whether you’re updating your kitchen, expanding your home, or investing in a full renovation, our experienced team delivers quality, value, and attention to detail."
+      lede="Pfeifer Building Company provides dependable home additions, detached garages, porches, decks, and remodeling across Grantville and Coweta County."
       photoSlotId="city-grantville"
       photoLabel="Grantville, GA inline project photo"
       photoReference="2025/04/Copy-of-20250421_132127-1024x768.jpg"
       whyParagraphs={[
-        "As a smaller community, Grantville deserves a contractor who values personalized service and local expertise. We understand regional building codes, soil conditions, and the importance of projects that complement your neighborhood’s scale and character.",
-        "We’re fully licensed, insured, and trusted throughout Coweta County — with a track record built on consistent craftsmanship and honest communication.",
+        "As a licensed general contractor serving Coweta County since 1997, Pfeifer Building Company handles residential remodeling, additions, detached garages, and outdoor living projects in Grantville with full permitting and honest communication.",
+        "We carry $3 million in liability insurance and offer both fixed-price and cost-plus contracts so you can choose the option that fits your project.",
       ]}
       highlights={[
         {
-          lead: "Kitchen & Bathroom Upgrades",
-          body: "thoughtful, functional designs",
+          lead: "Home Additions & Detached Garages",
+          body: "expand your space with designs matched to your property",
         },
         {
-          lead: "Additions & New Construction",
-          body: "expand your space with confidence",
+          lead: "Covered Porches & Decks",
+          body: "outdoor living built by a Trex Certified Pro",
         },
         {
-          lead: "Remodeling & Restorations",
-          body: "enhance curb appeal and livability",
+          lead: "Kitchen, Bathroom & Basement Remodels",
+          body: "functional interior upgrades handled start to finish",
         },
       ]}
     />

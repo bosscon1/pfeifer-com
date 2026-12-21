@@ -5,35 +5,59 @@ import { routeHead } from "@/lib/seo";
 export const Route = createFileRoute("/brooks-ga/")({
   head: () =>
     routeHead({
-      title: "Brooks, GA",
+      title: "Home Remodeling Contractor in Brooks, GA | Pfeifer Building",
       description:
-        "Construction and remodeling in Brooks, Fayette County — additions, repairs, and renovations by Pfeifer Building Company.",
+        "Pfeifer Building Company remodels homes and builds additions, garages, porches and decks in Brooks, GA, in Fayette County. Building in the area since 1997.",
       path: "/brooks-ga/",
     }),
   component: () => (
     <CityPage
       city="Brooks"
       county="Fayette County"
-      title="Remodeling & Construction Services in Brooks, GA"
-      lede="At Pfeifer Building Company, we’re proud to bring professional construction and remodeling services to Brooks, one of Fayette County’s most charming communities. Building across Fayette County since 1997, we help homeowners enhance their properties while preserving the small-town feel that makes Brooks special."
+      title="Home Remodeling Contractor in Brooks, GA"
+      lede="Pfeifer Building Company remodels homes and builds additions, detached garages, porches and decks for homeowners in Brooks, GA."
       photoSlotId="city-brooks"
       photoLabel="Brooks, GA inline project photo"
       photoReference="2025/02/20161111_125348-1-698x1024.jpg"
+      whyHeading="Your General Contractor and Remodeler in Brooks"
       whyParagraphs={[
-        "Our team understands the unique character of smaller communities like Brooks — where homes blend space, privacy, and Southern charm. We focus on thoughtful design, energy efficiency, and craftsmanship that complements the surrounding area. Every project receives our full attention, with personalized service, clear communication, and dependable timelines from start to finish.",
+        "As a licensed general contractor based in Fayette County since 1997, Pfeifer Building Company understands Brooks properties — from acreage lots suited for detached garages and room additions to full kitchen, bathroom, and basement remodels that fit the small-town character of Brooks.",
+        "We pull all required permits on your behalf, carry $3 million in liability insurance, and offer both fixed-price and cost-plus contracts with clear communication from consultation to final walk-through.",
       ]}
-      highlights={[
+      localSections={[
         {
-          lead: "Renovations & Remodels",
-          body: "custom solutions tailored to your home’s needs",
+          heading: "Home Additions & Detached Garages in Brooks",
+          body: "Larger lots in Brooks are ideal for custom detached garages, RV buildings, garages with bonus rooms, and architecturally matched home additions or in-law suites.",
+          links: [
+            { href: "/home-addition-contractor/", label: "Explore home additions" },
+            { href: "/detached-garages/", label: "Explore detached garages" },
+          ],
         },
         {
-          lead: "Additions & New Construction",
-          body: "seamless expansions built to last",
+          heading: "Remodeling, Porches & Decks in Brooks",
+          body: "Whether you are remodeling a kitchen or bathroom, finishing a basement, or building a covered porch or Trex composite deck, our local crews handle every trade start to finish.",
+          links: [
+            { href: "/covered-porches-by-pfeifer/", label: "Explore covered porches" },
+            { href: "/decks-by-pfeifer/", label: "Explore decks" },
+          ],
+        },
+      ]}
+      faqs={[
+        {
+          q: "Does Pfeifer serve Brooks, GA?",
+          a: "Yes. Brooks is in Fayette County, one of the two counties we serve.",
         },
         {
-          lead: "Repairs & Restorations",
-          body: "skilled craftsmanship to maintain character and value",
+          q: "What remodeling does Pfeifer do in Brooks?",
+          a: "Home additions, detached garages, porches, decks, kitchens, bathrooms, and basements.",
+        },
+        {
+          q: "Will Pfeifer pull the permit?",
+          a: "Yes. We will pull all required permits on your behalf.",
+        },
+        {
+          q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
+          a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
         },
       ]}
     />
