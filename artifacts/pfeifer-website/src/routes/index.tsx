@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/cta-band";
 import { HeroVideo } from "@/components/hero-video";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { ReviewBanner } from "@/components/review-banner";
-import { FaqAccordion } from "@/components/service-page";
+import { ServiceFaqSection } from "@/components/service-page";
 import { PRIORITY_CITIES, SERVICES, SITE, TEAM } from "@/data/site";
 import { withBase } from "@/lib/preview-base";
 import { routeHead } from "@/lib/seo";
@@ -367,7 +367,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-cream py-14">
+      <section className="border-t border-line bg-pfeifer-light/45 py-14">
         <div className="mx-auto max-w-6xl px-4">
           <div className="mx-auto max-w-2xl text-center">
             <p className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-pfeifer">
@@ -403,26 +403,22 @@ function Home() {
         </div>
       </section>
 
-      <section className="bg-paper py-16">
-        <div className="mx-auto max-w-3xl px-4">
-          <div className="text-center">
-            <p className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-pfeifer">
-              FAQ
-            </p>
-            <h2 className="mt-2 font-display text-3xl text-ink">Common Questions</h2>
-          </div>
-          <FaqAccordion faqs={HOME_FAQS} />
-          <div className="mt-6 text-center">
-            <Link
-              to="/frequently-asked-questions/"
-              className="inline-flex min-h-11 items-center gap-2 font-sans text-sm font-bold uppercase tracking-wide text-pfeifer no-underline hover:underline"
-            >
-              <span>Read all frequently asked questions</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServiceFaqSection
+        band={{
+          eyebrow: "FAQ",
+          heading: "Common Questions",
+          intro:
+            "Straight answers about our service area, permitting, licensing, and fixed-price or cost-plus contracts.",
+          ctaHeading: "Have a project in mind?",
+          ctaBody:
+            "Send us your town, project type, and a few details — we’ll give you an honest answer on scope and next steps.",
+          secondaryLink: {
+            href: "/frequently-asked-questions/",
+            label: "Read all frequently asked questions",
+          },
+          faqs: HOME_FAQS,
+        }}
+      />
 
       <CtaBand />
     </main>

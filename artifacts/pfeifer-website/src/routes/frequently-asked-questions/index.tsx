@@ -116,33 +116,70 @@ function FaqPage() {
         lede={`Have a question? Contact our office or email ${contact.email} and we’ll get back to you usually within 24 hours.`}
         showCtas
       />
-      <article className="mx-auto max-w-3xl px-4 py-14">
-        <p className="leading-relaxed text-muted">
-          Have a question?{" "}
-          <Link to="/contact/" className="font-semibold text-pfeifer no-underline hover:underline">
-            Contact our office
-          </Link>{" "}
-          or email us at{" "}
-          <a href={contact.emailHref} className="font-semibold text-pfeifer no-underline hover:underline">
-            {contact.email}
-          </a>{" "}
-          and we’ll get back to you usually within 24 hours.
-        </p>
+      <section className="border-b border-line bg-pfeifer-light/55 py-6">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <p className="text-base leading-relaxed text-ink">
+            Have a question not listed below?{" "}
+            <Link to="/contact/" className="font-semibold text-pfeifer no-underline hover:underline">
+              Contact our office
+            </Link>{" "}
+            or email us at{" "}
+            <a
+              href={contact.emailHref}
+              className="font-semibold text-pfeifer no-underline hover:underline"
+            >
+              {contact.email}
+            </a>{" "}
+            and we’ll get back to you usually within 24 hours.
+          </p>
+        </div>
+      </section>
 
-        <div className="mt-10 space-y-12">
-          {FAQ_GROUPS.map((group) => (
-            <section key={group.heading}>
-              <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
-                {group.heading}
-              </h2>
-              <dl className="mt-4 divide-y divide-line border-y border-line">
-                {group.items.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <dt className="font-display text-xl text-ink">{item.q}</dt>
-                    <dd className="mt-3 leading-relaxed text-muted">
+      {FAQ_GROUPS.map((group, groupIdx) => {
+        const isCream = groupIdx % 2 === 0;
+        return (
+          <section
+            key={group.heading}
+            className={`border-b border-line py-14 sm:py-16 ${
+              isCream ? "bg-cream" : "bg-paper"
+            }`}
+          >
+            <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-4">
+                <div className="flex items-center gap-3">
+                  <span className="h-[2px] w-8 bg-pfeifer" aria-hidden="true" />
+                  <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
+                    Section {String(groupIdx + 1).padStart(2, "0")}
+                  </p>
+                </div>
+                <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-ink">
+                  {group.heading}
+                </h2>
+              </div>
+
+              <dl className="space-y-4 lg:col-span-8">
+                {group.items.map((item, itemIdx) => (
+                  <div
+                    key={item.q}
+                    className={`border border-line border-l-4 border-l-pfeifer p-5 sm:p-6 ${
+                      isCream
+                        ? "bg-paper shadow-[0_6px_18px_rgba(12,26,46,0.05)]"
+                        : "bg-cream/55"
+                    }`}
+                  >
+                    <dt className="flex items-start gap-3.5 font-display text-xl font-semibold text-ink">
+                      <span
+                        className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center bg-pfeifer-light font-mono text-xs font-bold text-pfeifer"
+                        aria-hidden="true"
+                      >
+                        {String(itemIdx + 1).padStart(2, "0")}
+                      </span>
+                      <span>{item.q}</span>
+                    </dt>
+                    <dd className="mt-3 pl-[2.625rem] leading-relaxed text-muted">
                       <p>{item.a}</p>
                       {item.link ? (
-                        <p className="mt-2">
+                        <p className="mt-3">
                           <Link
                             to={item.link.href}
                             className="text-sm font-semibold text-pfeifer no-underline hover:underline"
@@ -157,7 +194,7 @@ function FaqPage() {
                             <li key={service.href}>
                               <Link
                                 to={service.href}
-                                className="inline-flex min-h-9 items-center border border-line bg-cream/60 px-3 py-1 text-sm font-semibold text-pfeifer no-underline hover:border-pfeifer hover:bg-paper"
+                                className="inline-flex min-h-9 items-center border border-line bg-paper px-3 py-1 text-sm font-semibold text-pfeifer no-underline hover:border-pfeifer hover:bg-pfeifer-light/50"
                               >
                                 {service.title}
                               </Link>
@@ -169,10 +206,10 @@ function FaqPage() {
                   </div>
                 ))}
               </dl>
-            </section>
-          ))}
-        </div>
-      </article>
+            </div>
+          </section>
+        );
+      })}
       <CtaBand title="Still have questions?" />
     </main>
   );

@@ -171,7 +171,7 @@ export const REASONS = [
   {
     n: "04",
     title: "Transparent Pricing",
-    body: "Pfeifer offers both fixed-price and cost-plus contracts. With a fixed price, you know the full cost before work begins. With cost-plus, you see the actual project costs plus our fee, which keeps pricing transparent and makes design changes easier along the way. We’ll help you choose the option that fits your project.",
+    body: "We offer both fixed-price and cost-plus contracts. Lock in your full cost up front, or pay actual costs plus our fee for easier changes along the way.",
   },
   {
     n: "05",

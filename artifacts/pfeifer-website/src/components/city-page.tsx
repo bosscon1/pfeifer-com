@@ -4,7 +4,7 @@ import { CtaBand } from "@/components/cta-band";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
 import { ReviewBanner } from "@/components/review-banner";
-import { FaqAccordion } from "@/components/service-page";
+import { ServiceFaqSection } from "@/components/service-page";
 import { CORE_SERVICES, PRIORITY_CITIES } from "@/data/site";
 import type { InlinePhotoSlotId } from "@/lib/inline-photos";
 import { breadcrumbJsonLd } from "@/lib/seo";
@@ -204,21 +204,22 @@ export function CityPage({
 
       <ReviewBanner />
 
-      {/* Section 4: Town FAQs (White Paper) */}
+      {/* Section 4: Town FAQs (Warm Cream Colored Band) */}
       {faqs && faqs.length > 0 ? (
-        <section className="bg-paper py-14 sm:py-16">
-          <div className="mx-auto max-w-3xl px-5 sm:px-8">
-            <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
-              FAQ
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-ink">{city} FAQs</h2>
-            <FaqAccordion faqs={faqs} />
-          </div>
-        </section>
+        <ServiceFaqSection
+          band={{
+            eyebrow: `${city} FAQs`,
+            heading: `Questions About Building in ${city}`,
+            intro: `Common questions from ${city} and ${county} homeowners about permits, scope, and fixed-price or cost-plus contracts.`,
+            ctaHeading: `Planning a project in ${city}?`,
+            ctaBody: `Tell us what you want to build in ${city} — we’ll walk through local permits, timelines, and contract options with you.`,
+            faqs,
+          }}
+        />
       ) : null}
 
-      {/* Section 5: Nearby Towns (Warm Cream) */}
-      <section className="border-y border-line bg-cream py-14">
+      {/* Section 5: Nearby Towns (White Paper for clean contrast with Cream FAQs & Blue CTA) */}
+      <section className="bg-paper py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
             Service area
@@ -229,7 +230,7 @@ export function CityPage({
               <li key={town.href}>
                 <Link
                   to={town.href}
-                  className="group flex min-h-12 items-center justify-between border border-line bg-paper px-5 py-3 text-sm font-semibold text-ink no-underline transition-colors hover:border-pfeifer hover:text-pfeifer"
+                  className="group flex min-h-12 items-center justify-between border border-line bg-cream/55 px-5 py-3 text-sm font-semibold text-ink no-underline transition-colors hover:border-pfeifer hover:bg-paper hover:text-pfeifer"
                 >
                   <span>{town.name}, GA</span>
                   <ArrowRight className="size-4 shrink-0 text-pfeifer transition-transform group-hover:translate-x-0.5" />

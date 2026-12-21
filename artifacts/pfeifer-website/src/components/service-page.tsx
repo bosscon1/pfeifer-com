@@ -47,9 +47,12 @@ export type ServiceFaqBand = {
   eyebrow?: string;
   heading: string;
   intro?: string;
-  faqs: Array<{ q: string; a: string }>;
+  faqs: ReadonlyArray<{ q: string; a: string }>;
   ctaHeading?: string;
   ctaBody?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+  secondaryLink?: { href: string; label: string };
 };
 
 export function ServicePage({
@@ -149,6 +152,31 @@ export function ServicePage({
     { name: breadcrumbName ?? title, path: pathname },
   ]);
 
+  const isStandaloneFaqSection = (s: ServiceSection) =>
+    Boolean(
+      s.faqs &&
+        s.faqs.length > 0 &&
+        !s.body &&
+        !s.paragraphs?.length &&
+        !s.bullets?.length &&
+        !s.photo &&
+        !s.beforeAfter,
+    );
+  const liftedFaqSection = !faqBand ? sections.find(isStandaloneFaqSection) : undefined;
+  const editorialSections = liftedFaqSection
+    ? sections.filter((s) => s !== liftedFaqSection)
+    : sections;
+  const resolvedFaqBand: ServiceFaqBand | undefined =
+    faqBand ??
+    (liftedFaqSection?.faqs
+      ? {
+          eyebrow: liftedFaqSection.heading,
+          heading: "Answers Before You Build",
+          intro: `Straight answers on timelines, permits, and fixed-price or cost-plus contracts for ${(breadcrumbName ?? title).toLowerCase()} in Fayette and Coweta counties.`,
+          faqs: liftedFaqSection.faqs,
+        }
+      : undefined);
+
   return (
     <main>
       {serviceSchema ? (
@@ -167,7 +195,7 @@ export function ServicePage({
         primaryCtaLabel={primaryCtaLabel}
       />
       <article className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-        {sections.map((s, index) => {
+        {editorialSections.map((s, index) => {
           const hasRightBadge = !s.photo && Boolean(s.badge);
           return (
           <section
@@ -273,7 +301,7 @@ export function ServicePage({
           );
         })}
       </article>
-      {faqBand ? <ServiceFaqSection band={faqBand} /> : null}
+      {resolvedFaqBand ? <ServiceFaqSection band={resolvedFaqBand} /> : null}
       <ReviewBanner />
       <PhotoGrid
         items={effectivePhotos}
@@ -330,11 +358,11 @@ export function ServicePage({
   );
 }
 
-function ServiceFaqSection({ band }: { band: ServiceFaqBand }) {
+export function ServiceFaqSection({ band }: { band: ServiceFaqBand }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="relative border-t border-line bg-cream py-16 sm:py-20">
+    <section className="relative border-y border-line bg-cream py-16 sm:py-20">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4">
           <div className="flex items-center gap-3">
@@ -358,13 +386,24 @@ function ServiceFaqSection({ band }: { band: ServiceFaqBand }) {
                 "Tell us your town and what you want to build — we’ll walk through setbacks, permits, and contract options with you."}
             </p>
             <Link
-              to="/contact/"
+              to={band.ctaHref ?? "/contact/"}
               className="mt-4 inline-flex items-center gap-1.5 font-sans text-sm font-bold text-pfeifer no-underline transition-colors hover:text-pfeifer-dark hover:underline"
             >
-              <span>Request a free quote</span>
+              <span>{band.ctaLabel ?? "Request a free quote"}</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
+          {band.secondaryLink ? (
+            <div className="mt-5">
+              <Link
+                to={band.secondaryLink.href}
+                className="inline-flex min-h-10 items-center gap-1.5 font-sans text-sm font-bold uppercase tracking-wide text-pfeifer no-underline hover:text-pfeifer-dark hover:underline"
+              >
+                <span>{band.secondaryLink.label}</span>
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          ) : null}
         </div>
 
         <div className="space-y-3 lg:col-span-8">
