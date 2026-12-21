@@ -43,6 +43,15 @@ export type ServiceSection = {
   };
 };
 
+export type ServiceFaqBand = {
+  eyebrow?: string;
+  heading: string;
+  intro?: string;
+  faqs: Array<{ q: string; a: string }>;
+  ctaHeading?: string;
+  ctaBody?: string;
+};
+
 export function ServicePage({
   image,
   video,
@@ -55,6 +64,7 @@ export function ServicePage({
   serviceDescription,
   breadcrumbName,
   sections,
+  faqBand,
   photos,
   photoLayout = "grid",
   galleryCategory,
@@ -71,6 +81,7 @@ export function ServicePage({
   serviceDescription?: string;
   breadcrumbName?: string;
   sections: ServiceSection[];
+  faqBand?: ServiceFaqBand;
   photos: LightboxPhoto[];
   photoLayout?: "grid" | "masonry";
   galleryCategory?: GalleryCategory;
@@ -262,6 +273,7 @@ export function ServicePage({
           );
         })}
       </article>
+      {faqBand ? <ServiceFaqSection band={faqBand} /> : null}
       <ReviewBanner />
       <PhotoGrid
         items={effectivePhotos}
@@ -315,6 +327,105 @@ export function ServicePage({
       </section>
       <CtaBand />
     </main>
+  );
+}
+
+function ServiceFaqSection({ band }: { band: ServiceFaqBand }) {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  return (
+    <section className="relative border-t border-line bg-cream py-16 sm:py-20">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-4">
+          <div className="flex items-center gap-3">
+            <span className="h-[2px] w-8 bg-pfeifer" aria-hidden="true" />
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
+              {band.eyebrow ?? "Common questions"}
+            </p>
+          </div>
+          <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+            {band.heading}
+          </h2>
+          {band.intro ? (
+            <p className="mt-4 text-base leading-relaxed text-muted">{band.intro}</p>
+          ) : null}
+          <div className="mt-7 border-l-4 border-pfeifer bg-pfeifer-light p-5">
+            <p className="font-display text-base font-semibold text-ink">
+              {band.ctaHeading ?? "Have a specific lot or permit question?"}
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              {band.ctaBody ??
+                "Tell us your town and what you want to build — we’ll walk through setbacks, permits, and contract options with you."}
+            </p>
+            <Link
+              to="/contact/"
+              className="mt-4 inline-flex items-center gap-1.5 font-sans text-sm font-bold text-pfeifer no-underline transition-colors hover:text-pfeifer-dark hover:underline"
+            >
+              <span>Request a free quote</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="space-y-3 lg:col-span-8">
+          {band.faqs.map((faq, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <div
+                key={faq.q}
+                className={`border bg-paper transition-colors ${
+                  isOpen
+                    ? "border-pfeifer/50 border-l-4 border-l-pfeifer shadow-[0_8px_24px_rgba(0,74,173,0.08)]"
+                    : "border-line hover:border-pfeifer/50"
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className={`flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-sans text-base font-semibold transition-colors sm:px-6 ${
+                    isOpen ? "bg-pfeifer-light/55 text-pfeifer-dark" : "text-ink hover:text-pfeifer"
+                  }`}
+                >
+                  <span className="flex items-center gap-3.5">
+                    <span
+                      className={`inline-flex size-7 shrink-0 items-center justify-center font-mono text-xs font-bold transition-colors ${
+                        isOpen ? "bg-pfeifer text-paper" : "bg-pfeifer-light text-pfeifer"
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span>{faq.q}</span>
+                  </span>
+                  <span
+                    className={`flex size-8 shrink-0 items-center justify-center border transition-colors ${
+                      isOpen
+                        ? "border-pfeifer bg-pfeifer text-paper"
+                        : "border-line bg-cream/70 text-pfeifer"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {isOpen ? <Minus className="size-4" /> : <Plus className="size-4" />}
+                  </span>
+                </button>
+                <div
+                  className={`grid transition-[grid-template-rows] duration-200 ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="border-t border-line/60 px-5 py-4 pl-[3.75rem] text-base leading-relaxed text-muted sm:px-6 sm:pl-[4.25rem]">
+                      {faq.a}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }
 
