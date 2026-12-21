@@ -439,6 +439,9 @@ export type PhpSiteContactPayload = {
   cityLine: string;
   hours: string;
   serviceArea: string;
+  watermarkText?: string;
+  watermarkSize?: number;
+  watermarkOpacity?: number;
   updatedAt: string | null;
   updatedBy: string | null;
 };

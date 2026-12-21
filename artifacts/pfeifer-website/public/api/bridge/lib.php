@@ -665,7 +665,7 @@ function bridge_parse_cc_emails(string $raw): array
     return $out;
 }
 
-/** @return array{phone:string,email:string,ccEmails:string,addressLine:string,cityLine:string,hours:string,serviceArea:string,updatedAt:?string,updatedBy:?string} */
+/** @return array{phone:string,email:string,ccEmails:string,addressLine:string,cityLine:string,hours:string,serviceArea:string,watermarkText:string,watermarkSize:int,watermarkOpacity:int,updatedAt:?string,updatedBy:?string} */
 function bridge_default_site_contact(): array
 {
     return [
@@ -676,12 +676,15 @@ function bridge_default_site_contact(): array
         'cityLine' => 'Tyrone, GA 30290',
         'hours' => 'Office 9am–4pm weekdays. Project managers by phone or text as needed.',
         'serviceArea' => 'Fayette and Coweta Counties — Peachtree City, Tyrone, Fayetteville, Brooks, Newnan, and Senoia',
+        'watermarkText' => '',
+        'watermarkSize' => 24,
+        'watermarkOpacity' => 25,
         'updatedAt' => null,
         'updatedBy' => null,
     ];
 }
 
-/** @return array{phone:string,email:string,ccEmails:string,addressLine:string,cityLine:string,hours:string,serviceArea:string,updatedAt:?string,updatedBy:?string} */
+/** @return array{phone:string,email:string,ccEmails:string,addressLine:string,cityLine:string,hours:string,serviceArea:string,watermarkText:string,watermarkSize:int,watermarkOpacity:int,updatedAt:?string,updatedBy:?string} */
 function bridge_normalize_site_contact(array $raw): array
 {
     $defaults = bridge_default_site_contact();
@@ -691,6 +694,13 @@ function bridge_normalize_site_contact(array $raw): array
     }
     $ccRaw = is_string($raw['ccEmails'] ?? null) ? $raw['ccEmails'] : '';
     $ccList = bridge_parse_cc_emails($ccRaw);
+    $wmText = is_string($raw['watermarkText'] ?? null) ? substr(trim($raw['watermarkText']), 0, 80) : '';
+    $wmSize = isset($raw['watermarkSize']) && is_numeric($raw['watermarkSize'])
+        ? max(12, min(64, (int) round((float) $raw['watermarkSize'])))
+        : $defaults['watermarkSize'];
+    $wmOpacity = isset($raw['watermarkOpacity']) && is_numeric($raw['watermarkOpacity'])
+        ? max(5, min(80, (int) round((float) $raw['watermarkOpacity'])))
+        : $defaults['watermarkOpacity'];
     return [
         'phone' => is_string($raw['phone'] ?? null) && trim($raw['phone']) !== '' ? substr(trim($raw['phone']), 0, 40) : $defaults['phone'],
         'email' => substr($email, 0, 160),
@@ -699,6 +709,9 @@ function bridge_normalize_site_contact(array $raw): array
         'cityLine' => is_string($raw['cityLine'] ?? null) && trim($raw['cityLine']) !== '' ? substr(trim($raw['cityLine']), 0, 120) : $defaults['cityLine'],
         'hours' => is_string($raw['hours'] ?? null) && trim($raw['hours']) !== '' ? substr(trim($raw['hours']), 0, 200) : $defaults['hours'],
         'serviceArea' => is_string($raw['serviceArea'] ?? null) && trim($raw['serviceArea']) !== '' ? substr(trim($raw['serviceArea']), 0, 300) : $defaults['serviceArea'],
+        'watermarkText' => $wmText,
+        'watermarkSize' => $wmSize,
+        'watermarkOpacity' => $wmOpacity,
         'updatedAt' => is_string($raw['updatedAt'] ?? null) && trim($raw['updatedAt']) !== '' ? trim($raw['updatedAt']) : null,
         'updatedBy' => is_string($raw['updatedBy'] ?? null) && trim($raw['updatedBy']) !== '' ? trim($raw['updatedBy']) : null,
     ];

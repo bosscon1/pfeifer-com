@@ -1,5 +1,20 @@
 import { SITE } from "@/data/site";
 
+export const DEFAULT_WATERMARK_SIZE = 24;
+export const DEFAULT_WATERMARK_OPACITY = 25;
+
+export function clampWatermarkSize(value: unknown): number {
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n)) return DEFAULT_WATERMARK_SIZE;
+  return Math.max(12, Math.min(64, Math.round(n)));
+}
+
+export function clampWatermarkOpacity(value: unknown): number {
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n)) return DEFAULT_WATERMARK_OPACITY;
+  return Math.max(5, Math.min(80, Math.round(n)));
+}
+
 export type SiteContact = {
   phone: string;
   email: string;
@@ -8,6 +23,9 @@ export type SiteContact = {
   cityLine: string;
   hours: string;
   serviceArea: string;
+  watermarkText: string;
+  watermarkSize: number;
+  watermarkOpacity: number;
   phoneHref: string;
   emailHref: string;
   mapsHref: string;
@@ -37,6 +55,9 @@ export function defaultSiteContact(): SiteContact {
     cityLine: SITE.cityLine,
     hours: SITE.hours,
     serviceArea: SITE.serviceArea,
+    watermarkText: "",
+    watermarkSize: DEFAULT_WATERMARK_SIZE,
+    watermarkOpacity: DEFAULT_WATERMARK_OPACITY,
     phoneHref: SITE.phoneHref,
     emailHref: SITE.emailHref,
     mapsHref: SITE.mapsHref,
@@ -46,13 +67,22 @@ export function defaultSiteContact(): SiteContact {
 }
 
 export function withDerivedContact(
-  row: Omit<SiteContact, "phoneHref" | "emailHref" | "mapsHref" | "ccEmails"> & {
+  row: Omit<
+    SiteContact,
+    "phoneHref" | "emailHref" | "mapsHref" | "ccEmails" | "watermarkText" | "watermarkSize" | "watermarkOpacity"
+  > & {
     ccEmails?: string | null;
+    watermarkText?: string | null;
+    watermarkSize?: number | null;
+    watermarkOpacity?: number | null;
   },
 ): SiteContact {
   return {
     ...row,
     ccEmails: typeof row.ccEmails === "string" ? row.ccEmails.trim() : "",
+    watermarkText: typeof row.watermarkText === "string" ? row.watermarkText.trim().slice(0, 80) : "",
+    watermarkSize: clampWatermarkSize(row.watermarkSize),
+    watermarkOpacity: clampWatermarkOpacity(row.watermarkOpacity),
     phoneHref: phoneHrefFrom(row.phone),
     emailHref: emailHrefFrom(row.email),
     mapsHref: mapsHrefFrom(row.addressLine, row.cityLine),

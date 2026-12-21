@@ -68,6 +68,9 @@ try {
         'cityLine' => array_key_exists('cityLine', $body) ? (string) $body['cityLine'] : $existing['cityLine'],
         'hours' => array_key_exists('hours', $body) ? (string) $body['hours'] : $existing['hours'],
         'serviceArea' => array_key_exists('serviceArea', $body) ? (string) $body['serviceArea'] : $existing['serviceArea'],
+        'watermarkText' => array_key_exists('watermarkText', $body) ? (string) $body['watermarkText'] : $existing['watermarkText'],
+        'watermarkSize' => array_key_exists('watermarkSize', $body) ? $body['watermarkSize'] : $existing['watermarkSize'],
+        'watermarkOpacity' => array_key_exists('watermarkOpacity', $body) ? $body['watermarkOpacity'] : $existing['watermarkOpacity'],
         'updatedAt' => date('c'),
         'updatedBy' => $user['email'],
     ]);

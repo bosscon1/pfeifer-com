@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Lightbox, type LightboxPhoto } from "@/components/lightbox";
+import { WatermarkOverlay } from "@/components/watermark-overlay";
 import { clampPhotosPerPage, DEFAULT_GALLERY_PHOTOS_PER_PAGE } from "@/lib/gallery";
 import { withBase } from "@/lib/preview-base";
 
@@ -132,11 +133,12 @@ export function PhotoGrid({
                   <figure key={item.src + item.alt + index} className="overflow-hidden bg-cream">
                     <button
                       type="button"
-                      className="block w-full cursor-zoom-in text-left"
+                      className="relative block w-full cursor-zoom-in text-left"
                       onClick={() => setOpen(index)}
                       aria-label={`View larger: ${item.alt}`}
                     >
                       <img src={withBase(item.src)} alt={item.alt} loading="lazy" className="block w-full" />
+                      <WatermarkOverlay variant="thumbnail" />
                     </button>
                   </figure>
                 ))}
@@ -151,7 +153,7 @@ export function PhotoGrid({
                 <figure key={item.src + item.alt + globalIndex} className="overflow-hidden bg-cream">
                   <button
                     type="button"
-                    className="block w-full cursor-zoom-in text-left"
+                    className="relative block w-full cursor-zoom-in text-left"
                     onClick={() => setOpen(globalIndex)}
                     aria-label={`View larger: ${item.alt}`}
                   >
@@ -161,6 +163,7 @@ export function PhotoGrid({
                       loading="lazy"
                       className="aspect-16/10 w-full object-cover"
                     />
+                    <WatermarkOverlay variant="thumbnail" />
                   </button>
                 </figure>
               );

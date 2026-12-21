@@ -1,10 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AlertTriangle, CheckCircle2, Mail, RotateCcw } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Image as ImageIcon, Mail, RotateCcw } from "lucide-react";
 import { AdminAnalyticsCard } from "@/components/admin-analytics-card";
 import { AdminShell } from "@/components/admin-shell";
 import { AdminTurnstileCard } from "@/components/admin-turnstile-card";
 import { notifySiteContactUpdated } from "@/components/site-contact-provider";
+import { WatermarkOverlay } from "@/components/watermark-overlay";
 import { SITE } from "@/data/site";
 import { showAdminToast } from "@/lib/admin-toast";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
@@ -13,7 +14,13 @@ import {
   phpLoadPublicSiteContact,
   phpSaveSiteContact,
 } from "@/lib/php-bridge";
-import { defaultSiteContact, withDerivedContact, type SiteContact } from "@/lib/site-contact";
+import {
+  clampWatermarkOpacity,
+  clampWatermarkSize,
+  defaultSiteContact,
+  withDerivedContact,
+  type SiteContact,
+} from "@/lib/site-contact";
 import { getAdminSiteContact, saveAdminSiteContact } from "@/lib/site-contact.functions";
 
 export const Route = createFileRoute("/admin/contact")({
@@ -83,6 +90,9 @@ function AdminContact() {
     cityLine: string;
     hours: string;
     serviceArea: string;
+    watermarkText: string;
+    watermarkSize: number;
+    watermarkOpacity: number;
   }, successText: string) {
     setStatus("saving");
     setMessage("");
@@ -117,6 +127,9 @@ function AdminContact() {
         cityLine: form.cityLine,
         hours: form.hours,
         serviceArea: form.serviceArea,
+        watermarkText: form.watermarkText.trim(),
+        watermarkSize: clampWatermarkSize(form.watermarkSize),
+        watermarkOpacity: clampWatermarkOpacity(form.watermarkOpacity),
       },
       ccTrimmed
         ? `Saved. Forms email ${form.email.trim()} (CC: ${ccTrimmed}).`
@@ -138,6 +151,9 @@ function AdminContact() {
         cityLine: form.cityLine,
         hours: form.hours,
         serviceArea: form.serviceArea,
+        watermarkText: form.watermarkText.trim(),
+        watermarkSize: clampWatermarkSize(form.watermarkSize),
+        watermarkOpacity: clampWatermarkOpacity(form.watermarkOpacity),
       },
       ccTrimmed
         ? `Saved email routing: ${trimmed} (CC: ${ccTrimmed}).`
@@ -155,8 +171,51 @@ function AdminContact() {
         cityLine: form.cityLine,
         hours: form.hours,
         serviceArea: form.serviceArea,
+        watermarkText: form.watermarkText.trim(),
+        watermarkSize: clampWatermarkSize(form.watermarkSize),
+        watermarkOpacity: clampWatermarkOpacity(form.watermarkOpacity),
       },
       `Restored admin email back to ${SITE.email}.`,
+    );
+  }
+
+  async function onWatermarkSave(e: FormEvent) {
+    e.preventDefault();
+    const wmText = form.watermarkText.trim();
+    await persistContact(
+      {
+        phone: form.phone,
+        email: form.email,
+        ccEmails: form.ccEmails.trim(),
+        addressLine: form.addressLine,
+        cityLine: form.cityLine,
+        hours: form.hours,
+        serviceArea: form.serviceArea,
+        watermarkText: wmText,
+        watermarkSize: clampWatermarkSize(form.watermarkSize),
+        watermarkOpacity: clampWatermarkOpacity(form.watermarkOpacity),
+      },
+      wmText
+        ? `Saved gallery watermark (“${wmText}”).`
+        : "Cleared gallery watermark overlay.",
+    );
+  }
+
+  async function onWatermarkClear() {
+    await persistContact(
+      {
+        phone: form.phone,
+        email: form.email,
+        ccEmails: form.ccEmails.trim(),
+        addressLine: form.addressLine,
+        cityLine: form.cityLine,
+        hours: form.hours,
+        serviceArea: form.serviceArea,
+        watermarkText: "",
+        watermarkSize: clampWatermarkSize(form.watermarkSize),
+        watermarkOpacity: clampWatermarkOpacity(form.watermarkOpacity),
+      },
+      "Cleared gallery watermark overlay.",
     );
   }
 
@@ -259,6 +318,117 @@ function AdminContact() {
               >
                 <RotateCcw className="size-3.5" />
                 Reset to {SITE.email}
+              </button>
+            ) : null}
+          </div>
+        </form>
+      </section>
+
+      {/* Gallery Photo Watermark Overlay Card */}
+      <section className="mt-6 max-w-2xl border border-line bg-paper p-5 sm:p-6">
+        <div className="flex items-start gap-3">
+          <div className="flex size-10 shrink-0 items-center justify-center bg-pfeifer text-paper">
+            <ImageIcon className="size-5" />
+          </div>
+          <div>
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-pfeifer">
+              Gallery photo watermark
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-muted">
+              Display a faint centered text overlay across all gallery thumbnails and full-size
+              lightbox photos. Leave the text blank to turn the watermark off.
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={(e) => void onWatermarkSave(e)} className="mt-4 space-y-4">
+          <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
+            Watermark text
+            <input
+              type="text"
+              maxLength={80}
+              value={form.watermarkText}
+              onChange={(e) => setField("watermarkText", e.target.value)}
+              placeholder="© Pfeifer Building Company"
+              className="mt-1 min-h-11 w-full border border-line bg-cream/60 px-3 text-sm font-normal text-ink"
+            />
+          </label>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
+              <span className="flex items-center justify-between">
+                <span>Text size</span>
+                <span className="font-mono text-pfeifer">{form.watermarkSize}px</span>
+              </span>
+              <input
+                type="range"
+                min={12}
+                max={64}
+                step={1}
+                value={form.watermarkSize}
+                onChange={(e) => setField("watermarkSize", Number(e.target.value))}
+                className="mt-2 w-full accent-pfeifer"
+              />
+            </label>
+
+            <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
+              <span className="flex items-center justify-between">
+                <span>Opacity</span>
+                <span className="font-mono text-pfeifer">{form.watermarkOpacity}%</span>
+              </span>
+              <input
+                type="range"
+                min={5}
+                max={80}
+                step={1}
+                value={form.watermarkOpacity}
+                onChange={(e) => setField("watermarkOpacity", Number(e.target.value))}
+                className="mt-2 w-full accent-pfeifer"
+              />
+            </label>
+          </div>
+
+          <div>
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-wide text-muted">
+              Live preview (centered on gallery photo)
+            </p>
+            <div className="relative mt-2 aspect-16/10 max-w-md overflow-hidden border border-line bg-cream">
+              <img
+                src="/images/garage.jpg"
+                alt="Sample gallery photo for watermark preview"
+                className="size-full object-cover"
+              />
+              <WatermarkOverlay
+                variant="lightbox"
+                textOverride={form.watermarkText}
+                sizeOverride={form.watermarkSize}
+                opacityOverride={form.watermarkOpacity}
+              />
+              {!form.watermarkText.trim() ? (
+                <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-ink/25 text-xs font-semibold uppercase tracking-wider text-paper">
+                  Watermark off (text is blank)
+                </span>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="submit"
+              disabled={status === "loading" || status === "saving"}
+              className="min-h-11 bg-pfeifer px-5 font-sans text-xs font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:opacity-60"
+            >
+              {status === "saving" ? "Saving…" : "Save watermark"}
+            </button>
+            {form.watermarkText.trim() ? (
+              <button
+                type="button"
+                disabled={status === "loading" || status === "saving"}
+                onClick={() => void onWatermarkClear()}
+                className="inline-flex min-h-11 items-center gap-1.5 border border-line bg-paper px-3 font-sans text-xs font-semibold text-ink hover:bg-cream disabled:opacity-60"
+              >
+                <RotateCcw className="size-3.5" />
+                Clear watermark
               </button>
             ) : null}
           </div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { WatermarkOverlay } from "@/components/watermark-overlay";
 import { withBase } from "@/lib/preview-base";
 
 export type LightboxPhoto = {
@@ -94,11 +95,14 @@ export function Lightbox({
         className="flex max-h-[90dvh] max-w-5xl flex-col items-center"
         onClick={(e) => e.stopPropagation()}
       >
-        <img
-          src={withBase(photo.fullSrc ?? photo.src)}
-          alt={photo.alt}
-          className="max-h-[78dvh] w-auto max-w-full object-contain"
-        />
+        <div className="relative inline-flex max-h-[78dvh] max-w-full items-center justify-center">
+          <img
+            src={withBase(photo.fullSrc ?? photo.src)}
+            alt={photo.alt}
+            className="max-h-[78dvh] w-auto max-w-full object-contain"
+          />
+          <WatermarkOverlay variant="lightbox" />
+        </div>
         <figcaption className="mt-4 text-center text-sm text-paper/85">
           {photo.caption ?? photo.alt}
           {items.length > 1 ? (
