@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AlertTriangle, CheckCircle2, Mail, RotateCcw } from "lucide-react";
+import { AdminAnalyticsCard } from "@/components/admin-analytics-card";
 import { AdminShell } from "@/components/admin-shell";
 import { AdminTurnstileCard } from "@/components/admin-turnstile-card";
 import { notifySiteContactUpdated } from "@/components/site-contact-provider";
@@ -265,6 +266,8 @@ function AdminContact() {
       </section>
 
       <AdminTurnstileCard ready={liveHost || (!isPending && Boolean(user))} />
+
+      <AdminAnalyticsCard ready={liveHost || (!isPending && Boolean(user))} />
 
       <form className="mt-8 max-w-xl space-y-4" onSubmit={(e) => void onSubmit(e)}>
         <Field label="Phone" value={form.phone} onChange={(v) => setField("phone", v)} />

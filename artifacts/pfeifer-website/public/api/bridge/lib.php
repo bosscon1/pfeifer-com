@@ -430,6 +430,7 @@ const BRIDGE_PAGE_HEROES_KEY = '__page_heroes__';
 const BRIDGE_INLINE_PHOTOS_KEY = '__inline_photos__';
 const BRIDGE_SITE_CONTACT_KEY = '__site_contact__';
 const BRIDGE_TURNSTILE_KEY = '__turnstile__';
+const BRIDGE_ANALYTICS_KEY = '__analytics__';
 
 function bridge_normalize_page_path(string $path): ?string
 {
@@ -1030,4 +1031,92 @@ function bridge_verify_turnstile_token(string $secretKey, string $token, ?string
         'errorCodes' => $codes,
         'error' => $ok ? null : ($codes !== [] ? implode(', ', $codes) : 'Verification failed.'),
     ];
+}
+
+/** @return array{gaMeasurementId:string,gtmId:string,siteVerification:string,siteKitSnippet:string,updatedAt:?string,updatedBy:?string} */
+function bridge_default_analytics(): array
+{
+    return [
+        'gaMeasurementId' => '',
+        'gtmId' => '',
+        'siteVerification' => '',
+        'siteKitSnippet' => '',
+        'updatedAt' => null,
+        'updatedBy' => null,
+    ];
+}
+
+/** @return array{gaMeasurementId:string,gtmId:string,siteVerification:string,siteKitSnippet:string,updatedAt:?string,updatedBy:?string} */
+function bridge_normalize_analytics(array $raw): array
+{
+    $ga = is_string($raw['gaMeasurementId'] ?? null) ? strtoupper(trim($raw['gaMeasurementId'])) : '';
+    if ($ga !== '' && !preg_match('/^(G|GT|AW|DC)-[A-Z0-9]{4,20}$/', $ga)) {
+        $ga = '';
+    }
+    $gtm = is_string($raw['gtmId'] ?? null) ? strtoupper(trim($raw['gtmId'])) : '';
+    if ($gtm !== '' && !preg_match('/^GTM-[A-Z0-9]{4,20}$/', $gtm)) {
+        $gtm = '';
+    }
+    $verify = is_string($raw['siteVerification'] ?? null) ? trim($raw['siteVerification']) : '';
+    if ($verify !== '' && preg_match('/content=["\']([^"\']+)["\']/i', $verify, $m)) {
+        $verify = trim($m[1]);
+    }
+    $verify = substr(preg_replace('/[^a-zA-Z0-9._-]/', '', $verify) ?? '', 0, 160);
+    $snippet = is_string($raw['siteKitSnippet'] ?? null) ? trim($raw['siteKitSnippet']) : '';
+    $snippet = substr($snippet, 0, 12000);
+    return [
+        'gaMeasurementId' => $ga,
+        'gtmId' => $gtm,
+        'siteVerification' => $verify,
+        'siteKitSnippet' => $snippet,
+        'updatedAt' => is_string($raw['updatedAt'] ?? null) && trim($raw['updatedAt']) !== '' ? trim($raw['updatedAt']) : null,
+        'updatedBy' => is_string($raw['updatedBy'] ?? null) && trim($raw['updatedBy']) !== '' ? trim($raw['updatedBy']) : null,
+    ];
+}
+
+/** @return array{gaMeasurementId:string,gtmId:string,siteVerification:string,siteKitSnippet:string,updatedAt:?string,updatedBy:?string} */
+function bridge_read_analytics(?mysqli $db): array
+{
+    if (!($db instanceof mysqli)) {
+        $cached = bridge_cache_read('analytics');
+        return bridge_normalize_analytics($cached ?? []);
+    }
+    $stmt = $db->prepare('select sort_order from gallery_settings where category = ? limit 1');
+    if (!$stmt) {
+        return bridge_default_analytics();
+    }
+    $key = BRIDGE_ANALYTICS_KEY;
+    $stmt->bind_param('s', $key);
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    if (!$row || !isset($row['sort_order'])) {
+        return bridge_default_analytics();
+    }
+    $decoded = json_decode((string) $row['sort_order'], true);
+    return bridge_normalize_analytics(is_array($decoded) ? $decoded : []);
+}
+
+function bridge_write_analytics(mysqli $db, array $cfg): bool
+{
+    $normalized = bridge_normalize_analytics($cfg);
+    $payload = json_encode($normalized, JSON_UNESCAPED_SLASHES);
+    if (!is_string($payload)) {
+        return false;
+    }
+    $stmt = $db->prepare(
+        'insert into gallery_settings (category, sort_order) values (?, ?)
+         on duplicate key update sort_order = values(sort_order)'
+    );
+    if (!$stmt) {
+        return false;
+    }
+    $key = BRIDGE_ANALYTICS_KEY;
+    $stmt->bind_param('ss', $key, $payload);
+    $ok = $stmt->execute();
+    $stmt->close();
+    if ($ok) {
+        bridge_cache_write('analytics', $normalized);
+    }
+    return (bool) $ok;
 }

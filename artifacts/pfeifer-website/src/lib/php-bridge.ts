@@ -1,3 +1,4 @@
+import type { SiteAnalyticsConfig } from "@/lib/analytics";
 import type { GalleryAlbum, GalleryFolder } from "@/lib/gallery.functions";
 import { recordClientError } from "@/lib/error-log";
 import type { InlinePhotoManifest, InlinePhotoSlotId } from "@/lib/inline-photos";
@@ -515,4 +516,30 @@ export async function phpVerifyTurnstile(data: {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "verify", ...data }),
   });
+}
+
+export async function phpLoadSiteAnalytics(): Promise<SiteAnalyticsConfig | null> {
+  try {
+    const res = await fetch("/api/bridge/analytics.php", { cache: "no-store" });
+    const text = await res.text();
+    if (!res.ok || !text.trim().startsWith("{")) return null;
+    const body = JSON.parse(text) as { ok?: boolean; analytics?: SiteAnalyticsConfig };
+    return body.ok && body.analytics ? body.analytics : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function phpSaveSiteAnalytics(data: {
+  gaMeasurementId: string;
+  gtmId: string;
+  siteVerification: string;
+  siteKitSnippet: string;
+}): Promise<SiteAnalyticsConfig> {
+  const body = await phpJson<{ analytics: SiteAnalyticsConfig }>("/api/bridge/analytics.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  return body.analytics;
 }
