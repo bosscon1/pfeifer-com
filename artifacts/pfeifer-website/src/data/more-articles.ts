@@ -152,7 +152,7 @@ export const MORE_ARTICLES: Article[] = [
       {
         heading: "What to do this week",
         paragraphs: [
-          "Call the Tyrone office with photos. We will tell you if it is a board, a rebuild, or not our work. Cost-plus so you see the numbers either way.",
+          "Call the Tyrone office with photos. We will tell you if it is a board, a rebuild, or not our work. Fixed-price or cost-plus options so you see the numbers either way.",
         ],
       },
     ],

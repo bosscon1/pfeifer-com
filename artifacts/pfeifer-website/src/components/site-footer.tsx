@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, MapPin, Phone } from "lucide-react";
 import { useSiteContact } from "@/components/site-contact-provider";
 import { CITIES, SERVICES, SITE } from "@/data/site";
 import { Logo } from "@/components/logo";
@@ -7,12 +6,12 @@ import { Logo } from "@/components/logo";
 export function SiteFooter() {
   const contact = useSiteContact();
   return (
-    <footer className="bg-charcoal text-cream">
+    <footer className="bg-charcoal pb-16 text-cream md:pb-0">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-4">
         <div className="md:col-span-1">
           <Logo compact />
           <p className="mt-4 text-sm leading-relaxed text-cream/75">
-            Remodeling and general contracting in Fayette and Coweta Counties since 1997.
+            {SITE.serviceArea}
           </p>
         </div>
         <div>
@@ -77,29 +76,37 @@ export function SiteFooter() {
           <h2 className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-paper">
             Office
           </h2>
-          <ul className="mt-3 space-y-3 text-sm text-cream/80">
-            <li>
-              <a href={contact.mapsHref} className="inline-flex gap-2 no-underline hover:text-paper" target="_blank" rel="noreferrer">
-                <MapPin className="mt-0.5 size-4 shrink-0" />
-                {contact.addressLine}
-                <br />
-                {contact.cityLine}
+          <address className="mt-3 space-y-2 text-[13px] not-italic leading-relaxed text-cream/80">
+            <p className="font-semibold text-paper">{SITE.legal}</p>
+            <p>
+              <a
+                href={contact.mapsHref}
+                className="no-underline hover:text-paper"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {contact.addressLine}, {contact.cityLine}
               </a>
-            </li>
-            <li>
-              <a href={contact.phoneHref} className="inline-flex items-center gap-2 font-semibold text-paper no-underline">
-                <Phone className="size-4" />
+            </p>
+            <p className="whitespace-nowrap">
+              <a
+                href={contact.phoneHref}
+                className="font-semibold text-paper no-underline hover:underline"
+              >
                 {contact.phone}
               </a>
-            </li>
-            <li>
-              <a href={contact.emailHref} className="inline-flex items-center gap-2 no-underline hover:text-paper">
-                <Mail className="size-4" />
+              <span aria-hidden="true" className="mx-1.5 text-cream/40">
+                |
+              </span>
+              <a
+                href={contact.emailHref}
+                className="no-underline hover:text-paper hover:underline"
+              >
                 {contact.email}
               </a>
-            </li>
-          </ul>
-          <p className="mt-4 text-xs text-cream/60">{contact.hours}</p>
+            </p>
+            <p className="text-xs text-cream/70">{contact.hours}</p>
+          </address>
         </div>
       </div>
       <div className="border-t border-paper/10">

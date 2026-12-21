@@ -22,7 +22,7 @@ function Page() {
       sections={[
         {
           heading: "Home Addition Builders & Remodelers",
-          body: "Looking for reliable home addition contractor near you? Look no further, check out Pfeifer Building Company. We specialize in seamless room additions, second-story additions, mother-in-law suites, sunrooms, and full house expansions. We have 30+ years serving Fayette and Coweta Counties, in Georgia. Pfeifer is a Fully licensed and Insured Georgia Contractor → zero risk to you.",
+          body: "Looking for a reliable home addition contractor near you? Look no further than Pfeifer Building Company. We specialize in seamless room additions, second-story additions, mother-in-law suites, sunrooms, and full house expansions. Serving Fayette and Coweta Counties in Georgia since 1997, Pfeifer is a fully licensed and insured Georgia contractor.",
           photo: {
             slotId: "additions-room",
             label: "Home addition project",
@@ -48,7 +48,7 @@ function Page() {
           bullets: [
             { lead: "One-Stop Design-Build Team", text: "– From concept sketches to final inspection" },
             { lead: "Architecturally Matched", text: "– Your addition blends perfectly with your existing home" },
-            { lead: "Fixed Pricing & Clear Timelines", text: "– No surprises, no endless delays" },
+            { lead: "Fixed-Price or Cost-Plus Options", text: "– Choose the contract that fits your project, with clear timelines and no surprises." },
             { lead: "Fully Licensed & Insured", text: "– Peace of mind on every project" },
             { lead: "Workmanship Warranty", text: "– We stand behind every nail and beam" },
           ],

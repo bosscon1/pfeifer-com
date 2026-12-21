@@ -27,7 +27,11 @@ const FAQS = [
   },
   {
     q: "Can I make changes to the design during the remodeling process?",
-    a: "Absolutely! Thats one of the perks with working with Pfeifer… no change orders or delays when you don’t want to do things the ‘standard’ way. We are used to making changes on the fly and our open cost-plus model allows for full flexibility on your next project.",
+    a: "Absolutely! That’s one of the perks of working with Pfeifer. We are used to making changes on the fly. With a cost-plus contract, changes are easy to handle because you pay the actual project costs plus our fee. With a fixed-price contract, we’ll agree on any change and its cost before the work is done.",
+  },
+  {
+    q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
+    a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build. We’ll walk you through which option fits your project.",
   },
 ] as const;
 

@@ -23,7 +23,7 @@ export const Route = createFileRoute("/what-sets-pfeifer-apart/")({
     routeHead({
       title: "What sets Pfeifer Apart | Pfeifer Building Company",
       description:
-        "Learn what sets Pfeifer Building Company apart — 30 years of licensed general contracting, master carpenters, and superior customer service.",
+        "Learn what sets Pfeifer Building Company apart — licensed general contracting, master carpenters, and customer service in Fayette and Coweta counties since 1997.",
       path: "/what-sets-pfeifer-apart/",
     }),
   component: WhatSetsPfeiferApart,
@@ -55,7 +55,7 @@ function WhatSetsPfeiferApart() {
           Our Company, Our People, and Our Method
         </h2>
         <p className="mt-4 leading-relaxed text-muted">
-          We know the reputation the industry has, and for the last 30 years we’ve been working hard
+          We know the reputation the industry has, and since 1997 we’ve been working hard
           to change that.
         </p>
         <p className="mt-4 leading-relaxed text-muted">

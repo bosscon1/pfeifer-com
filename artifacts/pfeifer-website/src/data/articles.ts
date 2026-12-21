@@ -39,7 +39,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "Craftsmanship that holds value",
         paragraphs: [
-          "A finished basement is not a weekend special. Permits, egress, and a bath that will pass inspection are part of the job. Cost-plus pricing so you see the numbers. Workmanship warranty after punch list.",
+          "A finished basement is not a weekend special. Permits, egress, and a bath that will pass inspection are part of the job. Fixed-price or cost-plus pricing so you see the numbers clearly. Workmanship warranty after punch list.",
           "If you already have a damp, unused lower level in Fayette or Coweta, call the Tyrone office. We will tell you honestly whether it is a finish, a moisture job first, or not a fit.",
         ],
       },
@@ -207,7 +207,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "What we actually take",
         paragraphs: [
-          "Decks, kitchens, baths, detached garages, additions, basements where they exist, and the occasional commercial buildout. Cost-plus. Licensed Georgia GC. $3 million liability.",
+          "Decks, kitchens, baths, detached garages, additions, basements where they exist, and the occasional commercial buildout. Fixed-price or cost-plus contracts. Licensed Georgia GC. $3 million liability.",
           "If the job is in Coweta and you want a contractor who already drives that road, call 770-487-1380.",
         ],
       },
@@ -242,7 +242,7 @@ export const ARTICLES: Article[] = [
         heading: "Timelines a landlord can live with",
         paragraphs: [
           "Leases have commencement dates. We plan the permit path before we promise a move-in. ADA restrooms, egress, and sprinkler work are not change-orders you discover in week six.",
-          "Cost-plus keeps the numbers visible for the tenant and the owner. Warranty stays with the work.",
+          "Fixed-price and cost-plus contract options keep the numbers clear for the tenant and the owner. Warranty stays with the work.",
         ],
       },
       {
@@ -288,7 +288,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "When not to do it",
         paragraphs: [
-          "If the foundation will not take the load, if the lot wants a rear addition more than a second floor, or if the budget only covers a pretty rendering, we will tell you. Cost-plus. No surprise allowances.",
+          "If the foundation will not take the load, if the lot wants a rear addition more than a second floor, or if the budget only covers a pretty rendering, we will tell you. Fixed-price or cost-plus options with no surprise allowances.",
         ],
       },
     ],

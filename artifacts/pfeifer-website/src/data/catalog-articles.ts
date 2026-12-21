@@ -94,7 +94,7 @@ export const CATALOG_ARTICLES: Article[] = [
     tags: ["kitchens", "how-to"],
     sections: [
       s("Layout before finishes", "Move the sink or the range only if the structure and the venting allow it. An island needs clearance. Opening a wall into the family room is a beam conversation — see the open-concept kitchen article."),
-      s("What we install", "Cabinets, quartz or granite, tile, lighting, and the punch list. Cost-plus so you see the numbers. The kitchens service page is the shop pitch; this is the decision."),
+      s("What we install", "Cabinets, quartz or granite, tile, lighting, and the punch list. Fixed-price or cost-plus options so you see the numbers clearly. The kitchens service page is the shop pitch; this is the decision."),
     ],
     related: [
       { href: "/kitchens/", label: "Kitchen remodels" },
@@ -684,12 +684,12 @@ export const CATALOG_ARTICLES: Article[] = [
     href: "/transparent-pricing/",
     title: "Transparent Pricing",
     date: "October 4, 2025",
-    excerpt: "Cost-plus means you see the costs. Allowances are where surprise lives.",
-    lede: "We use a cost-plus model so the numbers stay visible after the contract is signed.",
+    excerpt: "Fixed-price and cost-plus options keep project costs visible and predictable.",
+    lede: "We offer both fixed-price and cost-plus contracts so you can choose the structure that fits your project.",
     tags: ["how-to"],
     sections: [
-      s("What cost-plus is", "Labor, materials, and a fee you can see. Warranty stays with the work. No bait-and-switch allowances designed to win a bid and lose a friendship."),
-      s("What it is not", "It is not a blank check. Scope is still a scope. If you want a number you can compare, we will walk the house and write it."),
+      s("Fixed-price and cost-plus", "With a fixed-price contract, you know the full cost before work begins. With cost-plus, you see the actual labor and materials plus our fee, keeping pricing transparent and making design changes easier along the way."),
+      s("No bait-and-switch", "Either way, scope is clearly defined and warranty stays with the work. We walk the house, review your goals, and help you choose the contract that fits."),
     ],
     related: [
       { href: "/contact/", label: "Get started" },
@@ -737,7 +737,7 @@ export const CATALOG_ARTICLES: Article[] = [
     lede: "Residential remodeling is most of the calendar. Commercial is the rest.",
     tags: ["how-to", "kitchens"],
     sections: [
-      s("The work", "Decks, porches, kitchens, baths, garages, additions, basements, full-home. Cost-plus. Permits. A punch list that actually closes."),
+      s("The work", "Decks, porches, kitchens, baths, garages, additions, basements, full-home. Fixed-price or cost-plus options. Permits. A punch list that actually closes."),
       s("Where", "Fayette and Coweta only. If that is your house, start on get-started or call the office."),
     ],
     related: [
@@ -817,7 +817,7 @@ export const CATALOG_ARTICLES: Article[] = [
     lede: "We have more than one kitchen article because people search more than one phrase. The job is the same.",
     tags: ["kitchens", "how-to"],
     sections: [
-      s("What we do", "Cabinets, counters, tile, lighting, and opening a wall when the structure allows. Cost-plus. Fayette and Coweta."),
+      s("What we do", "Cabinets, counters, tile, lighting, and opening a wall when the structure allows. Fixed-price or cost-plus contracts. Fayette and Coweta."),
       s("Where to go next", "Kitchens service page, kitchen remodeling (2026), functional kitchen, islands. Pick the one that matches the question. Then call."),
     ],
     related: [
@@ -849,7 +849,7 @@ export const CATALOG_ARTICLES: Article[] = [
     lede: "People know the kitchens and porches. We also repair what the weather takes apart.",
     tags: ["how-to"],
     sections: [
-      s("What we added", "Structural repairs, windows, siding, roof replacement, and deck refinishing — on top of kitchens, baths, porches, and additions. Almost 30 years in these two counties."),
+      s("What we added", "Structural repairs, windows, siding, roof replacement, and deck refinishing — on top of kitchens, baths, porches, and additions. Serving these two counties since 1997."),
       s("Call", "Next time you need a fast, professional repair, call 770-487-1380. We can handle most of what a house or a small office throws at you."),
     ],
     related: [

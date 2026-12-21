@@ -15,13 +15,13 @@ export const Route = createFileRoute("/fayetteville-ga/")({
       city="Fayetteville"
       county="Fayette County"
       title="Remodeling & Construction Services in Fayetteville, GA"
-      lede="Welcome to PfeiferBuild — your trusted remodeling and construction company serving Fayetteville, the heart of Fayette County. From kitchen and bathroom renovations to full-scale additions and restorations, our team brings over 25 years of craftsmanship and local expertise to every project."
+      lede="Welcome to Pfeifer Building Company — your trusted remodeling and construction company serving Fayetteville, the heart of Fayette County. From kitchen and bathroom renovations to full-scale additions and restorations, our team has brought craftsmanship and local expertise to every project since 1997."
       photoSlotId="city-fayetteville"
       photoLabel="Fayetteville, GA inline project photo"
       photoReference="2025/04/20250421_143253-1024x768.jpg"
       whyParagraphs={[
         "We know Fayetteville — from its historic downtown charm to the newer neighborhoods expanding across the county seat. Our local knowledge means we understand city building codes, zoning requirements, and design styles that complement Fayetteville’s unique blend of old and new.",
-        "Fully licensed and insured, PfeiferBuild proudly serves homeowners and businesses across Fayette County, including Peachtree City, Tyrone, and Brooks. Our work is backed by strong community referrals, five-star reviews, and long-term client relationships built on trust.",
+        "Fully licensed and insured, Pfeifer proudly serves homeowners and businesses across Fayette County, including Peachtree City, Tyrone, and Brooks. Our work is backed by strong community referrals, five-star reviews, and long-term client relationships built on trust.",
       ]}
       highlights={[
         {

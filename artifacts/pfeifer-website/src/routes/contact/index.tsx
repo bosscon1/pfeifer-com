@@ -7,7 +7,7 @@ import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
 import { useSiteContact } from "@/components/site-contact-provider";
 import { SixReasons } from "@/components/six-reasons";
-import { orgJsonLd, routeHead } from "@/lib/seo";
+import { routeHead } from "@/lib/seo";
 
 const GOOGLE_MAPS_EMBED_SRC =
   "https://www.google.com/maps?q=1415+Senoia+Road+Suite+B+Tyrone+GA+30290&output=embed";
@@ -27,7 +27,6 @@ function Contact() {
   const contact = useSiteContact();
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: orgJsonLd() }} />
       <PageHero
         image="/images/garage.jpg"
         alt="Tyrone office area garage project"

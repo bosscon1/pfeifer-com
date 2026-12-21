@@ -8,7 +8,7 @@ import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { ReviewBanner } from "@/components/review-banner";
 import { SERVICES, SITE, TEAM } from "@/data/site";
 import { withBase } from "@/lib/preview-base";
-import { orgJsonLd, routeHead } from "@/lib/seo";
+import { routeHead } from "@/lib/seo";
 import { loadGalleryAlbum } from "@/lib/gallery.functions";
 import { isLivePfeiferHost, phpLoadPublicGalleryAlbums } from "@/lib/php-bridge";
 
@@ -81,7 +81,6 @@ function Home() {
   }, [initialImages]);
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: orgJsonLd() }} />
       <section className="relative min-h-dvh overflow-hidden bg-charcoal">
         <HeroVideo src="/videos/hero-porch.mp4" poster="/images/hero-porch.jpg" />
         <div className="absolute inset-0 bg-linear-to-t from-ink/80 via-ink/45 to-ink/30" />
@@ -93,10 +92,10 @@ function Home() {
             Transform Your Space with Pfeifer.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-cream/90 md:text-lg">
-            Pfeifer Building Company has served the Fayette and Coweta County area for almost 30
-            years. In that time we have installed thousands of decks, kitchens, bathrooms, detached
-            garages, home additions, and more. Trust your property to the expert carpenters,
-            painters, and tradesmen here at Pfeifer Building Company.
+            Pfeifer Building Company has served the Fayette and Coweta County area since 1997. In
+            that time we have installed thousands of decks, kitchens, bathrooms, detached garages,
+            home additions, and more. Trust your property to the expert carpenters, painters, and
+            tradesmen here at Pfeifer Building Company.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
@@ -262,9 +261,9 @@ function Home() {
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-display text-3xl text-paper">Our process is simple.</h2>
             <p className="mt-3 text-paper/85">
-              Experience a streamlined approach from start to finish. After 30 years of experience in
-              the construction industry, we’ve smoothed the edges and ironed out the wrinkles in the
-              process. It all starts with communication.
+              Experience a streamlined approach from start to finish. Building across Fayette and
+              Coweta counties since 1997, we’ve smoothed the edges and ironed out the wrinkles in
+              the process. It all starts with communication.
             </p>
           </div>
           <ol className="mt-10 grid gap-6 md:grid-cols-3">

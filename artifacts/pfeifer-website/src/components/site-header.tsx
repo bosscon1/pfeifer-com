@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, ChevronRight, Mail, MapPin, Menu, Phone, X } from "lucide-react";
-import { SERVICES } from "@/data/site";
+import { CORE_SERVICES } from "@/data/site";
 import { Logo } from "@/components/logo";
 import { useSiteContact } from "@/components/site-contact-provider";
 
@@ -24,14 +24,14 @@ const companyLinks: NavLinkItem[] = [
     href: "/service-area/",
     label: "Service area",
     children: [
-      { href: "/service-area/", label: "Entire service area" },
-      { href: "/brooks-ga/", label: "Brooks, GA" },
-      { href: "/fayetteville-ga/", label: "Fayetteville, GA" },
-      { href: "/grantville-ga/", label: "Grantville, GA" },
-      { href: "/newnan-ga/", label: "Newnan, GA" },
       { href: "/peachtree-city-ga/", label: "Peachtree City, GA" },
-      { href: "/senoia-ga/", label: "Senoia, GA" },
       { href: "/tyrone-ga/", label: "Tyrone, GA" },
+      { href: "/newnan-ga/", label: "Newnan, GA" },
+      { href: "/senoia-ga/", label: "Senoia, GA" },
+      { href: "/fayetteville-ga/", label: "Fayetteville, GA" },
+      { href: "/brooks-ga/", label: "Brooks, GA" },
+      { href: "/grantville-ga/", label: "Grantville, GA" },
+      { href: "/service-area/", label: "Entire service area" },
     ],
   },
   { href: "/frequently-asked-questions/", label: "FAQs" },
@@ -148,7 +148,7 @@ export function SiteHeader({ hasAdminBar = false }: { hasAdminBar?: boolean } = 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDrop, setOpenDrop] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const serviceLinks = SERVICES.map((s) => ({ href: s.href, label: s.title }));
+  const serviceLinks = CORE_SERVICES.map((s) => ({ href: s.href, label: s.title }));
   const solid = scrolled || mobileOpen;
 
   useEffect(() => {

@@ -3,74 +3,74 @@ export const SITE = {
   legal: "Pfeifer Building Company LLC",
   tagline: "Excellence in Construction since 1997",
   founded: 1997,
-  phone: "770-487-1380",
+  phone: "770.487.1380",
   phoneHref: "tel:7704871380",
   email: "office@pfeiferbuild.com",
   emailHref: "mailto:office@pfeiferbuild.com",
-  addressLine: "1415 Senoia Road, Suite B",
-  cityLine: "Tyrone, GA 30290",
+  addressLine: "1415 Senoia Rd suite B",
+  cityLine: "Tyrone GA 30290",
   mapsHref:
-    "https://www.google.com/maps/search/?api=1&query=1415+Senoia+Road+Suite+B+Tyrone+GA+30290",
-  hours: "Office 9am–4pm weekdays. Project managers by phone or text as needed.",
+    "https://www.google.com/maps/search/?api=1&query=Pfeifer+Building+Company+LLC+1415+Senoia+Rd+suite+B+Tyrone+GA+30290",
+  hours: "Mon-Fri 9am-4pm ET",
   canonicalOrigin: "https://pfeiferbuild.com",
   serviceArea:
-    "Fayette and Coweta Counties — Peachtree City, Tyrone, Fayetteville, Brooks, Newnan, and Senoia",
+    "Serving Peachtree City, Tyrone, Newnan, Senoia, Fayetteville, Brooks, and nearby towns in Fayette and Coweta counties.",
 };
 
 export const SERVICES = [
   {
-    href: "/decks-by-pfeifer/",
-    title: "Decks",
-    image: "/images/hero-decks.jpg",
-    blurb: "Rebuilds, Trex and composite, KDAT, covered decks, and railings.",
-  },
-  {
-    href: "/kitchens/",
-    title: "Kitchens",
-    image: "/images/kitchen.jpg",
-    blurb: "Cabinets, quartz, tile, and full kitchen remodels from idea to punch list.",
-  },
-  {
-    href: "/bathroom-remodels/",
-    title: "Bathrooms",
-    image: "/images/bathroom.jpg",
-    blurb: "Walk-in showers, tile, vanities, and licensed plumbing coordination.",
+    href: "/home-addition-contractor/",
+    title: "Home Additions",
+    image: "/images/addition.jpg",
+    blurb: "Room additions, second stories, in-law suites, and sunrooms designed to match your home.",
   },
   {
     href: "/detached-garages/",
-    title: "Garages",
+    title: "Detached Garages",
     image: "/images/garage.jpg",
-    blurb: "Detached and attached garages, RV buildings, and bonus rooms above.",
+    blurb: "Custom detached garages, RV garages, and garages with bonus rooms.",
   },
   {
-    href: "/home-addition-contractor/",
-    title: "Additions",
-    image: "/images/addition.jpg",
-    blurb: "Room additions, second stories, porches, sunrooms, and ADUs.",
-  },
-  {
-    href: "/basement-remodels/",
-    title: "Basements",
-    image: "/images/basement.jpg",
-    blurb: "Finish unused space into family rooms, bars, offices, and suites.",
+    href: "/covered-porches-by-pfeifer/",
+    title: "Covered Porches",
+    image: "/images/hero-porch.jpg",
+    blurb: "Covered and screened porches, including porches with fireplaces.",
   },
   {
     href: "/commercial-buildings/",
-    title: "Commercial",
+    title: "Commercial Construction",
     image: "/images/commercial.jpg",
-    blurb: "Tenant buildouts and commercial GC work with county and fire review.",
+    blurb: "Commercial buildings, renovations, and tenant buildouts.",
+  },
+  {
+    href: "/decks-by-pfeifer/",
+    title: "Decks",
+    image: "/images/hero-decks.jpg",
+    blurb: "Wood and composite decks, deck rebuilds, and deck repairs, built by a Trex Certified Pro.",
+  },
+  {
+    href: "/kitchens/",
+    title: "Kitchen Remodels",
+    image: "/images/kitchen.jpg",
+    blurb: "Cabinets, countertops, layouts, and full kitchen renovations.",
+  },
+  {
+    href: "/bathroom-remodels/",
+    title: "Bathroom Remodels",
+    image: "/images/bathroom.jpg",
+    blurb: "Master baths, walk-in showers, and full bathroom updates.",
+  },
+  {
+    href: "/basement-remodels/",
+    title: "Basement Remodels",
+    image: "/images/basement.jpg",
+    blurb: "Basement finishing for family rooms, offices, home gyms, and guest suites.",
   },
   {
     href: "/full-home-remodels/",
     title: "Full-home remodels",
     image: "/images/full-home.jpg",
     blurb: "Whole-house updates that keep the home you already own.",
-  },
-  {
-    href: "/covered-porches-by-pfeifer/",
-    title: "Covered porches",
-    image: "/images/hero-porch.jpg",
-    blurb: "Covered and screened porches, fireplaces, and outdoor living that matches the house.",
   },
   {
     href: "/pool-houses-by-pfeifer/",
@@ -80,15 +80,19 @@ export const SERVICES = [
   },
 ] as const;
 
+export const CORE_SERVICES = SERVICES.slice(0, 8);
+
 export const CITIES = [
   { href: "/peachtree-city-ga/", name: "Peachtree City" },
   { href: "/tyrone-ga/", name: "Tyrone" },
-  { href: "/fayetteville-ga/", name: "Fayetteville" },
-  { href: "/brooks-ga/", name: "Brooks" },
   { href: "/newnan-ga/", name: "Newnan" },
   { href: "/senoia-ga/", name: "Senoia" },
+  { href: "/fayetteville-ga/", name: "Fayetteville" },
+  { href: "/brooks-ga/", name: "Brooks" },
   { href: "/grantville-ga/", name: "Grantville" },
 ] as const;
+
+export const PRIORITY_CITIES = CITIES.slice(0, 6);
 
 export const TEAM = [
   {
@@ -156,7 +160,7 @@ export const REASONS = [
   },
   {
     n: "02",
-    title: "30 Years Experience",
+    title: "Building Since 1997",
     body: "The fact is, most contractors don’t have the experience Pfeifer does… experience that can avoid costly mistakes. We know how to do what you want to do.",
   },
   {
@@ -167,7 +171,7 @@ export const REASONS = [
   {
     n: "04",
     title: "Transparent Pricing",
-    body: "Pfeifer uses a cost-plus model, which ensures transparency and warranty protection. You’ll have peace of mind that there are no tricks or bait-and-switches.",
+    body: "Pfeifer offers both fixed-price and cost-plus contracts. With a fixed price, you know the full cost before work begins. With cost-plus, you see the actual project costs plus our fee, which keeps pricing transparent and makes design changes easier along the way. We’ll help you choose the option that fits your project.",
   },
   {
     n: "05",
@@ -206,29 +210,40 @@ export function canonical(path: string) {
 export const jsonLd = {
   "@context": "https://schema.org",
   "@type": "GeneralContractor",
-  name: SITE.name,
-  legalName: SITE.legal,
-  url: SITE.canonicalOrigin,
+  "@id": `${SITE.canonicalOrigin}/#business`,
+  name: SITE.legal,
+  url: `${SITE.canonicalOrigin}/`,
   telephone: "+1-770-487-1380",
   email: SITE.email,
   foundingDate: "1997",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "1415 Senoia Road, Suite B",
+    streetAddress: SITE.addressLine,
     addressLocality: "Tyrone",
     addressRegion: "GA",
     postalCode: "30290",
     addressCountry: "US",
   },
-  areaServed: [
-    "Fayette County, GA",
-    "Coweta County, GA",
-    "Peachtree City, GA",
-    "Tyrone, GA",
-    "Fayetteville, GA",
-    "Brooks, GA",
-    "Newnan, GA",
-    "Senoia, GA",
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "16:00",
+    },
   ],
-  priceRange: "Cost-plus",
+  areaServed: [
+    { "@type": "City", name: "Peachtree City, GA" },
+    { "@type": "City", name: "Tyrone, GA" },
+    { "@type": "City", name: "Newnan, GA" },
+    { "@type": "City", name: "Senoia, GA" },
+    { "@type": "City", name: "Fayetteville, GA" },
+    { "@type": "City", name: "Brooks, GA" },
+    { "@type": "AdministrativeArea", name: "Fayette County, GA" },
+    { "@type": "AdministrativeArea", name: "Coweta County, GA" },
+  ],
+  sameAs: [
+    "https://www.facebook.com/pfeiferbuild",
+    "https://www.instagram.com/pfeiferbuild",
+  ],
 };

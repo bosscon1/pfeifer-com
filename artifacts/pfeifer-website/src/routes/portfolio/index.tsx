@@ -26,7 +26,7 @@ function Portfolio() {
         image="/images/hero-deck.jpg"
         alt="Composite deck and covered porch in Fayette County"
         title="Portfolio of Work"
-        lede="Here is a small sample of the work Pfeifer Building Company has accomplished over the last 30 years."
+        lede="Here is a small sample of the work Pfeifer Building Company has completed since 1997."
       />
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

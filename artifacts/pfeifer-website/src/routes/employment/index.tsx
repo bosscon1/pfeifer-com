@@ -8,9 +8,9 @@ import { routeHead } from "@/lib/seo";
 export const Route = createFileRoute("/employment/")({
   head: () =>
     routeHead({
-      title: "Employment",
+      title: "Employment | Pfeifer Building Company",
       description:
-        "Employment opportunities at Pfeifer Building Company in Tyrone, GA — carpenters, tradesmen, and project staff.",
+        "Join the Pfeifer Building Company team in Tyrone, GA. Apply online or contact our office about current openings for carpenters and construction staff.",
       path: "/employment/",
     }),
   component: Page,

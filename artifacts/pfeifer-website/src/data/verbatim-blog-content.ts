@@ -743,7 +743,7 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       {
         "type": "heading",
         "level": 3,
-        "text": "30 Years Experience",
+        "text": "Building Since 1997",
         "eyebrow": "02"
       },
       {
@@ -768,7 +768,7 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       },
       {
         "type": "paragraph",
-        "text": "Pfeifer uses a cost-plus model, which ensures transparency and warranty protection. You’ll have peace of mind that there are no tricks or bait-and-switches."
+        "text": "Pfeifer offers both fixed-price and cost-plus contracts. With a fixed price, you know the full cost before work begins. With cost-plus, you see the actual project costs plus our fee, which keeps pricing transparent and makes design changes easier along the way. We’ll help you choose the option that fits your project."
       },
       {
         "type": "heading",
@@ -4530,7 +4530,7 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       },
       {
         "type": "paragraph",
-        "text": "Pfeifer has been around for almost 30 years, and we can handle most anything around your home or office. Next time you need a fast and professional repair, give us a call at 770-487-1380!"
+        "text": "Pfeifer Building Company has been serving local homeowners since 1997, and we can handle most anything around your home or office. Next time you need a fast and professional repair, give us a call at 770.487.1380!"
       },
       {
         "type": "gallery",
@@ -5115,11 +5115,11 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       },
       {
         "type": "paragraph",
-        "text": "Remodeling a home is a significant investment, and homeowners often worry about unexpected costs. Transparent pricing is the best way to ensure that a project stays on budget and that clients remain comfortable throughout the process. Pfeifer Building Company uses a cost-plus contract model that provides complete clarity from start to finish."
+        "text": "Remodeling a home is a significant investment, and homeowners often worry about unexpected costs. Transparent pricing is the best way to ensure that a project stays on budget and that clients remain comfortable throughout the process. Pfeifer Building Company offers both fixed-price and cost-plus contracts to provide complete clarity from start to finish."
       },
       {
         "type": "paragraph",
-        "text": "In a cost-plus contract, the homeowner pays the actual cost of labor and materials, plus a clearly defined percentage for the contractor’s overhead and profit. This model ensures that the homeowner always knows where their money is going. There are no hidden fees or inflated allowances. Every receipt and invoice is shared, providing total transparency."
+        "text": "With a fixed-price contract, you know the full cost before work begins. With a cost-plus contract, the homeowner pays the actual cost of labor and materials, plus a clearly defined fee for the contractor’s overhead and profit, with receipts and invoices shared along the way. We’ll help you choose the contract option that fits your project."
       },
       {
         "type": "paragraph",
@@ -6261,11 +6261,11 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       },
       {
         "type": "paragraph",
-        "text": "Remodeling a home is a significant investment, and homeowners often worry about unexpected costs. Transparent pricing is the best way to ensure that a project stays on budget and that clients remain comfortable throughout the process. Pfeifer Building Company uses a cost-plus contract model that provides complete clarity from start to finish."
+        "text": "Remodeling a home is a significant investment, and homeowners often worry about unexpected costs. Transparent pricing is the best way to ensure that a project stays on budget and that clients remain comfortable throughout the process. Pfeifer Building Company offers both fixed-price and cost-plus contracts to provide complete clarity from start to finish."
       },
       {
         "type": "paragraph",
-        "text": "In a cost-plus contract, the homeowner pays the actual cost of labor and materials, plus a clearly defined percentage for the contractor’s overhead and profit. This model ensures that the homeowner always knows where their money is going. There are no hidden fees or inflated allowances. Every receipt and invoice is shared, providing total transparency."
+        "text": "With a fixed-price contract, you know the full cost before work begins. With a cost-plus contract, the homeowner pays the actual cost of labor and materials, plus a clearly defined fee for the contractor’s overhead and profit, with receipts and invoices shared along the way. We’ll help you choose the contract option that fits your project."
       },
       {
         "type": "paragraph",

@@ -57,30 +57,83 @@ export function pageHead(opts: {
   };
 }
 
+const BUSINESS_ID = `${SITE.canonicalOrigin}/#business`;
+
+const DEFAULT_AREA_SERVED = [
+  { "@type": "City", name: "Peachtree City, GA" },
+  { "@type": "City", name: "Tyrone, GA" },
+  { "@type": "City", name: "Newnan, GA" },
+  { "@type": "City", name: "Senoia, GA" },
+  { "@type": "City", name: "Fayetteville, GA" },
+  { "@type": "City", name: "Brooks, GA" },
+  { "@type": "AdministrativeArea", name: "Fayette County, GA" },
+  { "@type": "AdministrativeArea", name: "Coweta County, GA" },
+] as const;
+
 export function orgJsonLd() {
   return JSON.stringify({
     "@context": "https://schema.org",
     "@type": "GeneralContractor",
-    name: SITE.name,
-    legalName: SITE.legal,
-    url: SITE.canonicalOrigin,
+    "@id": BUSINESS_ID,
+    name: SITE.legal,
+    url: `${SITE.canonicalOrigin}/`,
+    logo: `${SITE.canonicalOrigin}/favicon.svg`,
+    image: `${SITE.canonicalOrigin}/images/hero-porch.jpg`,
     telephone: "+1-770-487-1380",
     email: SITE.email,
     foundingDate: "1997",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "1415 Senoia Road, Suite B",
+      streetAddress: SITE.addressLine,
       addressLocality: "Tyrone",
       addressRegion: "GA",
       postalCode: "30290",
       addressCountry: "US",
     },
-    areaServed: [
-      "Fayette County, GA",
-      "Coweta County, GA",
-      "Peachtree City, GA",
-      "Tyrone, GA",
-      "Newnan, GA",
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "16:00",
+      },
     ],
+    areaServed: DEFAULT_AREA_SERVED,
+    sameAs: [
+      "https://www.facebook.com/pfeiferbuild",
+      "https://www.instagram.com/pfeiferbuild",
+    ],
+  });
+}
+
+export function serviceJsonLd(opts: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType?: string;
+  areaServed?: ReadonlyArray<{ "@type": string; name: string }>;
+}) {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: opts.name,
+    serviceType: opts.serviceType ?? opts.name,
+    description: opts.description,
+    url: canonical(opts.path),
+    provider: { "@id": BUSINESS_ID },
+    areaServed: opts.areaServed ?? DEFAULT_AREA_SERVED,
+  });
+}
+
+export function breadcrumbJsonLd(items: ReadonlyArray<{ name: string; path: string }>) {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: canonical(item.path),
+    })),
   });
 }
