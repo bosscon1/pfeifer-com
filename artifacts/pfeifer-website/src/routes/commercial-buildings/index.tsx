@@ -47,6 +47,10 @@ function Page() {
         {
           heading: "Permits, Inspections and Code",
           body: "We handle your project from architectural and civil design through certificate of occupancy. We have experience working with county, city, and town building departments, health departments, and the Fire Marshal, and we understand fire codes, ADA compliant construction, and environmental concerns.",
+          badge: {
+            src: "/images/certificate-of-occupancy-badge.png",
+            alt: "Certificate of Occupancy seal",
+          },
         },
         {
           heading: "Commercial Construction FAQs",

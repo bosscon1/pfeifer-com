@@ -31,6 +31,10 @@ export type ServiceSection = {
     reference?: string;
     fallbackSrc?: string;
   };
+  badge?: {
+    src: string;
+    alt: string;
+  };
   beforeAfter?: {
     title?: string;
     intro?: string;
@@ -152,14 +156,24 @@ export function ServicePage({
         primaryCtaLabel={primaryCtaLabel}
       />
       <article className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-        {sections.map((s, index) => (
+        {sections.map((s, index) => {
+          const hasRightBadge = !s.photo && Boolean(s.badge);
+          return (
           <section
             key={s.heading}
             className={`relative grid gap-7 border-b border-line/90 py-9 first:pt-0 last:border-b-0 md:grid-cols-12 md:gap-10 md:py-12 ${
-              s.photo ? "items-center" : "md:grid-cols-1"
+              s.photo || hasRightBadge ? "items-center" : "md:grid-cols-1"
             }`}
           >
-            <div className={s.photo ? "md:col-span-7" : "md:col-span-12"}>
+            <div
+              className={
+                s.photo
+                  ? "md:col-span-7"
+                  : hasRightBadge
+                    ? "md:col-span-8"
+                    : "md:col-span-12"
+              }
+            >
               <div className="mb-3 flex items-center gap-3" aria-hidden="true">
                 <span className="h-px w-10 bg-pfeifer" />
                 <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-pfeifer">
@@ -231,10 +245,22 @@ export function ServicePage({
                   className="my-0 shadow-[12px_12px_0_0_rgba(0,74,173,0.08)]"
                 />
               </div>
+            ) : hasRightBadge && s.badge ? (
+              <div className="flex justify-center md:col-span-4 md:justify-end">
+                <img
+                  src={s.badge.src}
+                  alt={s.badge.alt}
+                  width={220}
+                  height={220}
+                  loading="lazy"
+                  className="h-auto w-40 object-contain drop-shadow-[0_8px_18px_rgba(12,26,46,0.14)] sm:w-48 md:w-52"
+                />
+              </div>
             ) : null}
             <div className="absolute bottom-0 left-0 h-[2px] w-16 bg-pfeifer/75" aria-hidden="true" />
           </section>
-        ))}
+          );
+        })}
       </article>
       <ReviewBanner />
       <PhotoGrid

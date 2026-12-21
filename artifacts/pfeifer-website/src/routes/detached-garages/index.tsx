@@ -84,6 +84,10 @@ function Page() {
         {
           heading: "From Design to Certificate of Occupancy",
           body: "We handle the entire construction process from permit application to certificate of occupancy. Design documents and permits come first, and most of the time a survey must be done. Once work begins, most detached garage builds take 6 to 10 weeks, depending on scope — covering foundation work, framing, roof, exterior cladding, rough electrical, sheetrock, painting, and doors and windows.",
+          badge: {
+            src: "/images/certificate-of-occupancy-badge.png",
+            alt: "Certificate of Occupancy seal",
+          },
         },
         {
           heading: "Detached Garage FAQs",
