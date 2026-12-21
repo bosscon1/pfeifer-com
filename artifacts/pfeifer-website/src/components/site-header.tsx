@@ -39,13 +39,12 @@ const companyLinks: NavLinkItem[] = [
   { href: "/login/", label: "Staff admin sign in", dividerBefore: true },
 ];
 const portfolioLinks: NavLinkItem[] = [
-  { href: "/portfolio/", label: "Project gallery" },
-  { href: "/before-and-after/", label: "Before & after" },
+  { href: "/portfolio/", label: "Portfolio of Work" },
   { href: "/decks-by-pfeifer/", label: "Decks", hash: "gallery" },
-  { href: "/covered-porches-by-pfeifer/", label: "Porches", hash: "gallery" },
-  { href: "/kitchens/", label: "Kitchens", hash: "gallery" },
-  { href: "/detached-garages/", label: "Garages", hash: "gallery" },
-  { href: "/pool-houses-by-pfeifer/", label: "Pool houses", hash: "gallery" },
+  { href: "/covered-porches-by-pfeifer/", label: "Covered Porches", hash: "gallery" },
+  { href: "/kitchens/", label: "Kitchen Remodels", hash: "gallery" },
+  { href: "/detached-garages/", label: "Detached Garages", hash: "gallery" },
+  { href: "/pool-houses-by-pfeifer/", label: "Pool Houses", hash: "gallery" },
 ];
 
 function Drop({
