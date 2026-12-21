@@ -2,12 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 
+const DESCRIPTION =
+  "Commercial buildings, renovations and tenant buildouts by Pfeifer Building Company, a licensed general contractor serving Fayette and Coweta counties since 1997.";
+
 export const Route = createFileRoute("/commercial-buildings/")({
   head: () =>
     routeHead({
-      title: "Commercial Construction",
-      description: "Commercial buildings and tenant buildouts in Fayette and Coweta Counties. Licensed Georgia GC — fire, ADA, and county review.",
+      title: "Commercial Contractor & Buildouts | Fayette County, GA",
+      description: DESCRIPTION,
       path: "/commercial-buildings/",
+      image: "/images/commercial.jpg",
     }),
   component: Page,
 });
@@ -17,12 +21,22 @@ function Page() {
     <ServicePage
       image="/images/commercial.jpg"
       eyebrow="Commercial GC"
-      title="Commercial Construction"
-      lede="Build your next commercial project with Pfeifer"
+      title="Commercial Construction and Tenant Buildouts in Fayette and Coweta County"
+      lede="Pfeifer Building Company is a licensed general contractor for commercial buildings, renovations and tenant buildouts in Fayette and Coweta counties."
+      primaryCtaLabel="Request a Consultation"
+      breadcrumbName="Commercial Construction"
+      serviceType="Commercial construction"
+      serviceDescription={DESCRIPTION}
       sections={[
         {
-          heading: "Commercial buildings and structures",
-          body: "Any new business can’t operate out of the garage forever. Whether you’re starting a new business, expanding your existing footprint, or building as an investment, let Pfeifer Building Company GC your new commercial build.",
+          heading: "Commercial Services",
+          body: "Whether you are opening a new location, expanding an existing business, or preparing a commercial suite for move-in, Pfeifer Building Company serves as your licensed Georgia general contractor from start to finish.",
+          bullets: [
+            { text: "New commercial buildings" },
+            { text: "Commercial renovations and remodels" },
+            { text: "Tenant improvements and tenant buildouts" },
+          ],
+          links: [{ href: "/jb-autowerks-in-tyrone/", label: "See our JB Autowerks commercial build in Tyrone" }],
           photo: {
             slotId: "commercial-building",
             label: "Commercial construction project",
@@ -31,18 +45,41 @@ function Page() {
           },
         },
         {
-          heading: "Commercial building experience matters.",
-          body: "Many building and remodeling companies are not licensed as a General Contractor in the state of Georgia, and even the ones that carry a license are unlikely to be qualified to handle Commercial work, because commercial contracting is a whole different animal. Pfeifer can handle your project from architectural and civil design thru certificate of occupancy.",
+          heading: "Permits, Inspections and Code",
+          body: "We handle your project from architectural and civil design through certificate of occupancy. We have experience working with county, city, and town building departments, health departments, and the Fire Marshal, and we understand fire codes, ADA compliant construction, and environmental concerns.",
         },
         {
-          heading: "Commercial renovations and remodels",
-          body: "Commercial tenants often need to make adjustments to the space they will be occupying, and we would be happy to assist with your tenant improvements and tenant buildouts. We have experience in dealing with the county, city, and town building departments, health departments, and Fire Marshall. We understand fire codes, ADA compliant construction, and environmental concerns.",
+          heading: "Commercial Construction FAQs",
+          faqs: [
+            {
+              q: "What commercial projects does Pfeifer handle?",
+              a: "New commercial buildings, commercial renovations and remodels, and tenant improvements and buildouts.",
+            },
+            {
+              q: "Does Pfeifer handle commercial permits?",
+              a: "Yes. We handle projects from architectural and civil design through certificate of occupancy, and we pull required permits.",
+            },
+            {
+              q: "Does Pfeifer work with health departments and the Fire Marshal?",
+              a: "Yes. We have experience dealing with county, city, and town building departments, health departments, and the Fire Marshal.",
+            },
+            {
+              q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
+              a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
+            },
+          ],
         },
       ]}
       photos={[
-        { src: "/images/commercial.jpg", alt: "Commercial storefront buildout" },
-        { src: "/images/garage.jpg", alt: "Commercial-scale outbuilding" },
-        { src: "/images/full-home.jpg", alt: "Exterior construction quality" },
+        { src: "/images/commercial.jpg", alt: "Commercial storefront buildout by Pfeifer Building Company" },
+        { src: "/images/garage.jpg", alt: "Commercial-scale outbuilding construction in Fayette County, GA" },
+        { src: "/images/full-home.jpg", alt: "Exterior construction and finish work by Pfeifer" },
+      ]}
+      relatedLinks={[
+        { href: "/jb-autowerks-in-tyrone/", label: "JB Autowerks in Tyrone" },
+        { href: "/tenant-buildouts/", label: "Tenant buildouts guide" },
+        { href: "/commercial-projects/", label: "Commercial projects" },
+        { href: "/planning-a-commercial-construction/", label: "Planning commercial construction" },
       ]}
     />
   );

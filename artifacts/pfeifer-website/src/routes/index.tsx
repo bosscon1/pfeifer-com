@@ -1,16 +1,40 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { CtaBand } from "@/components/cta-band";
 import { HeroVideo } from "@/components/hero-video";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { ReviewBanner } from "@/components/review-banner";
-import { SERVICES, SITE, TEAM } from "@/data/site";
+import { FaqAccordion } from "@/components/service-page";
+import { PRIORITY_CITIES, SERVICES, SITE, TEAM } from "@/data/site";
 import { withBase } from "@/lib/preview-base";
 import { routeHead } from "@/lib/seo";
 import { loadGalleryAlbum } from "@/lib/gallery.functions";
 import { isLivePfeiferHost, phpLoadPublicGalleryAlbums } from "@/lib/php-bridge";
+
+const TRUST_POINTS = [
+  "Building and remodeling since 1997",
+  "Licensed general contractor with $3 million in liability insurance",
+  "500+ construction permits pulled in Peachtree City in the last 10 years",
+  "Trex Certified Pro",
+  "Fixed-price and cost-plus contract options",
+] as const;
+
+const HOME_FAQS = [
+  {
+    q: "What areas does Pfeifer serve?",
+    a: "Pfeifer is based in Tyrone and serves Peachtree City, Tyrone, Newnan, Senoia, Fayetteville, Brooks, and nearby towns in Fayette and Coweta counties.",
+  },
+  {
+    q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
+    a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build. We’ll walk you through which option fits your project.",
+  },
+  {
+    q: "Will Pfeifer pull the permit?",
+    a: "Yes. We will pull all required permits on your behalf.",
+  },
+] as const;
 
 const SERVICE_GALLERIES = [
   { href: "/decks-by-pfeifer/", category: "decks" },
@@ -42,9 +66,9 @@ export const Route = createFileRoute("/")({
   },
   head: () => {
     const base = routeHead({
-      title: "Pfeifer Building Co | Decks, Kitchens, Baths, Garages & More",
+      title: "Home Additions & Remodeling | Peachtree City, GA | Pfeifer",
       description:
-        "Pfeifer Building Company has served Fayette and Coweta Counties since 1997 — decks, kitchens, bathrooms, garages, additions, and more from Tyrone, GA.",
+        "Pfeifer Building Company builds home additions, detached garages, porches and decks and remodels kitchens and baths in Peachtree City, Tyrone and nearby towns.",
       path: "/",
       image: "/images/hero-porch.jpg",
     });
@@ -84,29 +108,28 @@ function Home() {
       <section className="relative min-h-dvh overflow-hidden bg-charcoal">
         <HeroVideo src="/videos/hero-porch.mp4" poster="/images/hero-porch.jpg" />
         <div className="absolute inset-0 bg-linear-to-t from-ink/80 via-ink/45 to-ink/30" />
-        <div className="relative mx-auto flex min-h-dvh max-w-4xl flex-col items-center justify-center px-4 pb-20 pt-44 text-center text-paper">
+        <div className="relative mx-auto flex min-h-dvh max-w-4xl flex-col items-center justify-center px-4 pb-24 pt-28 text-center text-paper md:pb-20 md:pt-44">
           <p className="font-sans text-xs font-bold uppercase tracking-[0.22em] text-cream">
             Fayette & Coweta Counties · Since 1997
           </p>
-          <h1 className="mt-3 font-display text-5xl font-bold leading-tight md:text-6xl lg:text-7xl">
-            Transform Your Space with Pfeifer.
+          <h1 className="mt-3 font-display text-3xl font-bold leading-tight sm:text-4xl md:text-5xl lg:text-6xl">
+            Home Additions, Garages and Remodeling in Peachtree City, Tyrone and Nearby Towns
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-cream/90 md:text-lg">
-            Pfeifer Building Company has served the Fayette and Coweta County area since 1997. In
-            that time we have installed thousands of decks, kitchens, bathrooms, detached garages,
-            home additions, and more. Trust your property to the expert carpenters, painters, and
-            tradesmen here at Pfeifer Building Company.
+            Pfeifer Building Company is a licensed general contractor based in Tyrone, GA, building
+            home additions, detached garages, covered porches and decks, and remodeling kitchens,
+            bathrooms and basements across Fayette and Coweta counties since 1997.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               to="/contact/"
               className="inline-flex min-h-12 items-center bg-pfeifer px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper no-underline hover:bg-pfeifer-dark"
             >
-              Start here
+              Get a Free Quote
             </Link>
             <a
               href={SITE.phoneHref}
-              className="inline-flex min-h-12 items-center border border-paper px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper no-underline"
+              className="inline-flex min-h-12 items-center border border-paper px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper no-underline hover:bg-paper hover:text-pfeifer"
             >
               Call {SITE.phone}
             </a>
@@ -152,11 +175,11 @@ function Home() {
         <div className="relative mx-auto max-w-6xl px-4">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-display text-3xl text-paper md:text-4xl">
-              Services Provided by Pfeifer Building Company
+              Our Services
             </h2>
             <p className="mt-3 text-paper/85">
               If your project category isn’t listed, no worries! Have a chat with us and we’ll let you
-              know if we can tackle your project. Click on each category to see the full photo gallery.
+              know if we can tackle your project. Select a service below to explore our work.
             </p>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -179,6 +202,30 @@ function Home() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-cream py-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-pfeifer">
+              Why Pfeifer
+            </p>
+            <h2 className="mt-2 font-display text-3xl text-ink">
+              Why Homeowners Choose Pfeifer
+            </h2>
+          </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {TRUST_POINTS.map((point) => (
+              <li
+                key={point}
+                className="flex items-start gap-3 border border-line bg-paper p-4 text-sm leading-relaxed text-ink"
+              >
+                <Check className="mt-0.5 size-4 shrink-0 text-pfeifer" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -317,6 +364,63 @@ function Home() {
             gridClassName="grid gap-4 md:grid-cols-2"
             sliderClassName="mx-auto max-w-4xl"
           />
+        </div>
+      </section>
+
+      <section className="border-y border-line bg-cream py-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-pfeifer">
+              Fayette & Coweta Counties
+            </p>
+            <h2 className="mt-2 font-display text-3xl text-ink">Where We Work</h2>
+            <p className="mt-2 text-base text-muted">
+              Based in Tyrone, GA, we build and remodel across Fayette and Coweta counties.
+            </p>
+          </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PRIORITY_CITIES.map((city) => (
+              <li key={city.href}>
+                <Link
+                  to={city.href}
+                  className="group flex min-h-12 items-center justify-between border border-line bg-paper px-5 py-3 text-sm font-semibold text-ink no-underline transition-colors hover:border-pfeifer hover:text-pfeifer"
+                >
+                  <span>{city.name}, GA</span>
+                  <ArrowRight className="size-4 shrink-0 text-pfeifer transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 text-center">
+            <Link
+              to="/service-area/"
+              className="inline-flex min-h-11 items-center gap-2 font-sans text-sm font-bold uppercase tracking-wide text-pfeifer no-underline hover:underline"
+            >
+              <span>See our full service area</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-paper py-16">
+        <div className="mx-auto max-w-3xl px-4">
+          <div className="text-center">
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-pfeifer">
+              FAQ
+            </p>
+            <h2 className="mt-2 font-display text-3xl text-ink">Common Questions</h2>
+          </div>
+          <FaqAccordion faqs={HOME_FAQS} />
+          <div className="mt-6 text-center">
+            <Link
+              to="/frequently-asked-questions/"
+              className="inline-flex min-h-11 items-center gap-2 font-sans text-sm font-bold uppercase tracking-wide text-pfeifer no-underline hover:underline"
+            >
+              <span>Read all frequently asked questions</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 

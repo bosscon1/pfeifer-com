@@ -837,6 +837,7 @@ export const CATALOG_ARTICLES: Article[] = [
       s("Permit path", "Different from an unfinished garage. We will say so up front."),
     ],
     related: [
+      { href: "/detached-garages/", label: "Detached garage builders" },
       { href: "/building-a-garage/", label: "Building a garage" },
       { href: "/guest-suite-additions/", label: "Guest suites" },
     ],
@@ -869,6 +870,7 @@ export const CATALOG_ARTICLES: Article[] = [
       s("Start here", "Finished basement article and the basement remodels page. Then call the Tyrone office with photos of what you have."),
     ],
     related: [
+      { href: "/basement-remodels/", label: "Basement finishing & remodeling" },
       { href: "/finished-basement/", label: "Finished basement" },
       { href: "/peachtree-city-ga/", label: "Peachtree City" },
     ],

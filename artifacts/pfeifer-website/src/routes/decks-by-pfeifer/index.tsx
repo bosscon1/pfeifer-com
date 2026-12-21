@@ -3,18 +3,20 @@ import { ServicePage } from "@/components/service-page";
 import { loadGalleryAlbum } from "@/lib/gallery.functions";
 import { routeHead } from "@/lib/seo";
 
+const DESCRIPTION =
+  "Wood and composite decks, deck rebuilds and repairs by Pfeifer Building Company, a Trex Certified Pro serving Peachtree City, Tyrone, Newnan and nearby towns.";
+
 const FALLBACK_PHOTOS = [
-  { src: "/images/hero-deck.jpg", alt: "Elevated composite deck with white railings" },
-  { src: "/images/deck-stairs.jpg", alt: "Rebuilt wood deck stairs and railings" },
-  { src: "/images/porch.jpg", alt: "Covered porch connected to a deck" },
+  { src: "/images/hero-deck.jpg", alt: "Elevated composite deck with white railings built by Pfeifer" },
+  { src: "/images/deck-stairs.jpg", alt: "Rebuilt wood deck stairs and railings in Fayette County, GA" },
+  { src: "/images/porch.jpg", alt: "Covered porch connected to a custom deck" },
 ];
 
 export const Route = createFileRoute("/decks-by-pfeifer/")({
   head: () => {
     const base = routeHead({
-      title: "Decks by Pfeifer",
-      description:
-        "Deck rebuilds, Trex and composite, KDAT, and covered decks in Peachtree City, Tyrone, and across Fayette and Coweta Counties.",
+      title: "Deck Builder & Trex Certified Pro in Peachtree City, GA | Pfeifer",
+      description: DESCRIPTION,
       path: "/decks-by-pfeifer/",
       image: "/images/hero-decks.jpg",
     });
@@ -48,13 +50,23 @@ function Page() {
       image={album.featuredUrl || "/images/hero-decks.jpg"}
       video={album.videoUrl || undefined}
       overlay={album.overlay}
-      eyebrow="Outdoor living"
-      title="Decks by Pfeifer"
-      lede="Build your dream deck or remodel your deck with Pfeifer"
+      eyebrow="Trex Certified Pro"
+      title="Deck Builders in Peachtree City and Fayette and Coweta County"
+      lede="Pfeifer Building Company builds, rebuilds and repairs wood and composite decks across Fayette and Coweta counties. We are a Trex Certified Pro."
+      breadcrumbName="Decks"
+      serviceType="Deck construction"
+      serviceDescription={DESCRIPTION}
       sections={[
         {
-          heading: "Rebuild Wood Decks",
-          body: "Pfeifer Building Company has more decks currently under construction at one time than many contractors build in an entire year. Wood decks are a huge part of what we do, and we have several guys dedicated to the demolition and rebuilding of decks across Fayette and Coweta Counties.",
+          heading: "Deck Services",
+          body: "Whether you need a brand-new composite deck, a pressure-treated wood build, or a structural refresh on an existing frame, our dedicated deck crews work across Fayette and Coweta counties year-round.",
+          bullets: [
+            { text: "New wood decks" },
+            { text: "Composite decks (Trex, TimberTech, MoistureShield, and other brands)" },
+            { text: "Deck rebuilds and resurfacing: salvaging the deck structure and installing new boards, stairs, and handrails" },
+            { text: "Covered decks" },
+            { text: "Pressure-treated KDAT decking" },
+          ],
           photo: {
             slotId: "decks-wood-rebuild",
             label: "Wood deck rebuild in Fayette or Coweta County",
@@ -63,8 +75,12 @@ function Page() {
           },
         },
         {
-          heading: "Composite Deck Installer",
-          body: "Composite decking material is the new thing in deck building. But why is composite material so popular and why should you consider it? As one of the leading installer of Trex in Fayette and Coweta counties, we can tell you. Composite deck material, whether you go with Trex, TimberTech, Moisture Shield, or any other local composite material, the benefits are mostly the same: Its maintenance free, it won’t split or splinter, and it won’t rot or decay.",
+          heading: "Choosing Wood or Composite Decking",
+          body: "Composite decking is low maintenance, won’t split or splinter, and won’t rot or decay. As a Trex Certified Pro familiar with Trex, TimberTech, MoistureShield, and pressure-treated KDAT decking, we’ll help you compare options for your deck and budget.",
+          links: [
+            { href: "/decking-options/", label: "Compare decking options" },
+            { href: "/best-deck-materials/", label: "Read our deck materials guide" },
+          ],
           photo: {
             slotId: "decks-composite-install",
             label: "Composite deck installation by Pfeifer Building Company",
@@ -73,8 +89,8 @@ function Page() {
           },
         },
         {
-          heading: "Pfeifer is Peachtree City’s most trusted Deck Contractor",
-          body: "We have perfected the art of building decks. We are familiar and have been trained to install most composite brands, and we are well versed in pressure treated KDAT decking board installs. Want a covered deck? We have you covered on that too. Want to rehab your existing deck, without tearing it down and starting from scratch? No problem – a lot of our deck business comes from salvaging the deck structure and installing new boards, stairs, and handrails.",
+          heading: "Covered Decks and Deck Rebuilds",
+          body: "Want a covered deck or want to rehab your existing deck without tearing down sound framing? A large part of our deck business comes from salvaging the existing structure when it is safe to do so and installing new decking boards, stairs, and handrails.",
           photo: {
             slotId: "decks-covered-project",
             label: "Completed covered deck and outdoor living project",
@@ -82,9 +98,36 @@ function Page() {
             fallbackSrc: "/images/porch.jpg",
           },
         },
+        {
+          heading: "Deck Builder FAQs",
+          faqs: [
+            {
+              q: "Is Pfeifer a Trex Certified Pro?",
+              a: "Yes. Pfeifer is a Trex Certified Pro and installs most composite decking brands.",
+            },
+            {
+              q: "Can Pfeifer repair my deck without tearing it down?",
+              a: "Often, yes. A lot of our deck work involves salvaging the deck structure and installing new boards, stairs, and handrails.",
+            },
+            {
+              q: "Does Pfeifer build covered decks?",
+              a: "Yes. We build covered decks as well as open decks.",
+            },
+            {
+              q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
+              a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
+            },
+          ],
+        },
       ]}
       photos={album.photos.length ? album.photos : FALLBACK_PHOTOS}
       photoLayout="masonry"
+      relatedLinks={[
+        { href: "/decking-options/", label: "Decking options" },
+        { href: "/best-deck-materials/", label: "Best deck materials" },
+        { href: "/deck-or-patio/", label: "Deck vs. patio" },
+        { href: "/covered-porches-by-pfeifer/", label: "Covered porches" },
+      ]}
     />
   );
 }

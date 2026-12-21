@@ -373,6 +373,7 @@ export const ARTICLES: Article[] = [
       },
     ],
     related: [
+      { href: "/covered-porches-by-pfeifer/", label: "Covered and screened porch builders" },
       { href: "/home-addition-contractor/", label: "Home additions" },
       { href: "/decks-by-pfeifer/", label: "Decks" },
       { href: "/peachtree-city-homeowners-guide/", label: "PTC outdoor living guide" },

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { useRouterState } from "@tanstack/react-router";
-import { Minus, Plus } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { ArrowRight, Minus, Plus } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { CtaBand } from "@/components/cta-band";
 import { FinancingSection } from "@/components/financing-section";
@@ -10,11 +10,13 @@ import { PhotoGrid } from "@/components/photo-grid";
 import { ReviewBanner } from "@/components/review-banner";
 import { SixReasons } from "@/components/six-reasons";
 import type { LightboxPhoto } from "@/components/lightbox";
+import { PRIORITY_CITIES } from "@/data/site";
 import type { GalleryCategory } from "@/lib/gallery";
 import { loadGalleryAlbum, type GalleryAlbum } from "@/lib/gallery.functions";
 import { GALLERY_UPDATED_EVENT, galleryForPathname } from "@/lib/gallery-routes";
 import type { InlinePhotoSlotId } from "@/lib/inline-photos";
 import { isLivePfeiferHost, phpLoadPublicGalleryAlbum } from "@/lib/php-bridge";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 
 export type ServiceSection = {
   heading: string;
@@ -22,6 +24,7 @@ export type ServiceSection = {
   paragraphs?: string[];
   bullets?: Array<{ lead?: string; text: string }>;
   faqs?: Array<{ q: string; a: string }>;
+  links?: Array<{ href: string; label: string }>;
   photo?: {
     slotId?: InlinePhotoSlotId;
     label: string;
@@ -43,10 +46,15 @@ export function ServicePage({
   eyebrow,
   title,
   lede,
+  primaryCtaLabel = "Get a Free Quote",
+  serviceType,
+  serviceDescription,
+  breadcrumbName,
   sections,
   photos,
   photoLayout = "grid",
   galleryCategory,
+  relatedLinks,
 }: {
   image: string;
   video?: string;
@@ -54,10 +62,15 @@ export function ServicePage({
   eyebrow?: string;
   title: string;
   lede: string;
+  primaryCtaLabel?: string;
+  serviceType?: string;
+  serviceDescription?: string;
+  breadcrumbName?: string;
   sections: ServiceSection[];
   photos: LightboxPhoto[];
   photoLayout?: "grid" | "masonry";
   galleryCategory?: GalleryCategory;
+  relatedLinks?: Array<{ href: string; label: string }>;
 }) {
   const { pathname, hash } = useRouterState({
     select: (s) => ({ pathname: s.location.pathname, hash: s.location.hash }),
@@ -108,8 +121,25 @@ export function ServicePage({
   const effectivePhotos = liveAlbum && liveAlbum.photos.length > 0 ? liveAlbum.photos : photos;
   const effectiveLayout = liveAlbum && liveAlbum.photos.length > 0 ? "masonry" : photoLayout;
 
+  const serviceSchema = serviceType
+    ? serviceJsonLd({
+        name: breadcrumbName ?? title,
+        serviceType,
+        description: serviceDescription ?? lede,
+        path: pathname,
+      })
+    : null;
+  const breadcrumbSchema = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: breadcrumbName ?? title, path: pathname },
+  ]);
+
   return (
     <main>
+      {serviceSchema ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serviceSchema }} />
+      ) : null}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbSchema }} />
       <PageHero
         image={effectiveImage}
         video={effectiveVideo}
@@ -118,6 +148,8 @@ export function ServicePage({
         eyebrow={eyebrow}
         title={title}
         lede={lede}
+        showCtas
+        primaryCtaLabel={primaryCtaLabel}
       />
       <article className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         {sections.map((s, index) => (
@@ -157,6 +189,20 @@ export function ServicePage({
                 </ul>
               ) : null}
               {s.faqs && s.faqs.length > 0 ? <FaqAccordion faqs={s.faqs} /> : null}
+              {s.links && s.links.length > 0 ? (
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {s.links.map((item) => (
+                    <Link
+                      key={item.href}
+                      to={item.href}
+                      className="inline-flex min-h-10 items-center gap-1.5 border border-line bg-cream/60 px-4 py-2 font-sans text-sm font-semibold text-pfeifer no-underline transition-colors hover:border-pfeifer hover:bg-paper"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
               {s.beforeAfter ? (
                 <div className="mt-6">
                   {s.beforeAfter.intro ? (
@@ -198,12 +244,55 @@ export function ServicePage({
       />
       <SixReasons />
       <FinancingSection />
+      <section className="border-y border-line bg-cream py-14">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
+            Service area
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-semibold text-ink">Where we build</h2>
+          <p className="mt-2 max-w-2xl text-base text-muted">
+            Based in Tyrone, GA, Pfeifer Building Company serves homeowners and businesses across
+            Fayette and Coweta counties.
+          </p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {PRIORITY_CITIES.map((city) => (
+              <li key={city.href}>
+                <Link
+                  to={city.href}
+                  className="group flex min-h-12 items-center justify-between border border-line bg-paper px-5 py-3 text-sm font-semibold text-ink no-underline transition-colors hover:border-pfeifer hover:text-pfeifer"
+                >
+                  <span>{city.name}, GA</span>
+                  <ArrowRight className="size-4 shrink-0 text-pfeifer transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            <Link
+              to="/service-area/"
+              className="inline-flex items-center gap-1.5 font-semibold text-pfeifer no-underline hover:underline"
+            >
+              <span>View our entire service area</span>
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+            {relatedLinks?.map((item) => (
+              <Link
+                key={item.href}
+                to={item.href}
+                className="font-semibold text-ink no-underline hover:text-pfeifer hover:underline"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
       <CtaBand />
     </main>
   );
 }
 
-function FaqAccordion({ faqs }: { faqs: Array<{ q: string; a: string }> }) {
+export function FaqAccordion({ faqs }: { faqs: ReadonlyArray<{ q: string; a: string }> }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -230,9 +319,15 @@ function FaqAccordion({ faqs }: { faqs: Array<{ q: string; a: string }> }) {
                 {isOpen ? <Minus className="size-4" /> : <Plus className="size-4" />}
               </span>
             </button>
-            {isOpen ? (
-              <div className="pb-5 pr-12 text-base leading-relaxed text-muted">{faq.a}</div>
-            ) : null}
+            <div
+              className={`grid transition-[grid-template-rows] duration-200 ${
+                isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="pb-5 pr-12 text-base leading-relaxed text-muted">{faq.a}</p>
+              </div>
+            </div>
           </div>
         );
       })}

@@ -2,12 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 
+const DESCRIPTION =
+  "Bathroom remodeling by Pfeifer Building Company, a licensed general contractor serving Peachtree City, Tyrone, Newnan and Fayette and Coweta counties since 1997.";
+
 export const Route = createFileRoute("/bathroom-remodels/")({
   head: () =>
     routeHead({
-      title: "Bathroom Remodels",
-      description: "Bathroom renovations in Fayette and Coweta Counties — walk-in showers, tile, plumbing, and licensed general contracting by Pfeifer.",
+      title: "Bathroom Remodeling in Peachtree City & Tyrone, GA | Pfeifer",
+      description: DESCRIPTION,
       path: "/bathroom-remodels/",
+      image: "/images/bathroom.jpg",
     }),
   component: Page,
 });
@@ -16,13 +20,17 @@ function Page() {
   return (
     <ServicePage
       image="/images/bathroom.jpg"
-      eyebrow="Interiors"
-      title="Bathroom Remodels"
-      lede="Upgrade and Update your Bathroom with Pfeifer"
+      eyebrow="Bathroom Remodels"
+      title="Bathroom Remodeling in Fayette and Coweta County"
+      lede="Pfeifer Building Company is a licensed general contractor that designs and builds bathroom remodels across Fayette and Coweta counties."
+      breadcrumbName="Bathroom Remodels"
+      serviceType="Bathroom remodeling"
+      serviceDescription={DESCRIPTION}
       sections={[
         {
-          heading: "Bathroom Renovations & Bathroom Remodelers",
-          body: "A Bathroom may not be most people’s favorite room to spend time in, but nothing strikes fear into the hearts of your guests than underperforming bathroom fixtures and outdated finishes. Time to update the lime green tile and rolling plastic shower divider with modern fixtures and designer finishes.",
+          heading: "Why a Bathroom Remodel Needs an Experienced Contractor",
+          body: "Bathroom renovations may happen in a compact footprint, but they bring together plumbing, electrical, waterproofing, tile, cabinetry, and ventilation in tight quarters. Demo is the easy part — moving lighting, updating supply lines properly, and building a watertight shower pan take licensed trades and careful sequencing so the finished room lasts.",
+          links: [{ href: "/walk-in-shower-vs-tub/", label: "Walk-in shower vs. tub guide" }],
           photo: {
             slotId: "bathrooms-remodel",
             label: "Bathroom renovation project",
@@ -31,18 +39,35 @@ function Page() {
           },
         },
         {
-          heading: "Important issues to consider with bathroom remodels",
-          body: "Bathroom renovations are no joke. The room may be small, but there are many individual trades involved and everything must work in sync for the outcome to be beautiful and long-lasting. Demo is the easy part. It’s when the light fixture needs to be moved and you need to convert the copper stub outs to PEX without the use of sharkbite fittings that things can begin to spiral out of control. Tile looks easy on TV but shower pan installs are as much an art as a science, so I don’t suggest you practice on yourself, or hire your neighbors ‘guy’ unless they are a licensed general contractor..",
+          heading: "Your Bathroom Remodeler in Fayette and Coweta County",
+          body: "As a licensed general contractor serving Peachtree City, Tyrone, Newnan, Senoia, Fayetteville, and Brooks since 1997, Pfeifer Building Company handles master bath renovations, custom walk-in showers, vanities, tile, and full bathroom updates with permits pulled on your behalf.",
         },
         {
-          heading: "Pfeifer is your trusted Bathroom Installer in Atlanta",
-          body: "We are your licensed general contractor capable of designing and bringing your new bathroom to life. Don’t take our word for it… just check out the hundreds of bathroom photos below. We work almost exclusively in Fayette and Coweta counties, so chances are that Pfeifer Building Company has done work in your neighborhood, and maybe even your neighbor. Give us a call and let us put a quote together for you today.",
+          heading: "Bathroom Remodeling FAQs",
+          faqs: [
+            {
+              q: "Is Pfeifer a licensed contractor for bathroom remodels?",
+              a: "Yes. We are a licensed general contractor capable of designing and building your new bathroom.",
+            },
+            {
+              q: "Does Pfeifer work in my area?",
+              a: "We work almost exclusively in Fayette and Coweta counties, including Peachtree City, Tyrone, Newnan, Senoia, Fayetteville, and Brooks.",
+            },
+            {
+              q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
+              a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
+            },
+          ],
         },
       ]}
       photos={[
-        { src: "/images/bathroom.jpg", alt: "Walk-in tiled shower and quartz vanity" },
-        { src: "/images/kitchen.jpg", alt: "Interior remodel finishes" },
-        { src: "/images/basement.jpg", alt: "Lower-level bath and rec space" },
+        { src: "/images/bathroom.jpg", alt: "Walk-in tiled shower and quartz vanity built by Pfeifer" },
+        { src: "/images/kitchen.jpg", alt: "Interior remodel cabinetry and stonework" },
+        { src: "/images/basement.jpg", alt: "Lower-level bathroom and living space remodel" },
+      ]}
+      relatedLinks={[
+        { href: "/walk-in-shower-vs-tub/", label: "Walk-in shower vs. tub" },
+        { href: "/starting-a-bathroom-remodel/", label: "Starting a bathroom remodel" },
       ]}
     />
   );

@@ -1,5 +1,6 @@
-import { useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { HeroVideo } from "@/components/hero-video";
+import { useSiteContact } from "@/components/site-contact-provider";
 import { galleryForPathname } from "@/lib/gallery-routes";
 import { usePageHeroOverride } from "@/lib/page-heroes";
 import { withBase } from "@/lib/preview-base";
@@ -12,6 +13,8 @@ export function PageHero({
   eyebrow,
   title,
   lede,
+  showCtas = false,
+  primaryCtaLabel = "Get a Free Quote",
 }: {
   image: string;
   video?: string;
@@ -20,7 +23,10 @@ export function PageHero({
   eyebrow?: string;
   title: string;
   lede?: string;
+  showCtas?: boolean;
+  primaryCtaLabel?: string;
 }) {
+  const contact = useSiteContact();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isServicePage = Boolean(galleryForPathname(pathname));
   const customHero = usePageHeroOverride(pathname, !isServicePage);
@@ -48,10 +54,26 @@ export function PageHero({
             {eyebrow}
           </p>
         )}
-        <h1 className="mt-2 font-display text-5xl font-bold leading-tight md:text-6xl lg:text-7xl">
+        <h1 className="mt-2 font-display text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
           {title}
         </h1>
         {lede && <p className="mt-4 max-w-2xl text-base leading-relaxed text-cream/90">{lede}</p>}
+        {showCtas ? (
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link
+              to="/contact/"
+              className="inline-flex min-h-12 items-center bg-pfeifer px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper no-underline hover:bg-pfeifer-dark"
+            >
+              {primaryCtaLabel}
+            </Link>
+            <a
+              href={contact.phoneHref}
+              className="inline-flex min-h-12 items-center border border-paper px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper no-underline hover:bg-paper hover:text-pfeifer"
+            >
+              Call {contact.phone}
+            </a>
+          </div>
+        ) : null}
       </div>
     </section>
   );
