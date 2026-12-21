@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
+import { Minus, Plus } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { CtaBand } from "@/components/cta-band";
 import { FinancingSection } from "@/components/financing-section";
@@ -155,16 +156,7 @@ export function ServicePage({
                   ))}
                 </ul>
               ) : null}
-              {s.faqs && s.faqs.length > 0 ? (
-                <dl className="mt-6 divide-y divide-line border-y border-line">
-                  {s.faqs.map((faq) => (
-                    <div key={faq.q} className="py-4">
-                      <dt className="font-sans text-base font-bold text-ink">{faq.q}</dt>
-                      <dd className="mt-2 text-base leading-relaxed text-muted">{faq.a}</dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : null}
+              {s.faqs && s.faqs.length > 0 ? <FaqAccordion faqs={s.faqs} /> : null}
               {s.beforeAfter ? (
                 <div className="mt-6">
                   {s.beforeAfter.intro ? (
@@ -208,5 +200,42 @@ export function ServicePage({
       <FinancingSection />
       <CtaBand />
     </main>
+  );
+}
+
+function FaqAccordion({ faqs }: { faqs: Array<{ q: string; a: string }> }) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  return (
+    <div className="mt-6 divide-y divide-line border-y border-line">
+      {faqs.map((faq, idx) => {
+        const isOpen = openIndex === idx;
+        return (
+          <div key={faq.q}>
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => setOpenIndex(isOpen ? null : idx)}
+              className="flex w-full items-center justify-between gap-4 py-4 text-left font-sans text-base font-semibold text-ink transition-colors hover:text-pfeifer"
+            >
+              <span>{faq.q}</span>
+              <span
+                className={`flex size-8 shrink-0 items-center justify-center border transition-colors ${
+                  isOpen
+                    ? "border-pfeifer bg-pfeifer text-paper"
+                    : "border-line bg-cream/60 text-pfeifer"
+                }`}
+                aria-hidden="true"
+              >
+                {isOpen ? <Minus className="size-4" /> : <Plus className="size-4" />}
+              </span>
+            </button>
+            {isOpen ? (
+              <div className="pb-5 pr-12 text-base leading-relaxed text-muted">{faq.a}</div>
+            ) : null}
+          </div>
+        );
+      })}
+    </div>
   );
 }

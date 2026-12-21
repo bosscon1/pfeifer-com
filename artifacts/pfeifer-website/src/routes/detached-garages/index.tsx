@@ -45,6 +45,29 @@ function Page() {
             fallbackSrc: "/images/garage.jpg",
           },
           body: "We can maximize your lot space and give you the room you need to expand and relax. We’ve built new RV garages, garages for hobbyists, garages for contractors, the film industry and more. Pfeifer Building Company can handle the entire construction Process from permit application to Certificate of Occupancy. We’ve installed mechanic pits into concrete slabs for auto enthusiasts, and even lifts for our customers. When it comes to detached garages, you will need a company who understands the permit process from start to finish.",
+        },
+        {
+          heading: "New Single-Story Garages",
+          photo: {
+            slotId: "garages-single-story",
+            label: "New Single-Story Garages inline photo",
+            reference: "2025/02/20130712_150253-1024x768.jpg",
+            fallbackSrc: "/images/garage.jpg",
+          },
+          body: "From classic attached garages to versatile pole barns, we design and build structures that perfectly match your needs and style. Choose from a variety of sizes, materials, and features to create the ultimate storage and workspace. A popular option is building a single car garage that attaches to your home. Depending on your lot size and setbacks, sometimes an attached garage is more beneficial and easier to permit than a detached garage.",
+        },
+        {
+          heading: "Build a Garage with Bonus Room",
+          photo: {
+            slotId: "garages-bonus-room",
+            label: "Garage with Bonus Room inline photo",
+            reference: "2025/02/20250123_085812-1024x768.jpg",
+            fallbackSrc: "/images/garage.jpg",
+          },
+          body: "One of the best budget friendly options to solve your space issues is to build a new attached or detached garage with a bonus room. In this photo, the homeowner will be parking below and using the upstairs as a much needed home office space, isolated from the rest of the house. The best part is that Pfeifer constructed this garage to attach to the home via the existing wood deck.",
+        },
+        {
+          heading: "Frequently asked questions",
           faqs: [
             {
               q: "How long does a attached/detached garage take to build?",
@@ -67,26 +90,6 @@ function Page() {
               a: "Absolutely! We want you to be completely satisfied with your new garage project, so we welcome any changes or adjustments you’d like to make along the way.",
             },
           ],
-        },
-        {
-          heading: "New Single-Story Garages",
-          photo: {
-            slotId: "garages-single-story",
-            label: "New Single-Story Garages inline photo",
-            reference: "2025/02/20130712_150253-1024x768.jpg",
-            fallbackSrc: "/images/garage.jpg",
-          },
-          body: "From classic attached garages to versatile pole barns, we design and build structures that perfectly match your needs and style. Choose from a variety of sizes, materials, and features to create the ultimate storage and workspace. A popular option is building a single car garage that attaches to your home. Depending on your lot size and setbacks, sometimes an attached garage is more beneficial and easier to permit than a detached garage.",
-        },
-        {
-          heading: "Build a Garage with Bonus Room",
-          photo: {
-            slotId: "garages-bonus-room",
-            label: "Garage with Bonus Room inline photo",
-            reference: "2025/02/20250123_085812-1024x768.jpg",
-            fallbackSrc: "/images/garage.jpg",
-          },
-          body: "One of the best budget friendly options to solve your space issues is to build a new attached or detached garage with a bonus room. In this photo, the homeowner will be parking below and using the upstairs as a much needed home office space, isolated from the rest of the house. The best part is that Pfeifer constructed this garage to attach to the home via the existing wood deck.",
         },
       ]}
       photos={album.photos}
