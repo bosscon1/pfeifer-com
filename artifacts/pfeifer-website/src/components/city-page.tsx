@@ -101,7 +101,7 @@ export function CityPage({
                   }
                 />
                 {photoCaption ? (
-                  <p className="mt-3 text-center text-xs text-muted">{photoCaption}</p>
+                  <p className="mt-4 text-center text-base font-medium text-muted">{photoCaption}</p>
                 ) : null}
               </div>
             ) : null}
