@@ -379,6 +379,7 @@ function FaqPage() {
         title="Frequently Asked Questions"
         lede={`Have a question? Contact our office or email ${contact.email} and we’ll get back to you usually within 24 hours.`}
         showCtas
+        primaryCtaLabel="Ask a Question"
       />
 
       <nav
