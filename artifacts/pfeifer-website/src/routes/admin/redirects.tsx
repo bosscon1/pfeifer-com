@@ -4,6 +4,22 @@ import { AdminShell } from "@/components/admin-shell";
 import { showAdminToast } from "@/lib/admin-toast";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import {
+  isLivePfeiferHost,
+  phpAddManualRedirect,
+  phpCompareUrlRedirects,
+  phpListUrlRedirects,
+  phpPublishUrlRedirects,
+  phpUpdateUrlRedirect,
+} from "@/lib/php-bridge";
+import {
+  SEEDED_REDIRECTS,
+  WORDPRESS_CANDIDATES,
+  isHiddenPath,
+  listLivePaths,
+  normalizePath,
+  suggestDestination,
+} from "@/lib/url-paths";
+import {
   addManualRedirect,
   compareUrlRedirects,
   listUrlRedirects,
@@ -24,8 +40,10 @@ export const Route = createFileRoute("/admin/redirects")({
 
 function AdminRedirects() {
   const { user, isPending } = useCurrentUserState();
+  const userId = user?.id ?? null;
+  const liveHost = isLivePfeiferHost();
   const [rows, setRows] = useState<RedirectRow[]>([]);
-  const [livePaths, setLivePaths] = useState<string[]>([]);
+  const [livePaths, setLivePaths] = useState<string[]>(() => listLivePaths());
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState<"load" | "scan" | "save" | "publish" | null>("load");
@@ -33,9 +51,12 @@ function AdminRedirects() {
   const [filter, setFilter] = useState<"open" | "published" | "ignored" | "all">("open");
 
   useEffect(() => {
-    if (isPending || !user) return;
+    if (!liveHost && (isPending || !userId)) return;
     let live = true;
-    void listUrlRedirects()
+    const loader = liveHost
+      ? phpListUrlRedirects().then((data) => ({ rows: data.rows, livePaths: listLivePaths() }))
+      : listUrlRedirects();
+    void loader
       .then((data) => {
         if (!live) return;
         setRows(data.rows);
@@ -50,7 +71,7 @@ function AdminRedirects() {
     return () => {
       live = false;
     };
-  }, [isPending, user]);
+  }, [isPending, userId, liveHost]);
 
   const counts = useMemo(() => {
     return {
@@ -71,9 +92,24 @@ function AdminRedirects() {
     setBusy("scan");
     setError("");
     try {
-      const result = await compareUrlRedirects();
-      setRows(result.rows);
-      setNote(result.note);
+      if (liveHost) {
+        const live = listLivePaths();
+        const liveSet = new Set(live);
+        const seededFrom = new Set(SEEDED_REDIRECTS.map((r) => normalizePath(r.from)));
+        const candidates = WORDPRESS_CANDIDATES.map(normalizePath)
+          .filter((from) => from !== "/" && !isHiddenPath(from) && !liveSet.has(from) && !seededFrom.has(from))
+          .map((from) => ({ from, suggestedTo: suggestDestination(from, live) }));
+        const result = await phpCompareUrlRedirects({
+          seeded: SEEDED_REDIRECTS,
+          candidates,
+        });
+        setRows(result.rows);
+        setNote(result.note);
+      } else {
+        const result = await compareUrlRedirects();
+        setRows(result.rows);
+        setNote(result.note);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Compare failed.");
     } finally {
@@ -85,8 +121,24 @@ function AdminRedirects() {
     setBusy("save");
     setError("");
     try {
-      const next = await addManualRedirect({ data: { path: manual } });
-      setRows(next);
+      if (liveHost) {
+        const from = normalizePath(manual);
+        const live = listLivePaths();
+        if (from === "/" || isHiddenPath(from)) {
+          throw new Error("That path is reserved.");
+        }
+        if (live.includes(from)) {
+          throw new Error("That path is already a live page.");
+        }
+        const next = await phpAddManualRedirect({
+          path: from,
+          suggestedTo: suggestDestination(from, live),
+        });
+        setRows(next);
+      } else {
+        const next = await addManualRedirect({ data: { path: manual } });
+        setRows(next);
+      }
       setManual("");
       showAdminToast("Redirect path added.");
     } catch (err) {
@@ -100,9 +152,14 @@ function AdminRedirects() {
     setBusy("save");
     setError("");
     try {
-      const next = await updateUrlRedirect({
-        data: { id: row.id, toPath: toPath || null, status: toPath ? "ready" : "detected" },
-      });
+      const payload = {
+        id: row.id,
+        toPath: toPath || null,
+        status: (toPath ? "ready" : "detected") as RedirectRow["status"],
+      };
+      const next = liveHost
+        ? await phpUpdateUrlRedirect(payload)
+        : await updateUrlRedirect({ data: payload });
       setRows(next);
       showAdminToast("Redirect destination saved.");
     } catch (err) {
@@ -116,9 +173,10 @@ function AdminRedirects() {
     setBusy("save");
     setError("");
     try {
-      const next = await updateUrlRedirect({
-        data: { id: row.id, toPath: row.toPath, status },
-      });
+      const payload = { id: row.id, toPath: row.toPath, status };
+      const next = liveHost
+        ? await phpUpdateUrlRedirect(payload)
+        : await updateUrlRedirect({ data: payload });
       setRows(next);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not update that row.");
@@ -131,7 +189,7 @@ function AdminRedirects() {
     setBusy("publish");
     setError("");
     try {
-      const result = await publishUrlRedirects();
+      const result = liveHost ? await phpPublishUrlRedirects() : await publishUrlRedirects();
       setRows(result.rows);
       setNote(result.fileNote);
       showAdminToast("Redirects published.");

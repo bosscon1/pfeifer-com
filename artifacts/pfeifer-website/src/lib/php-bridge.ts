@@ -4,6 +4,7 @@ import { recordClientError } from "@/lib/error-log";
 import type { InlinePhotoManifest, InlinePhotoSlotId } from "@/lib/inline-photos";
 import type { LibraryPhotoItem } from "@/lib/inline-photos.functions";
 import type { PageHeroMap, PageHeroOverride } from "@/lib/page-heroes.functions";
+import type { RedirectRow } from "@/lib/url-redirects.functions";
 import type {
   AdminTurnstileConfig,
   PublicTurnstileConfig,
@@ -545,4 +546,56 @@ export async function phpSaveSiteAnalytics(data: {
     body: JSON.stringify(data),
   });
   return body.analytics;
+}
+
+export async function phpListUrlRedirects(): Promise<{ rows: RedirectRow[] }> {
+  const body = await phpJson<{ rows: RedirectRow[] }>("/api/bridge/url-redirects.php", {
+    method: "GET",
+    cache: "no-store",
+  });
+  return { rows: Array.isArray(body.rows) ? body.rows : [] };
+}
+
+export async function phpCompareUrlRedirects(data: {
+  seeded: Array<{ from: string; to: string }>;
+  candidates: Array<{ from: string; suggestedTo: string | null }>;
+}): Promise<{ rows: RedirectRow[]; note: string }> {
+  return phpJson<{ rows: RedirectRow[]; note: string }>("/api/bridge/url-redirects.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "compare", ...data }),
+  });
+}
+
+export async function phpAddManualRedirect(data: {
+  path: string;
+  suggestedTo: string | null;
+}): Promise<RedirectRow[]> {
+  const body = await phpJson<{ rows: RedirectRow[] }>("/api/bridge/url-redirects.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "add", ...data }),
+  });
+  return body.rows;
+}
+
+export async function phpUpdateUrlRedirect(data: {
+  id: number;
+  toPath: string | null;
+  status?: RedirectRow["status"];
+}): Promise<RedirectRow[]> {
+  const body = await phpJson<{ rows: RedirectRow[] }>("/api/bridge/url-redirects.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "update", ...data }),
+  });
+  return body.rows;
+}
+
+export async function phpPublishUrlRedirects(): Promise<{ rows: RedirectRow[]; fileNote: string }> {
+  return phpJson<{ rows: RedirectRow[]; fileNote: string }>("/api/bridge/url-redirects.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "publish" }),
+  });
 }

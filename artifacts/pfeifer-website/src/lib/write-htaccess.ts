@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const HTACCESS = "/workspace/public/.htaccess";
+const HTACCESS = join(process.cwd(), "public", ".htaccess");
 const START = "# BEGIN PFEIFER ADMIN REDIRECTS";
 const END = "# END PFEIFER ADMIN REDIRECTS";
 
