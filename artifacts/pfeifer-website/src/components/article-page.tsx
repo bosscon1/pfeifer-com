@@ -4,9 +4,10 @@ import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
 import type { Article, ArticleBlock } from "@/data/articles";
 import { articleIso, articleTags, blogArticles, TAG_LABEL, type Tag } from "@/data/taxonomy";
+import { articlePhotoSlotId } from "@/lib/inline-photos";
 import { routeHead } from "@/lib/seo";
 
-function renderBlock(block: ArticleBlock, idx: number) {
+function renderBlock(block: ArticleBlock, idx: number, articleHref: string) {
   if (block.type === "heading") {
     const eyebrow = block.eyebrow ? (
       <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
@@ -73,6 +74,7 @@ function renderBlock(block: ArticleBlock, idx: number) {
     return (
       <InlinePhotoPlaceholder
         key={idx}
+        slotId={articlePhotoSlotId(articleHref, idx)}
         label={block.label}
         reference={block.reference}
       />
@@ -84,6 +86,7 @@ function renderBlock(block: ArticleBlock, idx: number) {
       {block.photos.map((photo, i) => (
         <InlinePhotoPlaceholder
           key={`${photo.reference}-${i}`}
+          slotId={articlePhotoSlotId(articleHref, idx, i)}
           label={photo.label}
           reference={photo.reference}
           className="my-0"
@@ -127,7 +130,7 @@ export function ArticlePage({ article }: { article: Article }) {
           </p>
         )}
         {article.blocks && article.blocks.length > 0 ? (
-          <div>{article.blocks.map((block, idx) => renderBlock(block, idx))}</div>
+          <div>{article.blocks.map((block, idx) => renderBlock(block, idx, article.href))}</div>
         ) : (
           article.sections.map((s) => (
             <section key={s.heading} className="mb-10">

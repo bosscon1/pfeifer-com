@@ -34,14 +34,24 @@ export function InlinePhotoSwapModal({
   manifest,
   onUpdated,
   onClose,
+  fallbackLabel,
+  fallbackReference,
+  fallbackAspect,
 }: {
   slotId: InlinePhotoSlotId;
   manifest: InlinePhotoManifest;
   onUpdated: (next: InlinePhotoManifest) => void;
   onClose: () => void;
+  fallbackLabel?: string;
+  fallbackReference?: string;
+  fallbackAspect?: "4/3" | "16/9" | "1/1";
 }) {
-  const slot = getInlinePhotoSlot(slotId);
-  const resolved = resolveInlinePhoto(slotId, manifest);
+  const slot = getInlinePhotoSlot(slotId, {
+    label: fallbackLabel,
+    reference: fallbackReference,
+    aspect: fallbackAspect,
+  });
+  const resolved = resolveInlinePhoto(slotId, manifest, fallbackLabel);
   const hasOverride = Boolean(manifest[slotId]);
 
   const [mode, setMode] = useState<SwapMode>("upload");

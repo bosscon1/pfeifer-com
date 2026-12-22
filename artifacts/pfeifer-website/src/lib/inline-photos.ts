@@ -416,7 +416,9 @@ export const INLINE_PHOTO_SLOTS = [
   },
 ] as const;
 
-export type InlinePhotoSlotId = (typeof INLINE_PHOTO_SLOTS)[number]["id"];
+export type StaticInlinePhotoSlotId = (typeof INLINE_PHOTO_SLOTS)[number]["id"];
+export type DynamicArticlePhotoSlotId = `article-${string}`;
+export type InlinePhotoSlotId = StaticInlinePhotoSlotId | DynamicArticlePhotoSlotId;
 
 export const INLINE_PHOTO_GROUPS: readonly InlinePhotoGroup[] = [
   "Homepage",
@@ -429,12 +431,51 @@ const SLOT_BY_ID = new Map<string, InlinePhotoSlot>(
   INLINE_PHOTO_SLOTS.map((slot) => [slot.id, slot]),
 );
 
-export function isInlinePhotoSlotId(value: string): value is InlinePhotoSlotId {
-  return SLOT_BY_ID.has(value);
+const ARTICLE_SLOT_ID_RE = /^article-[a-z0-9][a-z0-9-]{0,54}$/;
+
+export function isArticlePhotoSlotId(value: string): value is DynamicArticlePhotoSlotId {
+  return ARTICLE_SLOT_ID_RE.test(value);
 }
 
-export function getInlinePhotoSlot(slotId: string): InlinePhotoSlot | undefined {
-  return SLOT_BY_ID.get(slotId);
+export function articlePhotoSlotId(
+  articleHref: string,
+  blockIndex: number,
+  pairIndex?: number,
+): DynamicArticlePhotoSlotId {
+  const slug =
+    articleHref
+      .replace(/^\/+|\/+$/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 44)
+      .replace(/-+$/, "") || "post";
+  const suffix = pairIndex === undefined ? `${blockIndex}` : `${blockIndex}-${pairIndex}`;
+  return `article-${slug}-${suffix}` as DynamicArticlePhotoSlotId;
+}
+
+export function isInlinePhotoSlotId(value: string): value is InlinePhotoSlotId {
+  return SLOT_BY_ID.has(value) || isArticlePhotoSlotId(value);
+}
+
+export function getInlinePhotoSlot(
+  slotId: string,
+  fallback?: { label?: string; reference?: string; aspect?: InlinePhotoAspect },
+): InlinePhotoSlot | undefined {
+  const registered = SLOT_BY_ID.get(slotId);
+  if (registered) return registered;
+  if (isArticlePhotoSlotId(slotId)) {
+    return {
+      id: slotId,
+      group: "Service & Materials Pages",
+      page: "/blog/",
+      pageLabel: "Blog Article",
+      label: fallback?.label || "Article inline photo",
+      reference: fallback?.reference || slotId,
+      aspect: fallback?.aspect || "4/3",
+    };
+  }
+  return undefined;
 }
 
 export function isSafeLocalImagePath(src: string): boolean {

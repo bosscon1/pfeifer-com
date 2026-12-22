@@ -78,6 +78,9 @@ export function InlinePhotoPlaceholder({
             manifest={manifest}
             onUpdated={setManifest}
             onClose={() => setSwapOpen(false)}
+            fallbackLabel={label}
+            fallbackReference={reference}
+            fallbackAspect={aspect}
           />
         ) : null}
       </>
