@@ -4,11 +4,6 @@ import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { SERVICES } from "@/data/site";
 
-const extra = [
-  { src: "/images/deck-stairs.jpg", alt: "Rebuilt deck stairs and railings", cat: "Decks" },
-  { src: "/images/porch.jpg", alt: "Screened porch addition", cat: "Porches" },
-];
-
 export const Route = createFileRoute("/portfolio/")({
   head: () =>
     routeHead({
@@ -36,12 +31,6 @@ function Portfolio() {
               <h2 className="mt-3 font-display text-xl text-ink group-hover:text-pfeifer">{s.title}</h2>
               <p className="mt-1 text-sm text-muted">{s.blurb}</p>
             </Link>
-          ))}
-          {extra.map((e) => (
-            <figure key={e.src}>
-              <img src={e.src} alt={e.alt} className="aspect-16/10 w-full object-cover" />
-              <figcaption className="mt-3 font-display text-xl text-ink">{e.cat}</figcaption>
-            </figure>
           ))}
         </div>
       </section>
