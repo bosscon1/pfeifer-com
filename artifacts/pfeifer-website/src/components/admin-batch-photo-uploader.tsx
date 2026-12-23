@@ -10,6 +10,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
+import { useSiteContact } from "@/components/site-contact-provider";
 import { showAdminToast } from "@/lib/admin-toast";
 import {
   encodeAiPreviewWebp,
@@ -17,6 +18,7 @@ import {
   extractDroppedImageFiles,
   extractExifFromFile,
   isSupportedImageFile,
+  type BakeWatermarkOptions,
 } from "@/lib/browser-image-prep";
 import { GALLERY_CATEGORIES, type GalleryCategory } from "@/lib/gallery";
 import {
@@ -75,6 +77,7 @@ export function AdminBatchPhotoUploader({
   const [defaultCity, setDefaultCity] = useState("");
   const [customCityMode, setCustomCityMode] = useState(false);
   const [defaultFeature, setDefaultFeature] = useState("");
+  const [bakeWatermark, setBakeWatermark] = useState(true);
   const [queue, setQueue] = useState<QueuedPhoto[]>([]);
   const [dragActive, setDragActive] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -85,6 +88,8 @@ export function AdminBatchPhotoUploader({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const previewUrlsRef = useRef<Set<string>>(new Set());
 
+  const siteContact = useSiteContact();
+  const activeWatermarkText = siteContact.watermarkText.trim();
   const profile = CATEGORY_SEO_PROFILES[category];
   const liveHost = isLivePfeiferHost();
 
@@ -365,13 +370,26 @@ export function AdminBatchPhotoUploader({
     const CONCURRENCY = 2;
     let cursor = 0;
 
+    const watermarkToBake: BakeWatermarkOptions | undefined =
+      bakeWatermark && activeWatermarkText
+        ? {
+            text: activeWatermarkText,
+            size: siteContact.watermarkSize,
+            opacity: siteContact.watermarkOpacity,
+          }
+        : undefined;
+
     async function worker() {
       while (cursor < ordered.length) {
         const current = ordered[cursor++];
         if (!current) break;
         updateItem(current.id, { status: "encoding", error: undefined });
         try {
-          const { large, thumb } = await encodeBatchWebpPair(current.file, current.rotateDeg);
+          const { large, thumb } = await encodeBatchWebpPair(
+            current.file,
+            current.rotateDeg,
+            watermarkToBake,
+          );
           updateItem(current.id, { status: "uploading" });
           const effectiveAlt =
             current.alt.trim() ||
@@ -396,6 +414,7 @@ export function AdminBatchPhotoUploader({
               height: large.height,
               takenAt: current.takenAt ?? undefined,
               prepend: true,
+              watermarked: Boolean(watermarkToBake),
             });
             onFolderUpdated(res.folder);
             updateItem(current.id, {
@@ -416,6 +435,7 @@ export function AdminBatchPhotoUploader({
                 height: large.height,
                 takenAt: current.takenAt ?? undefined,
                 prepend: true,
+                watermarked: Boolean(watermarkToBake),
               },
             });
             onFolderUpdated(res.folder);
@@ -591,6 +611,27 @@ export function AdminBatchPhotoUploader({
           );
         })}
       </div>
+
+      {/* Watermark bake-in toggle */}
+      {activeWatermarkText ? (
+        <label className="mt-4 flex cursor-pointer items-start gap-2.5 border border-line bg-cream/40 px-3.5 py-2.5 text-xs text-ink">
+          <input
+            type="checkbox"
+            checked={bakeWatermark}
+            disabled={uploading}
+            onChange={(e) => setBakeWatermark(e.target.checked)}
+            className="mt-0.5 size-4 accent-pfeifer"
+          />
+          <span>
+            <strong>Bake watermark (“{activeWatermarkText}”) into uploaded WebP files</strong>
+            <span className="block text-muted">
+              Permanently stamps the centered watermark at {siteContact.watermarkSize}px /{" "}
+              {siteContact.watermarkOpacity}% opacity during browser optimization and skips the
+              CSS overlay on those photos so they never double-watermark.
+            </span>
+          </span>
+        </label>
+      ) : null}
 
       {/* Drag & drop zone */}
       <div

@@ -160,6 +160,7 @@ export async function phpUploadBatchWebpPhoto(data: {
   height?: number;
   takenAt?: string;
   prepend?: boolean;
+  watermarked?: boolean;
 }): Promise<{
   name: string;
   largeUrl: string;
@@ -176,6 +177,7 @@ export async function phpUploadBatchWebpPhoto(data: {
   form.set("feature", data.feature);
   form.set("alt", data.alt);
   form.set("prepend", data.prepend === false ? "0" : "1");
+  form.set("watermarked", data.watermarked ? "1" : "0");
   if (data.width) form.set("width", String(data.width));
   if (data.height) form.set("height", String(data.height));
   if (data.takenAt) form.set("takenAt", data.takenAt);

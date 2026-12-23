@@ -57,6 +57,7 @@ function bridge_public_album(?mysqli $db, string $category): array
         if (isset($meta['height'])) $photo['height'] = $meta['height'];
         if (isset($meta['city'])) $photo['city'] = $meta['city'];
         if (isset($meta['style'])) $photo['style'] = $meta['style'];
+        if (!empty($meta['watermarked'])) $photo['watermarked'] = true;
         $photos[] = $photo;
     }
 

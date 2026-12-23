@@ -74,6 +74,7 @@ export type GalleryAlbum = {
     height?: number;
     city?: string;
     style?: string;
+    watermarked?: boolean;
   }[];
   photosPerPage?: number;
 };
@@ -369,6 +370,7 @@ function toAlbum(folder: GalleryFolder): GalleryAlbum {
       ...(meta?.height ? { height: meta.height } : {}),
       ...(meta?.city ? { city: meta.city } : {}),
       ...(meta?.style ? { style: meta.style } : {}),
+      ...(meta?.watermarked ? { watermarked: true } : {}),
     };
   });
   const featured = folder.featured;
@@ -672,6 +674,7 @@ export const uploadBatchWebpPhoto = createServerFn({ method: "POST" })
       height: z.number().int().min(100).max(8000).optional(),
       takenAt: z.string().max(40).optional(),
       prepend: z.boolean().optional().default(true),
+      watermarked: z.boolean().optional().default(false),
     }),
   )
   .handler(async ({ data, context }) => {
@@ -730,6 +733,7 @@ export const uploadBatchWebpPhoto = createServerFn({ method: "POST" })
         ...(data.width ? { width: data.width } : {}),
         ...(data.height ? { height: data.height } : {}),
         ...(data.takenAt ? { takenAt: data.takenAt } : {}),
+        ...(data.watermarked ? { watermarked: true } : {}),
         uploadedAt: new Date().toISOString(),
       },
     };

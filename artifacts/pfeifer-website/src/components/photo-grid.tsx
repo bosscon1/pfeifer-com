@@ -164,7 +164,7 @@ export function PhotoGrid({
                       aria-label={`View larger: ${item.alt}`}
                     >
                       <img src={withBase(item.src)} alt={item.alt} loading="lazy" className="block w-full" />
-                      <WatermarkOverlay variant="thumbnail" />
+                      {item.watermarked ? null : <WatermarkOverlay variant="thumbnail" />}
                     </button>
                   </figure>
                 ))}
@@ -189,7 +189,7 @@ export function PhotoGrid({
                       loading="lazy"
                       className="aspect-16/10 w-full object-cover"
                     />
-                    <WatermarkOverlay variant="thumbnail" />
+                    {item.watermarked ? null : <WatermarkOverlay variant="thumbnail" />}
                   </button>
                 </figure>
               );

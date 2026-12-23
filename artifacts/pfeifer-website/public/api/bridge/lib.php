@@ -182,10 +182,22 @@ function bridge_ensure_gallery_meta_table(mysqli $db): void
             width INT NULL,
             height INT NULL,
             taken_at VARCHAR(40) NOT NULL DEFAULT \'\',
+            watermarked TINYINT(1) NOT NULL DEFAULT 0,
             updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY (category, file_name)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
     );
+    try {
+        $check = $db->query("SHOW COLUMNS FROM pfeifer_gallery_photo_meta LIKE 'watermarked'");
+        if ($check && $check->num_rows === 0) {
+            $db->query('ALTER TABLE pfeifer_gallery_photo_meta ADD COLUMN watermarked TINYINT(1) NOT NULL DEFAULT 0');
+        }
+        if ($check) {
+            $check->free();
+        }
+    } catch (Throwable $e) {
+        // ignore if already present
+    }
 }
 
 function bridge_read_gallery_meta(?mysqli $db, string $category): array
@@ -195,7 +207,7 @@ function bridge_read_gallery_meta(?mysqli $db, string $category): array
     }
     bridge_ensure_gallery_meta_table($db);
     $stmt = $db->prepare(
-        'SELECT file_name, alt_text, city, style_label, feature_text, width, height, taken_at
+        'SELECT file_name, alt_text, city, style_label, feature_text, width, height, taken_at, watermarked
          FROM pfeifer_gallery_photo_meta WHERE category = ?'
     );
     if (!$stmt) {
@@ -214,6 +226,7 @@ function bridge_read_gallery_meta(?mysqli $db, string $category): array
         if ($row['width'] !== null) $entry['width'] = (int) $row['width'];
         if ($row['height'] !== null) $entry['height'] = (int) $row['height'];
         if ($row['taken_at'] !== '') $entry['takenAt'] = (string) $row['taken_at'];
+        if (!empty($row['watermarked'])) $entry['watermarked'] = true;
         $out[(string) $row['file_name']] = $entry;
     }
     $stmt->close();
@@ -230,9 +243,10 @@ function bridge_save_gallery_photo_meta(mysqli $db, string $category, string $fi
     $width = isset($meta['width']) && (int) $meta['width'] > 0 ? (int) $meta['width'] : null;
     $height = isset($meta['height']) && (int) $meta['height'] > 0 ? (int) $meta['height'] : null;
     $takenAt = substr(trim((string) ($meta['takenAt'] ?? '')), 0, 40);
+    $watermarked = !empty($meta['watermarked']) ? 1 : 0;
     $stmt = $db->prepare(
-        'INSERT INTO pfeifer_gallery_photo_meta (category, file_name, alt_text, city, style_label, feature_text, width, height, taken_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        'INSERT INTO pfeifer_gallery_photo_meta (category, file_name, alt_text, city, style_label, feature_text, width, height, taken_at, watermarked)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON DUPLICATE KEY UPDATE
             alt_text = VALUES(alt_text),
             city = VALUES(city),
@@ -240,12 +254,13 @@ function bridge_save_gallery_photo_meta(mysqli $db, string $category, string $fi
             feature_text = VALUES(feature_text),
             width = VALUES(width),
             height = VALUES(height),
-            taken_at = VALUES(taken_at)'
+            taken_at = VALUES(taken_at),
+            watermarked = VALUES(watermarked)'
     );
     if (!$stmt) {
         return;
     }
-    $stmt->bind_param('ssssssiis', $category, $fileName, $alt, $city, $style, $feature, $width, $height, $takenAt);
+    $stmt->bind_param('ssssssiisi', $category, $fileName, $alt, $city, $style, $feature, $width, $height, $takenAt, $watermarked);
     $stmt->execute();
     $stmt->close();
 }

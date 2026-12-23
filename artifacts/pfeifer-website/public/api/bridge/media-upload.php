@@ -76,6 +76,7 @@ try {
             'width' => isset($_POST['width']) ? (int) $_POST['width'] : null,
             'height' => isset($_POST['height']) ? (int) $_POST['height'] : null,
             'takenAt' => (string) ($_POST['takenAt'] ?? ''),
+            'watermarked' => ($_POST['watermarked'] ?? '0') === '1',
         ]);
 
         // Prepend newest photo to sort_order when requested (default true)

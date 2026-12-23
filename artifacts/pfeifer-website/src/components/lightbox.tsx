@@ -13,6 +13,7 @@ export type LightboxPhoto = {
   height?: number;
   city?: string;
   style?: string;
+  watermarked?: boolean;
 };
 
 export function Lightbox({
@@ -105,7 +106,7 @@ export function Lightbox({
             alt={photo.alt}
             className="max-h-[78dvh] w-auto max-w-full object-contain"
           />
-          <WatermarkOverlay variant="lightbox" />
+          {photo.watermarked ? null : <WatermarkOverlay variant="lightbox" />}
         </div>
         <figcaption className="mt-4 text-center text-sm text-paper/85">
           {photo.caption ?? photo.alt}

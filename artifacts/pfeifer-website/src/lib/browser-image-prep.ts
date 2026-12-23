@@ -185,6 +185,12 @@ export type EncodedWebpVariant = {
   bytes: number;
 };
 
+export type BakeWatermarkOptions = {
+  text: string;
+  size: number;
+  opacity: number;
+};
+
 function blobToDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -234,6 +240,38 @@ async function loadOrientedSource(file: File): Promise<{
   }
 }
 
+function drawCenteredWatermark(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  watermark: BakeWatermarkOptions,
+): void {
+  const text = watermark.text.trim();
+  if (!text) return;
+  // Scale font proportionally relative to an 800px lightbox reference width so
+  // 1600px large WebPs and 800px thumbnails look consistent at display size.
+  const baseScale = width / 800;
+  let fontPx = Math.max(12, Math.round(watermark.size * baseScale));
+  const maxWidth = width * 0.86;
+  ctx.save();
+  ctx.font = `600 ${fontPx}px "Inter", system-ui, -apple-system, sans-serif`;
+  const measured = ctx.measureText(text).width;
+  if (measured > maxWidth && measured > 0) {
+    fontPx = Math.max(10, Math.floor((fontPx * maxWidth) / measured));
+    ctx.font = `600 ${fontPx}px "Inter", system-ui, -apple-system, sans-serif`;
+  }
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.globalAlpha = Math.max(0.05, Math.min(0.8, watermark.opacity / 100));
+  ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+  ctx.shadowBlur = Math.max(4, Math.round(fontPx * 0.25));
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = Math.max(1, Math.round(fontPx * 0.06));
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(text, width / 2, height / 2);
+  ctx.restore();
+}
+
 function renderVariant(
   source: ImageBitmap | HTMLImageElement,
   srcW: number,
@@ -241,6 +279,7 @@ function renderVariant(
   maxEdge: number,
   quality: number,
   rotateDeg: number,
+  watermark?: BakeWatermarkOptions,
 ): Promise<EncodedWebpVariant> {
   const normalizedRot = ((rotateDeg % 360) + 360) % 360;
   const swapped = normalizedRot === 90 || normalizedRot === 270;
@@ -268,6 +307,10 @@ function renderVariant(
   const drawH = swapped ? outW : outH;
   ctx.drawImage(source, -drawW / 2, -drawH / 2, drawW, drawH);
   ctx.restore();
+
+  if (watermark && watermark.text.trim()) {
+    drawCenteredWatermark(ctx, outW, outH, watermark);
+  }
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(
@@ -302,12 +345,13 @@ function renderVariant(
 export async function encodeBatchWebpPair(
   file: File,
   rotateDeg = 0,
+  watermark?: BakeWatermarkOptions,
 ): Promise<{ large: EncodedWebpVariant; thumb: EncodedWebpVariant }> {
   const loaded = await loadOrientedSource(file);
   try {
     const [large, thumb] = await Promise.all([
-      renderVariant(loaded.source, loaded.width, loaded.height, 1600, 0.85, rotateDeg),
-      renderVariant(loaded.source, loaded.width, loaded.height, 800, 0.8, rotateDeg),
+      renderVariant(loaded.source, loaded.width, loaded.height, 1600, 0.85, rotateDeg, watermark),
+      renderVariant(loaded.source, loaded.width, loaded.height, 800, 0.8, rotateDeg, watermark),
     ]);
     return { large, thumb };
   } finally {

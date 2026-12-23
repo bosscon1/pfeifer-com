@@ -112,6 +112,7 @@ export type PhotoMetaEntry = {
   height?: number;
   takenAt?: string;
   uploadedAt?: string;
+  watermarked?: boolean;
 };
 
 function haversineMiles(lat1: number, lng1: number, lat2: number, lng2: number): number {

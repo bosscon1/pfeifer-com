@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdminBatchPhotoUploader } from "@/components/admin-batch-photo-uploader";
 import { AdminInlinePhotosPanel } from "@/components/admin-inline-photos";
 import { AdminShell } from "@/components/admin-shell";
+import { AdminWatermarkCard } from "@/components/admin-watermark-card";
 import { showAdminToast } from "@/lib/admin-toast";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import {
@@ -458,6 +459,8 @@ function AdminPhotos() {
         </div>
         {pageSizeNote ? <p className="mt-3 text-sm font-medium text-pfeifer">{pageSizeNote}</p> : null}
       </section>
+
+      <AdminWatermarkCard ready={isLivePfeiferHost() || (!isPending && Boolean(userId))} />
 
       <AdminBatchPhotoUploader
         category={category}
