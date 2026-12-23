@@ -33,22 +33,31 @@ function bridge_public_album(?mysqli $db, string $category): array
         $byName[$file['name']] = $file;
     }
 
+    $metaByName = bridge_read_gallery_meta($db, $category);
+
     $photos = [];
     foreach ($folder['order'] as $name) {
         $large = $byName[$name] ?? null;
         if (!$large) {
             continue;
         }
-        $thumbName = preg_replace('/\.jpe?g$/i', '-thumb.jpg', $name);
+        $thumbName = preg_match('/\.webp$/i', $name)
+            ? preg_replace('/\.webp$/i', '-thumb.webp', $name)
+            : preg_replace('/\.jpe?g$/i', '-thumb.jpg', $name);
         $thumb = is_string($thumbName) ? ($byName[$thumbName] ?? null) : null;
-        $alt = preg_replace('/\.jpe?g$/i', '', $name) ?? $name;
-        $alt = str_replace('-', ' ', $alt);
-        $photos[] = [
+        $meta = $metaByName[$name] ?? [];
+        $fallbackAlt = str_replace('-', ' ', preg_replace('/\.(?:jpe?g|webp)$/i', '', $name) ?? $name);
+        $photo = [
             'name' => $name,
             'src' => $thumb ? $thumb['url'] : $large['url'],
             'fullSrc' => $large['url'],
-            'alt' => $alt,
+            'alt' => (isset($meta['alt']) && $meta['alt'] !== '') ? $meta['alt'] : $fallbackAlt,
         ];
+        if (isset($meta['width'])) $photo['width'] = $meta['width'];
+        if (isset($meta['height'])) $photo['height'] = $meta['height'];
+        if (isset($meta['city'])) $photo['city'] = $meta['city'];
+        if (isset($meta['style'])) $photo['style'] = $meta['style'];
+        $photos[] = $photo;
     }
 
     $featuredName = $folder['featured'] ?? null;

@@ -19,6 +19,12 @@ import {
   type GalleryCategory,
 } from "@/lib/gallery";
 import {
+  buildSeoAlt,
+  buildSeoStemBase,
+  CATEGORY_SEO_PROFILES,
+  type PhotoMetaEntry,
+} from "@/lib/gallery-seo";
+import {
   pingGalleryMysql,
   readGallerySettings,
   readGlobalPhotosPerPage,
@@ -50,6 +56,7 @@ export type GalleryFolder = {
   videoName: string | null;
   videoUrl: string | null;
   publicPath: string;
+  meta?: Record<string, PhotoMetaEntry>;
 };
 
 export type GalleryAlbum = {
@@ -58,7 +65,16 @@ export type GalleryAlbum = {
   featuredUrl: string | null;
   overlay: number;
   videoUrl: string | null;
-  photos: { src: string; fullSrc: string; alt: string; name: string }[];
+  photos: {
+    src: string;
+    fullSrc: string;
+    alt: string;
+    name: string;
+    width?: number;
+    height?: number;
+    city?: string;
+    style?: string;
+  }[];
   photosPerPage?: number;
 };
 
@@ -91,12 +107,31 @@ async function writePhotosPerPage(value: number): Promise<number> {
   return clamped;
 }
 
-type Manifest = { featured?: string; order?: string[]; overlay?: number; video?: string | null };
+type Manifest = {
+  featured?: string;
+  order?: string[];
+  overlay?: number;
+  video?: string | null;
+  meta?: Record<string, PhotoMetaEntry>;
+};
+
+function isPhotoLargeName(name: string): boolean {
+  const lower = name.toLowerCase();
+  if (lower.startsWith(".") || lower.endsWith("-thumb.jpg") || lower.endsWith("-thumb.webp")) {
+    return false;
+  }
+  return lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".webp");
+}
+
+function thumbNameFor(largeName: string): string {
+  if (/\.webp$/i.test(largeName)) return largeName.replace(/\.webp$/i, "-thumb.webp");
+  return largeName.replace(/\.jpe?g$/i, "-thumb.jpg");
+}
 
 async function dirHasPhotos(dir: string): Promise<boolean> {
   try {
     const names = await readdir(dir);
-    return names.some((n) => n.endsWith(".jpg") && !n.endsWith("-thumb.jpg") && !n.startsWith("."));
+    return names.some(isPhotoLargeName);
   } catch {
     return false;
   }
@@ -117,8 +152,9 @@ async function ensureFolders() {
 }
 
 function kindOf(name: string): GalleryFile["kind"] {
-  if (name.endsWith("-thumb.jpg")) return "thumb";
-  if (name.endsWith(".jpg") || name.endsWith(".jpeg")) return "large";
+  const lower = name.toLowerCase();
+  if (lower.endsWith("-thumb.jpg") || lower.endsWith("-thumb.webp")) return "thumb";
+  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".webp")) return "large";
   return "other";
 }
 
@@ -132,11 +168,14 @@ async function readFileManifest(dir: string): Promise<Manifest> {
         : typeof raw.video === "string"
           ? raw.video
           : undefined;
+    const meta =
+      raw.meta && typeof raw.meta === "object" && !Array.isArray(raw.meta) ? raw.meta : undefined;
     return {
       featured: typeof raw.featured === "string" ? raw.featured : undefined,
       order: Array.isArray(raw.order) ? raw.order.filter((n) => typeof n === "string") : undefined,
       overlay,
       video,
+      meta,
     };
   } catch {
     return { overlay: DEFAULT_OVERLAY };
@@ -152,6 +191,7 @@ async function readManifest(category: string, dir: string): Promise<Manifest> {
     order: remote.order ?? file.order,
     overlay: remote.overlay ?? file.overlay,
     video: remote.video !== undefined ? remote.video : file.video,
+    meta: file.meta,
   };
 }
 
@@ -168,6 +208,7 @@ async function writeManifest(category: string, dir: string, patch: Manifest) {
     order: patch.order !== undefined ? patch.order : prev.order,
     overlay: patch.overlay !== undefined ? clampOverlay(patch.overlay) : prev.overlay,
     video: patch.video !== undefined ? patch.video : prev.video,
+    meta: patch.meta !== undefined ? patch.meta : prev.meta,
   };
   const out: Record<string, unknown> = {};
   if (next.featured) out.featured = next.featured;
@@ -175,6 +216,7 @@ async function writeManifest(category: string, dir: string, patch: Manifest) {
   if (typeof next.overlay === "number") out.overlay = next.overlay;
   if (next.video === null) out.video = null;
   else if (next.video) out.video = next.video;
+  if (next.meta && Object.keys(next.meta).length > 0) out.meta = next.meta;
   await writeGallerySettings(category, next);
   await writeFile(join(dir, "gallery.json"), `${JSON.stringify(out, null, 2)}\n`);
 }
@@ -252,6 +294,7 @@ async function readFolder(category: GalleryCategory): Promise<GalleryFolder> {
     videoName: video?.name ?? null,
     videoUrl: video?.url ?? null,
     publicPath: store.urlBase,
+    meta: manifest.meta,
   };
 }
 
@@ -260,7 +303,18 @@ function nextNumber(existing: string[], city: string, what: string): number {
   let max = 0;
   for (const name of existing) {
     if (!name.startsWith(prefix) || name.includes("-thumb.")) continue;
-    const m = name.match(/-(\d+)\.jpe?g$/i);
+    const m = name.match(/-(\d+)\.(?:jpe?g|webp)$/i);
+    if (m) max = Math.max(max, Number(m[1]));
+  }
+  return max + 1;
+}
+
+function nextSeoNumber(existing: string[], stemBase: string): number {
+  const prefix = `${stemBase}-`;
+  let max = 0;
+  for (const name of existing) {
+    if (!name.startsWith(prefix) || name.includes("-thumb.")) continue;
+    const m = name.match(/-(\d+)\.(?:jpe?g|webp)$/i);
     if (m) max = Math.max(max, Number(m[1]));
   }
   return max + 1;
@@ -302,14 +356,19 @@ function runProcessor(src: string, large: string, thumb: string): Promise<{
 function toAlbum(folder: GalleryFolder): GalleryAlbum {
   const larges = folder.order;
   const photos = larges.map((name) => {
-    const thumb = name.replace(/\.jpe?g$/i, "-thumb.jpg");
+    const thumb = thumbNameFor(name);
     const thumbFile = folder.files.find((f) => f.name === thumb);
     const largeFile = folder.files.find((f) => f.name === name);
+    const meta = folder.meta?.[name];
     return {
       name,
       src: thumbFile?.url ?? largeFile?.url ?? "",
       fullSrc: largeFile?.url ?? "",
-      alt: name.replace(/\.jpe?g$/i, "").replace(/-/g, " "),
+      alt: meta?.alt?.trim() || name.replace(/\.(?:jpe?g|webp)$/i, "").replace(/-/g, " "),
+      ...(meta?.width ? { width: meta.width } : {}),
+      ...(meta?.height ? { height: meta.height } : {}),
+      ...(meta?.city ? { city: meta.city } : {}),
+      ...(meta?.style ? { style: meta.style } : {}),
     };
   });
   const featured = folder.featured;
@@ -405,19 +464,25 @@ export const deleteGalleryPhoto = createServerFn({ method: "POST" })
     if (data.name.includes("/") || data.name.includes("\\") || data.name.startsWith(".")) {
       throw new Error("Invalid file name.");
     }
-    if (!data.name.endsWith(".jpg") && !data.name.endsWith(".jpeg")) {
-      throw new Error("Only gallery JPEGs can be deleted here.");
+    if (
+      !data.name.endsWith(".jpg") &&
+      !data.name.endsWith(".jpeg") &&
+      !data.name.endsWith(".webp")
+    ) {
+      throw new Error("Only gallery JPEGs and WebPs can be deleted here.");
     }
     const store = await resolveStore(data.category);
     const folder = await readFolder(data.category);
     const allowed = new Set(folder.files.map((f) => f.name));
-    const largeName = data.name.endsWith("-thumb.jpg")
-      ? data.name.replace(/-thumb\.jpg$/i, ".jpg")
-      : data.name;
+    const largeName = data.name.endsWith("-thumb.webp")
+      ? data.name.replace(/-thumb\.webp$/i, ".webp")
+      : data.name.endsWith("-thumb.jpg")
+        ? data.name.replace(/-thumb\.jpg$/i, ".jpg")
+        : data.name;
     if (!allowed.has(largeName) && !allowed.has(data.name)) {
       throw new Error("That photo is not in this folder.");
     }
-    const thumbName = largeName.replace(/\.jpe?g$/i, "-thumb.jpg");
+    const thumbName = thumbNameFor(largeName);
     for (const name of [largeName, thumbName]) {
       try {
         await unlink(join(store.dir, name));
@@ -427,7 +492,13 @@ export const deleteGalleryPhoto = createServerFn({ method: "POST" })
     }
     const order = folder.order.filter((n) => n !== largeName);
     const featured = folder.featured === largeName ? order[0] ?? null : folder.featured;
-    await writeManifest(data.category, store.dir, { featured: featured ?? undefined, order });
+    const nextMeta = folder.meta ? { ...folder.meta } : undefined;
+    if (nextMeta && largeName in nextMeta) delete nextMeta[largeName];
+    await writeManifest(data.category, store.dir, {
+      featured: featured ?? undefined,
+      order,
+      ...(nextMeta ? { meta: nextMeta } : {}),
+    });
     return { folder: await readFolder(data.category), deleted: largeName };
   });
 
@@ -577,4 +648,197 @@ export const deleteGalleryVideo = createServerFn({ method: "POST" })
     await mkdir(store.dir, { recursive: true });
     await writeManifest(data.category, store.dir, { video: null });
     return readFolder(data.category);
+  });
+
+function isWebpBuffer(buf: Buffer): boolean {
+  return (
+    buf.byteLength >= 12 &&
+    buf.subarray(0, 4).toString("ascii") === "RIFF" &&
+    buf.subarray(8, 12).toString("ascii") === "WEBP"
+  );
+}
+
+export const uploadBatchWebpPhoto = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .validator(
+    z.object({
+      category: z.string(),
+      city: z.string().max(60).optional().default(""),
+      feature: z.string().max(80).optional().default(""),
+      alt: z.string().max(220).optional().default(""),
+      largeDataUrl: z.string().min(32),
+      thumbDataUrl: z.string().min(32),
+      width: z.number().int().min(100).max(8000).optional(),
+      height: z.number().int().min(100).max(8000).optional(),
+      takenAt: z.string().max(40).optional(),
+      prepend: z.boolean().optional().default(true),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    await assertStaffUser(context.userId);
+    if (!isGalleryCategory(data.category)) throw new Error("Pick a gallery folder.");
+
+    const largeBuf = decodeImage(data.largeDataUrl);
+    const thumbBuf = decodeImage(data.thumbDataUrl);
+    if (!isWebpBuffer(largeBuf) || !isWebpBuffer(thumbBuf)) {
+      throw new Error("Expected WebP image data.");
+    }
+    if (largeBuf.byteLength > 8 * 1024 * 1024 || thumbBuf.byteLength > 3 * 1024 * 1024) {
+      throw new Error("Encoded WebP photo is too large.");
+    }
+
+    await ensureFolders();
+    const store = await resolveStore(data.category);
+    await mkdir(store.dir, { recursive: true });
+    const folder = await readFolder(data.category);
+
+    const stemBase = buildSeoStemBase({
+      category: data.category,
+      feature: data.feature,
+      city: data.city,
+    });
+    const seq = nextSeoNumber(
+      folder.files.map((f) => f.name),
+      stemBase,
+    );
+    const pad = String(seq).padStart(2, "0");
+    const largeName = `${stemBase}-${pad}.webp`;
+    const thumbName = `${stemBase}-${pad}-thumb.webp`;
+
+    await writeFile(join(store.dir, largeName), largeBuf);
+    await writeFile(join(store.dir, thumbName), thumbBuf);
+
+    const profile = CATEGORY_SEO_PROFILES[data.category];
+    const cleanAlt =
+      data.alt.trim() ||
+      buildSeoAlt({
+        category: data.category,
+        feature: data.feature,
+        city: data.city,
+      });
+
+    const nextOrder = data.prepend
+      ? [largeName, ...folder.order.filter((n) => n !== largeName)]
+      : [...folder.order.filter((n) => n !== largeName), largeName];
+    const nextMeta: Record<string, PhotoMetaEntry> = {
+      ...(folder.meta ?? {}),
+      [largeName]: {
+        alt: cleanAlt,
+        ...(data.city.trim() ? { city: data.city.trim() } : {}),
+        style: profile.styleLabel,
+        ...(data.feature.trim() ? { feature: data.feature.trim() } : {}),
+        ...(data.width ? { width: data.width } : {}),
+        ...(data.height ? { height: data.height } : {}),
+        ...(data.takenAt ? { takenAt: data.takenAt } : {}),
+        uploadedAt: new Date().toISOString(),
+      },
+    };
+
+    await writeManifest(data.category, store.dir, {
+      order: nextOrder,
+      featured: folder.featured ?? largeName,
+      meta: nextMeta,
+    });
+
+    const updatedFolder = await readFolder(data.category);
+    return {
+      name: largeName,
+      largeUrl: withBase(`${store.urlBase}/${largeName}`),
+      thumbUrl: withBase(`${store.urlBase}/${thumbName}`),
+      largeKb: Math.round(largeBuf.byteLength / 1024),
+      thumbKb: Math.round(thumbBuf.byteLength / 1024),
+      alt: cleanAlt,
+      folder: updatedFolder,
+    };
+  });
+
+export const describeBatchPhotos = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .validator(
+    z.object({
+      category: z.string(),
+      city: z.string().max(60).optional().default(""),
+      photos: z
+        .array(
+          z.object({
+            id: z.string().min(1).max(64),
+            dataUrl: z.string().min(32),
+            city: z.string().max(60).optional().default(""),
+          }),
+        )
+        .min(1)
+        .max(6),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    await assertStaffUser(context.userId);
+    if (!isGalleryCategory(data.category)) throw new Error("Pick a gallery folder.");
+
+    const baseURL = process.env.AI_INTEGRATIONS_OPENAI_BASE_URL;
+    const apiKey = process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
+    if (!baseURL || !apiKey) {
+      throw new Error("AI Assist is not configured in this environment.");
+    }
+
+    const { default: OpenAI } = await import("openai");
+    const openai = new OpenAI({ apiKey, baseURL });
+    const profile = CATEGORY_SEO_PROFILES[data.category];
+
+    const descriptions: Array<{ id: string; feature: string; alt: string }> = [];
+
+    for (const item of data.photos) {
+      const effectiveCity = (item.city || data.city || "").trim();
+      const cityHint = effectiveCity ? `City: ${effectiveCity}, GA.` : "City: Fayette/Coweta County, GA.";
+      const response = await openai.chat.completions.create({
+        model: "gpt-6-luna",
+        max_completion_tokens: 1024,
+        messages: [
+          {
+            role: "system",
+            content:
+              "You write concise, factual local-SEO photo tags and alt text for Pfeifer Building Company, a residential and commercial builder in Georgia. Return ONLY valid JSON with keys \"feature\" (2 to 4 plain words describing the standout visible material or architectural detail, e.g. \"Composite Cable Railing\" or \"White Oak Island\") and \"alt\" (one natural sentence, 10 to 18 words, naming the project style, visible detail, city if given, and Pfeifer Building Company). No markdown fences.",
+          },
+          {
+            role: "user",
+            content: [
+              {
+                type: "text",
+                text: `Category/Style: ${profile.styleLabel}. ${cityHint} Describe this project photo as JSON {"feature":"...","alt":"..."}.`,
+              },
+              {
+                type: "image_url",
+                image_url: { url: item.dataUrl, detail: "low" },
+              },
+            ],
+          },
+        ],
+      });
+
+      const raw = (response.choices[0]?.message?.content ?? "").trim();
+      let feature = "";
+      let alt = "";
+      try {
+        const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+        const parsed = JSON.parse(cleaned) as { feature?: unknown; alt?: unknown };
+        if (typeof parsed.feature === "string") feature = parsed.feature.trim().slice(0, 60);
+        if (typeof parsed.alt === "string") alt = parsed.alt.trim().slice(0, 200);
+      } catch {
+        feature = "";
+        alt = "";
+      }
+
+      descriptions.push({
+        id: item.id,
+        feature,
+        alt:
+          alt ||
+          buildSeoAlt({
+            category: data.category,
+            feature,
+            city: effectiveCity,
+          }),
+      });
+    }
+
+    return { descriptions };
   });

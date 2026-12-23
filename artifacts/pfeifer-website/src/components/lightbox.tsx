@@ -9,6 +9,10 @@ export type LightboxPhoto = {
   alt: string;
   fullSrc?: string;
   caption?: string;
+  width?: number;
+  height?: number;
+  city?: string;
+  style?: string;
 };
 
 export function Lightbox({

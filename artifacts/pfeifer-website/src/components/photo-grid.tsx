@@ -110,8 +110,34 @@ export function PhotoGrid({
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ImageGallery",
+    name: heading,
+    image: items.slice(0, 24).map((item) => ({
+      "@type": "ImageObject",
+      contentUrl: withBase(item.fullSrc ?? item.src),
+      thumbnailUrl: withBase(item.src),
+      description: item.alt,
+      ...(item.width ? { width: item.width } : {}),
+      ...(item.height ? { height: item.height } : {}),
+      ...(item.city
+        ? {
+            contentLocation: {
+              "@type": "Place",
+              name: /,\s*[A-Z]{2}$/.test(item.city) ? item.city : `${item.city}, GA`,
+            },
+          }
+        : {}),
+    })),
+  };
+
   return (
     <section id={id} className="scroll-mt-32 py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="mx-auto max-w-6xl px-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>

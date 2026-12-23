@@ -144,6 +144,124 @@ function bridge_media_name(string $category, string $city, string $what, string 
     return $prefix . '-' . bin2hex(random_bytes(10)) . '.' . $extension;
 }
 
+function bridge_seo_media_name(string $galleryDir, string $stemBase, string $extension = 'webp'): string
+{
+    $safeBase = strtolower(preg_replace('/[^a-z0-9]+/i', '-', trim($stemBase)) ?? 'pfeifer-project');
+    $safeBase = trim($safeBase, '-');
+    if ($safeBase === '') {
+        $safeBase = 'pfeifer-project';
+    }
+    $safeBase = substr($safeBase, 0, 72);
+    $safeBase = rtrim($safeBase, '-');
+    $max = 0;
+    if (is_dir($galleryDir)) {
+        $prefix = $safeBase . '-';
+        foreach (scandir($galleryDir) ?: [] as $existing) {
+            if (!str_starts_with($existing, $prefix) || str_contains($existing, '-thumb.')) {
+                continue;
+            }
+            if (preg_match('/-(\d+)\.(?:jpe?g|webp)$/i', $existing, $m)) {
+                $max = max($max, (int) $m[1]);
+            }
+        }
+    }
+    $seq = str_pad((string) ($max + 1), 2, '0', STR_PAD_LEFT);
+    return $safeBase . '-' . $seq . '.' . $extension;
+}
+
+function bridge_ensure_gallery_meta_table(mysqli $db): void
+{
+    $db->query(
+        'CREATE TABLE IF NOT EXISTS pfeifer_gallery_photo_meta (
+            category VARCHAR(64) NOT NULL,
+            file_name VARCHAR(180) NOT NULL,
+            alt_text VARCHAR(255) NOT NULL DEFAULT \'\',
+            city VARCHAR(80) NOT NULL DEFAULT \'\',
+            style_label VARCHAR(80) NOT NULL DEFAULT \'\',
+            feature_text VARCHAR(120) NOT NULL DEFAULT \'\',
+            width INT NULL,
+            height INT NULL,
+            taken_at VARCHAR(40) NOT NULL DEFAULT \'\',
+            updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY (category, file_name)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+    );
+}
+
+function bridge_read_gallery_meta(?mysqli $db, string $category): array
+{
+    if (!($db instanceof mysqli)) {
+        return [];
+    }
+    bridge_ensure_gallery_meta_table($db);
+    $stmt = $db->prepare(
+        'SELECT file_name, alt_text, city, style_label, feature_text, width, height, taken_at
+         FROM pfeifer_gallery_photo_meta WHERE category = ?'
+    );
+    if (!$stmt) {
+        return [];
+    }
+    $stmt->bind_param('s', $category);
+    $stmt->execute();
+    $res = $stmt->get_result();
+    $out = [];
+    while ($row = $res->fetch_assoc()) {
+        $entry = [];
+        if ($row['alt_text'] !== '') $entry['alt'] = (string) $row['alt_text'];
+        if ($row['city'] !== '') $entry['city'] = (string) $row['city'];
+        if ($row['style_label'] !== '') $entry['style'] = (string) $row['style_label'];
+        if ($row['feature_text'] !== '') $entry['feature'] = (string) $row['feature_text'];
+        if ($row['width'] !== null) $entry['width'] = (int) $row['width'];
+        if ($row['height'] !== null) $entry['height'] = (int) $row['height'];
+        if ($row['taken_at'] !== '') $entry['takenAt'] = (string) $row['taken_at'];
+        $out[(string) $row['file_name']] = $entry;
+    }
+    $stmt->close();
+    return $out;
+}
+
+function bridge_save_gallery_photo_meta(mysqli $db, string $category, string $fileName, array $meta): void
+{
+    bridge_ensure_gallery_meta_table($db);
+    $alt = substr(trim((string) ($meta['alt'] ?? '')), 0, 255);
+    $city = substr(trim((string) ($meta['city'] ?? '')), 0, 80);
+    $style = substr(trim((string) ($meta['style'] ?? '')), 0, 80);
+    $feature = substr(trim((string) ($meta['feature'] ?? '')), 0, 120);
+    $width = isset($meta['width']) && (int) $meta['width'] > 0 ? (int) $meta['width'] : null;
+    $height = isset($meta['height']) && (int) $meta['height'] > 0 ? (int) $meta['height'] : null;
+    $takenAt = substr(trim((string) ($meta['takenAt'] ?? '')), 0, 40);
+    $stmt = $db->prepare(
+        'INSERT INTO pfeifer_gallery_photo_meta (category, file_name, alt_text, city, style_label, feature_text, width, height, taken_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE
+            alt_text = VALUES(alt_text),
+            city = VALUES(city),
+            style_label = VALUES(style_label),
+            feature_text = VALUES(feature_text),
+            width = VALUES(width),
+            height = VALUES(height),
+            taken_at = VALUES(taken_at)'
+    );
+    if (!$stmt) {
+        return;
+    }
+    $stmt->bind_param('ssssssiis', $category, $fileName, $alt, $city, $style, $feature, $width, $height, $takenAt);
+    $stmt->execute();
+    $stmt->close();
+}
+
+function bridge_delete_gallery_photo_meta(mysqli $db, string $category, string $fileName): void
+{
+    bridge_ensure_gallery_meta_table($db);
+    $stmt = $db->prepare('DELETE FROM pfeifer_gallery_photo_meta WHERE category = ? AND file_name = ?');
+    if (!$stmt) {
+        return;
+    }
+    $stmt->bind_param('ss', $category, $fileName);
+    $stmt->execute();
+    $stmt->close();
+}
+
 function bridge_media_path(string $category, string $name): string
 {
     if (bridge_category($category) === null || $name === '' || basename($name) !== $name || str_starts_with($name, '.')) {
@@ -210,11 +328,21 @@ function bridge_media_files(string $category): array
         $dir = $root['dir'];
         if (!is_dir($dir)) continue;
         foreach (scandir($dir) ?: [] as $name) {
-            if ($name === '.' || $name === '..' || str_ends_with($name, '-thumb.jpg') || !preg_match('/\.jpg$/i', $name)) continue;
+            if (
+                $name === '.' ||
+                $name === '..' ||
+                str_ends_with(strtolower($name), '-thumb.jpg') ||
+                str_ends_with(strtolower($name), '-thumb.webp') ||
+                !preg_match('/\.(?:jpg|webp)$/i', $name)
+            ) {
+                continue;
+            }
             $path = $dir . '/' . $name;
             if (!is_file($path) || isset($seen[$name])) continue;
             $seen[$name] = true;
-            $thumb = preg_replace('/\.jpg$/i', '-thumb.jpg', $name);
+            $thumb = preg_match('/\.webp$/i', $name)
+                ? preg_replace('/\.webp$/i', '-thumb.webp', $name)
+                : preg_replace('/\.jpg$/i', '-thumb.jpg', $name);
             $thumbPath = $dir . '/' . $thumb;
             $files[] = [
                 'name' => $name,

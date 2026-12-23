@@ -1,5 +1,6 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AdminBatchPhotoUploader } from "@/components/admin-batch-photo-uploader";
 import { AdminInlinePhotosPanel } from "@/components/admin-inline-photos";
 import { AdminShell } from "@/components/admin-shell";
 import { showAdminToast } from "@/lib/admin-toast";
@@ -13,7 +14,6 @@ import {
   phpListGalleryFolders,
   phpSaveGalleryPreferences,
   phpSaveGallerySettings,
-  phpUploadGalleryPhotos,
   phpUploadGalleryVideo,
 } from "@/lib/php-bridge";
 import { LiveSetupNotice } from "@/components/live-setup-notice";
@@ -25,18 +25,17 @@ import {
   saveGalleryAlbum,
   saveGalleryHero,
   saveGalleryPreferences,
-  uploadGalleryPhotos,
   uploadGalleryVideo,
   type GalleryFolder,
 } from "@/lib/gallery.functions";
 import {
   clampPhotosPerPage,
   DEFAULT_GALLERY_PHOTOS_PER_PAGE,
-  GALLERY_CATEGORIES,
   GALLERY_PAGE_SIZE_PRESETS,
   galleryLabel,
   MAX_GALLERY_PHOTOS_PER_PAGE,
   MIN_GALLERY_PHOTOS_PER_PAGE,
+  type GalleryCategory,
 } from "@/lib/gallery";
 
 export const Route = createFileRoute("/admin/photos")({
@@ -59,17 +58,22 @@ function readAsDataUrl(file: File): Promise<string> {
 }
 
 function isPhpManagedPhoto(name: string): boolean {
-  return /^pfeifer-[a-z0-9-]+-[a-f0-9]{20}\.jpg$/i.test(name);
+  return (
+    /^pfeifer-[a-z0-9-]+-[a-f0-9]{20}\.jpg$/i.test(name) ||
+    (/^[a-z0-9][a-z0-9-]{2,90}\.webp$/i.test(name) && !name.toLowerCase().endsWith("-thumb.webp"))
+  );
+}
+
+function thumbUrlFor(url: string): string {
+  if (/\.webp$/i.test(url)) return url.replace(/\.webp$/i, "-thumb.webp");
+  return url.replace(/\.jpe?g$/i, "-thumb.jpg");
 }
 
 function AdminPhotos() {
   const { user, isPending } = useCurrentUserState();
   const userId = user?.id;
   const [folders, setFolders] = useState<GalleryFolder[]>([]);
-  const [category, setCategory] = useState("decks");
-  const [city, setCity] = useState("");
-  const [what, setWhat] = useState("");
-  const [files, setFiles] = useState<File[]>([]);
+  const [category, setCategory] = useState<GalleryCategory>("decks");
   const [busy, setBusy] = useState<"load" | "upload" | "hero" | "video" | null>("load");
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
@@ -307,8 +311,12 @@ function AdminPhotos() {
   }
 
   async function removePhoto(folder: GalleryFolder, name: string) {
-    const largeName = name.endsWith("-thumb.jpg") ? name.replace(/-thumb\.jpg$/i, ".jpg") : name;
-    const thumbName = largeName.replace(/\.jpe?g$/i, "-thumb.jpg");
+    const largeName = name.endsWith("-thumb.webp")
+      ? name.replace(/-thumb\.webp$/i, ".webp")
+      : name.endsWith("-thumb.jpg")
+        ? name.replace(/-thumb\.jpg$/i, ".jpg")
+        : name;
+    const thumbName = thumbUrlFor(largeName);
     setError("");
     setDeletePhase("working");
     setFolders((prev) =>
@@ -343,46 +351,6 @@ function AdminPhotos() {
     } finally {
       setPendingDelete(null);
       setDeletePhase(null);
-    }
-  }
-
-  async function onUpload(e: FormEvent) {
-    e.preventDefault();
-    if (files.length === 0) {
-      setError("Choose one or more photos first.");
-      return;
-    }
-    setBusy("upload");
-    setError("");
-    setNote("");
-    try {
-      const result = isLivePfeiferHost()
-        ? await phpUploadGalleryPhotos({ category, city, what, files })
-        : await uploadGalleryPhotos({
-            data: {
-              category,
-              city,
-              what,
-              files: await Promise.all(files.map(async (file) => ({ name: file.name, data: await readAsDataUrl(file) }))),
-            },
-          });
-      if (isLivePfeiferHost()) {
-        setFolders((prev) => prev.map((f) => result.folders.find((next) => next.category === f.category) ?? f));
-      } else {
-        setFolders(result.folders);
-      }
-      const failed = result.results.filter((r) => r.error);
-      const ok = result.results.filter((r) => !r.error);
-      const uploadMsg = failed.length
-        ? `Saved ${ok.length}. ${failed.length} failed: ${failed.map((f) => f.original).join(", ")}`
-        : `Saved ${ok.length} photo${ok.length === 1 ? "" : "s"} into ${result.category}.`;
-      setNote(uploadMsg);
-      if (ok.length > 0) showAdminToast(uploadMsg);
-      setFiles([]);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Upload failed.");
-    } finally {
-      setBusy(null);
     }
   }
 
@@ -491,69 +459,18 @@ function AdminPhotos() {
         {pageSizeNote ? <p className="mt-3 text-sm font-medium text-pfeifer">{pageSizeNote}</p> : null}
       </section>
 
-      <form className="mt-8 space-y-4 border border-line bg-paper p-5" onSubmit={(e) => void onUpload(e)}>
-        <div className="grid gap-4 sm:grid-cols-3">
-          <label className="block text-sm">
-            Folder
-            <select
-              className="mt-1 w-full min-h-11 border border-line bg-paper px-3"
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            >
-              {GALLERY_CATEGORIES.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block text-sm">
-            City (optional)
-            <input
-              className="mt-1 w-full min-h-11 border border-line bg-paper px-3"
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              placeholder="peachtree-city"
-            />
-          </label>
-          <label className="block text-sm">
-            What it is
-            <input
-              required
-              className="mt-1 w-full min-h-11 border border-line bg-paper px-3"
-              value={what}
-              onChange={(e) => setWhat(e.target.value)}
-              placeholder="trex-deck"
-            />
-          </label>
-        </div>
-        <p className="text-xs text-muted">
-          Filename becomes <code>pfeifer-{"{city}-"}{`{what}`}-01.jpg</code>. Leave city blank to
-          match the garage style: <code>pfeifer-detached-garage-01.jpg</code>.
-        </p>
-        <label className="block text-sm">
-          Photos
-          <input
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/jpg"
-            multiple
-            className="mt-1 block w-full text-sm"
-            onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
-          />
-        </label>
-        {files.length ? (
-          <p className="text-xs text-muted">{files.length} selected — up to 12 per batch.</p>
-        ) : null}
-        {error ? <p className="text-sm text-danger">{error}</p> : null}
-        {note ? <p className="text-sm text-pfeifer">{note}</p> : null}
-        <button
-          type="submit"
-          disabled={busy !== null}
-          className="min-h-12 bg-pfeifer px-5 font-sans text-sm font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:opacity-60"
-        >
-          {busy === "upload" ? "Processing…" : "Upload and process"}
-        </button>
-      </form>
+      <AdminBatchPhotoUploader
+        category={category}
+        onCategoryChange={setCategory}
+        liveReady={liveReady}
+        onFolderUpdated={(updated) => {
+          setFolders((prev) =>
+            prev.map((f) => (f.category === updated.category ? updated : f)),
+          );
+        }}
+      />
+      {error ? <p className="mt-4 text-sm text-danger">{error}</p> : null}
+      {note ? <p className="mt-4 text-sm text-pfeifer">{note}</p> : null}
 
       <h2 className="mt-10 font-display text-2xl">Folders</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -686,7 +603,7 @@ function AdminPhotos() {
                   larges.map((file, i) => (
                     <tr key={file.name} className="border-t border-line">
                       <td className="px-3 py-2">
-                        <img src={file.url.replace(/\.jpg$/i, "-thumb.jpg")} alt="" className="h-16 w-24 object-cover" />
+                        <img src={thumbUrlFor(file.url)} alt="" className="h-16 w-24 object-cover" />
                       </td>
                       <td className="px-3 py-2">
                         <a href={file.url} className="text-pfeifer" target="_blank" rel="noreferrer">
@@ -774,7 +691,7 @@ function AdminPhotos() {
                               setPendingDelete({
                                 category: folder.category,
                                 name: file.name,
-                                thumbUrl: file.url.replace(/\.jpe?g$/i, "-thumb.jpg"),
+                                thumbUrl: thumbUrlFor(file.url),
                                 folder,
                               });
                               setDeletePhase("confirm");

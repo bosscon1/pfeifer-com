@@ -147,6 +147,49 @@ export async function phpUploadGalleryPhotos(data: {
   }>("/api/bridge/media-upload.php", { method: "POST", body: form });
 }
 
+export async function phpUploadBatchWebpPhoto(data: {
+  category: string;
+  stemBase: string;
+  city: string;
+  style: string;
+  feature: string;
+  alt: string;
+  largeBlob: Blob;
+  thumbBlob: Blob;
+  width?: number;
+  height?: number;
+  takenAt?: string;
+  prepend?: boolean;
+}): Promise<{
+  name: string;
+  largeUrl: string;
+  thumbUrl: string;
+  alt: string;
+  folder: GalleryFolder;
+}> {
+  const form = new FormData();
+  form.set("mode", "webp-pair");
+  form.set("category", data.category);
+  form.set("stemBase", data.stemBase);
+  form.set("city", data.city);
+  form.set("style", data.style);
+  form.set("feature", data.feature);
+  form.set("alt", data.alt);
+  form.set("prepend", data.prepend === false ? "0" : "1");
+  if (data.width) form.set("width", String(data.width));
+  if (data.height) form.set("height", String(data.height));
+  if (data.takenAt) form.set("takenAt", data.takenAt);
+  form.append("large", data.largeBlob, `${data.stemBase}.webp`);
+  form.append("thumb", data.thumbBlob, `${data.stemBase}-thumb.webp`);
+  return phpJson<{
+    name: string;
+    largeUrl: string;
+    thumbUrl: string;
+    alt: string;
+    folder: GalleryFolder;
+  }>("/api/bridge/media-upload.php", { method: "POST", body: form });
+}
+
 export async function phpDeleteGalleryPhoto(data: { category: string; name: string }): Promise<{
   folder: GalleryFolder;
   deleted: string;
