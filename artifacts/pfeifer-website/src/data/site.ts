@@ -75,7 +75,7 @@ export const SERVICES = [
   {
     href: "/pool-houses-by-pfeifer/",
     title: "Pool houses",
-    image: "/images/poolhouses/pfeifer-peachtree-city-pool-house-01.jpg",
+    image: "/images/pool-house.jpg",
     blurb: "Cabanas, pool baths, outdoor kitchens, and pool houses that match the house.",
   },
 ] as const;

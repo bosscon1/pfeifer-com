@@ -3,7 +3,7 @@ import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 import { loadGalleryAlbum } from "@/lib/gallery.functions";
 
-const HERO = "/images/poolhouses/pfeifer-peachtree-city-pool-house-01.jpg";
+const HERO = "/images/pool-house.jpg";
 
 export const Route = createFileRoute("/pool-houses-by-pfeifer/")({
   head: () =>
