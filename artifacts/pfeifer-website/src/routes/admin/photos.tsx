@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdminBatchPhotoUploader } from "@/components/admin-batch-photo-uploader";
+import { AdminDeleteAllPhotos } from "@/components/admin-delete-all-photos";
 import { AdminInlinePhotosPanel } from "@/components/admin-inline-photos";
 import { AdminShell } from "@/components/admin-shell";
 import { AdminWatermarkCard } from "@/components/admin-watermark-card";
@@ -584,6 +585,21 @@ function AdminPhotos() {
                 </div>
               </div>
             </div>
+            <AdminDeleteAllPhotos
+              label={galleryLabel(folder.category)}
+              names={larges
+                .map((file) => file.name)
+                .filter((name) => !isLivePfeiferHost() || isPhpManagedPhoto(name))}
+              disabled={busy !== null || deletePhase !== null || (isLivePfeiferHost() && !liveReady)}
+              onDelete={async (name) => {
+                const result = isLivePfeiferHost()
+                  ? await phpDeleteGalleryPhoto({ category: folder.category, name })
+                  : await deleteGalleryPhoto({ data: { category: folder.category, name } });
+                setFolders((prev) =>
+                  prev.map((f) => (f.category === result.folder.category ? result.folder : f)),
+                );
+              }}
+            />
             <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="bg-cream text-xs uppercase tracking-wide text-muted">
