@@ -24,4 +24,7 @@ return [
     // Durable uploads live outside Git-managed public/images and public/videos.
     'media_root' => '',
     'media_url_prefix' => '/uploads',
+    // "Describe with xAI" in the batch uploader. Create a key at console.x.ai.
+    'xai_api_key' => '',
+    'xai_model' => 'grok-4.7',
 ];

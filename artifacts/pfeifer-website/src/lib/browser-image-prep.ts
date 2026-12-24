@@ -280,6 +280,7 @@ function renderVariant(
   quality: number,
   rotateDeg: number,
   watermark?: BakeWatermarkOptions,
+  mime: "image/webp" | "image/jpeg" = "image/webp",
 ): Promise<EncodedWebpVariant> {
   const normalizedRot = ((rotateDeg % 360) + 360) % 360;
   const swapped = normalizedRot === 90 || normalizedRot === 270;
@@ -316,7 +317,7 @@ function renderVariant(
     canvas.toBlob(
       (blob) => {
         if (!blob) {
-          reject(new Error("Could not encode WebP image."));
+          reject(new Error("Could not encode that image."));
           return;
         }
         void blobToDataUrl(blob)
@@ -331,7 +332,7 @@ function renderVariant(
           )
           .catch(reject);
       },
-      "image/webp",
+      mime,
       quality,
     );
   });
@@ -359,11 +360,20 @@ export async function encodeBatchWebpPair(
   }
 }
 
-/** Compact 512px WebP data URL for fast vision AI auto-description. */
-export async function encodeAiPreviewWebp(file: File, rotateDeg = 0): Promise<string> {
+/** Compact 768px JPEG data URL (EXIF-free) sent to xAI for descriptions. */
+export async function encodeAiPreviewJpeg(file: File, rotateDeg = 0): Promise<string> {
   const loaded = await loadOrientedSource(file);
   try {
-    const preview = await renderVariant(loaded.source, loaded.width, loaded.height, 512, 0.72, rotateDeg);
+    const preview = await renderVariant(
+      loaded.source,
+      loaded.width,
+      loaded.height,
+      768,
+      0.78,
+      rotateDeg,
+      undefined,
+      "image/jpeg",
+    );
     return preview.dataUrl;
   } finally {
     loaded.cleanup();

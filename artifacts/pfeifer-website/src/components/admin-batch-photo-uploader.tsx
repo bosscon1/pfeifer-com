@@ -13,7 +13,7 @@ import {
 import { useSiteContact } from "@/components/site-contact-provider";
 import { showAdminToast } from "@/lib/admin-toast";
 import {
-  encodeAiPreviewWebp,
+  encodeAiPreviewJpeg,
   encodeBatchWebpPair,
   extractDroppedImageFiles,
   extractExifFromFile,
@@ -29,11 +29,11 @@ import {
   SERVICE_AREA_TOWNS,
 } from "@/lib/gallery-seo";
 import {
-  describeBatchPhotos,
+  describeBatchPhoto,
   uploadBatchWebpPhoto,
   type GalleryFolder,
 } from "@/lib/gallery.functions";
-import { isLivePfeiferHost, phpUploadBatchWebpPhoto } from "@/lib/php-bridge";
+import { isLivePfeiferHost, phpDescribePhoto, phpUploadBatchWebpPhoto } from "@/lib/php-bridge";
 
 type QueueStatus = "queued" | "encoding" | "uploading" | "done" | "error";
 
@@ -64,6 +64,10 @@ type Props = {
   onFolderUpdated: (folder: GalleryFolder) => void;
 };
 
+function hasBlanks(item: QueuedPhoto): boolean {
+  return !item.feature.trim() || !item.altTouched;
+}
+
 function makeId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
@@ -83,6 +87,7 @@ export function AdminBatchPhotoUploader({
   const [uploading, setUploading] = useState(false);
   const [aiBusy, setAiBusy] = useState(false);
   const [aiProgress, setAiProgress] = useState("");
+  const [aiActiveId, setAiActiveId] = useState<string | null>(null);
   const [bannerError, setBannerError] = useState("");
   const [bannerNote, setBannerNote] = useState("");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -297,12 +302,11 @@ export function AdminBatchPhotoUploader({
   }
 
   async function runAiDescribe() {
-    const targets = queue.filter((i) => i.status === "queued" || i.status === "error");
-    if (targets.length === 0) return;
-    if (liveHost) {
-      setBannerError(
-        "AI auto-describe runs in the Replit workspace backend. Use the style chips or custom tags on SiteGround, or upload from Replit.",
-      );
+    const targets = queue.filter(
+      (i) => (i.status === "queued" || i.status === "error") && hasBlanks(i),
+    );
+    if (targets.length === 0) {
+      setBannerNote("Nothing to fill. Every waiting photo already has a tag and description.");
       return;
     }
 
@@ -312,48 +316,47 @@ export function AdminBatchPhotoUploader({
     let completed = 0;
 
     try {
-      const CHUNK = 4;
-      for (let i = 0; i < targets.length; i += CHUNK) {
-        const slice = targets.slice(i, i + CHUNK);
-        setAiProgress(`Describing ${Math.min(i + slice.length, targets.length)} of ${targets.length}…`);
-        const encoded = await Promise.all(
-          slice.map(async (item) => ({
-            id: item.id,
-            city: item.city,
-            dataUrl: await encodeAiPreviewWebp(item.file, item.rotateDeg),
-          })),
-        );
-        const res = await describeBatchPhotos({
-          data: {
-            category,
-            city: defaultCity,
-            photos: encoded,
-          },
-        });
-        const byId = new Map(res.descriptions.map((d) => [d.id, d]));
+      // One photo at a time so each card visibly fills in.
+      for (const item of targets) {
+        setAiProgress(`Describing ${completed + 1} of ${targets.length}…`);
+        setAiActiveId(item.id);
+        const payload = {
+          category,
+          city: item.city,
+          feature: item.feature,
+          dataUrl: await encodeAiPreviewJpeg(item.file, item.rotateDeg),
+        };
+        const found = liveHost
+          ? await phpDescribePhoto({ ...payload, style: profile.styleLabel })
+          : await describeBatchPhoto({ data: payload });
+        // Only fill blanks, judged against what is on the card now.
         setQueue((prev) =>
           prev.map((row) => {
-            const found = byId.get(row.id);
-            if (!found) return row;
+            if (row.id !== item.id) return row;
+            const fillFeature = !row.feature.trim() && Boolean(found.feature);
+            const fillAlt = !row.altTouched && Boolean(found.alt);
             return {
               ...row,
-              feature: found.feature || row.feature,
-              featureTouched: Boolean(found.feature),
-              alt: found.alt || row.alt,
-              altTouched: Boolean(found.alt),
-              aiDescribed: true,
+              feature: fillFeature ? found.feature : row.feature,
+              featureTouched: row.featureTouched || fillFeature,
+              alt: fillAlt ? found.alt : row.alt,
+              altTouched: row.altTouched || fillAlt,
+              aiDescribed: row.aiDescribed || fillFeature || fillAlt,
             };
           }),
         );
-        completed += slice.length;
+        completed += 1;
       }
-      setBannerNote(`AI described ${completed} photo${completed === 1 ? "" : "s"}. Review tags before uploading.`);
-      showAdminToast(`AI described ${completed} photo${completed === 1 ? "" : "s"}.`);
+      const msg = `xAI described ${completed} photo${completed === 1 ? "" : "s"}. Review before uploading.`;
+      setBannerNote(msg);
+      showAdminToast(msg);
     } catch (err) {
-      setBannerError(err instanceof Error ? err.message : "AI auto-describe failed.");
+      const reason = err instanceof Error ? err.message : "Describe with xAI failed.";
+      setBannerError(`Stopped after ${completed} of ${targets.length}. ${reason}`);
     } finally {
       setAiBusy(false);
       setAiProgress("");
+      setAiActiveId(null);
     }
   }
 
@@ -504,7 +507,7 @@ export function AdminBatchPhotoUploader({
           Gallery category
           <select
             value={category}
-            disabled={uploading}
+            disabled={uploading || aiBusy}
             onChange={(e) => {
               const nextCat = e.target.value as GalleryCategory;
               onCategoryChange(nextCat);
@@ -722,7 +725,7 @@ export function AdminBatchPhotoUploader({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {!liveHost && pendingItems.length > 0 ? (
+              {pendingItems.length > 0 ? (
                 <button
                   type="button"
                   disabled={aiBusy || uploading}
@@ -734,7 +737,7 @@ export function AdminBatchPhotoUploader({
                   ) : (
                     <Sparkles className="size-3.5" />
                   )}
-                  <span>{aiBusy ? aiProgress || "Describing…" : "Auto-describe with AI"}</span>
+                  <span>{aiBusy ? aiProgress || "Describing…" : "Describe with xAI"}</span>
                 </button>
               ) : null}
 
@@ -871,7 +874,12 @@ export function AdminBatchPhotoUploader({
                         </>
                       ) : null}
                     </div>
-                    {item.status !== "queued" ? (
+                    {aiActiveId === item.id ? (
+                      <div className="absolute inset-x-0 bottom-0 flex items-center gap-1.5 bg-pfeifer/90 px-2 py-1 text-[11px] font-semibold text-paper">
+                        <Loader2 className="size-3 animate-spin" />
+                        <span>xAI is describing…</span>
+                      </div>
+                    ) : item.status !== "queued" ? (
                       <div className="absolute inset-x-0 bottom-0 flex items-center gap-1.5 bg-ink/80 px-2 py-1 text-[11px] font-semibold text-paper">
                         {item.status === "encoding" ? (
                           <>

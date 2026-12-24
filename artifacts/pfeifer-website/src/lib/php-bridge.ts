@@ -644,3 +644,17 @@ export async function phpPublishUrlRedirects(): Promise<{ rows: RedirectRow[]; f
     body: JSON.stringify({ action: "publish" }),
   });
 }
+
+export async function phpDescribePhoto(data: {
+  category: string;
+  style: string;
+  city: string;
+  feature: string;
+  dataUrl: string;
+}): Promise<{ feature: string; alt: string }> {
+  return phpJson<{ feature: string; alt: string }>("/api/bridge/describe-photo.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+}

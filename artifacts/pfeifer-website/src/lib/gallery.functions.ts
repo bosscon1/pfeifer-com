@@ -25,6 +25,13 @@ import {
   type PhotoMetaEntry,
 } from "@/lib/gallery-seo";
 import {
+  describeUserPrompt,
+  DESCRIBE_SYSTEM_PROMPT,
+  parseDescription,
+  XAI_BASE_URL,
+  XAI_DEFAULT_MODEL,
+} from "@/lib/photo-describe";
+import {
   pingGalleryMysql,
   readGallerySettings,
   readGlobalPhotosPerPage,
@@ -756,93 +763,46 @@ export const uploadBatchWebpPhoto = createServerFn({ method: "POST" })
     };
   });
 
-export const describeBatchPhotos = createServerFn({ method: "POST" })
+export const describeBatchPhoto = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(
     z.object({
       category: z.string(),
       city: z.string().max(60).optional().default(""),
-      photos: z
-        .array(
-          z.object({
-            id: z.string().min(1).max(64),
-            dataUrl: z.string().min(32),
-            city: z.string().max(60).optional().default(""),
-          }),
-        )
-        .min(1)
-        .max(6),
+      feature: z.string().max(80).optional().default(""),
+      dataUrl: z.string().startsWith("data:image/jpeg;base64,").max(1_500_000),
     }),
   )
   .handler(async ({ data, context }) => {
     await assertStaffUser(context.userId);
     if (!isGalleryCategory(data.category)) throw new Error("Pick a gallery folder.");
-
-    const baseURL = process.env.AI_INTEGRATIONS_OPENAI_BASE_URL;
-    const apiKey = process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
-    if (!baseURL || !apiKey) {
-      throw new Error("AI Assist is not configured in this environment.");
-    }
+    const apiKey = process.env.XAI_API_KEY;
+    if (!apiKey) throw new Error("Add your xAI API key (XAI_API_KEY) to use Describe with xAI.");
 
     const { default: OpenAI } = await import("openai");
-    const openai = new OpenAI({ apiKey, baseURL });
-    const profile = CATEGORY_SEO_PROFILES[data.category];
-
-    const descriptions: Array<{ id: string; feature: string; alt: string }> = [];
-
-    for (const item of data.photos) {
-      const effectiveCity = (item.city || data.city || "").trim();
-      const cityHint = effectiveCity ? `City: ${effectiveCity}, GA.` : "City: Fayette/Coweta County, GA.";
-      const response = await openai.chat.completions.create({
-        model: "gpt-6-luna",
-        max_completion_tokens: 1024,
-        messages: [
-          {
-            role: "system",
-            content:
-              "You write concise, factual local-SEO photo tags and alt text for Pfeifer Building Company, a residential and commercial builder in Georgia. Return ONLY valid JSON with keys \"feature\" (2 to 4 plain words describing the standout visible material or architectural detail, e.g. \"Composite Cable Railing\" or \"White Oak Island\") and \"alt\" (one natural sentence, 10 to 18 words, naming the project style, visible detail, city if given, and Pfeifer Building Company). No markdown fences.",
-          },
-          {
-            role: "user",
-            content: [
-              {
-                type: "text",
-                text: `Category/Style: ${profile.styleLabel}. ${cityHint} Describe this project photo as JSON {"feature":"...","alt":"..."}.`,
-              },
-              {
-                type: "image_url",
-                image_url: { url: item.dataUrl, detail: "low" },
-              },
-            ],
-          },
-        ],
-      });
-
-      const raw = (response.choices[0]?.message?.content ?? "").trim();
-      let feature = "";
-      let alt = "";
-      try {
-        const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
-        const parsed = JSON.parse(cleaned) as { feature?: unknown; alt?: unknown };
-        if (typeof parsed.feature === "string") feature = parsed.feature.trim().slice(0, 60);
-        if (typeof parsed.alt === "string") alt = parsed.alt.trim().slice(0, 200);
-      } catch {
-        feature = "";
-        alt = "";
-      }
-
-      descriptions.push({
-        id: item.id,
-        feature,
-        alt:
-          alt ||
-          buildSeoAlt({
-            category: data.category,
-            feature,
-            city: effectiveCity,
-          }),
-      });
-    }
-
-    return { descriptions };
+    const xai = new OpenAI({ apiKey, baseURL: XAI_BASE_URL, timeout: 60_000, maxRetries: 1 });
+    const response = await xai.chat.completions.create({
+      model: process.env.XAI_MODEL || XAI_DEFAULT_MODEL,
+      reasoning_effort: "low",
+      messages: [
+        { role: "system", content: DESCRIBE_SYSTEM_PROMPT },
+        {
+          role: "user",
+          content: [
+            {
+              type: "text",
+              text: describeUserPrompt({
+                style: CATEGORY_SEO_PROFILES[data.category].styleLabel,
+                city: data.city.trim(),
+                feature: data.feature.trim(),
+              }),
+            },
+            { type: "image_url", image_url: { url: data.dataUrl, detail: "low" } },
+          ],
+        },
+      ],
+    });
+    const result = parseDescription(response.choices[0]?.message?.content ?? "");
+    if (!result.feature && !result.alt) throw new Error("xAI returned no description.");
+    return result;
   });
