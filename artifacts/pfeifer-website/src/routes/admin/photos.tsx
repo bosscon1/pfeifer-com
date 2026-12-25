@@ -387,10 +387,9 @@ function AdminPhotos() {
         </button>
       </div>
 
-      {activeTab === "inline" ? (
-        <AdminInlinePhotosPanel />
-      ) : (
-      <>
+      {activeTab === "inline" ? <AdminInlinePhotosPanel /> : null}
+      {/* Hidden rather than removed, so queued uploads survive a tab switch. */}
+      <div hidden={activeTab === "inline"}>
       <p className="mt-6 max-w-2xl text-sm text-muted">
         Upload job photos here. Each file becomes a large JPEG (long edge 1600px, watermark) and a
         clean thumb (800px). Files land in{" "}
@@ -731,8 +730,7 @@ function AdminPhotos() {
           </div>
           );
         })}
-      </>
-      )}
+      </div>
 
       <p className="mt-8 text-sm">
         <Link to="/admin/" className="text-pfeifer">

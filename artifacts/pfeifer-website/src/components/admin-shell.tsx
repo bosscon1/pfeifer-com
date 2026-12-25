@@ -60,6 +60,11 @@ export function AdminShell({
   const nodeAllowed = Boolean(user && isStaffEmail(user.primaryEmail));
   const allowed = nodeAllowed || Boolean(phpUser);
   const hadStaff = useRef(false);
+  // The session is re-checked whenever the browser tab regains focus. Only the
+  // first check may show the placeholder: swapping it in later would unmount
+  // the page and lose unsaved work such as queued photo uploads.
+  const loaded = useRef(false);
+  if (!isPending && !phpPending) loaded.current = true;
 
   useEffect(() => {
     if (!isLivePfeiferHost()) {
@@ -97,7 +102,7 @@ export function AdminShell({
     void signOut().catch(() => {});
   }, [isPending, phpPending, user, allowed]);
 
-  if (isPending || phpPending) {
+  if (!loaded.current) {
     return (
       <div className="min-h-dvh bg-cream">
         <div className="h-16 bg-gradient-to-r from-[#00173b] via-pfeifer to-[#2d85eb]" />
