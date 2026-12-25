@@ -41,9 +41,14 @@ const companyLinks: NavLinkItem[] = [
 const portfolioLinks: NavLinkItem[] = [
   { href: "/portfolio/", label: "Portfolio of Work" },
   { href: "/decks-by-pfeifer/", label: "Decks", hash: "gallery" },
-  { href: "/covered-porches-by-pfeifer/", label: "Covered Porches", hash: "gallery" },
   { href: "/kitchens/", label: "Kitchen Remodels", hash: "gallery" },
+  { href: "/bathroom-remodels/", label: "Bathroom Remodels", hash: "gallery" },
   { href: "/detached-garages/", label: "Detached Garages", hash: "gallery" },
+  { href: "/home-addition-contractor/", label: "Home Additions", hash: "gallery" },
+  { href: "/basement-remodels/", label: "Basement Remodels", hash: "gallery" },
+  { href: "/commercial-buildings/", label: "Commercial", hash: "gallery" },
+  { href: "/full-home-remodels/", label: "Full Home Remodels", hash: "gallery" },
+  { href: "/covered-porches-by-pfeifer/", label: "Covered Porches", hash: "gallery" },
   { href: "/pool-houses-by-pfeifer/", label: "Pool Houses", hash: "gallery" },
 ];
 
@@ -345,13 +350,21 @@ export function SiteHeader({ hasAdminBar = false }: { hasAdminBar?: boolean } = 
                   {item.label}
                 </Link>
               ))}
-              <div className="mt-3 border-t border-white/15 pt-2">
+              <p className="mt-3 px-2 font-sans text-[0.7rem] font-bold uppercase tracking-[0.14em] text-sky-200">
+                Portfolio
+              </p>
+              {portfolioLinks.map((item) => (
                 <Link
-                  to="/portfolio/"
-                  className="block min-h-10 px-2 py-2 font-sans text-sm text-paper no-underline"
+                  key={item.href}
+                  to={item.href}
+                  hash={item.hash}
+                  onClick={() => setMobileOpen(false)}
+                  className="min-h-10 px-2 py-2 font-sans text-sm text-paper no-underline"
                 >
-                  Portfolio
+                  {item.label}
                 </Link>
+              ))}
+              <div className="mt-3 border-t border-white/15 pt-2">
                 <Link
                   to="/blog/"
                   className="block min-h-10 px-2 py-2 font-sans text-sm text-paper no-underline"
