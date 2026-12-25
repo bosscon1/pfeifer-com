@@ -768,6 +768,9 @@ function bridge_read_inline_photos(?mysqli $db): array
         if (isset($entry['focusY']) && is_numeric($entry['focusY'])) {
             $clean['focusY'] = max(0, min(100, (int) round((float) $entry['focusY'])));
         }
+        if (!empty($entry['ai'])) {
+            $clean['ai'] = true;
+        }
         $out[$normSlot] = $clean;
     }
     return $out;

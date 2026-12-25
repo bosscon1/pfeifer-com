@@ -25,6 +25,18 @@ if (str_contains($contentType, 'application/json')) {
         $heroes = bridge_read_page_heroes($db);
         if (!empty($body['reset'])) {
             unset($heroes[$path]);
+        } elseif (isset($body['src'])) {
+            // Use a photo already on the site. xAI only fills headers nobody has set.
+            $src = trim((string) $body['src']);
+            if (!bridge_is_safe_inline_src($src)) {
+                $db->close();
+                bridge_json(['ok' => false, 'error' => 'Choose a valid site image path.'], 400);
+            }
+            if (!isset($heroes[$path])) {
+                $heroes[$path] = ['url' => $src, 'overlay' => 55, 'focusX' => 50, 'focusY' => 50, 'ai' => true];
+                $alt = trim((string) ($body['alt'] ?? ''));
+                if ($alt !== '') $heroes[$path]['alt'] = substr($alt, 0, 240);
+            }
         } elseif (isset($heroes[$path])) {
             if (array_key_exists('overlay', $body) && is_numeric($body['overlay'])) {
                 $heroes[$path]['overlay'] = max(0, min(80, (int) round((float) $body['overlay'])));

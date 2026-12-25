@@ -37,6 +37,9 @@ if (str_contains($contentType, 'application/json')) {
         if ($alt !== '') {
             $entry['alt'] = substr($alt, 0, 240);
         }
+        if (!empty($body['ai'])) {
+            $entry['ai'] = true;
+        }
         if (isset($body['focusX']) && is_numeric($body['focusX'])) {
             $entry['focusX'] = max(0, min(100, (int) round((float) $body['focusX'])));
         }
@@ -50,7 +53,8 @@ if (str_contains($contentType, 'application/json')) {
         $manifest = bridge_read_inline_photos($db);
         if ($isReset) {
             unset($manifest[$slotId]);
-        } elseif ($entry !== null) {
+        } elseif ($entry !== null && !(!empty($entry['ai']) && isset($manifest[$slotId]))) {
+            // An automatic pick never replaces a photo that is already there.
             $manifest[$slotId] = $entry;
         }
         $ok = bridge_write_inline_photos($db, $manifest);

@@ -11,6 +11,9 @@ export type PageHeroOverride = {
   overlay?: number;
   focusX?: number;
   focusY?: number;
+  alt?: string;
+  /** Chosen by xAI, so it can be listed and undone. */
+  ai?: boolean;
 };
 
 export type PageHeroMap = Record<string, PageHeroOverride>;

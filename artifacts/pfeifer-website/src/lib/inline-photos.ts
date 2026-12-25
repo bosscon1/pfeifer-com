@@ -23,6 +23,8 @@ export type InlinePhotoEntry = {
   alt?: string;
   updatedAt: string;
   source: "upload" | "library";
+  /** Chosen by xAI, so it can be listed and undone. */
+  ai?: boolean;
   focusX?: number;
   focusY?: number;
 };

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AdminArticlePhotos } from "@/components/admin-article-photos";
 import { AdminBatchPhotoUploader } from "@/components/admin-batch-photo-uploader";
 import { AdminDeleteAllPhotos } from "@/components/admin-delete-all-photos";
 import { AdminInlinePhotosPanel } from "@/components/admin-inline-photos";
@@ -388,7 +389,10 @@ function AdminPhotos() {
       </div>
 
       {activeTab === "inline" ? <AdminInlinePhotosPanel /> : null}
-      {/* Hidden rather than removed, so queued uploads survive a tab switch. */}
+      {/* Hidden rather than removed, so queued uploads and a running AI pass survive a tab switch. */}
+      <div hidden={activeTab !== "inline"}>
+        <AdminArticlePhotos />
+      </div>
       <div hidden={activeTab === "inline"}>
       <p className="mt-6 max-w-2xl text-sm text-muted">
         Upload job photos here. Each file becomes a large JPEG (long edge 1600px, watermark) and a

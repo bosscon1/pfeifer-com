@@ -328,6 +328,32 @@ export async function phpUploadPageHero(data: {
   );
 }
 
+export async function phpAssignPageHero(path: string, src: string, alt: string): Promise<void> {
+  await phpJson("/api/bridge/page-hero-upload.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ path, src, alt }),
+  });
+}
+
+export async function phpAskArticlePhotos(data: {
+  mode: "shortlist" | "choose";
+  title: string;
+  summary: string;
+  spots: string[];
+  candidates: { id: string; about: string; dataUrl?: string }[];
+}): Promise<{ ids?: unknown; header?: unknown; spots?: unknown }> {
+  const body = await phpJson<{ result: { ids?: unknown; header?: unknown; spots?: unknown } }>(
+    "/api/bridge/article-photos.php",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    },
+  );
+  return body.result;
+}
+
 export async function phpResetPageHero(path: string): Promise<{
   path: string;
   hero: PageHeroOverride | null;
@@ -437,6 +463,7 @@ export async function phpAssignInlinePhoto(
   src: string,
   alt?: string,
   focus?: { focusX?: number; focusY?: number },
+  ai?: boolean,
 ): Promise<{ manifest: InlinePhotoManifest }> {
   return phpJson<{ manifest: InlinePhotoManifest }>("/api/bridge/inline-photo-upload.php", {
     method: "POST",
@@ -445,6 +472,7 @@ export async function phpAssignInlinePhoto(
       slotId,
       src,
       alt: alt?.trim() || undefined,
+      ai: ai || undefined,
       ...(typeof focus?.focusX === "number" ? { focusX: Math.round(focus.focusX) } : {}),
       ...(typeof focus?.focusY === "number" ? { focusY: Math.round(focus.focusY) } : {}),
     }),

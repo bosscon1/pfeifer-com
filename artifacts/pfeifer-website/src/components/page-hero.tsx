@@ -42,7 +42,7 @@ export function PageHero({
       ) : (
         <img
           src={withBase(effectiveImage)}
-          alt={alt}
+          alt={customHero?.alt || alt}
           style={{ objectPosition: `${focusX}% ${focusY}%` }}
           className="absolute inset-0 size-full object-cover"
         />
