@@ -59,6 +59,7 @@ export type GalleryFolder = {
   files: GalleryFile[];
   featured: string | null;
   order: string[];
+  dates?: Record<string, string>;
   overlay: number;
   videoName: string | null;
   videoUrl: string | null;
@@ -77,6 +78,7 @@ export type GalleryAlbum = {
     fullSrc: string;
     alt: string;
     name: string;
+    date?: string;
     width?: number;
     height?: number;
     city?: string;
@@ -255,21 +257,25 @@ async function resolveVideo(
   return null;
 }
 
-function sortLarges(names: string[], order?: string[]): string[] {
-  const larges = names.filter((n) => kindOf(n) === "large").sort();
-  if (!order?.length) return larges;
-  const seen = new Set<string>();
-  const out: string[] = [];
-  for (const name of order) {
-    if (larges.includes(name) && !seen.has(name)) {
-      out.push(name);
-      seen.add(name);
-    }
-  }
-  for (const name of larges) {
-    if (!seen.has(name)) out.push(name);
-  }
-  return out;
+/** Newest first by the date each photo was taken, or uploaded when it carried none. */
+async function newestFirst(
+  dir: string,
+  names: string[],
+  meta: Manifest["meta"],
+): Promise<Record<string, string>> {
+  const rows = await Promise.all(
+    names
+      .filter((name) => kindOf(name) === "large")
+      .map(async (name) => {
+        const date =
+          meta?.[name]?.takenAt ??
+          meta?.[name]?.uploadedAt ??
+          (await stat(join(dir, name))).mtime.toISOString();
+        return [name, date] as const;
+      }),
+  );
+  rows.sort(([a, dateA], [b, dateB]) => dateB.localeCompare(dateA) || b.localeCompare(a));
+  return Object.fromEntries(rows);
 }
 
 async function readFolder(category: GalleryCategory): Promise<GalleryFolder> {
@@ -277,7 +283,8 @@ async function readFolder(category: GalleryCategory): Promise<GalleryFolder> {
   await mkdir(store.dir, { recursive: true });
   const names = (await readdir(store.dir)).filter((n) => !n.startsWith(".") && n !== "gallery.json");
   const manifest = await readManifest(category, store.dir);
-  const ordered = sortLarges(names, manifest.order);
+  const dates = await newestFirst(store.dir, names, manifest.meta);
+  const ordered = Object.keys(dates);
   const files: GalleryFile[] = [];
   for (const name of [...ordered, ...names.filter((n) => kindOf(n) !== "large").sort()]) {
     if (files.some((f) => f.name === name)) continue;
@@ -298,6 +305,7 @@ async function readFolder(category: GalleryCategory): Promise<GalleryFolder> {
     files,
     featured,
     order: ordered,
+    dates,
     overlay: clampOverlay(manifest.overlay),
     videoName: video?.name ?? null,
     videoUrl: video?.url ?? null,
@@ -370,6 +378,7 @@ function toAlbum(folder: GalleryFolder): GalleryAlbum {
     const meta = folder.meta?.[name];
     return {
       name,
+      date: folder.dates?.[name],
       src: thumbFile?.url ?? largeFile?.url ?? "",
       fullSrc: largeFile?.url ?? "",
       alt: meta?.alt?.trim() || name.replace(/\.(?:jpe?g|webp)$/i, "").replace(/-/g, " "),

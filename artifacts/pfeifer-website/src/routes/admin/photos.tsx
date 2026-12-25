@@ -496,12 +496,13 @@ function AdminPhotos() {
         .filter((f) => f.category === openFolder)
         .map((folder) => {
           const larges = folder.files.filter((f) => f.kind === "large");
+          larges.sort((a, b) => folder.order.indexOf(a.name) - folder.order.indexOf(b.name));
           return (
           <div key={folder.category} className="mt-6 border border-line bg-paper">
             <p className="border-b border-line bg-cream px-3 py-2 text-sm text-muted">
               Cover photo is the hero on that service page. Darkness is the wash over the cover (and
-              video). Use Top, Up, Down, or Bottom — 1, 2, 3 sit across the top, then the rest pack
-              down in masonry.
+              video). Photos are listed newest first by the date they were taken, or uploaded if
+              the photo has no date.
               {note ? <span className="mt-1 block text-pfeifer">{note}</span> : null}
             </p>
             <div className="border-b border-line p-4">
@@ -606,19 +607,18 @@ function AdminPhotos() {
                   <th className="px-3 py-2">Photo</th>
                   <th className="px-3 py-2">File</th>
                   <th className="px-3 py-2">Cover</th>
-                  <th className="px-3 py-2">Order</th>
                   <th className="px-3 py-2">Delete</th>
                 </tr>
               </thead>
               <tbody>
                 {larges.length === 0 ? (
                   <tr>
-                    <td className="px-3 py-6 text-muted" colSpan={5}>
+                    <td className="px-3 py-6 text-muted" colSpan={4}>
                       Empty — upload the first batch into this folder.
                     </td>
                   </tr>
                 ) : (
-                  larges.map((file, i) => (
+                  larges.map((file) => (
                     <tr key={file.name} className="border-t border-line">
                       <td className="px-3 py-2">
                         <img src={thumbUrlFor(file.url)} alt="" className="h-16 w-24 object-cover" />
@@ -640,62 +640,6 @@ function AdminPhotos() {
                           onClick={() => void saveOrder(folder, file.name, folder.order)}
                         >
                           Use as cover
-                        </button>
-                      </td>
-                      <td className="px-3 py-2">
-                        <button
-                          type="button"
-                          className="min-h-10 px-2 text-xs uppercase tracking-wide disabled:opacity-40"
-                          disabled={i === 0}
-                          onClick={() => {
-                            const next = folder.order.filter((n) => n !== file.name);
-                            next.unshift(file.name);
-                            void saveOrder(folder, folder.featured ?? file.name, next);
-                          }}
-                        >
-                          Top
-                        </button>
-                        <button
-                          type="button"
-                          className="min-h-10 px-2 text-xs uppercase tracking-wide disabled:opacity-40"
-                          disabled={i === 0}
-                          onClick={() => {
-                            const next = [...folder.order];
-                            const at = next.indexOf(file.name);
-                            if (at > 0) {
-                              [next[at - 1], next[at]] = [next[at], next[at - 1]];
-                              void saveOrder(folder, folder.featured ?? file.name, next);
-                            }
-                          }}
-                        >
-                          Up
-                        </button>
-                        <button
-                          type="button"
-                          className="min-h-10 px-2 text-xs uppercase tracking-wide disabled:opacity-40"
-                          disabled={i === larges.length - 1}
-                          onClick={() => {
-                            const next = [...folder.order];
-                            const at = next.indexOf(file.name);
-                            if (at >= 0 && at < next.length - 1) {
-                              [next[at + 1], next[at]] = [next[at], next[at + 1]];
-                              void saveOrder(folder, folder.featured ?? file.name, next);
-                            }
-                          }}
-                        >
-                          Down
-                        </button>
-                        <button
-                          type="button"
-                          className="min-h-10 px-2 text-xs uppercase tracking-wide disabled:opacity-40"
-                          disabled={i === larges.length - 1}
-                          onClick={() => {
-                            const next = folder.order.filter((n) => n !== file.name);
-                            next.push(file.name);
-                            void saveOrder(folder, folder.featured ?? file.name, next);
-                          }}
-                        >
-                          Bottom
                         </button>
                       </td>
                       <td className="px-3 py-2">

@@ -16,13 +16,14 @@ function bridge_public_album(?mysqli $db, string $category): array
         $folder = bridge_media_folder($db, $category);
     } else {
         $files = bridge_media_files($category);
-        $large = array_values(array_filter($files, static fn(array $file): bool => $file['kind'] === 'large'));
-        $order = array_column($large, 'name');
+        $dates = bridge_newest_first($files, []);
+        $order = array_map('strval', array_keys($dates));
         $folder = [
             'category' => $category,
             'files' => $files,
             'featured' => $order[0] ?? null,
             'order' => $order,
+            'dates' => $dates,
             'overlay' => 55,
             'videoUrl' => null,
         ];
@@ -53,6 +54,7 @@ function bridge_public_album(?mysqli $db, string $category): array
             'fullSrc' => $large['url'],
             'alt' => (isset($meta['alt']) && $meta['alt'] !== '') ? $meta['alt'] : $fallbackAlt,
         ];
+        if (isset($folder['dates'][$name])) $photo['date'] = $folder['dates'][$name];
         if (isset($meta['width'])) $photo['width'] = $meta['width'];
         if (isset($meta['height'])) $photo['height'] = $meta['height'];
         if (isset($meta['city'])) $photo['city'] = $meta['city'];

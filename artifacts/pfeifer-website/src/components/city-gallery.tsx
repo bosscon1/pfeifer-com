@@ -29,7 +29,9 @@ export function CityGallery({ city }: { city: string }) {
         setPhotos(
           albums
             .flatMap((album) => album.photos)
-            .filter((photo) => townKey(photo.city ?? "") === townKey(city)),
+            .filter((photo) => townKey(photo.city ?? "") === townKey(city))
+            // Each category arrives sorted; merge them newest first too.
+            .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")),
         );
       })
       .catch(() => {

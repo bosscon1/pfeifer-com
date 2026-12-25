@@ -475,7 +475,7 @@ export function AdminBatchPhotoUploader({
 
     setUploading(false);
     if (failCount === 0 && okCount > 0) {
-      const msg = `Uploaded ${okCount} WebP photo${okCount === 1 ? "" : "s"} to the top of ${category}.`;
+      const msg = `Uploaded ${okCount} WebP photo${okCount === 1 ? "" : "s"} to ${category}.`;
       setBannerNote(msg);
       showAdminToast(msg);
     } else if (okCount > 0 && failCount > 0) {

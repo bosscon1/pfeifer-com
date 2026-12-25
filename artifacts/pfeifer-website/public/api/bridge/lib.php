@@ -366,6 +366,7 @@ function bridge_media_files(string $category): array
                     : '/' . $root['url'] . '/' . $name,
                 'bytes' => (int) filesize($path),
                 'kind' => 'large',
+                'modified' => gmdate('Y-m-d\\TH:i:s', (int) filemtime($path)),
             ];
             if (is_file($thumbPath)) {
                 $files[] = [
@@ -401,18 +402,30 @@ function bridge_settings_for_category(mysqli $db, string $category): array
     ];
 }
 
+/**
+ * Newest first by the date each photo was taken, or uploaded when the photo
+ * carried no date.
+ *
+ * @return array<string,string> large file name => sort date, already ordered
+ */
+function bridge_newest_first(array $files, array $meta): array
+{
+    $dates = [];
+    foreach ($files as $file) {
+        if ($file['kind'] !== 'large') continue;
+        $dates[$file['name']] = $meta[$file['name']]['takenAt'] ?? $file['modified'];
+    }
+    uksort($dates, static fn($a, $b): int => [$dates[$b], (string) $b] <=> [$dates[$a], (string) $a]);
+    return $dates;
+}
+
 function bridge_media_folder(mysqli $db, string $category): array
 {
     $files = bridge_media_files($category);
-    $large = array_values(array_filter($files, static fn(array $file): bool => $file['kind'] === 'large'));
     $settings = bridge_settings_for_category($db, $category);
-    $names = array_column($large, 'name');
-    $order = [];
-    foreach (($settings['order'] ?? []) as $name) {
-        if (in_array($name, $names, true) && !in_array($name, $order, true)) $order[] = $name;
-    }
-    foreach ($names as $name) if (!in_array($name, $order, true)) $order[] = $name;
-    $featured = in_array($settings['featured'] ?? null, $names, true) ? $settings['featured'] : ($order[0] ?? null);
+    $dates = bridge_newest_first($files, bridge_read_gallery_meta($db, $category));
+    $order = array_map('strval', array_keys($dates));
+    $featured = in_array($settings['featured'] ?? null, $order, true) ? $settings['featured'] : ($order[0] ?? null);
     $videoName = $settings['video'] ?? null;
     $videoUrl = null;
     if (is_string($videoName) && $videoName !== '') {
@@ -432,6 +445,7 @@ function bridge_media_folder(mysqli $db, string $category): array
         'files' => $files,
         'featured' => $featured,
         'order' => $order,
+        'dates' => $dates,
         'overlay' => (int) ($settings['overlay'] ?? 55),
         'videoName' => $videoUrl !== null ? $videoName : null,
         'videoUrl' => $videoUrl,
