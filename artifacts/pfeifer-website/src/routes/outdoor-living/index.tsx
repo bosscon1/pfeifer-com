@@ -6,5 +6,5 @@ const article = ARTICLES.find((a) => a.href === "/outdoor-living/")!;
 
 export const Route = createFileRoute("/outdoor-living/")({
   head: () => articleHead(article),
-  component: () => <ArticlePage article={article} />,
+  component: () => <ArticlePage article={article} galleryCategory="outdoor-spaces" />,
 });

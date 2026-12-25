@@ -1,11 +1,15 @@
-import { Link } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { CtaBand } from "@/components/cta-band";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
+import { PhotoGrid } from "@/components/photo-grid";
 import type { Article, ArticleBlock } from "@/data/articles";
 import { articleIso, articleTags, blogArticles, TAG_LABEL, type Tag } from "@/data/taxonomy";
 import { articlePhotoSlotId } from "@/lib/inline-photos";
+import type { GalleryCategory } from "@/lib/gallery";
 import { routeHead } from "@/lib/seo";
+import { useLiveGallery } from "@/lib/use-live-gallery";
 
 function renderBlock(block: ArticleBlock, idx: number, articleHref: string) {
   if (block.type === "heading") {
@@ -96,7 +100,25 @@ function renderBlock(block: ArticleBlock, idx: number, articleHref: string) {
   );
 }
 
-export function ArticlePage({ article }: { article: Article }) {
+export function ArticlePage({
+  article,
+  galleryCategory = null,
+}: {
+  article: Article;
+  /** Shows this gallery's uploaded photos under the article. */
+  galleryCategory?: GalleryCategory | null;
+}) {
+  const album = useLiveGallery(galleryCategory);
+  const hash = useRouterState({ select: (s) => s.location.hash });
+  const hasPhotos = Boolean(album?.photos.length);
+
+  // The photos arrive after the page does, so a #gallery link has to wait for them.
+  useEffect(() => {
+    if (hasPhotos && hash === "gallery") {
+      document.getElementById("gallery")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [hasPhotos, hash]);
+
   const others = blogArticles()
     .filter((a) => a.href !== article.href)
     .slice(0, 4);
@@ -106,7 +128,9 @@ export function ArticlePage({ article }: { article: Article }) {
   return (
     <main>
       <PageHero
-        image={article.image}
+        image={album?.featuredUrl || article.image}
+        video={album?.videoUrl || undefined}
+        overlay={album?.overlay}
         alt={article.imageAlt}
         eyebrow={article.date}
         title={article.h1}
@@ -171,6 +195,9 @@ export function ArticlePage({ article }: { article: Article }) {
           </ul>
         </nav>
       </article>
+      {album ? (
+        <PhotoGrid items={album.photos} layout="masonry" photosPerPage={album.photosPerPage} />
+      ) : null}
       <CtaBand />
     </main>
   );

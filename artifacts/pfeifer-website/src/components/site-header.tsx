@@ -50,6 +50,7 @@ const portfolioLinks: NavLinkItem[] = [
   { href: "/full-home-remodels/", label: "Full Home Remodels", hash: "gallery" },
   { href: "/covered-porches-by-pfeifer/", label: "Covered Porches", hash: "gallery" },
   { href: "/pool-houses-by-pfeifer/", label: "Pool Houses", hash: "gallery" },
+  { href: "/outdoor-living/", label: "Outdoor Spaces", hash: "gallery" },
 ];
 
 function Drop({

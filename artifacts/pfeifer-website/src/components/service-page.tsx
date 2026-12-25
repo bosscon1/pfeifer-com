@@ -14,10 +14,9 @@ import { PRIORITY_CITIES } from "@/data/site";
 import { FAQ_GROUPS, faqGroupForPath, faqsForCategory } from "@/lib/faq";
 import { useFaqs } from "@/lib/faq-store";
 import type { GalleryCategory } from "@/lib/gallery";
-import { loadGalleryAlbum, type GalleryAlbum } from "@/lib/gallery.functions";
-import { GALLERY_UPDATED_EVENT, galleryForPathname } from "@/lib/gallery-routes";
+import { galleryForPathname } from "@/lib/gallery-routes";
 import type { InlinePhotoSlotId } from "@/lib/inline-photos";
-import { isLivePfeiferHost, phpLoadPublicGalleryAlbum } from "@/lib/php-bridge";
+import { useLiveGallery } from "@/lib/use-live-gallery";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 
 export type ServiceSection = {
@@ -95,7 +94,7 @@ export function ServicePage({
     select: (s) => ({ pathname: s.location.pathname, hash: s.location.hash }),
   });
   const category = galleryCategory ?? galleryForPathname(pathname)?.category ?? null;
-  const [liveAlbum, setLiveAlbum] = useState<GalleryAlbum | null>(null);
+  const liveAlbum = useLiveGallery(category);
 
   useEffect(() => {
     if (hash !== "gallery" && hash !== "#gallery") return;
@@ -104,35 +103,6 @@ export function ServicePage({
     }, 60);
     return () => window.clearTimeout(id);
   }, [pathname, hash]);
-
-  const fetchLive = useCallback(async (cat: GalleryCategory) => {
-    try {
-      const album = isLivePfeiferHost()
-        ? await phpLoadPublicGalleryAlbum(cat)
-        : await loadGalleryAlbum({ data: { category: cat } });
-      if (album) setLiveAlbum(album);
-    } catch {
-      // Keep built-in fallback photos if live gallery fetch is unavailable.
-    }
-  }, []);
-
-  useEffect(() => {
-    setLiveAlbum(null);
-    if (!category) return;
-    void fetchLive(category);
-  }, [category, fetchLive]);
-
-  useEffect(() => {
-    if (!category) return;
-    const onUpdated = (event: Event) => {
-      const detail = (event as CustomEvent<{ category?: string }>).detail;
-      if (!detail?.category || detail.category === category) {
-        void fetchLive(category);
-      }
-    };
-    window.addEventListener(GALLERY_UPDATED_EVENT, onUpdated);
-    return () => window.removeEventListener(GALLERY_UPDATED_EVENT, onUpdated);
-  }, [category, fetchLive]);
 
   const effectiveImage = liveAlbum?.featuredUrl || image;
   const effectiveVideo = liveAlbum ? liveAlbum.videoUrl || undefined : video;
