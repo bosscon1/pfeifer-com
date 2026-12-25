@@ -403,19 +403,21 @@ function bridge_settings_for_category(mysqli $db, string $category): array
 }
 
 /**
- * Newest first by the date each photo was taken, or uploaded when the photo
- * carried no date.
+ * Newest first by the date each photo was taken. Photos carrying no date follow,
+ * latest upload first.
  *
- * @return array<string,string> large file name => sort date, already ordered
+ * @return array<string,string> large file name => date taken or '', already ordered
  */
 function bridge_newest_first(array $files, array $meta): array
 {
     $dates = [];
+    $uploaded = [];
     foreach ($files as $file) {
         if ($file['kind'] !== 'large') continue;
-        $dates[$file['name']] = $meta[$file['name']]['takenAt'] ?? $file['modified'];
+        $dates[$file['name']] = $meta[$file['name']]['takenAt'] ?? '';
+        $uploaded[$file['name']] = $file['modified'];
     }
-    uksort($dates, static fn($a, $b): int => [$dates[$b], (string) $b] <=> [$dates[$a], (string) $a]);
+    uksort($dates, static fn($a, $b): int => [$dates[$b], $uploaded[$b], (string) $b] <=> [$dates[$a], $uploaded[$a], (string) $a]);
     return $dates;
 }
 

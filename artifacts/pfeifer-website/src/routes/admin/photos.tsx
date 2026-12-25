@@ -505,8 +505,8 @@ function AdminPhotos() {
           <div key={folder.category} className="mt-6 border border-line bg-paper">
             <p className="border-b border-line bg-cream px-3 py-2 text-sm text-muted">
               Cover photo is the hero on that service page. Darkness is the wash over the cover (and
-              video). Photos are listed newest first by the date they were taken, or uploaded if
-              the photo has no date.
+              video). Photos are listed newest first by the date they were taken, with undated
+              photos at the end.
               {note ? <span className="mt-1 block text-pfeifer">{note}</span> : null}
             </p>
             <div className="border-b border-line p-4">

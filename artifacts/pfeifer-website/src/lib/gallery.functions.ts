@@ -257,7 +257,7 @@ async function resolveVideo(
   return null;
 }
 
-/** Newest first by the date each photo was taken, or uploaded when it carried none. */
+/** Newest first by date taken. Photos with no date follow, latest upload first. */
 async function newestFirst(
   dir: string,
   names: string[],
@@ -266,16 +266,19 @@ async function newestFirst(
   const rows = await Promise.all(
     names
       .filter((name) => kindOf(name) === "large")
-      .map(async (name) => {
-        const date =
-          meta?.[name]?.takenAt ??
-          meta?.[name]?.uploadedAt ??
-          (await stat(join(dir, name))).mtime.toISOString();
-        return [name, date] as const;
-      }),
+      .map(async (name) => ({
+        name,
+        taken: meta?.[name]?.takenAt ?? "",
+        uploaded: meta?.[name]?.uploadedAt ?? (await stat(join(dir, name))).mtime.toISOString(),
+      })),
   );
-  rows.sort(([a, dateA], [b, dateB]) => dateB.localeCompare(dateA) || b.localeCompare(a));
-  return Object.fromEntries(rows);
+  rows.sort(
+    (a, b) =>
+      b.taken.localeCompare(a.taken) ||
+      b.uploaded.localeCompare(a.uploaded) ||
+      b.name.localeCompare(a.name),
+  );
+  return Object.fromEntries(rows.map((row) => [row.name, row.taken]));
 }
 
 async function readFolder(category: GalleryCategory): Promise<GalleryFolder> {
