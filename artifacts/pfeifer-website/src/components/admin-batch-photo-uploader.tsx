@@ -26,7 +26,7 @@ import {
   buildSeoFileName,
   buildSeoStemBase,
   CATEGORY_SEO_PROFILES,
-  SERVICE_AREA_TOWNS,
+  FAYETTE_COWETA_CITIES,
 } from "@/lib/gallery-seo";
 import {
   describeBatchPhoto,
@@ -72,6 +72,32 @@ function makeId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+/**
+ * Give every photo without a GPS or hand-typed city the fallback city. When
+ * rotating, step through the list in queue order, starting at the chosen city.
+ */
+function assignFallbackCities(
+  rows: QueuedPhoto[],
+  { city, rotate }: { city: string; rotate: boolean },
+  category: GalleryCategory,
+): QueuedPhoto[] {
+  const start = Math.max(0, FAYETTE_COWETA_CITIES.indexOf(city));
+  let turn = 0;
+  return rows.map((row) => {
+    if (row.citySource === "gps" || row.citySource === "manual") return row;
+    const next = rotate
+      ? FAYETTE_COWETA_CITIES[(start + turn++) % FAYETTE_COWETA_CITIES.length]!
+      : city;
+    if (row.status === "done") return row;
+    return {
+      ...row,
+      city: next,
+      citySource: next ? "batch" : "none",
+      alt: row.altTouched ? row.alt : buildSeoAlt({ category, feature: row.feature, city: next }),
+    };
+  });
+}
+
 export function AdminBatchPhotoUploader({
   category,
   onCategoryChange,
@@ -79,7 +105,9 @@ export function AdminBatchPhotoUploader({
   onFolderUpdated,
 }: Props) {
   const [defaultCity, setDefaultCity] = useState("");
-  const [customCityMode, setCustomCityMode] = useState(false);
+  const [rotateCities, setRotateCities] = useState(false);
+  // Latest fallback choice, for photos whose GPS read finishes after a change.
+  const fallbackRef = useRef({ city: "", rotate: false });
   const [defaultFeature, setDefaultFeature] = useState("");
   const [bakeWatermark, setBakeWatermark] = useState(true);
   const [queue, setQueue] = useState<QueuedPhoto[]>([]);
@@ -106,26 +134,12 @@ export function AdminBatchPhotoUploader({
     };
   }, []);
 
-  // Keep untouched queued items synced with batch defaults
-  function applyDefaultCityToBatch(nextCity: string) {
-    setDefaultCity(nextCity);
-    setQueue((prev) =>
-      prev.map((item) => {
-        if (item.status === "done" || item.citySource === "gps" || item.citySource === "manual") {
-          return item;
-        }
-        const updatedCity = nextCity;
-        const effectiveFeature = item.featureTouched ? item.feature : defaultFeature;
-        return {
-          ...item,
-          city: updatedCity,
-          citySource: updatedCity ? "batch" : "none",
-          alt: item.altTouched
-            ? item.alt
-            : buildSeoAlt({ category, feature: effectiveFeature, city: updatedCity }),
-        };
-      }),
-    );
+  // Photos without GPS follow the fallback city controls.
+  function applyFallback(city: string, rotate: boolean) {
+    setDefaultCity(city);
+    setRotateCities(rotate);
+    fallbackRef.current = { city, rotate };
+    setQueue((prev) => assignFallbackCities(prev, { city, rotate }, category));
   }
 
   function applyDefaultFeatureToBatch(nextFeature: string) {
@@ -176,20 +190,22 @@ export function AdminBatchPhotoUploader({
         file,
         previewUrl,
         rotateDeg: 0,
-        city: defaultCity,
-        citySource: defaultCity ? "batch" : "none",
+        city: "",
+        citySource: "none",
         gpsDistanceMiles: null,
         takenAt: null,
         feature: defaultFeature,
         featureTouched: false,
-        alt: buildSeoAlt({ category, feature: defaultFeature, city: defaultCity }),
+        alt: buildSeoAlt({ category, feature: defaultFeature, city: "" }),
         altTouched: false,
         aiDescribed: false,
         status: "queued",
       };
     });
 
-    setQueue((prev) => [...prev, ...created]);
+    setQueue((prev) =>
+      assignFallbackCities([...prev, ...created], fallbackRef.current, category),
+    );
 
     // Extract EXIF GPS + Date Taken asynchronously for every newly queued file
     await Promise.all(
@@ -215,6 +231,8 @@ export function AdminBatchPhotoUploader({
         );
       }),
     );
+    // Re-deal the rotation now that GPS photos have dropped out of it.
+    setQueue((prev) => assignFallbackCities(prev, fallbackRef.current, category));
   }
 
   function removeItem(id: string) {
@@ -273,6 +291,10 @@ export function AdminBatchPhotoUploader({
       }
     }
     if (missingCount === 0 || gpsCities.size === 0) return null;
+    // Only offer cities the fallback dropdown can hold.
+    for (const city of gpsCities.keys()) {
+      if (!FAYETTE_COWETA_CITIES.includes(city)) gpsCities.delete(city);
+    }
     let topCity = "";
     let topCount = 0;
     for (const [city, count] of gpsCities.entries()) {
@@ -285,20 +307,7 @@ export function AdminBatchPhotoUploader({
   }, [queue]);
 
   function applyGpsCityToRemaining(cityName: string) {
-    setDefaultCity(cityName);
-    setQueue((prev) =>
-      prev.map((item) => {
-        if (item.status === "done" || item.city) return item;
-        return {
-          ...item,
-          city: cityName,
-          citySource: "batch",
-          alt: item.altTouched
-            ? item.alt
-            : buildSeoAlt({ category, feature: item.feature, city: cityName }),
-        };
-      }),
-    );
+    applyFallback(cityName, rotateCities);
   }
 
   async function runAiDescribe() {
@@ -530,50 +539,32 @@ export function AdminBatchPhotoUploader({
         </label>
 
         <div className="text-xs font-semibold uppercase tracking-wide text-ink">
-          <span>Default city (fallback when no GPS)</span>
-          {customCityMode ? (
-            <div className="mt-1 flex gap-1.5">
-              <input
-                value={defaultCity}
-                disabled={uploading}
-                onChange={(e) => applyDefaultCityToBatch(e.target.value)}
-                placeholder="e.g. Locust Grove"
-                className="min-h-11 flex-1 border border-line bg-paper px-3 text-sm font-normal text-ink"
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  setCustomCityMode(false);
-                  applyDefaultCityToBatch("");
-                }}
-                className="min-h-11 border border-line px-2.5 text-xs text-muted hover:text-ink"
-              >
-                List
-              </button>
-            </div>
-          ) : (
+          <label className="block">
+            City: auto from photo GPS
             <select
               value={defaultCity}
-              disabled={uploading}
-              onChange={(e) => {
-                if (e.target.value === "__custom__") {
-                  setCustomCityMode(true);
-                  applyDefaultCityToBatch("");
-                } else {
-                  applyDefaultCityToBatch(e.target.value);
-                }
-              }}
+              disabled={uploading || aiBusy}
+              onChange={(e) => applyFallback(e.target.value, rotateCities)}
               className="mt-1 min-h-11 w-full border border-line bg-paper px-3 text-sm font-normal text-ink"
             >
-              <option value="">Auto from GPS (or none)</option>
-              {SERVICE_AREA_TOWNS.map((t) => (
-                <option key={t.slug} value={t.name}>
-                  {t.name}, {t.state}
+              <option value="">{rotateCities ? "No GPS: start at Brooks" : "No GPS: leave blank"}</option>
+              {FAYETTE_COWETA_CITIES.map((city) => (
+                <option key={city} value={city}>
+                  No GPS: {rotateCities ? "start at" : "use"} {city}
                 </option>
               ))}
-              <option value="__custom__">Other city…</option>
             </select>
-          )}
+          </label>
+          <label className="mt-2 flex cursor-pointer items-center gap-2 font-normal normal-case tracking-normal">
+            <input
+              type="checkbox"
+              checked={rotateCities}
+              disabled={uploading || aiBusy}
+              onChange={(e) => applyFallback(defaultCity, e.target.checked)}
+              className="size-4 accent-pfeifer"
+            />
+            Rotate cities for photos without GPS
+          </label>
         </div>
 
         <label className="text-xs font-semibold uppercase tracking-wide text-ink">

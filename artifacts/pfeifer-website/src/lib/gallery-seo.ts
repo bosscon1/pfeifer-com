@@ -91,6 +91,8 @@ export const SERVICE_AREA_TOWNS: readonly ServiceAreaTown[] = [
   { name: "Brooks", slug: "brooks", state: "GA", lat: 33.2921, lng: -84.4566 },
   { name: "Sharpsburg", slug: "sharpsburg", state: "GA", lat: 33.3379, lng: -84.6499 },
   { name: "Woolsey", slug: "woolsey", state: "GA", lat: 33.3629, lng: -84.4071 },
+  { name: "Turin", slug: "turin", state: "GA", lat: 33.3262, lng: -84.6352 },
+  { name: "Haralson", slug: "haralson", state: "GA", lat: 33.2265, lng: -84.5716 },
   { name: "Fairburn", slug: "fairburn", state: "GA", lat: 33.5671, lng: -84.581 },
   { name: "Palmetto", slug: "palmetto", state: "GA", lat: 33.5162, lng: -84.6685 },
   { name: "Grantville", slug: "grantville", state: "GA", lat: 33.2348, lng: -84.8355 },
@@ -101,6 +103,23 @@ export const SERVICE_AREA_TOWNS: readonly ServiceAreaTown[] = [
   { name: "Stockbridge", slug: "stockbridge", state: "GA", lat: 33.5443, lng: -84.2338 },
   { name: "LaGrange", slug: "lagrange", state: "GA", lat: 33.0393, lng: -85.0313 },
   { name: "Atlanta", slug: "atlanta", state: "GA", lat: 33.749, lng: -84.388 },
+];
+
+/** Cities and towns in Fayette and Coweta counties (Palmetto straddles Coweta and Fulton). */
+export const FAYETTE_COWETA_CITIES: readonly string[] = [
+  "Brooks",
+  "Fayetteville",
+  "Grantville",
+  "Haralson",
+  "Moreland",
+  "Newnan",
+  "Palmetto",
+  "Peachtree City",
+  "Senoia",
+  "Sharpsburg",
+  "Turin",
+  "Tyrone",
+  "Woolsey",
 ];
 
 export type PhotoMetaEntry = {
