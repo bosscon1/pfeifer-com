@@ -11,13 +11,35 @@ function bridge_config(): array
     return is_array($cfg) ? $cfg : [];
 }
 
+/**
+ * PHP deletes idle sessions after about 24 minutes by default. Keep staff signed
+ * in for as long as the cookie lasts, in a private folder so cleanup by other
+ * PHP sites on the host cannot remove these sessions early.
+ */
+function bridge_keep_sessions(int $lifetime): void
+{
+    ini_set('session.gc_maxlifetime', (string) $lifetime);
+    if (ini_get('session.save_handler') !== 'files') {
+        return;
+    }
+    $dir = sys_get_temp_dir() . '/pfeifer-sessions-' . substr(hash('sha256', __DIR__), 0, 16);
+    if ((@is_dir($dir) || @mkdir($dir, 0700)) && @is_writable($dir)) {
+        session_save_path($dir);
+        // Some hosts turn PHP's own cleanup off, which would never empty this folder.
+        ini_set('session.gc_probability', '1');
+        ini_set('session.gc_divisor', '100');
+    }
+}
+
 function bridge_start_session(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) {
         return;
     }
+    $lifetime = 60 * 60 * 24;
+    bridge_keep_sessions($lifetime);
     session_set_cookie_params([
-        'lifetime' => 60 * 60 * 24,
+        'lifetime' => $lifetime,
         'path' => '/',
         'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
         'httponly' => true,

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { createRootRoute, HeadContent, Outlet, Scripts, isRedirect, redirect } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { AdminToastHost } from "@/components/admin-toast-host";
+import { SessionEndedNotice } from "@/components/session-ended-notice";
 import { GoogleAnalyticsHost } from "@/components/google-analytics-host";
 import { InlinePhotosProvider } from "@/components/inline-photos-provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
@@ -79,6 +80,7 @@ function RootDocument() {
               </SiteLayout>
               <GoogleAnalyticsHost />
               <AdminToastHost />
+              <SessionEndedNotice />
             </InlinePhotosProvider>
           </SiteContactProvider>
         </AuthProvider>

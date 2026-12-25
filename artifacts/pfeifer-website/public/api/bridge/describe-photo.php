@@ -58,23 +58,43 @@ $payload = json_encode([
     ],
 ]);
 
-set_time_limit(90);
-$ch = curl_init('https://api.x.ai/v1/chat/completions');
-curl_setopt_array($ch, [
-    CURLOPT_POST => true,
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Authorization: Bearer ' . $apiKey],
-    CURLOPT_POSTFIELDS => $payload,
-    CURLOPT_CONNECTTIMEOUT => 10,
-    CURLOPT_TIMEOUT => 60,
-]);
-$response = curl_exec($ch);
-$status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
+set_time_limit(150);
+// Retry once when xAI is briefly unavailable. A timeout is not retried, since
+// that would double an already long wait.
+for ($attempt = 1; $attempt <= 2; $attempt++) {
+    $ch = curl_init('https://api.x.ai/v1/chat/completions');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Authorization: Bearer ' . $apiKey],
+        CURLOPT_POSTFIELDS => $payload,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT => 60,
+    ]);
+    $response = curl_exec($ch);
+    $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $errno = curl_errno($ch);
+    curl_close($ch);
+    $temporary = in_array($status, [429, 500, 502, 503, 504], true)
+        || in_array($errno, [CURLE_COULDNT_RESOLVE_HOST, CURLE_COULDNT_CONNECT], true);
+    if (!$temporary || $attempt === 2) {
+        break;
+    }
+    sleep(2);
+}
 
 if (!is_string($response) || $status !== 200) {
     error_log('[pfeifer bridge] xAI describe failed with HTTP ' . $status);
-    bridge_json(['ok' => false, 'error' => 'xAI could not describe that photo (HTTP ' . $status . '). Check the API key and billing.'], 502);
+    if ($status === 401 || $status === 403) {
+        $reason = 'xAI rejected the request (HTTP ' . $status . '). Check the API key and billing.';
+    } elseif ($status === 429) {
+        $reason = 'xAI is limiting requests (HTTP 429). Wait a minute, or check billing.';
+    } elseif ($status === 0 || $status >= 500) {
+        $reason = 'xAI is temporarily unavailable' . ($status ? ' (HTTP ' . $status . ')' : '') . '. Try again shortly.';
+    } else {
+        $reason = 'xAI could not describe that photo (HTTP ' . $status . ').';
+    }
+    bridge_json(['ok' => false, 'error' => $reason], 502);
 }
 
 $decoded = json_decode($response, true);

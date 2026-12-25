@@ -15,6 +15,16 @@ import type {
 export type PhpBridgeUser = { email: string; name: string };
 let phpCsrf: string | null = null;
 
+export const SESSION_ENDED_EVENT = "pfeifer:session-ended";
+const SESSION_ENDED_MESSAGE = "Your sign-in ended. Please sign in again.";
+
+/** Forget the old token and show the sign-in notice. */
+function sessionEnded(): string {
+  phpCsrf = null;
+  window.dispatchEvent(new Event(SESSION_ENDED_EVENT));
+  return SESSION_ENDED_MESSAGE;
+}
+
 export type PhpBridgeStatus = {
   ok: boolean;
   php?: boolean;
@@ -69,7 +79,7 @@ export async function phpBridgeSession(): Promise<PhpBridgeUser | null> {
 async function phpCsrfToken(): Promise<string> {
   if (phpCsrf) return phpCsrf;
   await phpBridgeSession();
-  if (!phpCsrf) throw new Error("Your PHP admin session expired. Sign in again.");
+  if (!phpCsrf) throw new Error(sessionEnded());
   return phpCsrf;
 }
 
@@ -103,7 +113,9 @@ async function phpJson<T>(path: string, init: RequestInit = {}): Promise<T> {
     throw new Error("PHP bridge did not respond.");
   }
   if (!res.ok || !body.ok) {
-    const message = body.error || "Could not save media.";
+    // A 403 can mean the token is from before a new sign-in, so fetch a fresh one.
+    if (res.status === 403) phpCsrf = null;
+    const message = res.status === 401 ? sessionEnded() : body.error || "Could not save media.";
     recordClientError({
       source: "manual",
       message: `${path} (${res.status}): ${message}`,
