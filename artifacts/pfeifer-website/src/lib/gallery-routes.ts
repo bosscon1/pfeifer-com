@@ -16,7 +16,7 @@ export const ROUTE_GALLERY_MAP: ReadonlyArray<{
   { path: "/full-home-remodels", category: "full-home-remodels", label: "Full Home Remodels" },
   { path: "/covered-porches-by-pfeifer", category: "porches", label: "Covered Porches" },
   { path: "/pool-houses-by-pfeifer", category: "poolhouses", label: "Pool Houses" },
-  { path: "/outdoor-living", category: "outdoor-spaces", label: "Outdoor Spaces" },
+  { path: "/outdoor-living", category: "outdoor-spaces", label: "Outdoor Living" },
 ];
 
 export function galleryForPathname(
