@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { createPortal } from "react-dom";
 import { AlertCircle, Check, CheckCircle2, Image as ImageIcon, RotateCcw, Upload, X } from "lucide-react";
 import { FocalPointPicker } from "@/components/focal-point-picker";
+import { GalleryPhotoPicker } from "@/components/gallery-photo-picker";
 import type { ActiveStaff } from "@/components/staff-admin-bar";
 import { showAdminToast } from "@/lib/admin-toast";
 import type { GalleryCategory } from "@/lib/gallery";
@@ -141,6 +142,41 @@ export function HeaderImageModal({
     }
   }
 
+  /** Sets the header of a page that has no gallery of its own. */
+  async function savePageHero(file: File) {
+    const settings = { path: normalizedPath, overlay, focusX: 50, focusY: 50 };
+    const res =
+      staff.mode === "php"
+        ? await phpUploadPageHero({ ...settings, file })
+        : await uploadPageHero({ data: { ...settings, data: await readAsDataUrl(file) } });
+    setCustomHero(res.hero);
+    setFocusX(typeof res.hero.focusX === "number" ? res.hero.focusX : 50);
+    setFocusY(typeof res.hero.focusY === "number" ? res.hero.focusY : 50);
+    notifyPageHeroUpdated(res.heroes);
+  }
+
+  // The header gets its own copy, so deleting the gallery photo later does not break it.
+  async function usePhotoAsPageHero(photo: GalleryAlbum["photos"][number]) {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    setStatus("");
+    try {
+      const url = photo.fullSrc || photo.src;
+      const response = await fetch(withBase(url));
+      if (!response.ok) throw new Error("Could not read that photo.");
+      const blob = await response.blob();
+      await savePageHero(new File([blob], photo.name, { type: blob.type }));
+      const msg = "Header image updated. Click or drag on the preview below to adjust the focal point.";
+      setStatus(msg);
+      showAdminToast("Header image saved.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not set that header image.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function onUploadNew(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -197,21 +233,7 @@ export function HeaderImageModal({
         setStatus(msg);
         showAdminToast(msg);
       } else {
-        if (staff.mode === "php") {
-          const res = await phpUploadPageHero({ path: normalizedPath, file, overlay, focusX: 50, focusY: 50 });
-          setCustomHero(res.hero);
-          setFocusX(typeof res.hero.focusX === "number" ? res.hero.focusX : 50);
-          setFocusY(typeof res.hero.focusY === "number" ? res.hero.focusY : 50);
-          notifyPageHeroUpdated(res.heroes);
-        } else {
-          const res = await uploadPageHero({
-            data: { path: normalizedPath, data: await readAsDataUrl(file), overlay, focusX: 50, focusY: 50 },
-          });
-          setCustomHero(res.hero);
-          setFocusX(typeof res.hero.focusX === "number" ? res.hero.focusX : 50);
-          setFocusY(typeof res.hero.focusY === "number" ? res.hero.focusY : 50);
-          notifyPageHeroUpdated(res.heroes);
-        }
+        await savePageHero(file);
         const msg = "Header image updated. Click or drag on the preview below to adjust the focal point.";
         setStatus(msg);
         showAdminToast("Header image saved.");
@@ -447,7 +469,9 @@ export function HeaderImageModal({
                 </div>
               )}
             </div>
-          ) : null}
+          ) : (
+            <GalleryPhotoPicker disabled={busy} onPick={(photo) => void usePhotoAsPageHero(photo)} />
+          )}
 
           {error ? (
             <div className="flex items-start gap-2 border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-800">
