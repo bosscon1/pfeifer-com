@@ -5,9 +5,12 @@ import { AdminBatchPhotoUploader } from "@/components/admin-batch-photo-uploader
 import { AdminDeleteAllPhotos } from "@/components/admin-delete-all-photos";
 import { AdminInlinePhotosPanel } from "@/components/admin-inline-photos";
 import { AdminShell } from "@/components/admin-shell";
+import { HeaderImageModal } from "@/components/header-image-modal";
+import { useStaffSession } from "@/components/staff-admin-bar";
 import { AdminWatermarkCard } from "@/components/admin-watermark-card";
 import { showAdminToast } from "@/lib/admin-toast";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
+import { ROUTE_GALLERY_MAP } from "@/lib/gallery-routes";
 import {
   isLivePfeiferHost,
   phpBridgeReady,
@@ -81,6 +84,8 @@ function thumbUrlFor(url: string): string {
 function AdminPhotos() {
   const { user, isPending } = useCurrentUserState();
   const userId = user?.id;
+  const staff = useStaffSession();
+  const [headerFolder, setHeaderFolder] = useState<GalleryCategory | null>(null);
   const [folders, setFolders] = useState<GalleryFolder[]>([]);
   const { gallery: requestedGallery } = Route.useSearch();
   const [category, setCategory] = useState<GalleryCategory>(requestedGallery ?? "decks");
@@ -181,6 +186,15 @@ function AdminPhotos() {
       live = false;
     };
   }, [isPending, userId]);
+
+  async function closeHeaderModal() {
+    setHeaderFolder(null);
+    try {
+      setFolders(await (isLivePfeiferHost() ? phpListGalleryFolders() : listGalleryFolders()));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not list folders.");
+    }
+  }
 
   async function onSavePhotosPerPage(nextCount: number) {
     const clamped = clampPhotosPerPage(nextCount);
@@ -546,6 +560,16 @@ function AdminPhotos() {
                   </p>
                 </div>
                 <div className="space-y-4">
+                  {ROUTE_GALLERY_MAP.some((r) => r.category === folder.category) ? (
+                    <button
+                      type="button"
+                      className="min-h-11 bg-pfeifer px-4 font-sans text-xs font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:opacity-40"
+                      disabled={!staff || busy !== null || (isLivePfeiferHost() && !liveReady)}
+                      onClick={() => setHeaderFolder(folder.category as GalleryCategory)}
+                    >
+                      Change header image
+                    </button>
+                  ) : null}
                   <label className="block text-sm">
                     Hero darkness — {overlay}%
                     <input
@@ -700,6 +724,15 @@ function AdminPhotos() {
           Back to dashboard
         </Link>
       </p>
+
+      {headerFolder && staff ? (
+        <HeaderImageModal
+          staff={staff}
+          pathname="/"
+          gallery={{ category: headerFolder, label: galleryLabel(headerFolder) }}
+          onClose={() => void closeHeaderModal()}
+        />
+      ) : null}
 
       {pendingDelete && deletePhase ? (
         <div
