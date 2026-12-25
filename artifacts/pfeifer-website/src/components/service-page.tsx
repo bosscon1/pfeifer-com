@@ -11,6 +11,8 @@ import { ReviewBanner } from "@/components/review-banner";
 import { SixReasons } from "@/components/six-reasons";
 import type { LightboxPhoto } from "@/components/lightbox";
 import { PRIORITY_CITIES } from "@/data/site";
+import { FAQ_GROUPS, faqGroupForPath, faqsForCategory } from "@/lib/faq";
+import { useFaqs } from "@/lib/faq-store";
 import type { GalleryCategory } from "@/lib/gallery";
 import { loadGalleryAlbum, type GalleryAlbum } from "@/lib/gallery.functions";
 import { GALLERY_UPDATED_EVENT, galleryForPathname } from "@/lib/gallery-routes";
@@ -23,7 +25,6 @@ export type ServiceSection = {
   body?: string;
   paragraphs?: string[];
   bullets?: Array<{ lead?: string; text: string }>;
-  faqs?: Array<{ q: string; a: string }>;
   links?: Array<{ href: string; label: string }>;
   photo?: {
     slotId?: InlinePhotoSlotId;
@@ -67,7 +68,7 @@ export function ServicePage({
   serviceDescription,
   breadcrumbName,
   sections,
-  faqBand,
+  faqCopy,
   photos,
   photoLayout = "grid",
   galleryCategory,
@@ -84,7 +85,7 @@ export function ServicePage({
   serviceDescription?: string;
   breadcrumbName?: string;
   sections: ServiceSection[];
-  faqBand?: ServiceFaqBand;
+  faqCopy?: Partial<Omit<ServiceFaqBand, "faqs">>;
   photos: LightboxPhoto[];
   photoLayout?: "grid" | "masonry";
   galleryCategory?: GalleryCategory;
@@ -152,30 +153,20 @@ export function ServicePage({
     { name: breadcrumbName ?? title, path: pathname },
   ]);
 
-  const isStandaloneFaqSection = (s: ServiceSection) =>
-    Boolean(
-      s.faqs &&
-        s.faqs.length > 0 &&
-        !s.body &&
-        !s.paragraphs?.length &&
-        !s.bullets?.length &&
-        !s.photo &&
-        !s.beforeAfter,
-    );
-  const liftedFaqSection = !faqBand ? sections.find(isStandaloneFaqSection) : undefined;
-  const editorialSections = liftedFaqSection
-    ? sections.filter((s) => s !== liftedFaqSection)
-    : sections;
+  const faqs = useFaqs();
+  const faqGroup = faqGroupForPath(pathname);
+  const groupFaqs = faqGroup ? faqsForCategory(faqs, faqGroup) : [];
+  const groupLabel = FAQ_GROUPS.find((g) => g.key === faqGroup)?.label;
   const resolvedFaqBand: ServiceFaqBand | undefined =
-    faqBand ??
-    (liftedFaqSection?.faqs
+    groupFaqs.length > 0
       ? {
-          eyebrow: liftedFaqSection.heading,
+          eyebrow: `${groupLabel} FAQs`,
           heading: "Answers Before You Build",
-          intro: `Straight answers on timelines, permits, and fixed-price or cost-plus contracts for ${(breadcrumbName ?? title).toLowerCase()} in Fayette and Coweta counties.`,
-          faqs: liftedFaqSection.faqs,
+          intro: `Straight answers on timelines, permits, and planning for ${(breadcrumbName ?? title).toLowerCase()} in Fayette and Coweta counties.`,
+          ...faqCopy,
+          faqs: groupFaqs.map((f) => ({ q: f.question, a: f.answer })),
         }
-      : undefined);
+      : undefined;
 
   return (
     <main>
@@ -195,7 +186,7 @@ export function ServicePage({
         primaryCtaLabel={primaryCtaLabel}
       />
       <article className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-        {editorialSections.map((s, index) => {
+        {sections.map((s, index) => {
           const hasRightBadge = !s.photo && Boolean(s.badge);
           return (
           <section
@@ -241,7 +232,6 @@ export function ServicePage({
                   ))}
                 </ul>
               ) : null}
-              {s.faqs && s.faqs.length > 0 ? <FaqAccordion faqs={s.faqs} /> : null}
               {s.links && s.links.length > 0 ? (
                 <div className="mt-5 flex flex-wrap gap-3">
                   {s.links.map((item) => (
@@ -465,48 +455,5 @@ export function ServiceFaqSection({ band }: { band: ServiceFaqBand }) {
         </div>
       </div>
     </section>
-  );
-}
-
-export function FaqAccordion({ faqs }: { faqs: ReadonlyArray<{ q: string; a: string }> }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  return (
-    <div className="mt-6 divide-y divide-line border-y border-line">
-      {faqs.map((faq, idx) => {
-        const isOpen = openIndex === idx;
-        return (
-          <div key={faq.q}>
-            <button
-              type="button"
-              aria-expanded={isOpen}
-              onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between gap-4 py-4 text-left font-sans text-base font-semibold text-ink transition-colors hover:text-pfeifer"
-            >
-              <span>{faq.q}</span>
-              <span
-                className={`flex size-8 shrink-0 items-center justify-center border transition-colors ${
-                  isOpen
-                    ? "border-pfeifer bg-pfeifer text-paper"
-                    : "border-line bg-cream/60 text-pfeifer"
-                }`}
-                aria-hidden="true"
-              >
-                {isOpen ? <Minus className="size-4" /> : <Plus className="size-4" />}
-              </span>
-            </button>
-            <div
-              className={`grid transition-[grid-template-rows] duration-200 ${
-                isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-              }`}
-            >
-              <div className="overflow-hidden">
-                <p className="pb-5 pr-12 text-base leading-relaxed text-muted">{faq.a}</p>
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
   );
 }

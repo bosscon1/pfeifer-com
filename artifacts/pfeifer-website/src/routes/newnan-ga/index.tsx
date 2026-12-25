@@ -39,28 +39,6 @@ export const Route = createFileRoute("/newnan-ga/")({
           ],
         },
       ]}
-      faqs={[
-        {
-          q: "Does Pfeifer serve Newnan, GA?",
-          a: "Yes. Newnan is in Coweta County, one of the two counties we serve.",
-        },
-        {
-          q: "Does Pfeifer offer design-build for additions?",
-          a: "Yes. We are a one-stop design-build team, from concept sketches to final inspection.",
-        },
-        {
-          q: "Can Pfeifer match an addition to my existing home?",
-          a: "Yes. We design additions to be architecturally matched so they blend with the existing home.",
-        },
-        {
-          q: "Does Pfeifer build decks in Newnan?",
-          a: "Yes. We build and rebuild wood and composite decks across Fayette and Coweta counties, and we are a Trex Certified Pro.",
-        },
-        {
-          q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-          a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
-        },
-      ]}
     />
   ),
 });

@@ -39,24 +39,6 @@ export const Route = createFileRoute("/tyrone-ga/")({
           links: [{ href: "/contact/", label: "Schedule a consultation" }],
         },
       ]}
-      faqs={[
-        {
-          q: "Where is Pfeifer Building Company located?",
-          a: "Our office is at 1415 Senoia Rd suite B, Tyrone, GA 30290.",
-        },
-        {
-          q: "What are Pfeifer’s office hours?",
-          a: "Monday to Friday, 9am to 4pm Eastern, excluding holidays.",
-        },
-        {
-          q: "Does Pfeifer do commercial work in Tyrone?",
-          a: "Yes. We handle commercial buildings, renovations, and tenant buildouts, and our portfolio includes JB Autowerks in Tyrone.",
-        },
-        {
-          q: "How do I reach Pfeifer?",
-          a: "Call or text 770.487.1380, or email office@pfeiferbuild.com.",
-        },
-      ]}
     />
   ),
 });

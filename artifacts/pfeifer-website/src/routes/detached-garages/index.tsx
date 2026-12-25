@@ -90,7 +90,7 @@ function Page() {
           },
         },
       ]}
-      faqBand={{
+      faqCopy={{
         eyebrow: "Detached Garage FAQs",
         heading: "Answers Before You Build",
         intro:
@@ -98,32 +98,6 @@ function Page() {
         ctaHeading: "Not sure what your lot allows?",
         ctaBody:
           "Send us your address and garage goals — we’ll help you weigh attached vs. detached options, setbacks, and permitting.",
-        faqs: [
-          {
-            q: "How long does a detached garage take to build?",
-            a: "Most detached garage builds take 6 to 10 weeks once work begins, depending on scope. Design, permits, and a survey usually come first.",
-          },
-          {
-            q: "Does Pfeifer handle garage permits?",
-            a: "Yes. We handle the process from permit application to certificate of occupancy and pull all required permits on your behalf.",
-          },
-          {
-            q: "Can I add a bonus room above my garage?",
-            a: "Yes. We build attached and detached garages with bonus rooms, such as a home office above the parking area.",
-          },
-          {
-            q: "Is an attached garage ever easier to permit?",
-            a: "Depending on lot size and setbacks, an attached garage is sometimes easier to permit than a detached one. We’ll help you decide.",
-          },
-          {
-            q: "Does Pfeifer require a deposit?",
-            a: "Typically, yes. The deposit starts the permitting process and lets us plan design, materials, and scheduling.",
-          },
-          {
-            q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-            a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
-          },
-        ],
       }}
       photos={album.photos}
       photoLayout="masonry"

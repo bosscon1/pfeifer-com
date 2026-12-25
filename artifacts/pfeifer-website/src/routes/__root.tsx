@@ -40,6 +40,8 @@ export const Route = createRootRoute({
   notFoundComponent: NotFoundPage,
   head: () => ({
     meta: [
+      // Keeps the site out of search results until the go-live switch.
+      { name: "robots", content: "noindex, nofollow" },
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Pfeifer Building Company" },

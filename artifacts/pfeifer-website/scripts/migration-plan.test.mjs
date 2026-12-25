@@ -62,6 +62,8 @@ test("workspace migrations are ordered and exclude the auth/ directory", () => {
     { name: "0001_auth.sql", path: "0001_auth.sql" },
     { name: "0002_site_settings.sql", path: "0002_site_settings.sql" },
     { name: "0003_url_redirects.sql", path: "0003_url_redirects.sql" },
+    { name: "0004_faqs.sql", path: "0004_faqs.sql" },
+    { name: "0005_faq_show_all.sql", path: "0005_faq_show_all.sql" },
   ]);
   assert.ok(readdirSync(join(migrationsDir, "auth")).includes("0001_auth.sql"));
 });

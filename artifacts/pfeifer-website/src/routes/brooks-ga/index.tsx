@@ -42,24 +42,6 @@ export const Route = createFileRoute("/brooks-ga/")({
           ],
         },
       ]}
-      faqs={[
-        {
-          q: "Does Pfeifer serve Brooks, GA?",
-          a: "Yes. Brooks is in Fayette County, one of the two counties we serve.",
-        },
-        {
-          q: "What remodeling does Pfeifer do in Brooks?",
-          a: "Home additions, detached garages, porches, decks, kitchens, bathrooms, and basements.",
-        },
-        {
-          q: "Will Pfeifer pull the permit?",
-          a: "Yes. We will pull all required permits on your behalf.",
-        },
-        {
-          q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-          a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
-        },
-      ]}
     />
   ),
 });

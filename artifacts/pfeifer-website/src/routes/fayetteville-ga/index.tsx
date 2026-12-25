@@ -35,24 +35,6 @@ export const Route = createFileRoute("/fayetteville-ga/")({
           links: [{ href: "/commercial-buildings/", label: "Explore commercial construction" }],
         },
       ]}
-      faqs={[
-        {
-          q: "Does Pfeifer serve Fayetteville, GA?",
-          a: "Yes. Fayetteville is in Fayette County, one of the two counties we serve.",
-        },
-        {
-          q: "Does Pfeifer build detached garages in Fayetteville?",
-          a: "Yes. We design, permit, and build custom detached garages, RV garages, and garages with bonus rooms.",
-        },
-        {
-          q: "Does Pfeifer do commercial projects in Fayetteville?",
-          a: "Yes. We handle commercial buildings, renovations, and tenant buildouts.",
-        },
-        {
-          q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-          a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
-        },
-      ]}
     />
   ),
 });

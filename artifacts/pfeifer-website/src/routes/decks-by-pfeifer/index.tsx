@@ -98,27 +98,6 @@ function Page() {
             fallbackSrc: "/images/porch.jpg",
           },
         },
-        {
-          heading: "Deck Builder FAQs",
-          faqs: [
-            {
-              q: "Is Pfeifer a Trex Certified Pro?",
-              a: "Yes. Pfeifer is a Trex Certified Pro and installs most composite decking brands.",
-            },
-            {
-              q: "Can Pfeifer repair my deck without tearing it down?",
-              a: "Often, yes. A lot of our deck work involves salvaging the deck structure and installing new boards, stairs, and handrails.",
-            },
-            {
-              q: "Does Pfeifer build covered decks?",
-              a: "Yes. We build covered decks as well as open decks.",
-            },
-            {
-              q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-              a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
-            },
-          ],
-        },
       ]}
       photos={album.photos.length ? album.photos : FALLBACK_PHOTOS}
       photoLayout="masonry"

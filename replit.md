@@ -51,6 +51,7 @@ The public Pfeifer Building Company website for homeowners and commercial client
 
 ## Gotchas
 
+- Search engines are blocked until the user says to make the switch. At go-live, restore `public/robots.txt` and remove the `noindex` meta in `src/routes/__root.tsx`.
 - The imported package must remain named `@workspace/pfeifer-website` so the managed workflow can target it.
 - Do not restore the original hardcoded development port; the website must use Replit's `PORT`.
 - Live staff admin depends on the repository's external PHP/MySQL setup described in `artifacts/pfeifer-website/README.md`.

@@ -1,7 +1,3 @@
+# Search engines are blocked until the go-live switch.
 User-agent: *
-Allow: /
-Disallow: /internal/
-Disallow: /admin/
-Disallow: /login
-
-Sitemap: https://pfeiferbuild.com/sitemap.xml
+Disallow: /

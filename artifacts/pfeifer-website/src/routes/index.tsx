@@ -8,6 +8,8 @@ import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { ReviewBanner } from "@/components/review-banner";
 import { ServiceFaqSection } from "@/components/service-page";
 import { PRIORITY_CITIES, SERVICES, SITE, TEAM } from "@/data/site";
+import { orderedFaqs } from "@/lib/faq";
+import { useFaqs } from "@/lib/faq-store";
 import { withBase } from "@/lib/preview-base";
 import { routeHead } from "@/lib/seo";
 import { loadGalleryAlbum } from "@/lib/gallery.functions";
@@ -19,21 +21,6 @@ const TRUST_POINTS = [
   "500+ construction permits pulled in Peachtree City in the last 10 years",
   "Trex Certified Pro",
   "Fixed-price and cost-plus contract options",
-] as const;
-
-const HOME_FAQS = [
-  {
-    q: "What areas does Pfeifer serve?",
-    a: "Pfeifer is based in Tyrone and serves Peachtree City, Tyrone, Newnan, Senoia, Fayetteville, Brooks, and nearby towns in Fayette and Coweta counties.",
-  },
-  {
-    q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-    a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build. We’ll walk you through which option fits your project.",
-  },
-  {
-    q: "Will Pfeifer pull the permit?",
-    a: "Yes. We will pull all required permits on your behalf.",
-  },
 ] as const;
 
 const SERVICE_GALLERIES = [
@@ -84,6 +71,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const homeFaqs = orderedFaqs(useFaqs())
+    .filter((f) => f.onHome)
+    .map((f) => ({ q: f.question, a: f.answer }));
   const { serviceImages: initialImages } = Route.useLoaderData();
   const [serviceImages, setServiceImages] = useState<Record<string, string | null>>(initialImages);
 
@@ -403,22 +393,24 @@ function Home() {
         </div>
       </section>
 
-      <ServiceFaqSection
-        band={{
-          eyebrow: "FAQ",
-          heading: "Common Questions",
-          intro:
-            "Straight answers about our service area, permitting, licensing, and fixed-price or cost-plus contracts.",
-          ctaHeading: "Have a project in mind?",
-          ctaBody:
-            "Send us your town, project type, and a few details — we’ll give you an honest answer on scope and next steps.",
-          secondaryLink: {
-            href: "/frequently-asked-questions/",
-            label: "Read all frequently asked questions",
-          },
-          faqs: HOME_FAQS,
-        }}
-      />
+      {homeFaqs.length > 0 ? (
+        <ServiceFaqSection
+          band={{
+            eyebrow: "FAQ",
+            heading: "Common Questions",
+            intro:
+              "Straight answers about our service area, permitting, licensing, and fixed-price or cost-plus contracts.",
+            ctaHeading: "Have a project in mind?",
+            ctaBody:
+              "Send us your town, project type, and a few details — we’ll give you an honest answer on scope and next steps.",
+            secondaryLink: {
+              href: "/frequently-asked-questions/",
+              label: "Read all frequently asked questions",
+            },
+            faqs: homeFaqs,
+          }}
+        />
+      ) : null}
 
       <CtaBand />
     </main>

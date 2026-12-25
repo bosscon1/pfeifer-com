@@ -71,23 +71,6 @@ function Page() {
             },
           ],
         },
-        {
-          heading: "Basement Finishing FAQs",
-          faqs: [
-            {
-              q: "What can Pfeifer do with my basement?",
-              a: "We finish and remodel basements into spaces such as family rooms, home theaters, wet bars, home offices, gyms, playrooms, and guest suites.",
-            },
-            {
-              q: "Does Pfeifer handle design and permits for a basement?",
-              a: "Yes. We handle everything from initial design to final touches, and we pull required permits on your behalf.",
-            },
-            {
-              q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-              a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
-            },
-          ],
-        },
       ]}
       photos={[
         { src: "/images/basement.jpg", alt: "Finished basement recreation room with wet bar built by Pfeifer" },

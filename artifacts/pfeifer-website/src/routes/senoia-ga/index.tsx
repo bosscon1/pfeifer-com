@@ -38,24 +38,6 @@ export const Route = createFileRoute("/senoia-ga/")({
           links: [{ href: "/contact/", label: "Request a quote in Senoia" }],
         },
       ]}
-      faqs={[
-        {
-          q: "Does Pfeifer serve Senoia, GA?",
-          a: "Yes. Senoia is in Coweta County, one of the two counties we serve.",
-        },
-        {
-          q: "Can Pfeifer build an addition on my Senoia home?",
-          a: "Yes. We design and build room additions, second stories, in-law suites, and sunrooms, matched to your existing home.",
-        },
-        {
-          q: "Will Pfeifer pull the permit?",
-          a: "Yes. We will pull all required permits on your behalf.",
-        },
-        {
-          q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-          a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
-        },
-      ]}
     />
   ),
 });

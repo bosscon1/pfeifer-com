@@ -41,28 +41,6 @@ export const Route = createFileRoute("/peachtree-city-ga/")({
           ],
         },
       ]}
-      faqs={[
-        {
-          q: "Does Pfeifer work in Peachtree City?",
-          a: "Yes. Peachtree City is one of the towns we serve in Fayette County, and our office is nearby in Tyrone. We’ve pulled 500+ construction permits in Peachtree City in the last 10 years.",
-        },
-        {
-          q: "What projects does Pfeifer do in Peachtree City?",
-          a: "Home additions, detached garages, covered and screened porches, decks, kitchens, bathrooms, basements, and commercial projects.",
-        },
-        {
-          q: "Will Pfeifer pull the permit for my Peachtree City project?",
-          a: "Yes. We will pull all required permits on your behalf.",
-        },
-        {
-          q: "Can Pfeifer provide drawings for HOA approval?",
-          a: "Yes. We produce design renderings for you and for submittal to an HOA, city, or county.",
-        },
-        {
-          q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-          a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
-        },
-      ]}
     />
   ),
 });

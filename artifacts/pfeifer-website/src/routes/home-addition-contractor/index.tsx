@@ -92,35 +92,6 @@ function Page() {
             },
           ],
         },
-        {
-          heading: "Home Addition FAQs",
-          faqs: [
-            {
-              q: "What kinds of home additions does Pfeifer build?",
-              a: "Room additions, second-story additions, in-law suites and ADUs, sunrooms and four-season rooms, master suite expansions, great room additions, garage additions with bonus rooms, and kitchen extensions.",
-            },
-            {
-              q: "Does Pfeifer handle design and permits for an addition?",
-              a: "Yes. Pfeifer is a one-stop design-build team from concept sketches to final inspection, and we pull all required permits on your behalf.",
-            },
-            {
-              q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-              a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build. We’ll walk you through which option fits your project.",
-            },
-            {
-              q: "Where does Pfeifer build home additions?",
-              a: "Pfeifer is based in Tyrone, GA and serves Peachtree City, Tyrone, Newnan, Senoia, Fayetteville, Brooks, and nearby towns in Fayette and Coweta counties.",
-            },
-            {
-              q: "Is Pfeifer licensed and insured?",
-              a: "Yes. Pfeifer is a licensed general contractor and carries $3 million in liability insurance, with a certificate available on request.",
-            },
-            {
-              q: "Does Pfeifer offer financing?",
-              a: "Yes. We offer financing through third-party financing services. Ask us for details.",
-            },
-          ],
-        },
       ]}
       photos={[
         { src: "/images/addition.jpg", alt: "Room addition built by Pfeifer matching an existing Georgia home" },

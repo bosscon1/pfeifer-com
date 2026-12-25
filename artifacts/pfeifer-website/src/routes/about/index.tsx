@@ -2,7 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand } from "@/components/cta-band";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
+import { ServiceFaqSection } from "@/components/service-page";
 import { TEAM } from "@/data/site";
+import { faqsForCategory } from "@/lib/faq";
+import { useFaqs } from "@/lib/faq-store";
 import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about/")({
@@ -17,6 +20,10 @@ export const Route = createFileRoute("/about/")({
 });
 
 function About() {
+  // The first six Company questions, plus every "all categories" question.
+  const companyFaqs = faqsForCategory(useFaqs(), "company")
+    .filter((f, index) => index < 6 || f.showAll)
+    .map((f) => ({ q: f.question, a: f.answer }));
   return (
     <main>
       <PageHero
@@ -89,6 +96,20 @@ function About() {
           </div>
         </div>
       </section>
+      {companyFaqs.length > 0 ? (
+        <ServiceFaqSection
+          band={{
+            eyebrow: "Company FAQs",
+            heading: "Questions About Pfeifer",
+            intro: "Straight answers about who we are and how we work.",
+            secondaryLink: {
+              href: "/frequently-asked-questions/",
+              label: "See all frequently asked questions",
+            },
+            faqs: companyFaqs,
+          }}
+        />
+      ) : null}
       <CtaBand title="Contact us today for an estimate!" />
     </main>
   );

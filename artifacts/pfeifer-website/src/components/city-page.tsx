@@ -7,6 +7,8 @@ import { PageHero } from "@/components/page-hero";
 import { ReviewBanner } from "@/components/review-banner";
 import { ServiceFaqSection } from "@/components/service-page";
 import { CORE_SERVICES, PRIORITY_CITIES } from "@/data/site";
+import { faqsForTown } from "@/lib/faq";
+import { useFaqs } from "@/lib/faq-store";
 import type { InlinePhotoSlotId } from "@/lib/inline-photos";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
@@ -32,7 +34,6 @@ export function CityPage({
   whyParagraphs,
   highlights,
   localSections,
-  faqs,
   photoSlotId,
   photoLabel,
   photoReference,
@@ -47,13 +48,16 @@ export function CityPage({
   whyParagraphs?: string[];
   highlights?: CityHighlight[];
   localSections?: ReadonlyArray<CityLocalSection>;
-  faqs?: ReadonlyArray<{ q: string; a: string }>;
   photoSlotId?: InlinePhotoSlotId;
   photoLabel?: string;
   photoReference?: string;
   photoCaption?: string;
 }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const faqs = faqsForTown(useFaqs(), city.toLowerCase().replace(/ /g, "-")).map((f) => ({
+    q: f.question,
+    a: f.answer,
+  }));
   const paragraphs = whyParagraphs ?? (why ? [why] : []);
   const caption = photoCaption ?? `${county}, GA`;
   const nearbyTowns = PRIORITY_CITIES.filter((c) => c.href !== pathname);
@@ -208,7 +212,7 @@ export function CityPage({
       <ReviewBanner />
 
       {/* Section 4: Town FAQs (Warm Cream Colored Band) */}
-      {faqs && faqs.length > 0 ? (
+      {faqs.length > 0 ? (
         <ServiceFaqSection
           band={{
             eyebrow: `${city} FAQs`,

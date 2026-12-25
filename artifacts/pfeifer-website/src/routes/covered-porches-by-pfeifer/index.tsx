@@ -86,31 +86,6 @@ function Page() {
             },
           },
         },
-        {
-          heading: "Covered & Screened Porch FAQs",
-          faqs: [
-            {
-              q: "Does Pfeifer build both covered and screened porches?",
-              a: "Yes. We design and build custom covered and screened porches.",
-            },
-            {
-              q: "Can Pfeifer add a fireplace to a porch?",
-              a: "Yes. We can build a porch fireplace and add tongue-and-groove ceilings, lighting, heaters, fans, and TV outlets.",
-            },
-            {
-              q: "What materials does Pfeifer use on porches?",
-              a: "We use materials such as KDAT lumber, cedar, Fypon, and Hardie board for porches that stay beautiful with minimal upkeep.",
-            },
-            {
-              q: "Can Pfeifer provide porch drawings for my HOA?",
-              a: "Yes. We produce design renderings for you and for HOA, city, or county submittal.",
-            },
-            {
-              q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-              a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
-            },
-          ],
-        },
       ]}
       photos={album.photos.length ? album.photos : FALLBACK}
       relatedLinks={[

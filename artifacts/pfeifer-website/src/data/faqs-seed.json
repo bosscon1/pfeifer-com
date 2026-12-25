@@ -1,0 +1,672 @@
+[
+ {
+  "id": 1,
+  "group": "company",
+  "question": "What areas does Pfeifer serve?",
+  "answer": "Pfeifer is based in Tyrone, GA and serves Peachtree City, Tyrone, Newnan, Senoia, Fayetteville, Brooks, and nearby towns in Fayette and Coweta counties.",
+  "linkHref": "/service-area/",
+  "linkLabel": "See our full service area",
+  "towns": [],
+  "onHome": true,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 1
+ },
+ {
+  "id": 2,
+  "group": "company",
+  "question": "Is Pfeifer licensed and insured?",
+  "answer": "Yes. Pfeifer is a licensed general contractor and carries $3 million in liability insurance, with a certificate available on request.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 2
+ },
+ {
+  "id": 3,
+  "group": "company",
+  "question": "How long has Pfeifer been in business?",
+  "answer": "Pfeifer Building Company was founded in 1997.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 3
+ },
+ {
+  "id": 4,
+  "group": "company",
+  "question": "What services does Pfeifer offer?",
+  "answer": "Home additions, detached garages, covered and screened porches, commercial construction, decks, kitchen remodels, bathroom remodels, and basement remodels.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 4
+ },
+ {
+  "id": 5,
+  "group": "company",
+  "question": "Does Pfeifer offer design-build services?",
+  "answer": "Yes. Pfeifer is a one-stop design-build team from concept sketches to final inspection.",
+  "linkHref": "/home-addition-contractor/",
+  "linkLabel": "Explore home additions",
+  "towns": [
+   "newnan"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 5
+ },
+ {
+  "id": 6,
+  "group": "company",
+  "question": "Does Pfeifer offer fixed-price or cost-plus contracts?",
+  "answer": "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build. We’ll walk you through which option fits your project.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "brooks",
+   "fayetteville",
+   "newnan",
+   "peachtree-city",
+   "senoia"
+  ],
+  "onHome": true,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 6
+ },
+ {
+  "id": 7,
+  "group": "company",
+  "question": "Will Pfeifer pull the permit or do I have to do it myself?",
+  "answer": "We will pull all required permits on your behalf.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "brooks",
+   "senoia",
+   "peachtree-city"
+  ],
+  "onHome": true,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 7
+ },
+ {
+  "id": 8,
+  "group": "company",
+  "question": "Does Pfeifer require a deposit?",
+  "answer": "Typically, yes. The deposit kicks off the permitting process and allows us to allocate resources to your project for design, ordering materials, and scheduling.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 8
+ },
+ {
+  "id": 9,
+  "group": "company",
+  "question": "Does Pfeifer Building Company offer financing?",
+  "answer": "Yes, we offer financing options for our clients through third party financing services. Please ask us for more details!",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 9
+ },
+ {
+  "id": 10,
+  "group": "company",
+  "question": "Can Pfeifer provide drawings for HOA approval?",
+  "answer": "Yes. We produce design renderings for you and for submittal to an HOA, city, or county.",
+  "linkHref": "/covered-porches-by-pfeifer/",
+  "linkLabel": "Explore covered porches",
+  "towns": [
+   "peachtree-city"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 10
+ },
+ {
+  "id": 11,
+  "group": "company",
+  "question": "Can I make changes to the design during the remodeling process?",
+  "answer": "Absolutely! That’s one of the perks of working with Pfeifer. We are used to making changes on the fly. With a cost-plus contract, changes are easy to handle because you pay the actual project costs plus our fee. With a fixed-price contract, we’ll agree on any change and its cost before the work is done.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 11
+ },
+ {
+  "id": 12,
+  "group": "company",
+  "question": "What time should I expect you at my house?",
+  "answer": "Our crews will arrive at different times, but typically not before 8:30am and not after 4pm.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 12
+ },
+ {
+  "id": 13,
+  "group": "company",
+  "question": "Where is Pfeifer Building Company located?",
+  "answer": "Our office is at 1415 Senoia Rd suite B, Tyrone, GA 30290.",
+  "linkHref": "/contact/",
+  "linkLabel": "Get directions and office info",
+  "towns": [
+   "tyrone"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 13
+ },
+ {
+  "id": 14,
+  "group": "company",
+  "question": "What are Pfeifer’s office hours?",
+  "answer": "Monday to Friday, 9am to 4pm Eastern, excluding holidays.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "tyrone"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 14
+ },
+ {
+  "id": 15,
+  "group": "company",
+  "question": "How do I reach Pfeifer?",
+  "answer": "Call or text 770.487.1380, or email office@pfeiferbuild.com.",
+  "linkHref": "/contact/",
+  "linkLabel": "Contact our office",
+  "towns": [
+   "tyrone"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 15
+ },
+ {
+  "id": 16,
+  "group": "company",
+  "question": "Does Pfeifer work in Peachtree City?",
+  "answer": "Yes. Peachtree City is one of the towns we serve in Fayette County, and our office is nearby in Tyrone. We’ve pulled 500+ construction permits in Peachtree City in the last 10 years.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "peachtree-city"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 16
+ },
+ {
+  "id": 17,
+  "group": "company",
+  "question": "What projects does Pfeifer do in Peachtree City?",
+  "answer": "Home additions, detached garages, covered and screened porches, decks, kitchens, bathrooms, basements, and commercial projects.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "peachtree-city"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 17
+ },
+ {
+  "id": 18,
+  "group": "company",
+  "question": "Does Pfeifer serve Newnan, GA?",
+  "answer": "Yes. Newnan is in Coweta County, one of the two counties we serve.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "newnan"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 18
+ },
+ {
+  "id": 19,
+  "group": "company",
+  "question": "Does Pfeifer build decks in Newnan?",
+  "answer": "Yes. We build and rebuild wood and composite decks across Fayette and Coweta counties, and we are a Trex Certified Pro.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "newnan"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 19
+ },
+ {
+  "id": 20,
+  "group": "company",
+  "question": "Does Pfeifer serve Senoia, GA?",
+  "answer": "Yes. Senoia is in Coweta County, one of the two counties we serve.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "senoia"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 20
+ },
+ {
+  "id": 21,
+  "group": "company",
+  "question": "Can Pfeifer build an addition on my Senoia home?",
+  "answer": "Yes. We design and build room additions, second stories, in-law suites, and sunrooms, matched to your existing home.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "senoia"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 21
+ },
+ {
+  "id": 22,
+  "group": "company",
+  "question": "Does Pfeifer do commercial work in Tyrone?",
+  "answer": "Yes. We handle commercial buildings, renovations, and tenant buildouts, and our portfolio includes JB Autowerks in Tyrone.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "tyrone"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 22
+ },
+ {
+  "id": 23,
+  "group": "company",
+  "question": "Does Pfeifer serve Fayetteville, GA?",
+  "answer": "Yes. Fayetteville is in Fayette County, one of the two counties we serve.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "fayetteville"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 23
+ },
+ {
+  "id": 24,
+  "group": "company",
+  "question": "Does Pfeifer build detached garages in Fayetteville?",
+  "answer": "Yes. We design, permit, and build custom detached garages, RV garages, and garages with bonus rooms.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "fayetteville"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 24
+ },
+ {
+  "id": 25,
+  "group": "company",
+  "question": "Does Pfeifer do commercial projects in Fayetteville?",
+  "answer": "Yes. We handle commercial buildings, renovations, and tenant buildouts.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "fayetteville"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 25
+ },
+ {
+  "id": 26,
+  "group": "company",
+  "question": "Does Pfeifer serve Brooks, GA?",
+  "answer": "Yes. Brooks is in Fayette County, one of the two counties we serve.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "brooks"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 26
+ },
+ {
+  "id": 27,
+  "group": "company",
+  "question": "What remodeling does Pfeifer do in Brooks?",
+  "answer": "Home additions, detached garages, porches, decks, kitchens, bathrooms, and basements.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "brooks"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 27
+ },
+ {
+  "id": 28,
+  "group": "home-additions",
+  "question": "What kinds of home additions does Pfeifer build?",
+  "answer": "Room additions, second-story additions, in-law suites and ADUs, sunrooms and four-season rooms, master suite expansions, great room additions, garage additions with bonus rooms, and kitchen extensions.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 1
+ },
+ {
+  "id": 29,
+  "group": "home-additions",
+  "question": "Can Pfeifer match an addition to my existing home?",
+  "answer": "Yes. We design additions to be architecturally matched so they blend seamlessly with your existing home.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [
+   "newnan"
+  ],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 2
+ },
+ {
+  "id": 30,
+  "group": "home-additions",
+  "question": "Does Pfeifer handle design and permits for an addition?",
+  "answer": "Yes. Pfeifer is a one-stop design-build team from concept sketches to final inspection, and we pull all required permits on your behalf.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 3
+ },
+ {
+  "id": 31,
+  "group": "detached-garages",
+  "question": "How long does an attached or detached garage take to build?",
+  "answer": "First all design documents (and permits, if necessary) need to be completed, and materials ordered. Most of the time, a survey must be done. Once the work commences, most detached garage installs take 6–10 weeks, depending on the scope of the work being done. This would include foundation work, framing, roof, exterior cladding, rough electrical, sheetrock, painting, and doors and windows.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 1
+ },
+ {
+  "id": 32,
+  "group": "detached-garages",
+  "question": "Does Pfeifer handle garage permits?",
+  "answer": "Yes. We handle the process from permit application to certificate of occupancy and pull all required permits on your behalf.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 2
+ },
+ {
+  "id": 33,
+  "group": "detached-garages",
+  "question": "Can I add a bonus room above my garage?",
+  "answer": "Yes. We build attached and detached garages with bonus rooms, such as a home office above the parking area.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 3
+ },
+ {
+  "id": 34,
+  "group": "detached-garages",
+  "question": "Is an attached garage ever easier to permit?",
+  "answer": "Depending on lot size and setbacks, an attached garage is sometimes easier to permit than a detached one. We’ll help you decide.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 4
+ },
+ {
+  "id": 35,
+  "group": "covered-porches",
+  "question": "Does Pfeifer build both covered and screened porches?",
+  "answer": "Yes. We design and build custom covered and screened porches.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 1
+ },
+ {
+  "id": 36,
+  "group": "covered-porches",
+  "question": "Can Pfeifer add a fireplace to a porch?",
+  "answer": "Yes. We can build a porch fireplace and add tongue-and-groove ceilings, lighting, heaters, fans, and TV outlets.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 2
+ },
+ {
+  "id": 37,
+  "group": "covered-porches",
+  "question": "What materials does Pfeifer use on porches?",
+  "answer": "We use materials such as KDAT lumber, cedar, Fypon, and Hardie board for porches that stay beautiful with minimal upkeep.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 3
+ },
+ {
+  "id": 38,
+  "group": "covered-porches",
+  "question": "Can Pfeifer provide porch drawings for my HOA?",
+  "answer": "Yes. We produce design renderings for you and for HOA, city, or county submittal.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 4
+ },
+ {
+  "id": 39,
+  "group": "commercial",
+  "question": "What commercial projects does Pfeifer handle?",
+  "answer": "New commercial buildings, commercial renovations and remodels, and tenant improvements and buildouts.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 1
+ },
+ {
+  "id": 40,
+  "group": "commercial",
+  "question": "Does Pfeifer handle commercial permits?",
+  "answer": "Yes. We handle projects from architectural and civil design through certificate of occupancy, and we pull required permits.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 2
+ },
+ {
+  "id": 41,
+  "group": "commercial",
+  "question": "Does Pfeifer work with health departments and the Fire Marshal?",
+  "answer": "Yes. We handle commercial projects from architectural and civil design through certificate of occupancy, and we have experience dealing with county, city, and town building departments, health departments, and the Fire Marshal.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 3
+ },
+ {
+  "id": 42,
+  "group": "decks",
+  "question": "Can Pfeifer repair my deck without tearing it down?",
+  "answer": "Often, yes. A lot of our deck work involves salvaging the deck structure and installing new boards, stairs, and handrails.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 1
+ },
+ {
+  "id": 43,
+  "group": "decks",
+  "question": "Does Pfeifer build covered decks?",
+  "answer": "Yes. We build covered decks as well as open decks.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 2
+ },
+ {
+  "id": 44,
+  "group": "decks",
+  "question": "Is Pfeifer a Trex Certified Pro?",
+  "answer": "Yes. Pfeifer is a Trex Certified Pro and installs most composite decking brands.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 3
+ },
+ {
+  "id": 45,
+  "group": "kitchens",
+  "question": "Does Pfeifer handle the whole kitchen remodel, including cabinets and countertops?",
+  "answer": "Yes. We manage every aspect from the initial idea to the final touches, working with leading cabinet manufacturers in the area, local tile suppliers, and quality countertop fabricators.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 1
+ },
+ {
+  "id": 46,
+  "group": "bathrooms",
+  "question": "Is Pfeifer a licensed contractor for bathroom remodels?",
+  "answer": "Yes. We are a licensed general contractor capable of designing and building your new bathroom.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 1
+ },
+ {
+  "id": 47,
+  "group": "basements",
+  "question": "What can Pfeifer do with my basement?",
+  "answer": "We finish and remodel basements into spaces such as family rooms, home theaters, wet bars, home offices, gyms, playrooms, and guest suites.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 1
+ },
+ {
+  "id": 48,
+  "group": "basements",
+  "question": "Does Pfeifer handle design and permits for a basement?",
+  "answer": "Yes. We handle everything from initial design to final touches, and we pull required permits on your behalf.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 2
+ }
+]

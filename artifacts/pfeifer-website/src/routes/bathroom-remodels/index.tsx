@@ -42,23 +42,6 @@ function Page() {
           heading: "Your Bathroom Remodeler in Fayette and Coweta County",
           body: "As a licensed general contractor serving Peachtree City, Tyrone, Newnan, Senoia, Fayetteville, and Brooks since 1997, Pfeifer Building Company handles master bath renovations, custom walk-in showers, vanities, tile, and full bathroom updates with permits pulled on your behalf.",
         },
-        {
-          heading: "Bathroom Remodeling FAQs",
-          faqs: [
-            {
-              q: "Is Pfeifer a licensed contractor for bathroom remodels?",
-              a: "Yes. We are a licensed general contractor capable of designing and building your new bathroom.",
-            },
-            {
-              q: "Does Pfeifer work in my area?",
-              a: "We work almost exclusively in Fayette and Coweta counties, including Peachtree City, Tyrone, Newnan, Senoia, Fayetteville, and Brooks.",
-            },
-            {
-              q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-              a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
-            },
-          ],
-        },
       ]}
       photos={[
         { src: "/images/bathroom.jpg", alt: "Walk-in tiled shower and quartz vanity built by Pfeifer" },

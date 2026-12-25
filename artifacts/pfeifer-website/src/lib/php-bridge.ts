@@ -1,3 +1,4 @@
+import type { Faq, FaqAction } from "@/lib/faq";
 import type { SiteAnalyticsConfig } from "@/lib/analytics";
 import type { GalleryAlbum, GalleryFolder } from "@/lib/gallery.functions";
 import { recordClientError } from "@/lib/error-log";
@@ -685,4 +686,26 @@ export async function phpDescribePhoto(data: {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
+}
+
+export async function phpLoadPublicFaqs(): Promise<Faq[] | null> {
+  const res = await fetch("/api/bridge/faqs.php", { cache: "no-store" });
+  const text = await res.text();
+  if (!res.ok || !text.trim().startsWith("{")) return null;
+  const body = JSON.parse(text) as { ok?: boolean; faqs?: Faq[] };
+  return body.ok && Array.isArray(body.faqs) ? body.faqs : null;
+}
+
+export async function phpListAllFaqs(): Promise<Faq[]> {
+  const body = await phpJson<{ faqs: Faq[] }>("/api/bridge/faqs.php?all=1", { cache: "no-store" });
+  return body.faqs;
+}
+
+export async function phpChangeFaqs(data: FaqAction): Promise<Faq[]> {
+  const body = await phpJson<{ faqs: Faq[] }>("/api/bridge/faqs.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  return body.faqs;
 }

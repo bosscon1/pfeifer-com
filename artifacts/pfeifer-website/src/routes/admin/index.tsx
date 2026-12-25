@@ -68,6 +68,18 @@ function AdminHome() {
           </p>
         </Link>
         <Link
+          to="/admin/faqs/"
+          className="border border-line bg-paper p-5 no-underline hover:border-pfeifer"
+        >
+          <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-pfeifer">
+            Ready
+          </p>
+          <h2 className="mt-2 font-display text-2xl text-ink">FAQs</h2>
+          <p className="mt-2 text-sm text-muted">
+            Add, edit, and reorder the questions for the company and each service.
+          </p>
+        </Link>
+        <Link
           to="/admin/photos/"
           className="border border-line bg-paper p-5 no-underline hover:border-pfeifer"
         >

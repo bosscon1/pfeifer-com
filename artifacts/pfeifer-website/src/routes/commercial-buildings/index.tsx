@@ -52,27 +52,6 @@ function Page() {
             alt: "Certificate of Occupancy seal",
           },
         },
-        {
-          heading: "Commercial Construction FAQs",
-          faqs: [
-            {
-              q: "What commercial projects does Pfeifer handle?",
-              a: "New commercial buildings, commercial renovations and remodels, and tenant improvements and buildouts.",
-            },
-            {
-              q: "Does Pfeifer handle commercial permits?",
-              a: "Yes. We handle projects from architectural and civil design through certificate of occupancy, and we pull required permits.",
-            },
-            {
-              q: "Does Pfeifer work with health departments and the Fire Marshal?",
-              a: "Yes. We have experience dealing with county, city, and town building departments, health departments, and the Fire Marshal.",
-            },
-            {
-              q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-              a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
-            },
-          ],
-        },
       ]}
       photos={[
         { src: "/images/commercial.jpg", alt: "Commercial storefront buildout by Pfeifer Building Company" },

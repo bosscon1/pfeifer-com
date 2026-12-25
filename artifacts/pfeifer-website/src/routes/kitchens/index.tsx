@@ -47,23 +47,6 @@ function Page() {
           heading: "Your Kitchen Remodeler in Fayette and Coweta County",
           body: "From modern layouts to classic farmhouse styles, Pfeifer Building Company designs and builds kitchens that match how your family uses the room every day. We pull required permits, manage licensed electrical and plumbing trades, and stand behind our workmanship.",
         },
-        {
-          heading: "Kitchen Remodeling FAQs",
-          faqs: [
-            {
-              q: "Does Pfeifer handle the whole kitchen remodel?",
-              a: "Yes. We manage every aspect from the initial idea to the final touches.",
-            },
-            {
-              q: "Can Pfeifer help me choose cabinets and countertops?",
-              a: "Yes. We work with leading cabinet manufacturers in the area, local tile suppliers, and quality countertop fabricators.",
-            },
-            {
-              q: "Does Pfeifer offer fixed-price or cost-plus contracts?",
-              a: "Both. A fixed-price contract sets the cost up front. A cost-plus contract bills the actual project costs plus Pfeifer’s fee and gives you flexibility to make changes during the build.",
-            },
-          ],
-        },
       ]}
       photos={[
         { src: "/images/kitchen.jpg", alt: "White shaker kitchen remodel with quartz island by Pfeifer" },
