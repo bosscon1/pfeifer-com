@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { CityGallery } from "@/components/city-gallery";
 import { CtaBand } from "@/components/cta-band";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
@@ -201,6 +202,8 @@ export function CityPage({
           </div>
         </section>
       ) : null}
+
+      <CityGallery city={city} />
 
       <ReviewBanner />
 

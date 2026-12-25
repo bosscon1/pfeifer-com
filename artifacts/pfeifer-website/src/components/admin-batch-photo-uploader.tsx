@@ -20,13 +20,13 @@ import {
   isSupportedImageFile,
   type BakeWatermarkOptions,
 } from "@/lib/browser-image-prep";
+import { CITIES } from "@/data/site";
 import { GALLERY_CATEGORIES, type GalleryCategory } from "@/lib/gallery";
 import {
   buildSeoAlt,
   buildSeoFileName,
   buildSeoStemBase,
   CATEGORY_SEO_PROFILES,
-  FAYETTE_COWETA_CITIES,
 } from "@/lib/gallery-seo";
 import {
   describeBatchPhoto,
@@ -72,6 +72,9 @@ function makeId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+/** Only towns with their own service area page, so every photo has somewhere to show. */
+const PHOTO_CITIES: readonly string[] = CITIES.map((c) => c.name);
+
 /**
  * Give every photo without a GPS or hand-typed city the fallback city. When
  * rotating, step through the list in queue order, starting at the chosen city.
@@ -81,12 +84,12 @@ function assignFallbackCities(
   { city, rotate }: { city: string; rotate: boolean },
   category: GalleryCategory,
 ): QueuedPhoto[] {
-  const start = Math.max(0, FAYETTE_COWETA_CITIES.indexOf(city));
+  const start = Math.max(0, PHOTO_CITIES.indexOf(city));
   let turn = 0;
   return rows.map((row) => {
     if (row.citySource === "gps" || row.citySource === "manual") return row;
     const next = rotate
-      ? FAYETTE_COWETA_CITIES[(start + turn++) % FAYETTE_COWETA_CITIES.length]!
+      ? PHOTO_CITIES[(start + turn++) % PHOTO_CITIES.length]!
       : city;
     if (row.status === "done") return row;
     return {
@@ -293,7 +296,7 @@ export function AdminBatchPhotoUploader({
     if (missingCount === 0 || gpsCities.size === 0) return null;
     // Only offer cities the fallback dropdown can hold.
     for (const city of gpsCities.keys()) {
-      if (!FAYETTE_COWETA_CITIES.includes(city)) gpsCities.delete(city);
+      if (!PHOTO_CITIES.includes(city)) gpsCities.delete(city);
     }
     let topCity = "";
     let topCount = 0;
@@ -547,8 +550,8 @@ export function AdminBatchPhotoUploader({
               onChange={(e) => applyFallback(e.target.value, rotateCities)}
               className="mt-1 min-h-11 w-full border border-line bg-paper px-3 text-sm font-normal text-ink"
             >
-              <option value="">{rotateCities ? "No GPS: start at Brooks" : "No GPS: leave blank"}</option>
-              {FAYETTE_COWETA_CITIES.map((city) => (
+              <option value="">{rotateCities ? `No GPS: start at ${PHOTO_CITIES[0]}` : "No GPS: leave blank"}</option>
+              {PHOTO_CITIES.map((city) => (
                 <option key={city} value={city}>
                   No GPS: {rotateCities ? "start at" : "use"} {city}
                 </option>

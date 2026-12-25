@@ -105,23 +105,6 @@ export const SERVICE_AREA_TOWNS: readonly ServiceAreaTown[] = [
   { name: "Atlanta", slug: "atlanta", state: "GA", lat: 33.749, lng: -84.388 },
 ];
 
-/** Cities and towns in Fayette and Coweta counties (Palmetto straddles Coweta and Fulton). */
-export const FAYETTE_COWETA_CITIES: readonly string[] = [
-  "Brooks",
-  "Fayetteville",
-  "Grantville",
-  "Haralson",
-  "Moreland",
-  "Newnan",
-  "Palmetto",
-  "Peachtree City",
-  "Senoia",
-  "Sharpsburg",
-  "Turin",
-  "Tyrone",
-  "Woolsey",
-];
-
 export type PhotoMetaEntry = {
   alt?: string;
   city?: string;
