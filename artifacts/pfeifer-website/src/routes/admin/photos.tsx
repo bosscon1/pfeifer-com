@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdminArticlePhotos } from "@/components/admin-article-photos";
 import { AdminBatchPhotoUploader } from "@/components/admin-batch-photo-uploader";
@@ -37,11 +37,17 @@ import {
   GALLERY_PAGE_SIZE_PRESETS,
   galleryLabel,
   MAX_GALLERY_PHOTOS_PER_PAGE,
+  isGalleryCategory,
   MIN_GALLERY_PHOTOS_PER_PAGE,
   type GalleryCategory,
 } from "@/lib/gallery";
 
 export const Route = createFileRoute("/admin/photos")({
+  // ?gallery=kitchens opens the batch uploader on that gallery.
+  validateSearch: (search: Record<string, unknown>): { gallery?: GalleryCategory } =>
+    typeof search.gallery === "string" && isGalleryCategory(search.gallery)
+      ? { gallery: search.gallery }
+      : {},
   head: () => ({
     meta: [
       { title: "Photo galleries | Site admin" },
@@ -76,7 +82,14 @@ function AdminPhotos() {
   const { user, isPending } = useCurrentUserState();
   const userId = user?.id;
   const [folders, setFolders] = useState<GalleryFolder[]>([]);
-  const [category, setCategory] = useState<GalleryCategory>("decks");
+  const { gallery: requestedGallery } = Route.useSearch();
+  const [category, setCategory] = useState<GalleryCategory>(requestedGallery ?? "decks");
+  const scrollToUploader = useCallback(
+    (node: HTMLDivElement | null) => {
+      if (node && requestedGallery) node.scrollIntoView({ block: "start" });
+    },
+    [requestedGallery],
+  );
   const [busy, setBusy] = useState<"load" | "upload" | "hero" | "video" | null>("load");
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
@@ -466,16 +479,18 @@ function AdminPhotos() {
 
       <AdminWatermarkCard ready={isLivePfeiferHost() || (!isPending && Boolean(userId))} />
 
-      <AdminBatchPhotoUploader
-        category={category}
-        onCategoryChange={setCategory}
-        liveReady={liveReady}
-        onFolderUpdated={(updated) => {
-          setFolders((prev) =>
-            prev.map((f) => (f.category === updated.category ? updated : f)),
-          );
-        }}
-      />
+      <div ref={scrollToUploader}>
+        <AdminBatchPhotoUploader
+          category={category}
+          onCategoryChange={setCategory}
+          liveReady={liveReady}
+          onFolderUpdated={(updated) => {
+            setFolders((prev) =>
+              prev.map((f) => (f.category === updated.category ? updated : f)),
+            );
+          }}
+        />
+      </div>
       {error ? <p className="mt-4 text-sm text-danger">{error}</p> : null}
       {note ? <p className="mt-4 text-sm text-pfeifer">{note}</p> : null}
 

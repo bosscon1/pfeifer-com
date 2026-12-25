@@ -72,32 +72,29 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-type UploadMode = "single" | "batch";
-
 export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const gallery = galleryForPathname(pathname);
 
-  const [modalMode, setModalMode] = useState<UploadMode | null>(null);
+  const [uploadOpen, setUploadOpen] = useState(false);
   const [headerModalOpen, setHeaderModalOpen] = useState(false);
   const [photosMenuOpen, setPhotosMenuOpen] = useState(false);
-  const [files, setFiles] = useState<File[]>([]);
+  const [file, setFile] = useState<File | null>(null);
   const [city, setCity] = useState("");
   const [what, setWhat] = useState("");
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [clearingCache, setClearingCache] = useState(false);
-  const [progressText, setProgressText] = useState("");
   const [error, setError] = useState("");
   const [summary, setSummary] = useState<{ saved: number; failed: string[] } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const photosMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setModalMode(null);
+    setUploadOpen(false);
     setHeaderModalOpen(false);
     setPhotosMenuOpen(false);
-    setFiles([]);
+    setFile(null);
     setError("");
     setSummary(null);
   }, [pathname]);
@@ -121,47 +118,31 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
   }, [photosMenuOpen]);
 
   useEffect(() => {
-    if (!modalMode) return;
+    if (!uploadOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !uploading) setModalMode(null);
+      if (e.key === "Escape" && !uploading) setUploadOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [modalMode, uploading]);
+  }, [uploadOpen, uploading]);
 
-  function openModal(mode: UploadMode) {
-    setModalMode(mode);
-    setFiles([]);
+  function openUpload() {
+    setUploadOpen(true);
+    setFile(null);
     setError("");
     setSummary(null);
-    setProgressText("");
     setWhat(gallery ? gallery.label.toLowerCase() : "project photo");
   }
 
-  function addFiles(incoming: FileList | File[]) {
-    const list = Array.from(incoming).filter((f) => f.type.startsWith("image/"));
-    if (list.length === 0) {
-      setError("Please select JPG, PNG, or WebP image files.");
+  function addFiles(incoming: FileList) {
+    const image = Array.from(incoming).find((f) => f.type.startsWith("image/"));
+    if (!image) {
+      setError("Please select a JPG, PNG, or WebP image file.");
       return;
     }
     setError("");
     setSummary(null);
-    if (modalMode === "single") {
-      setFiles([list[0]!]);
-    } else {
-      setFiles((prev) => {
-        const seen = new Set(prev.map((f) => `${f.name}-${f.size}-${f.lastModified}`));
-        const next = [...prev];
-        for (const f of list) {
-          const key = `${f.name}-${f.size}-${f.lastModified}`;
-          if (!seen.has(key)) {
-            seen.add(key);
-            next.push(f);
-          }
-        }
-        return next;
-      });
-    }
+    setFile(image);
   }
 
   function onFileChange(e: ChangeEvent<HTMLInputElement>) {
@@ -181,7 +162,7 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
 
   async function onUploadSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!gallery || files.length === 0 || uploading) return;
+    if (!gallery || !file || uploading) return;
     const description = (what.trim() || gallery.label.toLowerCase()).slice(0, 48);
     const trimmedCity = city.trim().slice(0, 40);
 
@@ -189,63 +170,27 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
     setError("");
     setSummary(null);
 
-    let saved = 0;
-    const failed: string[] = [];
-    const batchSize = 12;
-
     try {
-      for (let start = 0; start < files.length; start += batchSize) {
-        const chunk = files.slice(start, start + batchSize);
-        const end = Math.min(files.length, start + chunk.length);
-        setProgressText(
-          files.length === 1
-            ? `Uploading ${chunk[0]!.name}...`
-            : `Uploading photos ${start + 1}–${end} of ${files.length}...`,
-        );
-
-        if (staff.mode === "php") {
-          const res = await phpUploadGalleryPhotos({
-            category: gallery.category,
-            city: trimmedCity,
-            what: description,
-            files: chunk,
-          });
-          for (const row of res.results) {
-            if (row.error) failed.push(`${row.original}: ${row.error}`);
-            else saved += 1;
-          }
-        } else {
-          const encoded = await Promise.all(
-            chunk.map(async (file) => ({
-              name: file.name,
-              data: await readAsDataUrl(file),
-            })),
-          );
-          const res = await uploadGalleryPhotos({
-            data: {
-              category: gallery.category,
-              city: trimmedCity,
-              what: description,
-              files: encoded,
-            },
-          });
-          for (const row of res.results) {
-            if (row.error) failed.push(`${row.original}: ${row.error}`);
-            else saved += 1;
-          }
-        }
-      }
-
+      const target = { category: gallery.category, city: trimmedCity, what: description };
+      const res =
+        staff.mode === "php"
+          ? await phpUploadGalleryPhotos({ ...target, files: [file] })
+          : await uploadGalleryPhotos({
+              data: { ...target, files: [{ name: file.name, data: await readAsDataUrl(file) }] },
+            });
+      const failed = res.results.flatMap((row) =>
+        row.error ? [`${row.original}: ${row.error}`] : [],
+      );
+      const saved = res.results.length - failed.length;
       setSummary({ saved, failed });
       if (saved > 0) {
-        setFiles([]);
+        setFile(null);
         notifyGalleryUpdated(gallery.category);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed. Please try again.");
     } finally {
       setUploading(false);
-      setProgressText("");
     }
   }
 
@@ -305,25 +250,23 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
                         role="menuitem"
                         onClick={() => {
                           setPhotosMenuOpen(false);
-                          openModal("single");
+                          openUpload();
                         }}
                         className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs font-medium text-paper transition-colors hover:bg-pfeifer"
                       >
                         <Upload className="size-3.5 shrink-0 text-sky-300" />
                         <span>Upload photo</span>
                       </button>
-                      <button
-                        type="button"
+                      <Link
+                        to="/admin/photos/"
+                        search={{ gallery: gallery.category }}
                         role="menuitem"
-                        onClick={() => {
-                          setPhotosMenuOpen(false);
-                          openModal("batch");
-                        }}
-                        className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs font-medium text-paper transition-colors hover:bg-pfeifer"
+                        onClick={() => setPhotosMenuOpen(false)}
+                        className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs font-medium text-paper no-underline transition-colors hover:bg-pfeifer"
                       >
                         <Images className="size-3.5 shrink-0 text-sky-300" />
                         <span>Batch upload</span>
-                      </button>
+                      </Link>
                       <div className="my-1 border-t border-white/15" />
                     </>
                   ) : null}
@@ -408,14 +351,14 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
         />
       ) : null}
 
-      {modalMode && gallery ? (
+      {uploadOpen && gallery ? (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Upload photos to ${gallery.label}`}
+          aria-label={`Upload a photo to ${gallery.label}`}
           className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/60 p-4 backdrop-blur-xs"
           onClick={(e) => {
-            if (e.target === e.currentTarget && !uploading) setModalMode(null);
+            if (e.target === e.currentTarget && !uploading) setUploadOpen(false);
           }}
         >
           <div className="w-full max-w-xl border border-line bg-paper text-ink shadow-xl">
@@ -425,13 +368,13 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
                   {gallery.label} gallery
                 </p>
                 <h2 className="font-display text-xl text-ink">
-                  {modalMode === "single" ? "Upload a single photo" : "Batch upload photos"}
+                  Upload a photo
                 </h2>
               </div>
               <button
                 type="button"
                 disabled={uploading}
-                onClick={() => setModalMode(null)}
+                onClick={() => setUploadOpen(false)}
                 aria-label="Close upload dialog"
                 className="inline-flex size-9 items-center justify-center text-muted hover:text-ink disabled:opacity-40"
               >
@@ -440,36 +383,6 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
             </div>
 
             <form onSubmit={(e) => void onUploadSubmit(e)} className="space-y-4 p-5">
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  disabled={uploading}
-                  onClick={() => {
-                    setModalMode("single");
-                    setFiles((prev) => prev.slice(0, 1));
-                  }}
-                  className={`flex-1 border px-3 py-2 font-sans text-xs font-semibold uppercase tracking-wide ${
-                    modalMode === "single"
-                      ? "border-pfeifer bg-pfeifer text-paper"
-                      : "border-line bg-paper text-ink hover:bg-cream"
-                  }`}
-                >
-                  Single photo
-                </button>
-                <button
-                  type="button"
-                  disabled={uploading}
-                  onClick={() => setModalMode("batch")}
-                  className={`flex-1 border px-3 py-2 font-sans text-xs font-semibold uppercase tracking-wide ${
-                    modalMode === "batch"
-                      ? "border-pfeifer bg-pfeifer text-paper"
-                      : "border-line bg-paper text-ink hover:bg-cream"
-                  }`}
-                >
-                  Batch upload (multiple)
-                </button>
-              </div>
-
               <div
                 onDragOver={(e) => {
                   e.preventDefault();
@@ -486,62 +399,33 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
                   ref={fileInputRef}
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
-                  multiple={modalMode === "batch"}
                   onChange={onFileChange}
                   className="hidden"
                 />
-                {modalMode === "single" ? (
-                  <Upload className="mx-auto size-7 text-pfeifer" />
-                ) : (
-                  <Images className="mx-auto size-7 text-pfeifer" />
-                )}
+                <Upload className="mx-auto size-7 text-pfeifer" />
                 <p className="mt-2 font-sans text-sm font-semibold text-ink">
-                  {modalMode === "single"
-                    ? "Click to choose a photo or drop one here"
-                    : "Click to choose multiple photos or drop them here"}
+                  Click to choose a photo or drop one here
                 </p>
                 <p className="mt-1 text-xs text-muted">
                   JPG, PNG, or WebP — automatically resized for fast loading on the website.
                 </p>
               </div>
 
-              {files.length > 0 ? (
-                <div className="max-h-40 overflow-y-auto border border-line bg-paper">
-                  <div className="flex items-center justify-between border-b border-line bg-cream px-3 py-1.5 text-xs text-muted">
-                    <span>
-                      {files.length} {files.length === 1 ? "photo" : "photos"} selected
-                    </span>
+              {file ? (
+                <div className="flex items-center justify-between gap-2 border border-line bg-paper px-3 py-2 text-xs">
+                  <span className="truncate font-medium text-ink">{file.name}</span>
+                  <div className="flex shrink-0 items-center gap-2 text-muted">
+                    <span>{formatBytes(file.size)}</span>
                     <button
                       type="button"
                       disabled={uploading}
-                      onClick={() => setFiles([])}
-                      className="text-pfeifer hover:underline disabled:opacity-40"
+                      onClick={() => setFile(null)}
+                      aria-label={`Remove ${file.name}`}
+                      className="text-muted hover:text-ink disabled:opacity-40"
                     >
-                      Clear
+                      <X className="size-3.5" />
                     </button>
                   </div>
-                  <ul className="divide-y divide-line text-xs">
-                    {files.map((file, idx) => (
-                      <li
-                        key={`${file.name}-${file.size}-${idx}`}
-                        className="flex items-center justify-between gap-2 px-3 py-1.5"
-                      >
-                        <span className="truncate font-medium text-ink">{file.name}</span>
-                        <div className="flex shrink-0 items-center gap-2 text-muted">
-                          <span>{formatBytes(file.size)}</span>
-                          <button
-                            type="button"
-                            disabled={uploading}
-                            onClick={() => setFiles((prev) => prev.filter((_, i) => i !== idx))}
-                            aria-label={`Remove ${file.name}`}
-                            className="text-muted hover:text-ink disabled:opacity-40"
-                          >
-                            <X className="size-3.5" />
-                          </button>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               ) : null}
 
@@ -600,21 +484,17 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
                 <button
                   type="button"
                   disabled={uploading}
-                  onClick={() => setModalMode(null)}
+                  onClick={() => setUploadOpen(false)}
                   className="min-h-10 border border-line px-4 font-sans text-xs font-semibold uppercase tracking-wide text-ink hover:bg-cream disabled:opacity-40"
                 >
                   Close
                 </button>
                 <button
                   type="submit"
-                  disabled={uploading || files.length === 0}
+                  disabled={uploading || !file}
                   className="min-h-10 bg-pfeifer px-5 font-sans text-xs font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:opacity-40"
                 >
-                  {uploading
-                    ? progressText || "Uploading..."
-                    : files.length > 1
-                      ? `Upload ${files.length} photos`
-                      : "Upload photo"}
+                  {uploading ? "Uploading..." : "Upload photo"}
                 </button>
               </div>
             </form>
