@@ -686,6 +686,18 @@ export async function phpPublishUrlRedirects(): Promise<{ rows: RedirectRow[]; f
   });
 }
 
+/** Change where a built-in redirect goes; `to: null` puts the original back. */
+export async function phpSetBuiltInRedirect(data: {
+  from: string;
+  to: string | null;
+}): Promise<{ rows: RedirectRow[]; fileNote: string }> {
+  return phpJson<{ rows: RedirectRow[]; fileNote: string }>("/api/bridge/url-redirects.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "builtin", ...data }),
+  });
+}
+
 export async function phpDescribePhoto(data: {
   category: string;
   style: string;

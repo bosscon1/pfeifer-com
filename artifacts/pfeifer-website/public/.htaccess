@@ -14,52 +14,59 @@ RewriteCond %{REQUEST_URI} !(.*)/$
 RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$
 RewriteRule ^(.*)$ /$1/ [L,R=301]
 
+# Redirects changed in Site admin. They live in uploads/, which updates never touch.
+# This must stay above the built-in list so that a change wins.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/uploads/redirects%{REQUEST_URI}_to -f
+RewriteRule ^ /api/bridge/redirect.php [END]
+
 # WordPress leftovers → live replacements
-Redirect 301 /index.php /
-Redirect 301 /home/ /
-Redirect 301 /home-2/ /
-Redirect 301 /home-3/ /
-Redirect 301 /company/ /about/
-Redirect 301 /get-in-touch/ /contact/
-Redirect 301 /get-started/ /contact/
-Redirect 301 /start-here/ /contact/
-Redirect 301 /services/ /category/services/
-Redirect 301 /decks/ /decks-by-pfeifer/
-Redirect 301 /deck/ /decks-by-pfeifer/
-Redirect 301 /kitchen/ /kitchens/
-Redirect 301 /kitchen-remodels/ /kitchens/
-Redirect 301 /bathrooms/ /bathroom-remodels/
-Redirect 301 /bathroom/ /bathroom-remodels/
-Redirect 301 /garages/ /detached-garages/
-Redirect 301 /garage/ /detached-garages/
-Redirect 301 /additions/ /home-addition-contractor/
-Redirect 301 /home-additions/ /home-addition-contractor/
-Redirect 301 /basements/ /basement-remodels/
-Redirect 301 /basement/ /basement-remodels/
-Redirect 301 /commercial/ /commercial-buildings/
-Redirect 301 /full-home-remodels/ /home-addition-contractor/
-Redirect 301 /full-home-remodel/ /home-addition-contractor/
-Redirect 301 /peachtree-city/ /peachtree-city-ga/
-Redirect 301 /tyrone/ /tyrone-ga/
-Redirect 301 /brooks/ /brooks-ga/
-Redirect 301 /newnan/ /newnan-ga/
-Redirect 301 /portfolio/ /category/services/
-Redirect 301 /gallery/ /category/services/
-Redirect 301 /our-work/ /category/services/
-Redirect 301 /feed/ /blog/
-Redirect 301 /comments/feed/ /blog/
-Redirect 301 /porches/ /covered-porches-by-pfeifer/
-Redirect 301 /covered-porches/ /covered-porches-by-pfeifer/
-Redirect 301 /screen-porch/ /covered-porches-by-pfeifer/
-Redirect 301 /sunrooms/ /sunroom/
-Redirect 301 /outdoor-kitchens/ /outdoor-kitchen/
-Redirect 301 /pool-houses-by-pfeifer/ /outdoor-living/
-Redirect 301 /poolhouses/ /outdoor-living/
-Redirect 301 /pool-house/ /outdoor-living/
-Redirect 301 /pool-houses/ /outdoor-living/
-Redirect 301 /fayetteville/ /fayetteville-ga/
-Redirect 301 /senoia/ /senoia-ga/
-Redirect 301 /grantville/ /grantville-ga/
+RewriteRule ^index\.php$ / [R=301,L]
+RewriteRule ^home/(.*)$ /$1 [R=301,L]
+RewriteRule ^home-2/(.*)$ /$1 [R=301,L]
+RewriteRule ^home-3/(.*)$ /$1 [R=301,L]
+RewriteRule ^company/(.*)$ /about/$1 [R=301,L]
+RewriteRule ^get-in-touch/(.*)$ /contact/$1 [R=301,L]
+RewriteRule ^get-started/(.*)$ /contact/$1 [R=301,L]
+RewriteRule ^start-here/(.*)$ /contact/$1 [R=301,L]
+RewriteRule ^services/(.*)$ /category/services/$1 [R=301,L]
+RewriteRule ^decks/(.*)$ /decks-by-pfeifer/$1 [R=301,L]
+RewriteRule ^deck/(.*)$ /decks-by-pfeifer/$1 [R=301,L]
+RewriteRule ^kitchen/(.*)$ /kitchens/$1 [R=301,L]
+RewriteRule ^kitchen-remodels/(.*)$ /kitchens/$1 [R=301,L]
+RewriteRule ^bathrooms/(.*)$ /bathroom-remodels/$1 [R=301,L]
+RewriteRule ^bathroom/(.*)$ /bathroom-remodels/$1 [R=301,L]
+RewriteRule ^garages/(.*)$ /detached-garages/$1 [R=301,L]
+RewriteRule ^garage/(.*)$ /detached-garages/$1 [R=301,L]
+RewriteRule ^additions/(.*)$ /home-addition-contractor/$1 [R=301,L]
+RewriteRule ^home-additions/(.*)$ /home-addition-contractor/$1 [R=301,L]
+RewriteRule ^basements/(.*)$ /basement-remodels/$1 [R=301,L]
+RewriteRule ^basement/(.*)$ /basement-remodels/$1 [R=301,L]
+RewriteRule ^commercial/(.*)$ /commercial-buildings/$1 [R=301,L]
+RewriteRule ^full-home-remodels/(.*)$ /home-addition-contractor/$1 [R=301,L]
+RewriteRule ^full-home-remodel/(.*)$ /home-addition-contractor/$1 [R=301,L]
+RewriteRule ^peachtree-city/(.*)$ /peachtree-city-ga/$1 [R=301,L]
+RewriteRule ^tyrone/(.*)$ /tyrone-ga/$1 [R=301,L]
+RewriteRule ^brooks/(.*)$ /brooks-ga/$1 [R=301,L]
+RewriteRule ^newnan/(.*)$ /newnan-ga/$1 [R=301,L]
+RewriteRule ^portfolio/(.*)$ /category/services/$1 [R=301,L]
+RewriteRule ^gallery/(.*)$ /category/services/$1 [R=301,L]
+RewriteRule ^our-work/(.*)$ /category/services/$1 [R=301,L]
+RewriteRule ^feed/(.*)$ /blog/$1 [R=301,L]
+RewriteRule ^comments/feed/(.*)$ /blog/$1 [R=301,L]
+RewriteRule ^porches/(.*)$ /covered-porches-by-pfeifer/$1 [R=301,L]
+RewriteRule ^covered-porches/(.*)$ /covered-porches-by-pfeifer/$1 [R=301,L]
+RewriteRule ^screen-porch/(.*)$ /covered-porches-by-pfeifer/$1 [R=301,L]
+RewriteRule ^sunrooms/(.*)$ /sunroom/$1 [R=301,L]
+RewriteRule ^outdoor-kitchens/(.*)$ /outdoor-kitchen/$1 [R=301,L]
+RewriteRule ^pool-houses-by-pfeifer/(.*)$ /outdoor-living/$1 [R=301,L]
+RewriteRule ^poolhouses/(.*)$ /outdoor-living/$1 [R=301,L]
+RewriteRule ^pool-house/(.*)$ /outdoor-living/$1 [R=301,L]
+RewriteRule ^pool-houses/(.*)$ /outdoor-living/$1 [R=301,L]
+RewriteRule ^fayetteville/(.*)$ /fayetteville-ga/$1 [R=301,L]
+RewriteRule ^senoia/(.*)$ /senoia-ga/$1 [R=301,L]
+RewriteRule ^grantville/(.*)$ /grantville-ga/$1 [R=301,L]
 
 RewriteRule ^author/ /about/ [R=301,L]
 RewriteRule ^tag/ /blog/ [R=301,L]

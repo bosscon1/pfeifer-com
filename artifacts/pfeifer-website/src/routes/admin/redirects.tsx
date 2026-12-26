@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin-shell";
-import { parseHtaccessRedirects } from "@/lib/htaccess-redirects";
+import { parseHtaccessRedirects, type BuiltInRedirect } from "@/lib/htaccess-redirects";
 import { showAdminToast } from "@/lib/admin-toast";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import {
@@ -10,6 +10,7 @@ import {
   phpCompareUrlRedirects,
   phpListUrlRedirects,
   phpPublishUrlRedirects,
+  phpSetBuiltInRedirect,
   phpUpdateUrlRedirect,
 } from "@/lib/php-bridge";
 import {
@@ -78,16 +79,44 @@ function AdminRedirects() {
     };
   }, [isPending, userId, liveHost]);
 
+  // Built-in redirects and changes to them are listed separately below.
+  const added = useMemo(
+    () => rows.filter((r) => r.source !== "htaccess" && r.source !== "edited"),
+    [rows],
+  );
+  const changes = useMemo(
+    () =>
+      new Map(
+        rows.flatMap((r) => (r.source === "edited" && r.toPath ? [[r.fromPath, r.toPath]] : [])),
+      ),
+    [rows],
+  );
+
+  async function setBuiltIn(from: string, to: string | null) {
+    setBusy("save");
+    setError("");
+    try {
+      const result = await phpSetBuiltInRedirect({ from, to });
+      setRows(result.rows);
+      setNote(result.fileNote);
+      showAdminToast(to ? "Redirect changed." : "Original redirect restored.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not change that redirect.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
   const counts = useMemo(() => {
     return {
-      detected: rows.filter((r) => r.status === "detected").length,
-      ready: rows.filter((r) => r.status === "ready").length,
-      published: rows.filter((r) => r.status === "published").length,
-      ignored: rows.filter((r) => r.status === "ignored").length,
+      detected: added.filter((r) => r.status === "detected").length,
+      ready: added.filter((r) => r.status === "ready").length,
+      published: added.filter((r) => r.status === "published").length,
+      ignored: added.filter((r) => r.status === "ignored").length,
     };
-  }, [rows]);
+  }, [added]);
 
-  const visible = rows.filter((r) => {
+  const visible = added.filter((r) => {
     if (filter === "all") return true;
     if (filter === "open") return r.status === "detected" || r.status === "ready";
     return r.status === filter;
@@ -340,6 +369,15 @@ function AdminRedirects() {
                         Ignore
                       </button>
                     ) : null}
+                    {row.status === "published" ? (
+                      <button
+                        type="button"
+                        className="mt-2 text-xs text-pfeifer underline"
+                        onClick={() => void setStatus(row, "ready")}
+                      >
+                        Unpublish to edit
+                      </button>
+                    ) : null}
                     {row.status === "ignored" ? (
                       <button
                         type="button"
@@ -356,7 +394,12 @@ function AdminRedirects() {
           </tbody>
         </table>
       </div>
-      <BuiltInRedirects />
+      <BuiltInRedirects
+        changes={changes}
+        livePaths={livePaths}
+        canEdit={liveHost && busy === null}
+        onChange={(from, to) => void setBuiltIn(from, to)}
+      />
 
       <p className="mt-6 text-sm">
         <Link to="/admin/" className="text-pfeifer">
@@ -367,17 +410,30 @@ function AdminRedirects() {
   );
 }
 
-function BuiltInRedirects() {
+function BuiltInRedirects({
+  changes,
+  livePaths,
+  canEdit,
+  onChange,
+}: {
+  changes: Map<string, string>;
+  livePaths: string[];
+  canEdit: boolean;
+  onChange: (from: string, to: string | null) => void;
+}) {
   const [query, setQuery] = useState("");
   const wanted = query.trim().toLowerCase();
-  const list = BUILT_IN.filter((r) => `${r.from} ${r.to}`.toLowerCase().includes(wanted));
+  const list = BUILT_IN.filter((r) =>
+    `${r.from} ${changes.get(r.from) ?? r.to}`.toLowerCase().includes(wanted),
+  );
 
   return (
     <section className="mt-10">
       <h2 className="font-display text-xl text-ink">Built-in redirects ({BUILT_IN.length})</h2>
       <p className="mt-1 max-w-2xl text-sm text-muted">
-        These are part of the website itself and are live on the server. To change one, ask for it
-        to be updated in the site files. “…” means anything after that point.
+        These come with the website. Pick a different page to change one; it takes effect right
+        away and stays in place after site updates. “…” means anything after that point, and those
+        cannot be changed here.
       </p>
       <input
         type="search"
@@ -408,15 +464,14 @@ function BuiltInRedirects() {
                   <td className="break-all px-3 py-2">
                     <code>{r.from}</code>
                   </td>
-                  <td className="break-all px-3 py-2">
-                    <a
-                      href={withBase(r.to)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-pfeifer"
-                    >
-                      <code>{r.to}</code>
-                    </a>
+                  <td className="px-3 py-2">
+                    <Destination
+                      redirect={r}
+                      changedTo={changes.get(r.from)}
+                      livePaths={livePaths}
+                      canEdit={canEdit}
+                      onChange={onChange}
+                    />
                   </td>
                 </tr>
               ))
@@ -425,6 +480,57 @@ function BuiltInRedirects() {
         </table>
       </div>
     </section>
+  );
+}
+
+function Destination({
+  redirect,
+  changedTo,
+  livePaths,
+  canEdit,
+  onChange,
+}: {
+  redirect: BuiltInRedirect;
+  changedTo: string | undefined;
+  livePaths: string[];
+  canEdit: boolean;
+  onChange: (from: string, to: string | null) => void;
+}) {
+  if (redirect.pattern) return <code className="break-all">{redirect.to}</code>;
+  const current = changedTo ?? redirect.to;
+  const options = [...new Set([redirect.to, current, ...livePaths])];
+
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <select
+        aria-label={`Destination for ${redirect.from}`}
+        value={current}
+        disabled={!canEdit}
+        onChange={(e) =>
+          onChange(redirect.from, e.target.value === redirect.to ? null : e.target.value)
+        }
+        className="min-h-11 w-full max-w-xs border border-line bg-paper px-2"
+      >
+        {options.map((path) => (
+          <option key={path} value={path}>
+            {path}
+          </option>
+        ))}
+      </select>
+      <a href={withBase(current)} target="_blank" rel="noreferrer" className="text-xs text-pfeifer">
+        View page
+      </a>
+      {changedTo ? (
+        <button
+          type="button"
+          disabled={!canEdit}
+          onClick={() => onChange(redirect.from, null)}
+          className="text-xs text-muted underline"
+        >
+          Changed. Restore {redirect.to}
+        </button>
+      ) : null}
+    </div>
   );
 }
 

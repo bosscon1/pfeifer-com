@@ -7,10 +7,18 @@ describe("built-in redirects list", () => {
   const text = readFileSync(new URL("../../public/.htaccess", import.meta.url), "utf8");
   const list = parseHtaccessRedirects(text);
 
-  it("lists every 301 rule except the https one", () => {
+  it("lists every 301 rule except https and trailing slash", () => {
     const rules = text.split("\n").filter((l) => /^(Redirect 301|RewriteRule .*R=301)/.test(l));
-    // HTTPS and trailing-slash housekeeping are not page redirects.
     assert.equal(list.length, rules.length - 2);
+    assert.equal(list.length, 53);
+    assert.deepEqual(list.find((r) => r.from === "/home/"), { from: "/home/", to: "/", pattern: false });
+    assert.equal(list.find((r) => r.from === "/decks/")?.to, "/decks-by-pfeifer/");
+  });
+
+  it("checks admin changes before the built-in list", () => {
+    assert.ok(text.indexOf("uploads/redirects") < text.indexOf("RewriteRule ^home/"));
+    // Apache would apply a Redirect line even when an admin change should win.
+    assert.doesNotMatch(text, /^Redirect /m);
   });
 
   it("shows pattern rules as readable addresses", () => {

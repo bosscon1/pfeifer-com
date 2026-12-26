@@ -118,41 +118,50 @@ function bridge_redirects_upsert(
     $stmt->close();
 }
 
-function bridge_redirects_write_htaccess(array $rows): string
+function bridge_redirects_safe_path(string $path): bool
 {
-    $htaccessPath = dirname(__DIR__, 2) . '/.htaccess';
-    $start = '# BEGIN PFEIFER ADMIN REDIRECTS';
-    $end = '# END PFEIFER ADMIN REDIRECTS';
-    $current = is_file($htaccessPath) ? (string) file_get_contents($htaccessPath) : '';
+    return (bool) preg_match('#^/[a-z0-9_./-]*$#', $path) && !str_contains($path, '..');
+}
 
-    $lines = [
-        $start,
-        '# Written from Site admin. One path, one live page. Do not chain.',
-    ];
-    $count = 0;
-    foreach ($rows as $row) {
-        $from = (string) ($row['from'] ?? '');
-        $to = (string) ($row['to'] ?? '');
-        if ($from === '' || $to === '' || $from === $to) {
+function bridge_redirects_clear_dir(string $dir): void
+{
+    foreach (is_dir($dir) ? (scandir($dir) ?: []) : [] as $name) {
+        if ($name === '.' || $name === '..') {
             continue;
         }
-        $lines[] = 'Redirect 301 ' . $from . ' ' . $to;
-        $count++;
+        $path = $dir . '/' . $name;
+        is_dir($path) ? bridge_redirects_clear_dir($path) : @unlink($path);
     }
-    $lines[] = $end;
-    $block = implode("\n", $lines) . "\n";
+    @rmdir($dir);
+}
 
-    if (str_contains($current, $start) && str_contains($current, $end)) {
-        $pattern = '/' . preg_quote($start, '/') . '[\s\S]*?' . preg_quote($end, '/') . '\r?\n?/';
-        $next = preg_replace($pattern, $block . "\n", $current, 1) ?? ($current . "\n" . $block);
-    } else {
-        $next = rtrim($current) . "\n\n" . $block;
+/**
+ * One small file per live redirect under uploads/redirects, which updates never
+ * overwrite. .htaccess checks for these before its built-in list.
+ */
+function bridge_redirects_sync_files(mysqli $db): string
+{
+    $root = dirname(__DIR__, 2) . '/uploads/redirects';
+    bridge_redirects_clear_dir($root);
+    $count = 0;
+    $failed = 0;
+    foreach (bridge_redirects_list_rows($db) as $row) {
+        $from = $row['fromPath'];
+        $to = (string) $row['toPath'];
+        if ($row['status'] !== 'published' || $row['source'] === 'htaccess' || $to === '' || $from === $to
+            || $from === '/' || !bridge_redirects_safe_path($from) || !bridge_redirects_safe_path($to)) {
+            continue;
+        }
+        $file = $root . $from . '_to';
+        if ((is_dir(dirname($file)) || @mkdir(dirname($file), 0755, true)) && @file_put_contents($file, $to) !== false) {
+            $count++;
+        } else {
+            $failed++;
+        }
     }
-
-    if (@file_put_contents($htaccessPath, $next, LOCK_EX) === false) {
-        return 'Saved in admin, but this host could not write .htaccess. Copy the list at cutover.';
-    }
-    return 'Updated the SiteGround 301 file with ' . $count . ' published redirects.';
+    return $failed > 0
+        ? 'Saved, but the server could not switch on ' . $failed . ' redirect(s).'
+        : $count . ' redirect(s) from admin are live.';
 }
 
 $user = bridge_require_user();
@@ -162,6 +171,7 @@ if ($method === 'GET') {
     try {
         $db = bridge_db();
         $rows = bridge_redirects_list_rows($db);
+        bridge_redirects_sync_files($db);
         $db->close();
         bridge_json(['ok' => true, 'rows' => $rows]);
     } catch (Throwable $e) {
@@ -322,6 +332,7 @@ try {
         $upd->execute();
         $upd->close();
 
+        bridge_redirects_sync_files($db);
         $rows = bridge_redirects_list_rows($db);
         $db->close();
         bridge_json(['ok' => true, 'rows' => $rows]);
@@ -335,19 +346,38 @@ try {
         $upd->execute();
         $upd->close();
 
-        $res = $db->query(
-            'SELECT from_path, to_path FROM pfeifer_url_redirects
-             WHERE status = \'published\' AND to_path IS NOT NULL AND source <> \'htaccess\'
-             ORDER BY from_path ASC'
-        );
-        $published = [];
-        if ($res) {
-            while ($r = $res->fetch_assoc()) {
-                $published[] = ['from' => (string) $r['from_path'], 'to' => (string) $r['to_path']];
-            }
-            $res->free();
+        $fileNote = bridge_redirects_sync_files($db);
+        $rows = bridge_redirects_list_rows($db);
+        $db->close();
+        bridge_json(['ok' => true, 'rows' => $rows, 'fileNote' => $fileNote]);
+    }
+
+    if ($action === 'builtin') {
+        $from = bridge_redirects_normalize_path((string) ($body['from'] ?? ''));
+        $to = is_string($body['to'] ?? null) && $body['to'] !== ''
+            ? bridge_redirects_normalize_path($body['to'])
+            : null;
+        if ($from === '/' || bridge_redirects_is_hidden($from) || !bridge_redirects_safe_path($from) || $from === $to
+            || ($to !== null && !bridge_redirects_safe_path($to))) {
+            $db->close();
+            bridge_json(['ok' => false, 'error' => 'That redirect cannot be changed.'], 400);
         }
-        $fileNote = bridge_redirects_write_htaccess($published);
+        if ($to === null) {
+            // Back to the built-in destination.
+            $stmt = $db->prepare('DELETE FROM pfeifer_url_redirects WHERE from_path = ?');
+            $stmt->bind_param('s', $from);
+        } else {
+            $stmt = $db->prepare(
+                'INSERT INTO pfeifer_url_redirects (from_path, to_path, status, source, note, updated_by)
+                 VALUES (?, ?, \'published\', \'edited\', \'Changed in admin.\', ?)
+                 ON DUPLICATE KEY UPDATE to_path = VALUES(to_path), status = \'published\', source = \'edited\',
+                    note = VALUES(note), updated_by = VALUES(updated_by)'
+            );
+            $stmt->bind_param('sss', $from, $to, $user['email']);
+        }
+        $stmt->execute();
+        $stmt->close();
+        $fileNote = bridge_redirects_sync_files($db);
         $rows = bridge_redirects_list_rows($db);
         $db->close();
         bridge_json(['ok' => true, 'rows' => $rows, 'fileNote' => $fileNote]);

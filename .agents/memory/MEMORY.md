@@ -2,3 +2,5 @@
 - [Service card images](service-card-images.md) — homepage service photos must match the corresponding category-page header photos.
 - [Service page editorial layout](service-page-editorial-layout.md) — pair service copy with staggered, admin-swappable project photos and restrained graphic rules.
 - [Pfeifer section color pacing](pfeifer-section-color-pacing.md) — interrupt adjacent blue bands with a distinct neutral section while preserving the page's content order.- [Pfeifer FAQs](pfeifer-faqs.md) — admin-edited FAQs, nightly rebuild for search, how to test the PHP bridge locally
+
+- [Pfeifer admin persistence](pfeifer-admin-persistence.md) — deploys wipe all but uploads/; how redirect overrides work
