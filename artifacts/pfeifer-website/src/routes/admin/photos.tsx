@@ -4,6 +4,7 @@ import { AdminArticlePhotos } from "@/components/admin-article-photos";
 import { AdminBatchPhotoUploader } from "@/components/admin-batch-photo-uploader";
 import { AdminDeleteAllPhotos } from "@/components/admin-delete-all-photos";
 import { AdminInlinePhotosPanel } from "@/components/admin-inline-photos";
+import { AdminMissingPhotos } from "@/components/admin-missing-photos";
 import { AdminShell } from "@/components/admin-shell";
 import { HeaderImageModal } from "@/components/header-image-modal";
 import { useStaffSession } from "@/components/staff-admin-bar";
@@ -415,6 +416,7 @@ function AdminPhotos() {
         </button>
       </div>
 
+      {activeTab === "inline" ? <AdminMissingPhotos /> : null}
       {activeTab === "inline" ? <AdminInlinePhotosPanel /> : null}
       {/* Hidden rather than removed, so queued uploads and a running AI pass survive a tab switch. */}
       <div hidden={activeTab !== "inline"}>

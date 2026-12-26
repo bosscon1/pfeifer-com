@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import {
   INLINE_PHOTO_SLOTS,
@@ -33,6 +34,18 @@ describe("inline-photos registry", () => {
     ]) {
       assert.ok(pages.has(requiredPage), `Expected slot for page ${requiredPage}`);
     }
+  });
+
+  it("marks exactly the slots whose pages show a stock picture", () => {
+    const routes = new URL("../routes/", import.meta.url);
+    const withFallback = readdirSync(routes, { recursive: true, encoding: "utf8" })
+      .filter((file) => file.endsWith(".tsx"))
+      .flatMap((file) => {
+        const source = readFileSync(new URL(file, routes), "utf8");
+        return [...source.matchAll(/slotId: "([^"]+)"(?:(?!slotId)[^}])*?fallbackSrc/g)].map((m) => m[1]);
+      });
+    const marked = INLINE_PHOTO_SLOTS.filter((slot) => "stock" in slot).map((slot) => slot.id);
+    assert.deepEqual(marked.sort(), [...new Set(withFallback)].sort());
   });
 
   it("validates known and unknown slot IDs", () => {

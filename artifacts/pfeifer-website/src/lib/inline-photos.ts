@@ -16,6 +16,8 @@ export type InlinePhotoSlot = {
   aspect: InlinePhotoAspect;
   defaultSrc?: string;
   defaultAlt?: string;
+  /** The page shows a stock picture, not an empty box, until a photo is chosen. */
+  stock?: boolean;
 };
 
 export type InlinePhotoEntry = {
@@ -265,6 +267,7 @@ export const INLINE_PHOTO_SLOTS = [
   // Service & Materials Pages
   {
     id: "garages-new-detached",
+    stock: true,
     group: "Service & Materials Pages",
     page: "/detached-garages/",
     pageLabel: "Detached Garages",
@@ -274,6 +277,7 @@ export const INLINE_PHOTO_SLOTS = [
   },
   {
     id: "garages-single-story",
+    stock: true,
     group: "Service & Materials Pages",
     page: "/detached-garages/",
     pageLabel: "Detached Garages",
@@ -283,6 +287,7 @@ export const INLINE_PHOTO_SLOTS = [
   },
   {
     id: "garages-bonus-room",
+    stock: true,
     group: "Service & Materials Pages",
     page: "/detached-garages/",
     pageLabel: "Detached Garages",
@@ -310,6 +315,7 @@ export const INLINE_PHOTO_SLOTS = [
   },
   {
     id: "decks-wood-rebuild",
+    stock: true,
     group: "Service & Materials Pages",
     page: "/decks-by-pfeifer/",
     pageLabel: "Decks by Pfeifer",
@@ -319,6 +325,7 @@ export const INLINE_PHOTO_SLOTS = [
   },
   {
     id: "decks-composite-install",
+    stock: true,
     group: "Service & Materials Pages",
     page: "/decks-by-pfeifer/",
     pageLabel: "Decks by Pfeifer",
@@ -328,6 +335,7 @@ export const INLINE_PHOTO_SLOTS = [
   },
   {
     id: "decks-covered-project",
+    stock: true,
     group: "Service & Materials Pages",
     page: "/decks-by-pfeifer/",
     pageLabel: "Decks by Pfeifer",
@@ -337,6 +345,7 @@ export const INLINE_PHOTO_SLOTS = [
   },
   {
     id: "kitchens-remodel",
+    stock: true,
     group: "Service & Materials Pages",
     page: "/kitchens/",
     pageLabel: "Kitchen Remodels",
@@ -346,6 +355,7 @@ export const INLINE_PHOTO_SLOTS = [
   },
   {
     id: "bathrooms-remodel",
+    stock: true,
     group: "Service & Materials Pages",
     page: "/bathroom-remodels/",
     pageLabel: "Bathroom Remodels",
@@ -355,6 +365,7 @@ export const INLINE_PHOTO_SLOTS = [
   },
   {
     id: "basements-remodel",
+    stock: true,
     group: "Service & Materials Pages",
     page: "/basement-remodels/",
     pageLabel: "Basement Remodels",
@@ -364,6 +375,7 @@ export const INLINE_PHOTO_SLOTS = [
   },
   {
     id: "additions-room",
+    stock: true,
     group: "Service & Materials Pages",
     page: "/home-addition-contractor/",
     pageLabel: "Home Additions",
@@ -373,6 +385,7 @@ export const INLINE_PHOTO_SLOTS = [
   },
   {
     id: "commercial-building",
+    stock: true,
     group: "Service & Materials Pages",
     page: "/commercial-buildings/",
     pageLabel: "Commercial Construction",
@@ -382,6 +395,7 @@ export const INLINE_PHOTO_SLOTS = [
   },
   {
     id: "porches-screened",
+    stock: true,
     group: "Service & Materials Pages",
     page: "/covered-porches-by-pfeifer/",
     pageLabel: "Covered Porches",

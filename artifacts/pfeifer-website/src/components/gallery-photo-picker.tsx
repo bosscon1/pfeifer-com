@@ -4,7 +4,7 @@ import { loadGalleryAlbum, type GalleryAlbum } from "@/lib/gallery.functions";
 import { isLivePfeiferHost, phpLoadPublicGalleryAlbums } from "@/lib/php-bridge";
 import { withBase } from "@/lib/preview-base";
 
-async function loadAllAlbums(): Promise<GalleryAlbum[]> {
+export async function loadAllAlbums(): Promise<GalleryAlbum[]> {
   if (isLivePfeiferHost()) {
     const albums = await phpLoadPublicGalleryAlbums();
     if (!albums) throw new Error("Could not load the galleries.");
