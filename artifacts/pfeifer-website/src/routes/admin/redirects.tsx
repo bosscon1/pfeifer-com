@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin-shell";
+import { parseHtaccessRedirects } from "@/lib/htaccess-redirects";
 import { showAdminToast } from "@/lib/admin-toast";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import {
@@ -19,6 +20,7 @@ import {
   normalizePath,
   suggestDestination,
 } from "@/lib/url-paths";
+import { withBase } from "@/lib/preview-base";
 import {
   addManualRedirect,
   compareUrlRedirects,
@@ -27,6 +29,9 @@ import {
   updateUrlRedirect,
   type RedirectRow,
 } from "@/lib/url-redirects.functions";
+import htaccess from "../../../public/.htaccess?raw";
+
+const BUILT_IN = parseHtaccessRedirects(htaccess);
 
 export const Route = createFileRoute("/admin/redirects")({
   head: () => ({
@@ -351,12 +356,75 @@ function AdminRedirects() {
           </tbody>
         </table>
       </div>
+      <BuiltInRedirects />
+
       <p className="mt-6 text-sm">
         <Link to="/admin/" className="text-pfeifer">
           Back to dashboard
         </Link>
       </p>
     </AdminShell>
+  );
+}
+
+function BuiltInRedirects() {
+  const [query, setQuery] = useState("");
+  const wanted = query.trim().toLowerCase();
+  const list = BUILT_IN.filter((r) => `${r.from} ${r.to}`.toLowerCase().includes(wanted));
+
+  return (
+    <section className="mt-10">
+      <h2 className="font-display text-xl text-ink">Built-in redirects ({BUILT_IN.length})</h2>
+      <p className="mt-1 max-w-2xl text-sm text-muted">
+        These are part of the website itself and are live on the server. To change one, ask for it
+        to be updated in the site files. “…” means anything after that point.
+      </p>
+      <input
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        aria-label="Search built-in redirects"
+        placeholder="Search by old or new address"
+        className="mt-3 min-h-11 w-full border border-line bg-paper px-3 text-sm"
+      />
+      <div className="mt-3 overflow-x-auto border border-line bg-paper">
+        <table className="w-full text-left text-sm">
+          <thead className="bg-cream text-xs uppercase tracking-wide text-muted">
+            <tr>
+              <th className="px-3 py-2 font-semibold">Old address</th>
+              <th className="px-3 py-2 font-semibold">Sends visitors to</th>
+            </tr>
+          </thead>
+          <tbody>
+            {list.length === 0 ? (
+              <tr>
+                <td colSpan={2} className="px-3 py-6 text-muted">
+                  No redirects match.
+                </td>
+              </tr>
+            ) : (
+              list.map((r) => (
+                <tr key={r.from} className="border-t border-line align-top">
+                  <td className="break-all px-3 py-2">
+                    <code>{r.from}</code>
+                  </td>
+                  <td className="break-all px-3 py-2">
+                    <a
+                      href={withBase(r.to)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-pfeifer"
+                    >
+                      <code>{r.to}</code>
+                    </a>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
 
