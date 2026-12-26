@@ -1,12 +1,13 @@
-import type { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Calendar } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, Calendar, Search } from "lucide-react";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import type { Article } from "@/data/articles";
 import {
   articleIso,
   articleTags,
+  blogArticles,
   pageCount,
   POSTS_PER_PAGE,
   TAG_LABEL,
@@ -260,6 +261,15 @@ export function BlogPagination({ page, total }: { page: number; total: number })
   );
 }
 
+/** Every word must appear in the article's title or one of its categories. */
+function searchArticles(query: string): Article[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return blogArticles().filter((a) => {
+    const text = [a.title, ...articleTags(a).map((t) => TAG_LABEL[t] ?? t)].join(" ").toLowerCase();
+    return words.every((word) => text.includes(word));
+  });
+}
+
 export function BlogShell({
   title,
   lede,
@@ -281,6 +291,12 @@ export function BlogShell({
   const months = uniqueMonths();
   const totalCount = total ?? articles.length;
   const startIndex = page && page > 1 ? (page - 1) * POSTS_PER_PAGE : 0;
+  const pathname = useLocation({ select: (l) => l.pathname });
+  // Tied to the page it was typed on, so picking a topic or month clears the search.
+  const [search, setSearch] = useState({ pathname, query: "" });
+  const query = search.pathname === pathname ? search.query : "";
+  const searching = query.trim() !== "";
+  const results = searching ? searchArticles(query) : [];
 
   return (
     <main>
@@ -314,9 +330,32 @@ export function BlogShell({
       </nav>
 
       {/* Main warm-cream editorial two-column band */}
-      <section className="border-b border-line bg-cream py-16 sm:py-20">
+      <section className="border-b border-line bg-cream py-12 sm:py-16">
+        <div role="search" className="mx-auto mb-10 max-w-6xl px-5 sm:px-8">
+          <label htmlFor="blog-search" className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
+            Search all articles
+          </label>
+          <div className="relative mt-2">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+            <input
+              id="blog-search"
+              type="search"
+              value={query}
+              onChange={(e) => setSearch({ pathname, query: e.target.value })}
+              placeholder="Search by title or category, such as deck or kitchen"
+              className="min-h-12 w-full border border-line bg-paper pl-10 pr-3 text-base text-ink focus:border-pfeifer"
+            />
+          </div>
+          <p role="status" className="mt-2 text-sm text-muted">
+            {searching
+              ? `${results.length} ${results.length === 1 ? "article matches" : "articles match"}`
+              : ""}
+          </p>
+        </div>
+
         <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
-          <aside className="lg:col-span-4">
+          {/* On phones the sidebar steps aside so results sit right under the search box. */}
+          <aside className={searching ? "hidden lg:col-span-4 lg:block" : "lg:col-span-4"}>
             <div className="flex items-center gap-3">
               <span className="h-[2px] w-8 bg-pfeifer" aria-hidden="true" />
               <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
@@ -375,8 +414,18 @@ export function BlogShell({
           </aside>
 
           <div className="lg:col-span-8">
-            <ArticleList articles={articles} startIndex={startIndex} />
-            {page != null && total != null ? <BlogPagination page={page} total={total} /> : null}
+            {!searching ? (
+              <>
+                <ArticleList articles={articles} startIndex={startIndex} />
+                {page != null && total != null ? <BlogPagination page={page} total={total} /> : null}
+              </>
+            ) : results.length > 0 ? (
+              <ArticleList articles={results} />
+            ) : (
+              <p className="border border-line bg-paper p-8 text-center text-base text-muted">
+                No article titles or categories match “{query.trim()}”. Try a shorter word.
+              </p>
+            )}
           </div>
         </div>
       </section>
