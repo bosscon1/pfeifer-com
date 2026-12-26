@@ -39,7 +39,7 @@ export const MORE_ARTICLES: Article[] = [
     ],
     related: [
       { href: "/bathroom-remodels/", label: "Bathroom remodels" },
-      { href: "/full-home-remodels/", label: "Full-home remodels" },
+      { href: "/home-addition-contractor/", label: "Home additions" },
     ],
   },
   {
@@ -119,7 +119,7 @@ export const MORE_ARTICLES: Article[] = [
     ],
     related: [
       { href: "/open-concept-kitchen/", label: "Open concept kitchen" },
-      { href: "/full-home-remodels/", label: "Full-home remodels" },
+      { href: "/home-addition-contractor/", label: "Home additions" },
     ],
   },
   {

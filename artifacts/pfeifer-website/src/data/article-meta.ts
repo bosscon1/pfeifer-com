@@ -46,7 +46,6 @@ export const ARTICLE_META: Record<
   "/maximizing-your-square-footage/": { publishedAt: "2026-03-01", tags: ["additions", "how-to"] },
   "/second-story-addition/": { publishedAt: "2026-02-23", tags: ["additions", "how-to"] },
   "/the-modern-kitchen/": { publishedAt: "2026-02-16", tags: ["kitchens", "how-to"] },
-  "/full-home-remodels/": { publishedAt: "2026-02-08", tags: ["how-to", "kitchens"] },
   "/finished-basement/": { publishedAt: "2026-01-31", tags: ["basements", "how-to"] },
   "/walk-in-pantries/": { publishedAt: "2026-01-24", tags: ["kitchens", "how-to"] },
   "/smart-storage/": { publishedAt: "2026-01-18", tags: ["how-to", "kitchens"] },

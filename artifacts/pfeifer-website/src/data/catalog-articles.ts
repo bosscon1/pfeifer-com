@@ -195,7 +195,7 @@ export const CATALOG_ARTICLES: Article[] = [
     related: [
       { href: "/senoia-ga/", label: "Senoia" },
       { href: "/fayetteville-ga/", label: "Fayetteville" },
-      { href: "/full-home-remodels/", label: "Full-home remodels" },
+      { href: "/home-addition-contractor/", label: "Home additions" },
     ],
   }),
   post({
@@ -547,7 +547,6 @@ export const CATALOG_ARTICLES: Article[] = [
       s("Additions have to match", "A new wing with different siding looks like a different house. We would rather source to match than close enough."),
     ],
     related: [
-      { href: "/full-home-remodels/", label: "Full-home remodels" },
       { href: "/home-addition-contractor/", label: "Additions" },
     ],
   }),
@@ -627,7 +626,7 @@ export const CATALOG_ARTICLES: Article[] = [
       s("The rest of the job", "Trim, ceilings, and whether the kitchen cabinets are staying. We will tell you if a color will fight the quartz you already bought."),
     ],
     related: [
-      { href: "/full-home-remodels/", label: "Full-home remodels" },
+      { href: "/home-addition-contractor/", label: "Home additions" },
       { href: "/kitchens/", label: "Kitchens" },
     ],
   }),
@@ -903,21 +902,6 @@ export const CATALOG_ARTICLES: Article[] = [
     related: [
       { href: "/building-an-outdoor-kitchen/", label: "Building an outdoor kitchen" },
       { href: "/covered-porches-by-pfeifer/", label: "Covered porches" },
-    ],
-  }),
-  post({
-    href: "/full-home-remodels/",
-    title: "Full Home Remodels",
-    date: "February 8, 2026",
-    excerpt: "The whole house, in sequence, with one punch list.",
-    lede: "A full-home remodel is several jobs that have to land as one house.",
-    tags: ["how-to", "kitchens"],
-    sections: [
-      s("How we take it", "Kitchens, baths, floors, and the rooms that connect them — planned so you are not living in a jobsite forever. The service page is the main write-up."),
-    ],
-    related: [
-      { href: "/kitchens/", label: "Kitchens" },
-      { href: "/bathroom-remodels/", label: "Baths" },
     ],
   }),
   post({

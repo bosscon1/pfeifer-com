@@ -5,7 +5,7 @@ require __DIR__ . '/lib.php';
 // Keep in sync with FAQ_GROUPS and FAQ_TOWNS in src/lib/faq.ts.
 const BRIDGE_FAQ_GROUPS = [
     'company', 'home-additions', 'detached-garages', 'covered-porches', 'commercial', 'decks',
-    'kitchens', 'bathrooms', 'basements', 'full-home',
+    'kitchens', 'bathrooms', 'basements', 'outdoor-living',
 ];
 const BRIDGE_FAQ_TOWNS = [
     'peachtree-city', 'tyrone', 'newnan', 'senoia', 'fayetteville', 'brooks', 'grantville',
@@ -36,18 +36,26 @@ function bridge_faqs_ensure_table(mysqli $db): void
 /** Import the starting list once, so deleting every FAQ stays deleted. */
 function bridge_faqs_seed(mysqli $db): void
 {
-    $done = $db->query('SELECT id FROM pfeifer_faq_seed WHERE id = 1');
+    bridge_faqs_seed_batch($db, 1, static fn (array $faq): bool => $faq['group'] !== 'outdoor-living');
+    // Added later, so sites that already imported batch 1 still receive these.
+    bridge_faqs_seed_batch($db, 2, static fn (array $faq): bool => $faq['group'] === 'outdoor-living');
+}
+
+function bridge_faqs_seed_batch(mysqli $db, int $batch, callable $wanted): void
+{
+    $done = $db->query('SELECT id FROM pfeifer_faq_seed WHERE id = ' . $batch);
     if ($done && $done->num_rows > 0) {
         return;
     }
     $file = __DIR__ . '/faqs-seed.json';
     $seed = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
-    if (!is_array($seed)) {
+    $seed = is_array($seed) ? array_filter($seed, $wanted) : [];
+    if (!$seed) {
         return;
     }
     $db->begin_transaction();
     // The primary key makes a second simultaneous first visit do nothing.
-    $db->query('INSERT IGNORE INTO pfeifer_faq_seed (id) VALUES (1)');
+    $db->query('INSERT IGNORE INTO pfeifer_faq_seed (id) VALUES (' . $batch . ')');
     if ($db->affected_rows === 1) {
         foreach ($seed as $faq) {
             bridge_faqs_insert($db, $faq, (int) $faq['sortOrder'], 'import');

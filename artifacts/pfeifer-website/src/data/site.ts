@@ -66,12 +66,6 @@ export const SERVICES = [
     image: "/images/basement.jpg",
     blurb: "Basement finishing for family rooms, offices, home gyms, and guest suites.",
   },
-  {
-    href: "/full-home-remodels/",
-    title: "Full-home remodels",
-    image: "/images/full-home.jpg",
-    blurb: "Whole-house updates that keep the home you already own.",
-  },
 ] as const;
 
 export const CORE_SERVICES = SERVICES.slice(0, 8);

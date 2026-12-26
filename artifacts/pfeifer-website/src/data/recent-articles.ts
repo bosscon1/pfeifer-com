@@ -332,7 +332,7 @@ export const RECENT_ARTICLES: Article[] = [
       },
     ],
     related: [
-      { href: "/full-home-remodels/", label: "Full home remodels" },
+      { href: "/home-addition-contractor/", label: "Home additions" },
       { href: "/outdoor-kitchen/", label: "Outdoor kitchen" },
       { href: "/selecting-residential-contractor/", label: "Choosing a contractor you can trust" },
     ],

@@ -11,7 +11,7 @@ export const FAQ_GROUPS = [
   { key: "kitchens", label: "Kitchen Remodels", href: "/kitchens/" },
   { key: "bathrooms", label: "Bathroom Remodels", href: "/bathroom-remodels/" },
   { key: "basements", label: "Basement Remodels", href: "/basement-remodels/" },
-  { key: "full-home", label: "Full-Home Remodels", href: "/full-home-remodels/" },
+  { key: "outdoor-living", label: "Outdoor Living", href: "/outdoor-living/" },
 ] as const;
 
 export type FaqGroupKey = (typeof FAQ_GROUPS)[number]["key"];

@@ -58,7 +58,6 @@ import { Route as ExteriorSidingIndexRouteImport } from './routes/exterior-sidin
 import { Route as FayettevilleGaIndexRouteImport } from './routes/fayetteville-ga/index'
 import { Route as FinishedBasementIndexRouteImport } from './routes/finished-basement/index'
 import { Route as FrequentlyAskedQuestionsIndexRouteImport } from './routes/frequently-asked-questions/index'
-import { Route as FullHomeRemodelsIndexRouteImport } from './routes/full-home-remodels/index'
 import { Route as FunctionalKitchenIndexRouteImport } from './routes/functional-kitchen/index'
 import { Route as GarageWithRoomIndexRouteImport } from './routes/garage-with-room/index'
 import { Route as GrantvilleGaIndexRouteImport } from './routes/grantville-ga/index'
@@ -401,11 +400,6 @@ const FrequentlyAskedQuestionsIndexRoute =
     path: '/frequently-asked-questions/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const FullHomeRemodelsIndexRoute = FullHomeRemodelsIndexRouteImport.update({
-  id: '/full-home-remodels/',
-  path: '/full-home-remodels/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FunctionalKitchenIndexRoute = FunctionalKitchenIndexRouteImport.update({
   id: '/functional-kitchen/',
   path: '/functional-kitchen/',
@@ -890,7 +884,6 @@ export interface FileRoutesByFullPath {
   '/fayetteville-ga/': typeof FayettevilleGaIndexRoute
   '/finished-basement/': typeof FinishedBasementIndexRoute
   '/frequently-asked-questions/': typeof FrequentlyAskedQuestionsIndexRoute
-  '/full-home-remodels/': typeof FullHomeRemodelsIndexRoute
   '/functional-kitchen/': typeof FunctionalKitchenIndexRoute
   '/garage-with-room/': typeof GarageWithRoomIndexRoute
   '/grantville-ga/': typeof GrantvilleGaIndexRoute
@@ -1023,7 +1016,6 @@ export interface FileRoutesByTo {
   '/fayetteville-ga': typeof FayettevilleGaIndexRoute
   '/finished-basement': typeof FinishedBasementIndexRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsIndexRoute
-  '/full-home-remodels': typeof FullHomeRemodelsIndexRoute
   '/functional-kitchen': typeof FunctionalKitchenIndexRoute
   '/garage-with-room': typeof GarageWithRoomIndexRoute
   '/grantville-ga': typeof GrantvilleGaIndexRoute
@@ -1157,7 +1149,6 @@ export interface FileRoutesById {
   '/fayetteville-ga/': typeof FayettevilleGaIndexRoute
   '/finished-basement/': typeof FinishedBasementIndexRoute
   '/frequently-asked-questions/': typeof FrequentlyAskedQuestionsIndexRoute
-  '/full-home-remodels/': typeof FullHomeRemodelsIndexRoute
   '/functional-kitchen/': typeof FunctionalKitchenIndexRoute
   '/garage-with-room/': typeof GarageWithRoomIndexRoute
   '/grantville-ga/': typeof GrantvilleGaIndexRoute
@@ -1292,7 +1283,6 @@ export interface FileRouteTypes {
     | '/fayetteville-ga/'
     | '/finished-basement/'
     | '/frequently-asked-questions/'
-    | '/full-home-remodels/'
     | '/functional-kitchen/'
     | '/garage-with-room/'
     | '/grantville-ga/'
@@ -1425,7 +1415,6 @@ export interface FileRouteTypes {
     | '/fayetteville-ga'
     | '/finished-basement'
     | '/frequently-asked-questions'
-    | '/full-home-remodels'
     | '/functional-kitchen'
     | '/garage-with-room'
     | '/grantville-ga'
@@ -1558,7 +1547,6 @@ export interface FileRouteTypes {
     | '/fayetteville-ga/'
     | '/finished-basement/'
     | '/frequently-asked-questions/'
-    | '/full-home-remodels/'
     | '/functional-kitchen/'
     | '/garage-with-room/'
     | '/grantville-ga/'
@@ -1692,7 +1680,6 @@ export interface RootRouteChildren {
   FayettevilleGaIndexRoute: typeof FayettevilleGaIndexRoute
   FinishedBasementIndexRoute: typeof FinishedBasementIndexRoute
   FrequentlyAskedQuestionsIndexRoute: typeof FrequentlyAskedQuestionsIndexRoute
-  FullHomeRemodelsIndexRoute: typeof FullHomeRemodelsIndexRoute
   FunctionalKitchenIndexRoute: typeof FunctionalKitchenIndexRoute
   GarageWithRoomIndexRoute: typeof GarageWithRoomIndexRoute
   GrantvilleGaIndexRoute: typeof GrantvilleGaIndexRoute
@@ -2119,13 +2106,6 @@ declare module '@tanstack/react-router' {
       path: '/frequently-asked-questions'
       fullPath: '/frequently-asked-questions/'
       preLoaderRoute: typeof FrequentlyAskedQuestionsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/full-home-remodels/': {
-      id: '/full-home-remodels/'
-      path: '/full-home-remodels'
-      fullPath: '/full-home-remodels/'
-      preLoaderRoute: typeof FullHomeRemodelsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/functional-kitchen/': {
@@ -2749,7 +2729,6 @@ const rootRouteChildren: RootRouteChildren = {
   FayettevilleGaIndexRoute: FayettevilleGaIndexRoute,
   FinishedBasementIndexRoute: FinishedBasementIndexRoute,
   FrequentlyAskedQuestionsIndexRoute: FrequentlyAskedQuestionsIndexRoute,
-  FullHomeRemodelsIndexRoute: FullHomeRemodelsIndexRoute,
   FunctionalKitchenIndexRoute: FunctionalKitchenIndexRoute,
   GarageWithRoomIndexRoute: GarageWithRoomIndexRoute,
   GrantvilleGaIndexRoute: GrantvilleGaIndexRoute,

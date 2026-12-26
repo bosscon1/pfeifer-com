@@ -29,7 +29,7 @@ describe("inline-photos registry", () => {
       "/detached-garages/",
       "/covered-porches-by-pfeifer/",
       "/decking-and-handrails/",
-      "/full-home-remodels/",
+      "/outdoor-living/",
     ]) {
       assert.ok(pages.has(requiredPage), `Expected slot for page ${requiredPage}`);
     }

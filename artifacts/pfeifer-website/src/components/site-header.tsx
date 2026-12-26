@@ -48,7 +48,6 @@ const portfolioLinks: NavLinkItem[] = [
   { href: "/kitchens/", label: "Kitchen Remodels", hash: "gallery" },
   { href: "/bathroom-remodels/", label: "Bathroom Remodels", hash: "gallery" },
   { href: "/basement-remodels/", label: "Basement Remodels", hash: "gallery" },
-  { href: "/full-home-remodels/", label: "Full Home Remodels", hash: "gallery" },
   { href: "/outdoor-living/", label: "Outdoor Living", hash: "gallery" },
 ];
 

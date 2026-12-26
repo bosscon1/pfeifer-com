@@ -37,7 +37,8 @@ Redirect 301 /home-additions/ /home-addition-contractor/
 Redirect 301 /basements/ /basement-remodels/
 Redirect 301 /basement/ /basement-remodels/
 Redirect 301 /commercial/ /commercial-buildings/
-Redirect 301 /full-home-remodel/ /full-home-remodels/
+Redirect 301 /full-home-remodels/ /home-addition-contractor/
+Redirect 301 /full-home-remodel/ /home-addition-contractor/
 Redirect 301 /peachtree-city/ /peachtree-city-ga/
 Redirect 301 /tyrone/ /tyrone-ga/
 Redirect 301 /brooks/ /brooks-ga/

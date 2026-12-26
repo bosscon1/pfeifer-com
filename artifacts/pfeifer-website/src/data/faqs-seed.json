@@ -668,5 +668,70 @@
   "showAll": false,
   "published": true,
   "sortOrder": 2
+ },
+ {
+  "id": 49,
+  "group": "outdoor-living",
+  "question": "What outdoor living spaces does Pfeifer build?",
+  "answer": "Pfeifer Building Company designs and builds covered and screened porches, decks, pavilions, pergolas, outdoor kitchens and outdoor fireplaces in Fayette and Coweta counties.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 28
+ },
+ {
+  "id": 50,
+  "group": "outdoor-living",
+  "question": "Do I need a permit for an outdoor living project?",
+  "answer": "Roofed structures and gas, water or electrical work generally require permits, and so do many decks. Requirements depend on your city or county. Pfeifer pulls the required permits and takes the job through inspection.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 29
+ },
+ {
+  "id": 51,
+  "group": "outdoor-living",
+  "question": "What is the difference between a covered porch and a pavilion?",
+  "answer": "A covered porch is attached to your house and continues its roofline. A pavilion is a freestanding roofed structure that creates a separate gathering place elsewhere in the yard.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 30
+ },
+ {
+  "id": 52,
+  "group": "outdoor-living",
+  "question": "Can you help with HOA approval?",
+  "answer": "Yes. We use design software to produce renderings you can submit to your HOA, city or county.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 31
+ },
+ {
+  "id": 53,
+  "group": "outdoor-living",
+  "question": "What goes into an outdoor kitchen?",
+  "answer": "A basic outdoor kitchen has a built-in grill and counter space. It can also include a refrigerator, sink, pizza oven and beverage center, built with materials suited to outdoor use.",
+  "linkHref": "",
+  "linkLabel": "",
+  "towns": [],
+  "onHome": false,
+  "showAll": false,
+  "published": true,
+  "sortOrder": 32
  }
 ]

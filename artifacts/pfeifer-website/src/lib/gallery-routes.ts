@@ -13,7 +13,6 @@ export const ROUTE_GALLERY_MAP: ReadonlyArray<{
   { path: "/sunroom", category: "additions", label: "Home Additions" },
   { path: "/basement-remodels", category: "basements", label: "Basement Remodels" },
   { path: "/commercial-buildings", category: "commercial", label: "Commercial" },
-  { path: "/full-home-remodels", category: "full-home-remodels", label: "Full Home Remodels" },
   { path: "/covered-porches-by-pfeifer", category: "porches", label: "Covered Porches" },
   { path: "/outdoor-living", category: "outdoor-spaces", label: "Outdoor Living" },
 ];

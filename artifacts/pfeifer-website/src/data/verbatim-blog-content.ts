@@ -2095,65 +2095,6 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       }
     ]
   },
-  "/full-home-remodels/": {
-    "title": "Full Home Remodels",
-    "blocks": [
-      {
-        "type": "photo",
-        "label": "Copy of 73073687_3094711970555644_5056463030485778432_n",
-        "reference": "2025/02/Copy-of-73073687_3094711970555644_5056463030485778432_n.jpg"
-      },
-      {
-        "type": "heading",
-        "level": 2,
-        "text": "Full Home Remodels: Transforming Your Living Space"
-      },
-      {
-        "type": "paragraph",
-        "text": "Full home remodels offer a comprehensive solution for homeowners who love their location but need a house that better fits their current lifestyle. These extensive projects breathe new life into existing structures by updating layouts, systems, and finishes. Pfeifer Building Company specializes in full home remodels throughout Fayette and Coweta Counties, turning dated or dysfunctional houses into modern, cohesive homes that reflect each family’s unique needs."
-      },
-      {
-        "type": "paragraph",
-        "text": "The planning phase begins with a thorough assessment of the existing structure and the homeowner’s goals. A full remodel often involves reconfiguring floor plans to create more open, flowing spaces. This might include removing walls between kitchens and living areas or repurposing underutilized rooms. Architects and designers work closely with homeowners to ensure the new layout maximizes natural light and improves the overall traffic flow within the home."
-      },
-      {
-        "type": "paragraph",
-        "text": "Kitchen and bathroom updates are typically the centerpieces of a full home remodel. These high-impact areas receive complete overhauls, including new cabinetry, countertops, flooring, and high-end fixtures. Modernizing these spaces not only improves daily functionality but also significantly increases the home’s value. From chef-inspired kitchens to spa-like primary suites, these updates define the modern living experience."
-      },
-      {
-        "type": "paragraph",
-        "text": "Whole-house flooring choices create a sense of continuity throughout the home. Many homeowners opt for consistent hardwood or luxury vinyl plank throughout main living areas to provide a seamless transition between rooms. This visual cohesion makes the home feel larger and more intentional. Bedrooms may retain high-quality carpeting for warmth and comfort, while entryways and bathrooms feature durable, stylish tile."
-      },
-      {
-        "type": "paragraph",
-        "text": "Updating mechanical, electrical, and plumbing systems is a critical, though often invisible, part of a full remodel. Older homes often require new wiring to meet modern safety standards and support increased electrical demands. High-efficiency HVAC systems and updated plumbing fixtures improve comfort and reduce utility costs. Addressing these foundational elements during a remodel ensures the home functions reliably for decades to come."
-      },
-      {
-        "type": "paragraph",
-        "text": "Energy efficiency improvements are integrated throughout the renovation process. New, high-performance windows and doors prevent drafts and improve insulation. Adding or upgrading insulation in walls and attics further enhances the home’s thermal envelope. These upgrades not only make the home more comfortable year-round but also contribute to a more sustainable and cost-effective living environment."
-      },
-      {
-        "type": "paragraph",
-        "text": "Lighting design plays a transformative role in the atmosphere of a remodeled home. A layered lighting plan includes ambient, task, and accent lighting to suit different activities and moods. Recessed LED lighting provides clean, modern illumination, while decorative pendants and chandeliers add character and focal points. Smart lighting systems allow homeowners to control settings throughout the house from their mobile devices."
-      },
-      {
-        "type": "paragraph",
-        "text": "Exterior transformations often accompany interior remodels to ensure the home’s curb appeal matches its updated interior. This can involve new siding, roofing, and updated entryways. Modernizing the exterior might also include adding outdoor living spaces like decks or patios, seamlessly extending the home’s footprint into the backyard. These changes ensure a cohesive look that enhances the entire property."
-      },
-      {
-        "type": "paragraph",
-        "text": "Smart home technology integration is a popular feature in modern full-scale renovations. Wiring for whole-home audio, security systems, and automated climate control can be easily installed while walls are open. These features provide convenience, security, and entertainment options that were not possible when the home was originally built. Designing for technology from the start ensures a clean, integrated appearance."
-      },
-      {
-        "type": "paragraph",
-        "text": "The selection of finishes and details provides the final touch of personalization. From crown molding and baseboards to custom built-ins and unique hardware, these elements reflect the homeowner’s style. Professional builders help navigate the vast array of choices, ensuring that colors, textures, and materials work together harmoniously. These details are what truly make a remodeled house feel like a custom home."
-      },
-      {
-        "type": "paragraph",
-        "text": "Full home remodels represent a significant investment in both time and resources, but the results are often life-changing. By revitalizing an existing property, homeowners can stay in the neighborhoods they love while enjoying all the benefits of a brand-new home. Pfeifer Building Company manages every detail of the remodeling process in Peachtree City, Senoia, and the surrounding areas, ensuring that the final result is a beautiful, functional, and enduring space for years to come."
-      }
-    ]
-  },
   "/functional-kitchen/": {
     "title": "Functional Kitchen",
     "blocks": [

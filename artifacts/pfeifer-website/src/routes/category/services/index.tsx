@@ -8,7 +8,7 @@ export const Route = createFileRoute("/category/services/")({
   head: () =>
     routeHead({
       title: "Services offered by Pfeifer",
-      description: "Decks, kitchens, baths, garages, additions, basements, commercial, and full-home remodels in Fayette and Coweta Counties.",
+      description: "Decks, kitchens, baths, garages, additions, basements, and commercial construction in Fayette and Coweta Counties.",
       path: "/category/services/",
     }),
   component: ServicesIndex,

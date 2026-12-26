@@ -42,11 +42,6 @@ export const CATEGORY_SEO_PROFILES: Record<GalleryCategory, CategorySeoProfile> 
     styleLabel: "Commercial Build",
     quickChips: ["Office Buildout", "Retail", "Metal Building", "Storefront", "Warehouse"],
   },
-  "full-home-remodels": {
-    styleSlug: "full-home-remodel",
-    styleLabel: "Full Home Remodel",
-    quickChips: ["Open Floor Plan", "Exterior Facelift", "Whole House", "Structural", "Custom Trim"],
-  },
   porches: {
     styleSlug: "covered-porch",
     styleLabel: "Covered Porch",

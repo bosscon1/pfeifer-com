@@ -31,7 +31,6 @@ const SERVICE_GALLERIES = [
   { href: "/home-addition-contractor/", category: "additions" },
   { href: "/basement-remodels/", category: "basements" },
   { href: "/commercial-buildings/", category: "commercial" },
-  { href: "/full-home-remodels/", category: "full-home-remodels" },
   { href: "/covered-porches-by-pfeifer/", category: "porches" },
 ] as const;
 
