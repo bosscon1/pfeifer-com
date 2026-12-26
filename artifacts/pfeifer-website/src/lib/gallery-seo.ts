@@ -52,25 +52,10 @@ export const CATEGORY_SEO_PROFILES: Record<GalleryCategory, CategorySeoProfile> 
     styleLabel: "Covered Porch",
     quickChips: ["Screened Porch", "Gable Roof", "Tongue & Groove", "Stone Fireplace", "Front Porch"],
   },
-  poolhouses: {
-    styleSlug: "pool-house",
-    styleLabel: "Pool House",
-    quickChips: ["Outdoor Kitchen", "Cabana", "Full Bath", "Bar Seating", "Fireplace"],
-  },
   "outdoor-spaces": {
     styleSlug: "outdoor-living",
     styleLabel: "Outdoor Living",
     quickChips: ["Outdoor Kitchen", "Fire Pit", "Patio", "Pergola", "Pavilion"],
-  },
-  fireplaces: {
-    styleSlug: "custom-fireplace",
-    styleLabel: "Custom Fireplace",
-    quickChips: ["Stacked Stone", "Outdoor Fireplace", "Built-Ins", "Brick", "Wood Mantel"],
-  },
-  "hd-renderings": {
-    styleSlug: "3d-rendering",
-    styleLabel: "3D Rendering",
-    quickChips: ["Exterior", "Deck Design", "Garage Plan", "Porch Concept", "Kitchen Layout"],
   },
 };
 

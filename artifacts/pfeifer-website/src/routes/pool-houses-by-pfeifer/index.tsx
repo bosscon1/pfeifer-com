@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { routeHead } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
-import { loadGalleryAlbum } from "@/lib/gallery.functions";
 
 const HERO = "/images/pool-house.jpg";
 
@@ -12,28 +11,13 @@ export const Route = createFileRoute("/pool-houses-by-pfeifer/")({
       description: "Pool houses, cabanas, pool baths, and outdoor kitchens in Peachtree City, Fayetteville, and across Fayette and Coweta Counties.",
       path: "/pool-houses-by-pfeifer/",
     }),
-  loader: async () => {
-    try {
-      return await loadGalleryAlbum({ data: { category: "poolhouses" } });
-    } catch {
-      return {
-        featuredUrl: HERO,
-        videoUrl: null as string | null,
-        overlay: 55,
-        photos: [] as { src: string; fullSrc: string; alt: string; name: string }[],
-      };
-    }
-  },
   component: Page,
 });
 
 function Page() {
-  const album = Route.useLoaderData();
   return (
     <ServicePage
-      image={album.featuredUrl || HERO}
-      video={album.videoUrl || undefined}
-      overlay={album.overlay}
+      image={HERO}
       eyebrow="Outdoor living"
       title="Pool Houses by Pfeifer"
       lede="A cabana, a pool bath, or a full pool house — built to match the house you already have."
@@ -57,8 +41,7 @@ function Page() {
           body: "We pull the permits and take the job through inspection. Lot coverage, setbacks, and HOA drawings are the same work we already do on garages and porches. If you want the pool house this season, start with a site visit.",
         },
       ]}
-      photos={album.photos}
-      photoLayout="masonry"
+      photos={[]}
     />
   );
 }

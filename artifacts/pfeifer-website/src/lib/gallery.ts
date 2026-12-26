@@ -9,10 +9,7 @@ export const GALLERY_CATEGORIES = [
   { id: "commercial", label: "Commercial" },
   { id: "full-home-remodels", label: "Full Home Remodels" },
   { id: "porches", label: "Covered Porches" },
-  { id: "poolhouses", label: "Pool Houses" },
   { id: "outdoor-spaces", label: "Outdoor Living" },
-  { id: "fireplaces", label: "Fireplaces" },
-  { id: "hd-renderings", label: "HD Renderings" },
 ] as const;
 
 export const GALLERY_SLUGS = GALLERY_CATEGORIES.map((c) => c.id);

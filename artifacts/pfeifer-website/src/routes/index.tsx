@@ -33,7 +33,6 @@ const SERVICE_GALLERIES = [
   { href: "/commercial-buildings/", category: "commercial" },
   { href: "/full-home-remodels/", category: "full-home-remodels" },
   { href: "/covered-porches-by-pfeifer/", category: "porches" },
-  { href: "/pool-houses-by-pfeifer/", category: "poolhouses" },
 ] as const;
 
 export const Route = createFileRoute("/")({

@@ -594,10 +594,7 @@ const BRIDGE_CATEGORIES = [
     'commercial',
     'full-home-remodels',
     'porches',
-    'poolhouses',
     'outdoor-spaces',
-    'fireplaces',
-    'hd-renderings',
 ];
 
 function bridge_category(string $value): ?string

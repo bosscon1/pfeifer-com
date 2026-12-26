@@ -49,7 +49,6 @@ const portfolioLinks: NavLinkItem[] = [
   { href: "/commercial-buildings/", label: "Commercial", hash: "gallery" },
   { href: "/full-home-remodels/", label: "Full Home Remodels", hash: "gallery" },
   { href: "/covered-porches-by-pfeifer/", label: "Covered Porches", hash: "gallery" },
-  { href: "/pool-houses-by-pfeifer/", label: "Pool Houses", hash: "gallery" },
   { href: "/outdoor-living/", label: "Outdoor Living", hash: "gallery" },
 ];
 
