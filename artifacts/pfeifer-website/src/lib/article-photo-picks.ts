@@ -1,5 +1,6 @@
 import { ARTICLES, type Article } from "@/data/articles";
 import { encodeAiPreviewJpeg } from "@/lib/browser-image-prep";
+import { galleryForPathname } from "@/lib/gallery-routes";
 import { articlePhotoSlotId, type InlinePhotoManifest, type InlinePhotoSlotId } from "@/lib/inline-photos";
 import { normalizeHeroPath } from "@/lib/page-heroes";
 import type { PageHeroMap } from "@/lib/page-heroes.functions";
@@ -25,7 +26,11 @@ export type LibraryPick = {
 
 export type ArticleSpot = { slotId: InlinePhotoSlotId; label: string };
 
+/** Articles whose address has its own page layout, so their in-article spots never appear. */
+const OWN_LAYOUT = new Set(["/decking-and-handrails/", "/outdoor-living/"]);
+
 export function articleSpots(article: Article): ArticleSpot[] {
+  if (OWN_LAYOUT.has(article.href)) return [];
   return (article.blocks ?? []).flatMap((block, index) => {
     if (block.type === "photo") {
       return [{ slotId: articlePhotoSlotId(article.href, index), label: block.label }];
@@ -105,10 +110,16 @@ export async function chooseArticlePhotos(
     // Read again for each article: someone may be editing photos meanwhile.
     const state = await loadPickState();
     const path = normalizeHeroPath(article.href);
-    const needsHeader = !state.heroes[path];
+    // A gallery page keeps its gallery header, so a choice made here would never show.
+    const galleryHeader = Boolean(galleryForPathname(path));
+    const needsHeader = !galleryHeader && !state.heroes[path];
     const spots = articleSpots(article).filter((spot) => !state.manifest[spot.slotId]);
     if (!needsHeader && spots.length === 0) {
-      log.push(`${article.title}: already has photos, left as is.`);
+      log.push(
+        galleryHeader
+          ? `${article.title}: its header comes from a gallery and it has no empty spots, left as is.`
+          : `${article.title}: already has photos, left as is.`,
+      );
       continue;
     }
 
@@ -123,7 +134,7 @@ export async function chooseArticlePhotos(
     const first = await phpAskArticlePhotos({
       ...request,
       mode: "shortlist",
-      candidates: pool.slice(0, 600).map(({ id, about }) => ({ id, about })),
+      candidates: pool.map(({ id, about }) => ({ id, about })),
     });
     const ids = Array.isArray(first.ids) ? first.ids : [];
     const shortlist = ids.flatMap((id) => pool.find((p) => p.id === id) ?? []).slice(0, 8);

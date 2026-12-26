@@ -39,7 +39,7 @@ $intro = 'Article title: ' . $clean($body['title'] ?? '', 200) . "\nArticle text
     . "\nIn-article photo spots:\n" . ($spots ? implode("\n", $spots) : 'none');
 
 $content = [['type' => 'text', 'text' => $intro . "\nCandidate photos:"]];
-foreach (array_slice($body['candidates'], 0, $mode === 'choose' ? 8 : 600) as $photo) {
+foreach (array_slice($body['candidates'], 0, $mode === 'choose' ? 8 : 2000) as $photo) {
     if (!is_array($photo)) continue;
     $line = $clean($photo['id'] ?? '', 12) . ': ' . $clean($photo['about'] ?? '', 240);
     $content[] = ['type' => 'text', 'text' => $line];
