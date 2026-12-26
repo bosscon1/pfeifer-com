@@ -42,8 +42,9 @@ Redirect 301 /peachtree-city/ /peachtree-city-ga/
 Redirect 301 /tyrone/ /tyrone-ga/
 Redirect 301 /brooks/ /brooks-ga/
 Redirect 301 /newnan/ /newnan-ga/
-Redirect 301 /gallery/ /portfolio/
-Redirect 301 /our-work/ /portfolio/
+Redirect 301 /portfolio/ /category/services/
+Redirect 301 /gallery/ /category/services/
+Redirect 301 /our-work/ /category/services/
 Redirect 301 /feed/ /blog/
 Redirect 301 /comments/feed/ /blog/
 Redirect 301 /porches/ /covered-porches-by-pfeifer/
@@ -64,7 +65,7 @@ RewriteRule ^tag/ /blog/ [R=301,L]
 RewriteRule ^category/blogposts/?$ /blog/ [R=301,L]
 RewriteRule ^category/news/?$ /blog/ [R=301,L]
 RewriteRule ^category/uncategorized/?$ /blog/ [R=301,L]
-RewriteRule ^category/projects/?$ /portfolio/ [R=301,L]
+RewriteRule ^category/projects/?$ /category/services/ [R=301,L]
 RewriteRule ^wp-login\.php$ / [R=301,L]
 RewriteRule ^wp-admin / [R=301,L]
 

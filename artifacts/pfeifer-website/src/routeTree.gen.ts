@@ -99,7 +99,6 @@ import { Route as PerfectDownstairsLivingIndexRouteImport } from './routes/perfe
 import { Route as PfeiferDoesRepairsIndexRouteImport } from './routes/pfeifer-does-repairs/index'
 import { Route as PlanningACommercialConstructionIndexRouteImport } from './routes/planning-a-commercial-construction/index'
 import { Route as PoppingTheTopIndexRouteImport } from './routes/popping-the-top/index'
-import { Route as PortfolioIndexRouteImport } from './routes/portfolio/index'
 import { Route as PrivacyPolicyIndexRouteImport } from './routes/privacy-policy/index'
 import { Route as RefugeInKedronHillsIndexRouteImport } from './routes/refuge-in-kedron-hills/index'
 import { Route as RemodelTimelineWhatToExpectIndexRouteImport } from './routes/remodel-timeline-what-to-expect/index'
@@ -621,11 +620,6 @@ const PoppingTheTopIndexRoute = PoppingTheTopIndexRouteImport.update({
   path: '/popping-the-top/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PortfolioIndexRoute = PortfolioIndexRouteImport.update({
-  id: '/portfolio/',
-  path: '/portfolio/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PrivacyPolicyIndexRoute = PrivacyPolicyIndexRouteImport.update({
   id: '/privacy-policy/',
   path: '/privacy-policy/',
@@ -937,7 +931,6 @@ export interface FileRoutesByFullPath {
   '/pfeifer-does-repairs/': typeof PfeiferDoesRepairsIndexRoute
   '/planning-a-commercial-construction/': typeof PlanningACommercialConstructionIndexRoute
   '/popping-the-top/': typeof PoppingTheTopIndexRoute
-  '/portfolio/': typeof PortfolioIndexRoute
   '/privacy-policy/': typeof PrivacyPolicyIndexRoute
   '/refuge-in-kedron-hills/': typeof RefugeInKedronHillsIndexRoute
   '/remodel-timeline-what-to-expect/': typeof RemodelTimelineWhatToExpectIndexRoute
@@ -1071,7 +1064,6 @@ export interface FileRoutesByTo {
   '/pfeifer-does-repairs': typeof PfeiferDoesRepairsIndexRoute
   '/planning-a-commercial-construction': typeof PlanningACommercialConstructionIndexRoute
   '/popping-the-top': typeof PoppingTheTopIndexRoute
-  '/portfolio': typeof PortfolioIndexRoute
   '/privacy-policy': typeof PrivacyPolicyIndexRoute
   '/refuge-in-kedron-hills': typeof RefugeInKedronHillsIndexRoute
   '/remodel-timeline-what-to-expect': typeof RemodelTimelineWhatToExpectIndexRoute
@@ -1206,7 +1198,6 @@ export interface FileRoutesById {
   '/pfeifer-does-repairs/': typeof PfeiferDoesRepairsIndexRoute
   '/planning-a-commercial-construction/': typeof PlanningACommercialConstructionIndexRoute
   '/popping-the-top/': typeof PoppingTheTopIndexRoute
-  '/portfolio/': typeof PortfolioIndexRoute
   '/privacy-policy/': typeof PrivacyPolicyIndexRoute
   '/refuge-in-kedron-hills/': typeof RefugeInKedronHillsIndexRoute
   '/remodel-timeline-what-to-expect/': typeof RemodelTimelineWhatToExpectIndexRoute
@@ -1342,7 +1333,6 @@ export interface FileRouteTypes {
     | '/pfeifer-does-repairs/'
     | '/planning-a-commercial-construction/'
     | '/popping-the-top/'
-    | '/portfolio/'
     | '/privacy-policy/'
     | '/refuge-in-kedron-hills/'
     | '/remodel-timeline-what-to-expect/'
@@ -1476,7 +1466,6 @@ export interface FileRouteTypes {
     | '/pfeifer-does-repairs'
     | '/planning-a-commercial-construction'
     | '/popping-the-top'
-    | '/portfolio'
     | '/privacy-policy'
     | '/refuge-in-kedron-hills'
     | '/remodel-timeline-what-to-expect'
@@ -1610,7 +1599,6 @@ export interface FileRouteTypes {
     | '/pfeifer-does-repairs/'
     | '/planning-a-commercial-construction/'
     | '/popping-the-top/'
-    | '/portfolio/'
     | '/privacy-policy/'
     | '/refuge-in-kedron-hills/'
     | '/remodel-timeline-what-to-expect/'
@@ -1745,7 +1733,6 @@ export interface RootRouteChildren {
   PfeiferDoesRepairsIndexRoute: typeof PfeiferDoesRepairsIndexRoute
   PlanningACommercialConstructionIndexRoute: typeof PlanningACommercialConstructionIndexRoute
   PoppingTheTopIndexRoute: typeof PoppingTheTopIndexRoute
-  PortfolioIndexRoute: typeof PortfolioIndexRoute
   PrivacyPolicyIndexRoute: typeof PrivacyPolicyIndexRoute
   RefugeInKedronHillsIndexRoute: typeof RefugeInKedronHillsIndexRoute
   RemodelTimelineWhatToExpectIndexRoute: typeof RemodelTimelineWhatToExpectIndexRoute
@@ -2421,13 +2408,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PoppingTheTopIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/portfolio/': {
-      id: '/portfolio/'
-      path: '/portfolio'
-      fullPath: '/portfolio/'
-      preLoaderRoute: typeof PortfolioIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/privacy-policy/': {
       id: '/privacy-policy/'
       path: '/privacy-policy'
@@ -2814,7 +2794,6 @@ const rootRouteChildren: RootRouteChildren = {
   PlanningACommercialConstructionIndexRoute:
     PlanningACommercialConstructionIndexRoute,
   PoppingTheTopIndexRoute: PoppingTheTopIndexRoute,
-  PortfolioIndexRoute: PortfolioIndexRoute,
   PrivacyPolicyIndexRoute: PrivacyPolicyIndexRoute,
   RefugeInKedronHillsIndexRoute: RefugeInKedronHillsIndexRoute,
   RemodelTimelineWhatToExpectIndexRoute: RemodelTimelineWhatToExpectIndexRoute,

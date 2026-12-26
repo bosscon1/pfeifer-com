@@ -29,7 +29,6 @@ export const Route = createFileRoute("/peachtree-city-ga/")({
           body: "We pull all required permits on your behalf — backed by 500+ construction permits pulled in Peachtree City in the last 10 years. We also use design software to produce clear renderings for you and for submittal to your HOA, city, or county.",
           links: [
             { href: "/before-and-after/", label: "See Peachtree City before & after work" },
-            { href: "/portfolio/", label: "Browse our project gallery" },
           ],
         },
         {

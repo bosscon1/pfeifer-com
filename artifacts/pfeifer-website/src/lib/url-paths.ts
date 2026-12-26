@@ -23,7 +23,7 @@ export function isHiddenPath(path: string) {
 
 /** Paths this rebuild already serves as real pages. */
 export function listLivePaths(): string[] {
-  const set = new Set<string>(["/", "/blog/", "/portfolio/", "/contact/", "/about/"]);
+  const set = new Set<string>(["/", "/blog/", "/contact/", "/about/"]);
   for (const s of SERVICES) set.add(normalizePath(s.href));
   for (const c of CITIES) set.add(normalizePath(c.href));
   for (const a of ARTICLES) set.add(normalizePath(a.href));
@@ -69,8 +69,9 @@ export const SEEDED_REDIRECTS: { from: string; to: string }[] = [
   { from: "/tyrone/", to: "/tyrone-ga/" },
   { from: "/brooks/", to: "/brooks-ga/" },
   { from: "/newnan/", to: "/newnan-ga/" },
-  { from: "/gallery/", to: "/portfolio/" },
-  { from: "/our-work/", to: "/portfolio/" },
+  { from: "/portfolio/", to: "/category/services/" },
+  { from: "/gallery/", to: "/category/services/" },
+  { from: "/our-work/", to: "/category/services/" },
   { from: "/feed/", to: "/blog/" },
   { from: "/comments/feed/", to: "/blog/" },
   { from: "/porches/", to: "/covered-porches-by-pfeifer/" },
@@ -155,7 +156,7 @@ export function suggestDestination(fromPath: string, live: string[]): string | n
     [/brooks/, "/brooks-ga/"],
     [/newnan/, "/newnan-ga/"],
     [/senoia/, "/senoia-ga/"],
-    [/gallery|portfolio|our-work|before/, "/portfolio/"],
+    [/gallery|portfolio|our-work|before/, "/category/services/"],
     [/blog|feed|article|news/, "/blog/"],
     [/contact|get-in-touch/, "/contact/"],
     [/about|company|team|author/, "/about/"],

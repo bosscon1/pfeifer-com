@@ -83,10 +83,6 @@ function WhatSetsPfeiferApart() {
           Learn more{" "}
           <Link to="/about/" className="text-pfeifer no-underline hover:underline">
             about our company
-          </Link>{" "}
-          or view our{" "}
-          <Link to="/portfolio/" className="text-pfeifer no-underline hover:underline">
-            portfolio of work
           </Link>
           .
         </p>

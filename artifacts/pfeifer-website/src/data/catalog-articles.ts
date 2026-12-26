@@ -931,7 +931,6 @@ export const CATALOG_ARTICLES: Article[] = [
       s("See the gallery", "Screened porches in Fayetteville, Trex decks and covered porches in Peachtree City, attached garages, and more. This post exists so the old blog URL still lists."),
     ],
     related: [
-      { href: "/portfolio/", label: "Project gallery" },
       { href: "/covered-porches-by-pfeifer/", label: "Covered porches" },
     ],
   }),

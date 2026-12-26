@@ -38,17 +38,17 @@ const companyLinks: NavLinkItem[] = [
   { href: "/employment/", label: "Employment" },
   { href: "/login/", label: "Staff admin sign in", dividerBefore: true },
 ];
+// Same order as the Services menu; galleries without a Services entry come last.
 const portfolioLinks: NavLinkItem[] = [
-  { href: "/portfolio/", label: "Portfolio of Work" },
   { href: "/decks-by-pfeifer/", label: "Decks", hash: "gallery" },
+  { href: "/home-addition-contractor/", label: "Home Additions", hash: "gallery" },
+  { href: "/detached-garages/", label: "Detached Garages", hash: "gallery" },
+  { href: "/covered-porches-by-pfeifer/", label: "Covered Porches", hash: "gallery" },
+  { href: "/commercial-buildings/", label: "Commercial", hash: "gallery" },
   { href: "/kitchens/", label: "Kitchen Remodels", hash: "gallery" },
   { href: "/bathroom-remodels/", label: "Bathroom Remodels", hash: "gallery" },
-  { href: "/detached-garages/", label: "Detached Garages", hash: "gallery" },
-  { href: "/home-addition-contractor/", label: "Home Additions", hash: "gallery" },
   { href: "/basement-remodels/", label: "Basement Remodels", hash: "gallery" },
-  { href: "/commercial-buildings/", label: "Commercial", hash: "gallery" },
   { href: "/full-home-remodels/", label: "Full Home Remodels", hash: "gallery" },
-  { href: "/covered-porches-by-pfeifer/", label: "Covered Porches", hash: "gallery" },
   { href: "/outdoor-living/", label: "Outdoor Living", hash: "gallery" },
 ];
 
@@ -152,7 +152,10 @@ export function SiteHeader({ hasAdminBar = false }: { hasAdminBar?: boolean } = 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDrop, setOpenDrop] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const serviceLinks = CORE_SERVICES.map((s) => ({ href: s.href, label: s.title }));
+  // Decks leads both menus; the rest keep their usual order.
+  const serviceLinks = [...CORE_SERVICES]
+    .sort((a, b) => Number(b.href === "/decks-by-pfeifer/") - Number(a.href === "/decks-by-pfeifer/"))
+    .map((s) => ({ href: s.href, label: s.title }));
   const solid = scrolled || mobileOpen;
 
   useEffect(() => {

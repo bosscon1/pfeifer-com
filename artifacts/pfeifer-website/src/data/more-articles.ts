@@ -514,7 +514,6 @@ export const MORE_ARTICLES: Article[] = [
     ],
     related: [
       { href: "/kitchens/", label: "Kitchen remodels" },
-      { href: "/portfolio/", label: "Project gallery" },
     ],
   },
 ];
