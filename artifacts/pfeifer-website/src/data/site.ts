@@ -19,6 +19,12 @@ export const SITE = {
 
 export const SERVICES = [
   {
+    href: "/decks-by-pfeifer/",
+    title: "Decks",
+    image: "/images/hero-decks.jpg",
+    blurb: "Wood and composite decks, deck rebuilds, and deck repairs, built by a Trex Certified Pro.",
+  },
+  {
     href: "/home-addition-contractor/",
     title: "Home Additions",
     image: "/images/addition.jpg",
@@ -43,12 +49,6 @@ export const SERVICES = [
     blurb: "Commercial buildings, renovations, and tenant buildouts.",
   },
   {
-    href: "/decks-by-pfeifer/",
-    title: "Decks",
-    image: "/images/hero-decks.jpg",
-    blurb: "Wood and composite decks, deck rebuilds, and deck repairs, built by a Trex Certified Pro.",
-  },
-  {
     href: "/kitchens/",
     title: "Kitchen Remodels",
     image: "/images/kitchen.jpg",
@@ -66,8 +66,15 @@ export const SERVICES = [
     image: "/images/basement.jpg",
     blurb: "Basement finishing for family rooms, offices, home gyms, and guest suites.",
   },
+  {
+    href: "/outdoor-living/",
+    title: "Outdoor Living",
+    image: "/images/porch.jpg",
+    blurb: "Outdoor kitchens, pavilions, porches, decks, and fireplaces for time spent outside.",
+  },
 ] as const;
 
+/** The Services menu: everything except Outdoor Living, which has its own place under Portfolio. */
 export const CORE_SERVICES = SERVICES.slice(0, 8);
 
 export const CITIES = [

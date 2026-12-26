@@ -32,6 +32,7 @@ const SERVICE_GALLERIES = [
   { href: "/basement-remodels/", category: "basements" },
   { href: "/commercial-buildings/", category: "commercial" },
   { href: "/covered-porches-by-pfeifer/", category: "porches" },
+  { href: "/outdoor-living/", category: "outdoor-spaces" },
 ] as const;
 
 export const Route = createFileRoute("/")({
@@ -170,7 +171,7 @@ function Home() {
               know if we can tackle your project. Select a service below to explore our work.
             </p>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((s) => (
               <Link
                 key={s.href}

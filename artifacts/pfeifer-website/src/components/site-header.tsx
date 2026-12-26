@@ -151,10 +151,7 @@ export function SiteHeader({ hasAdminBar = false }: { hasAdminBar?: boolean } = 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDrop, setOpenDrop] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  // Decks leads both menus; the rest keep their usual order.
-  const serviceLinks = [...CORE_SERVICES]
-    .sort((a, b) => Number(b.href === "/decks-by-pfeifer/") - Number(a.href === "/decks-by-pfeifer/"))
-    .map((s) => ({ href: s.href, label: s.title }));
+  const serviceLinks = CORE_SERVICES.map((s) => ({ href: s.href, label: s.title }));
   const solid = scrolled || mobileOpen;
 
   useEffect(() => {
