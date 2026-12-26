@@ -98,7 +98,6 @@ import { Route as PerfectDetachedGarageIndexRouteImport } from './routes/perfect
 import { Route as PerfectDownstairsLivingIndexRouteImport } from './routes/perfect-downstairs-living/index'
 import { Route as PfeiferDoesRepairsIndexRouteImport } from './routes/pfeifer-does-repairs/index'
 import { Route as PlanningACommercialConstructionIndexRouteImport } from './routes/planning-a-commercial-construction/index'
-import { Route as PoolHousesByPfeiferIndexRouteImport } from './routes/pool-houses-by-pfeifer/index'
 import { Route as PoppingTheTopIndexRouteImport } from './routes/popping-the-top/index'
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio/index'
 import { Route as PrivacyPolicyIndexRouteImport } from './routes/privacy-policy/index'
@@ -617,12 +616,6 @@ const PlanningACommercialConstructionIndexRoute =
     path: '/planning-a-commercial-construction/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const PoolHousesByPfeiferIndexRoute =
-  PoolHousesByPfeiferIndexRouteImport.update({
-    id: '/pool-houses-by-pfeifer/',
-    path: '/pool-houses-by-pfeifer/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const PoppingTheTopIndexRoute = PoppingTheTopIndexRouteImport.update({
   id: '/popping-the-top/',
   path: '/popping-the-top/',
@@ -943,7 +936,6 @@ export interface FileRoutesByFullPath {
   '/perfect-downstairs-living/': typeof PerfectDownstairsLivingIndexRoute
   '/pfeifer-does-repairs/': typeof PfeiferDoesRepairsIndexRoute
   '/planning-a-commercial-construction/': typeof PlanningACommercialConstructionIndexRoute
-  '/pool-houses-by-pfeifer/': typeof PoolHousesByPfeiferIndexRoute
   '/popping-the-top/': typeof PoppingTheTopIndexRoute
   '/portfolio/': typeof PortfolioIndexRoute
   '/privacy-policy/': typeof PrivacyPolicyIndexRoute
@@ -1078,7 +1070,6 @@ export interface FileRoutesByTo {
   '/perfect-downstairs-living': typeof PerfectDownstairsLivingIndexRoute
   '/pfeifer-does-repairs': typeof PfeiferDoesRepairsIndexRoute
   '/planning-a-commercial-construction': typeof PlanningACommercialConstructionIndexRoute
-  '/pool-houses-by-pfeifer': typeof PoolHousesByPfeiferIndexRoute
   '/popping-the-top': typeof PoppingTheTopIndexRoute
   '/portfolio': typeof PortfolioIndexRoute
   '/privacy-policy': typeof PrivacyPolicyIndexRoute
@@ -1214,7 +1205,6 @@ export interface FileRoutesById {
   '/perfect-downstairs-living/': typeof PerfectDownstairsLivingIndexRoute
   '/pfeifer-does-repairs/': typeof PfeiferDoesRepairsIndexRoute
   '/planning-a-commercial-construction/': typeof PlanningACommercialConstructionIndexRoute
-  '/pool-houses-by-pfeifer/': typeof PoolHousesByPfeiferIndexRoute
   '/popping-the-top/': typeof PoppingTheTopIndexRoute
   '/portfolio/': typeof PortfolioIndexRoute
   '/privacy-policy/': typeof PrivacyPolicyIndexRoute
@@ -1351,7 +1341,6 @@ export interface FileRouteTypes {
     | '/perfect-downstairs-living/'
     | '/pfeifer-does-repairs/'
     | '/planning-a-commercial-construction/'
-    | '/pool-houses-by-pfeifer/'
     | '/popping-the-top/'
     | '/portfolio/'
     | '/privacy-policy/'
@@ -1486,7 +1475,6 @@ export interface FileRouteTypes {
     | '/perfect-downstairs-living'
     | '/pfeifer-does-repairs'
     | '/planning-a-commercial-construction'
-    | '/pool-houses-by-pfeifer'
     | '/popping-the-top'
     | '/portfolio'
     | '/privacy-policy'
@@ -1621,7 +1609,6 @@ export interface FileRouteTypes {
     | '/perfect-downstairs-living/'
     | '/pfeifer-does-repairs/'
     | '/planning-a-commercial-construction/'
-    | '/pool-houses-by-pfeifer/'
     | '/popping-the-top/'
     | '/portfolio/'
     | '/privacy-policy/'
@@ -1757,7 +1744,6 @@ export interface RootRouteChildren {
   PerfectDownstairsLivingIndexRoute: typeof PerfectDownstairsLivingIndexRoute
   PfeiferDoesRepairsIndexRoute: typeof PfeiferDoesRepairsIndexRoute
   PlanningACommercialConstructionIndexRoute: typeof PlanningACommercialConstructionIndexRoute
-  PoolHousesByPfeiferIndexRoute: typeof PoolHousesByPfeiferIndexRoute
   PoppingTheTopIndexRoute: typeof PoppingTheTopIndexRoute
   PortfolioIndexRoute: typeof PortfolioIndexRoute
   PrivacyPolicyIndexRoute: typeof PrivacyPolicyIndexRoute
@@ -2428,13 +2414,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlanningACommercialConstructionIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pool-houses-by-pfeifer/': {
-      id: '/pool-houses-by-pfeifer/'
-      path: '/pool-houses-by-pfeifer'
-      fullPath: '/pool-houses-by-pfeifer/'
-      preLoaderRoute: typeof PoolHousesByPfeiferIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/popping-the-top/': {
       id: '/popping-the-top/'
       path: '/popping-the-top'
@@ -2834,7 +2813,6 @@ const rootRouteChildren: RootRouteChildren = {
   PfeiferDoesRepairsIndexRoute: PfeiferDoesRepairsIndexRoute,
   PlanningACommercialConstructionIndexRoute:
     PlanningACommercialConstructionIndexRoute,
-  PoolHousesByPfeiferIndexRoute: PoolHousesByPfeiferIndexRoute,
   PoppingTheTopIndexRoute: PoppingTheTopIndexRoute,
   PortfolioIndexRoute: PortfolioIndexRoute,
   PrivacyPolicyIndexRoute: PrivacyPolicyIndexRoute,

@@ -72,12 +72,6 @@ export const SERVICES = [
     image: "/images/full-home.jpg",
     blurb: "Whole-house updates that keep the home you already own.",
   },
-  {
-    href: "/pool-houses-by-pfeifer/",
-    title: "Pool houses",
-    image: "/images/pool-house.jpg",
-    blurb: "Cabanas, pool baths, outdoor kitchens, and pool houses that match the house.",
-  },
 ] as const;
 
 export const CORE_SERVICES = SERVICES.slice(0, 8);

@@ -5,7 +5,7 @@ require __DIR__ . '/lib.php';
 // Keep in sync with FAQ_GROUPS and FAQ_TOWNS in src/lib/faq.ts.
 const BRIDGE_FAQ_GROUPS = [
     'company', 'home-additions', 'detached-garages', 'covered-porches', 'commercial', 'decks',
-    'kitchens', 'bathrooms', 'basements', 'full-home', 'pool-houses',
+    'kitchens', 'bathrooms', 'basements', 'full-home',
 ];
 const BRIDGE_FAQ_TOWNS = [
     'peachtree-city', 'tyrone', 'newnan', 'senoia', 'fayetteville', 'brooks', 'grantville',

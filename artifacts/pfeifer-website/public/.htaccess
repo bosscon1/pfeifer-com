@@ -51,6 +51,10 @@ Redirect 301 /covered-porches/ /covered-porches-by-pfeifer/
 Redirect 301 /screen-porch/ /covered-porches-by-pfeifer/
 Redirect 301 /sunrooms/ /sunroom/
 Redirect 301 /outdoor-kitchens/ /outdoor-kitchen/
+Redirect 301 /pool-houses-by-pfeifer/ /outdoor-living/
+Redirect 301 /poolhouses/ /outdoor-living/
+Redirect 301 /pool-house/ /outdoor-living/
+Redirect 301 /pool-houses/ /outdoor-living/
 Redirect 301 /fayetteville/ /fayetteville-ga/
 Redirect 301 /senoia/ /senoia-ga/
 Redirect 301 /grantville/ /grantville-ga/

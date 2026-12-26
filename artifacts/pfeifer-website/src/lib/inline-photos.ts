@@ -381,15 +381,6 @@ export const INLINE_PHOTO_SLOTS = [
     aspect: "4/3",
   },
   {
-    id: "poolhouse-project",
-    group: "Service & Materials Pages",
-    page: "/pool-houses-by-pfeifer/",
-    pageLabel: "Pool Houses",
-    label: "Pool house and cabana project",
-    reference: "Pool house project photography",
-    aspect: "4/3",
-  },
-  {
     id: "porches-screened",
     group: "Service & Materials Pages",
     page: "/covered-porches-by-pfeifer/",
