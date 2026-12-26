@@ -256,6 +256,8 @@ export function BeforeAfterSlider({
       {swapSlotId ? (
         <InlinePhotoSwapModal
           slotId={swapSlotId}
+          fallbackLabel={swapSlotId === before.slotId ? before.label : after.label}
+          fallbackAspect={aspect}
           manifest={manifest}
           onUpdated={setManifest}
           onClose={() => setSwapSlotId(null)}

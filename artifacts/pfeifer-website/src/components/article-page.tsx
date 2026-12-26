@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { CtaBand } from "@/components/cta-band";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
@@ -7,7 +8,7 @@ import { articleIso, articleTags, blogArticles, TAG_LABEL, type Tag } from "@/da
 import { articlePhotoSlotId } from "@/lib/inline-photos";
 import { routeHead } from "@/lib/seo";
 
-function renderBlock(block: ArticleBlock, idx: number, articleHref: string) {
+function renderBlock(block: ArticleBlock, idx: number, articleHref: string, projectName: string) {
   if (block.type === "heading") {
     const eyebrow = block.eyebrow ? (
       <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
@@ -81,6 +82,31 @@ function renderBlock(block: ArticleBlock, idx: number, articleHref: string) {
     );
   }
 
+  const [first, second] = block.photos;
+  if (
+    block.photos.length === 2 &&
+    first?.label.startsWith("BEFORE") &&
+    second?.label.startsWith("AFTER")
+  ) {
+    // Same slot ids as a plain pair, so photos already chosen carry over.
+    return (
+      <BeforeAfterSlider
+        key={idx}
+        className="my-8"
+        before={{
+          slotId: articlePhotoSlotId(articleHref, idx, 0),
+          label: `${projectName} — before`,
+          reference: first.reference,
+        }}
+        after={{
+          slotId: articlePhotoSlotId(articleHref, idx, 1),
+          label: `${projectName} — after`,
+          reference: second.reference,
+        }}
+      />
+    );
+  }
+
   return (
     <div key={idx} className="my-8 grid gap-4 sm:grid-cols-2">
       {block.photos.map((photo, i) => (
@@ -94,6 +120,15 @@ function renderBlock(block: ArticleBlock, idx: number, articleHref: string) {
       ))}
     </div>
   );
+}
+
+/** The nearest section heading above a block, used to name its photos. */
+function headingBefore(blocks: ArticleBlock[], idx: number): string {
+  for (let i = idx - 1; i >= 0; i--) {
+    const block = blocks[i];
+    if (block?.type === "heading" && block.level === 2) return block.text;
+  }
+  return "";
 }
 
 export function ArticlePage({ article }: { article: Article }) {
@@ -130,7 +165,9 @@ export function ArticlePage({ article }: { article: Article }) {
           </p>
         )}
         {article.blocks && article.blocks.length > 0 ? (
-          <div>{article.blocks.map((block, idx) => renderBlock(block, idx, article.href))}</div>
+          <div>{article.blocks.map((block, idx) =>
+              renderBlock(block, idx, article.href, headingBefore(article.blocks!, idx) || article.title),
+            )}</div>
         ) : (
           article.sections.map((s) => (
             <section key={s.heading} className="mb-10">
