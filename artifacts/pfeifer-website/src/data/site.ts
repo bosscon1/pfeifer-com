@@ -74,7 +74,7 @@ export const SERVICES = [
   },
 ] as const;
 
-/** The Services menu: everything except Outdoor Living, which has its own place under Portfolio. */
+/** The services listed on the town pages. */
 export const CORE_SERVICES = SERVICES.slice(0, 8);
 
 export const CITIES = [

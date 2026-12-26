@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, ChevronRight, Mail, MapPin, Menu, Phone, X } from "lucide-react";
-import { CORE_SERVICES } from "@/data/site";
+import { SERVICES } from "@/data/site";
 import { Logo } from "@/components/logo";
 import { useSiteContact } from "@/components/site-contact-provider";
 
@@ -151,7 +151,7 @@ export function SiteHeader({ hasAdminBar = false }: { hasAdminBar?: boolean } = 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDrop, setOpenDrop] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const serviceLinks = CORE_SERVICES.map((s) => ({ href: s.href, label: s.title }));
+  const serviceLinks = SERVICES.map((s) => ({ href: s.href, label: s.title }));
   const solid = scrolled || mobileOpen;
 
   useEffect(() => {
