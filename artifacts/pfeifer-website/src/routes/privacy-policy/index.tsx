@@ -22,61 +22,39 @@ function PrivacyPolicyPage() {
         alt="Pfeifer Building Company office and residential projects"
         eyebrow="Legal"
         title="Privacy Policy"
-        lede="Effective Date: October 28, 2025"
+        lede="Effective Date: December 26, 2026"
       />
       <article className="mx-auto max-w-3xl space-y-8 px-4 py-14 text-muted leading-relaxed">
         <p>
           At <strong className="text-ink">Pfeifer Building Company LLC</strong> (doing business as
           “Pfeifer Building Company”), we are committed to protecting your privacy. This Privacy
           Policy explains how we collect, use, and share your personal information when you use our
-          website, mobile app, or services (collectively referred to as “Services”), including any
-          SMS messaging programs. By using our Services, you agree to the terms outlined in this
-          Privacy Policy.
+          website, contact us, or receive calls, text messages, or emails from us (collectively,
+          the “Services”). By using our Services, you agree to the terms outlined in this Privacy
+          Policy.
         </p>
 
         <section>
           <h2 className="font-display text-2xl text-ink">1. Information We Collect</h2>
-          <p className="mt-3">We may collect the following types of information:</p>
+          <p className="mt-3">
+            We may collect the following types of information:
+          </p>
           <ul className="mt-3 list-disc space-y-2 pl-6">
-            <li>
-              <strong className="text-ink">Personal Information:</strong> This includes information
-              that identifies you personally, such as your name, email address, phone number,
-              mailing address, and payment details.
-            </li>
-            <li>
-              <strong className="text-ink">Non-Personal Information:</strong> This includes data
-              that does not directly identify you, such as browsing activity, device type, IP
-              address, and cookies.
-            </li>
-            <li>
-              <strong className="text-ink">Usage Data:</strong> We may collect data about how you
-              use our Services, including pages visited, features used, and time spent.
-            </li>
-            <li>
-              <strong className="text-ink">Mobile Opt-In Data:</strong> For SMS messaging programs,
-              this includes your phone number and consent to receive messages, collected only with
-              your explicit permission.
-            </li>
+            <li><strong className="text-ink">Information you send us:</strong> Your name, phone number, email address, city or neighborhood, project type, preferred contact method, and anything you write in your message.</li>
+            <li><strong className="text-ink">Technical and usage data:</strong> Browsing activity such as pages visited and time spent, device and browser type, IP address, and cookies.</li>
           </ul>
         </section>
 
         <section>
           <h2 className="font-display text-2xl text-ink">2. How We Use Your Information</h2>
-          <p className="mt-3">We use the information we collect to:</p>
+          <p className="mt-3">
+            We use the information we collect to:
+          </p>
           <ul className="mt-3 list-disc space-y-2 pl-6">
-            <li>Provide and improve our Services.</li>
-            <li>
-              Communicate with you, including customer support and marketing communications (with
-              your consent).
-            </li>
-            <li>Process payments and fulfill transactions.</li>
+            <li>Respond to your request, prepare estimates, and schedule visits.</li>
+            <li>Contact you by phone, text message, and/or email about your request and project.</li>
+            <li>Operate, secure, and improve our website, including blocking spam and abuse.</li>
             <li>Comply with legal obligations.</li>
-            <li>Prevent fraud and ensure security.</li>
-            <li>Customize and enhance your user experience.</li>
-            <li>
-              Send SMS messages as part of our messaging programs, including notifications, updates,
-              and promotional content, only after obtaining your express consent.
-            </li>
           </ul>
         </section>
 
@@ -88,8 +66,7 @@ function PrivacyPolicyPage() {
           <ul className="mt-3 list-disc space-y-2 pl-6">
             <li>
               <strong className="text-ink">Service Providers:</strong> We may share your information
-              with third-party vendors who help us operate our Services (e.g., payment processors,
-              hosting providers, analytics services). These service providers are contractually
+              with third-party vendors who help us operate our Services (such as website hosting, email delivery, Google Analytics for visitor statistics, and Cloudflare Turnstile for spam protection). These service providers are contractually
               obligated to protect your information and use it only for the purposes we specify.
             </li>
             <li>
@@ -141,18 +118,15 @@ function PrivacyPolicyPage() {
             <li>Opt out of receiving marketing communications.</li>
             <li>Object to the processing of your personal information in certain circumstances.</li>
             <li>
-              Revoke consent for SMS messaging at any time by replying{" "}
-              <strong className="text-ink">“STOP”</strong> to any SMS message or contacting us
+              Stop text messages at any time by replying{" "}
+              <strong className="text-ink">“STOP”</strong> to any text message, and ask us to stop calling or emailing you by contacting us
               directly.
             </li>
           </ul>
           <p className="mt-3">
             If you wish to exercise any of these rights, please contact us at{" "}
-            <a
-              href="mailto:contact@pfeiferbuild.com"
-              className="text-pfeifer no-underline hover:underline"
-            >
-              contact@pfeiferbuild.com
+            <a href={SITE.emailHref} className="text-pfeifer no-underline hover:underline">
+              {SITE.email}
             </a>
             .
           </p>
@@ -185,11 +159,8 @@ function PrivacyPolicyPage() {
             <br />
             {SITE.cityLine}
             <br />
-            <a
-              href="mailto:contact@pfeiferbuild.com"
-              className="text-pfeifer no-underline hover:underline"
-            >
-              contact@pfeiferbuild.com
+            <a href={SITE.emailHref} className="text-pfeifer no-underline hover:underline">
+              {SITE.email}
             </a>
             <br />
             <a href={SITE.phoneHref} className="text-pfeifer no-underline hover:underline">

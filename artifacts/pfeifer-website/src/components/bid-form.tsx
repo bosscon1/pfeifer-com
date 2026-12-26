@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { useSiteContact } from "@/components/site-contact-provider";
@@ -182,23 +183,6 @@ export function BidForm({ variant = "default" }: { variant?: "default" | "blueGr
               className={inputClass}
             />
           </label>
-          <label
-            className={`mt-2.5 flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed ${
-              isBlue ? "text-sky-100/90" : "text-muted"
-            }`}
-          >
-            <input
-              type="checkbox"
-              name="sms_consent"
-              value="yes"
-              defaultChecked
-              className={`mt-0.5 size-4 shrink-0 ${isBlue ? "accent-sky-300" : "accent-pfeifer"}`}
-            />
-            <span>
-              I agree to receive text messages and phone calls from Pfeifer Building Company.
-              Pfeifer does not sell your information for any reason, ever.
-            </span>
-          </label>
         </div>
         <label className={labelClass}>
           Email
@@ -294,7 +278,21 @@ export function BidForm({ variant = "default" }: { variant?: "default" | "blueGr
         </div>
       ) : null}
 
-      <div className="mt-6 flex flex-wrap items-center gap-4">
+      <p className={`mt-6 text-xs leading-relaxed ${isBlue ? "text-sky-100/90" : "text-muted"}`}>
+        By pressing Send request, you agree to be contacted by Pfeifer Building Company by phone,
+        text message, and/or email about your request. Message and data rates may apply. Reply STOP
+        to stop texts. Pfeifer does not sell your information. See our{" "}
+        <Link to="/privacy-policy/" className="font-semibold text-inherit underline">
+          Privacy Policy
+        </Link>{" "}
+        and{" "}
+        <Link to="/terms-of-service/" className="font-semibold text-inherit underline">
+          Terms of Service
+        </Link>
+        .
+      </p>
+
+      <div className="mt-4 flex flex-wrap items-center gap-4">
         <button
           type="submit"
           disabled={status === "sending"}
