@@ -163,7 +163,7 @@ function Home() {
         />
         <div className="relative mx-auto max-w-6xl px-4">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl text-paper md:text-4xl">
+            <h2 className="font-display text-4xl font-bold text-paper md:text-5xl">
               Our Services
             </h2>
             <p className="mt-3 text-paper/85">
