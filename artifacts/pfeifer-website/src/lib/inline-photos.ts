@@ -97,8 +97,8 @@ export const INLINE_PHOTO_SLOTS = [
     group: "Homepage",
     page: "/",
     pageLabel: "Homepage",
-    label: "Project Manager portrait",
-    reference: "Project Manager portrait — upload via admin",
+    label: "Matthew Head portrait",
+    reference: "Matthew Head portrait — upload via admin",
     aspect: "1/1",
   },
   {
@@ -185,8 +185,8 @@ export const INLINE_PHOTO_SLOTS = [
     group: "About & Team",
     page: "/about/",
     pageLabel: "About",
-    label: "Project Manager portrait",
-    reference: "Project Manager portrait — upload via admin",
+    label: "Matthew Head portrait",
+    reference: "Matthew Head portrait — upload via admin",
     aspect: "1/1",
   },
   {

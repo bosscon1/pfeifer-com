@@ -135,15 +135,15 @@ export const TEAM = [
     bio: "Rebecca does the hardest job at Pfeifer, she runs the office. She handles incoming calls, emails, insurance certificates, payroll, and all the other things it takes to run an office that we’re not capable of.",
   },
   {
-    name: "Project Manager",
-    shortName: "Project Manager",
+    name: "Matthew Head",
+    shortName: "Matthew Head",
     role: "Project Manager",
-    initials: "PM",
+    initials: "MH",
     homeSlotId: "home-team-project-manager" as const,
     aboutSlotId: "about-team-project-manager" as const,
-    photoReference: "Project Manager portrait — upload via admin",
-    homePhotoReference: "Project Manager portrait — upload via admin",
-    bio: "Oversees scheduling, quality control, and day-to-day project coordination across Fayette and Coweta Counties. Name and full bio coming soon.",
+    photoReference: "Matthew Head portrait — upload via admin",
+    homePhotoReference: "Matthew Head portrait — upload via admin",
+    bio: "Oversees scheduling, quality control, and day-to-day project coordination across Fayette and Coweta Counties.",
   },
 ] as const;
 
