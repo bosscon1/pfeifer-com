@@ -356,12 +356,12 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
           role="dialog"
           aria-modal="true"
           aria-label={`Upload a photo to ${gallery.label}`}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/60 p-4 backdrop-blur-xs [@media(max-height:900px)]:items-start"
           onClick={(e) => {
             if (e.target === e.currentTarget && !uploading) setUploadOpen(false);
           }}
         >
-          <div className="w-full max-w-xl border border-line bg-paper text-ink shadow-xl">
+          <div className="max-h-[85svh] w-full max-w-xl overflow-y-auto border border-line bg-paper text-ink shadow-xl">
             <div className="flex items-center justify-between border-b border-line bg-cream px-5 py-3.5">
               <div>
                 <p className="font-sans text-[0.7rem] font-bold uppercase tracking-[0.14em] text-pfeifer">

@@ -317,12 +317,12 @@ export function HeaderImageModal({
       role="dialog"
       aria-modal="true"
       aria-label="Change header image"
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/60 p-4 backdrop-blur-xs [@media(max-height:900px)]:items-start"
       onClick={(e) => {
         if (e.target === e.currentTarget && !busy) onClose();
       }}
     >
-      <div className="flex max-h-[88vh] w-full max-w-2xl flex-col border border-line bg-paper text-ink shadow-xl">
+      <div className="flex max-h-[85svh] w-full max-w-2xl flex-col border border-line bg-paper text-ink shadow-xl">
         <div className="flex items-center justify-between border-b border-line bg-cream px-5 py-3.5">
           <div>
             <p className="font-sans text-[0.7rem] font-bold uppercase tracking-[0.14em] text-pfeifer">

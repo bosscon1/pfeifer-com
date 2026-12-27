@@ -261,12 +261,12 @@ export function InlinePhotoSwapModal({
       role="dialog"
       aria-modal="true"
       aria-label={`Swap photo for ${slot.label}`}
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/60 p-4 backdrop-blur-xs [@media(max-height:900px)]:items-start"
       onClick={(e) => {
         if (e.target === e.currentTarget && !busy) onClose();
       }}
     >
-      <div className="flex max-h-[90dvh] w-full max-w-2xl flex-col border border-line bg-paper text-ink shadow-xl">
+      <div className="flex max-h-[85svh] w-full max-w-2xl flex-col border border-line bg-paper text-ink shadow-xl">
         <div className="flex items-start justify-between gap-4 border-b border-line bg-cream px-5 py-4">
           <div className="min-w-0">
             <p className="font-sans text-[0.7rem] font-bold uppercase tracking-[0.14em] text-pfeifer">
@@ -381,7 +381,7 @@ export function InlinePhotoSwapModal({
                 />
               ) : null}
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <div className="sticky -bottom-5 -mx-5 flex flex-wrap items-center justify-between gap-2 border-t border-line bg-paper px-5 py-3">
                 {hasOverride ? (
                   <button
                     type="button"
@@ -490,7 +490,7 @@ export function InlinePhotoSwapModal({
                 />
               ) : null}
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <div className="sticky -bottom-5 -mx-5 flex flex-wrap items-center justify-between gap-2 border-t border-line bg-paper px-5 py-3">
                 {hasOverride ? (
                   <button
                     type="button"
