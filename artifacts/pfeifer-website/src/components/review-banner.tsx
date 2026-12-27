@@ -25,17 +25,17 @@ function GoogleMark({ className = "size-5" }: { className?: string }) {
   );
 }
 
-function Stars({ sizeClass = "size-3.5" }: { sizeClass?: string }) {
+function Stars({ value, sizeClass = "size-3.5" }: { value: number; sizeClass?: string }) {
   return (
-    <span className="inline-flex gap-0.5 text-star" aria-label="5 out of 5 stars">
+    <span className="inline-flex gap-0.5 text-star" aria-label={`${value} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} className={`${sizeClass} fill-current`} />
+        <Star key={i} className={`${sizeClass} ${i < Math.round(value) ? "fill-current" : ""}`} />
       ))}
     </span>
   );
 }
 
-function Card({ name, date, quote }: { name: string; date: string; quote: string }) {
+function Card({ name, date, quote, stars }: (typeof REVIEWS)[number]) {
   const initials = name
     .split(" ")
     .map((p) => p[0])
@@ -57,7 +57,7 @@ function Card({ name, date, quote }: { name: string; date: string; quote: string
         </span>
       </div>
       <div className="mt-2">
-        <Stars />
+        <Stars value={stars} />
       </div>
       <p className="mt-2 line-clamp-4 text-sm leading-relaxed text-ink/85">{quote}</p>
       <p className="mt-3 text-[0.7rem] uppercase tracking-wide text-muted">Posted on Google</p>
@@ -163,9 +163,9 @@ export function ReviewBanner() {
           <p className="font-sans text-xl font-bold uppercase tracking-[0.14em] text-paper sm:text-2xl">
             {REVIEW_SUMMARY.label}
           </p>
-          <Stars sizeClass="size-5" />
+          <Stars value={REVIEW_SUMMARY.rating} sizeClass="size-5" />
           <p className="text-base text-paper/90 sm:text-lg">
-            Based on {REVIEW_SUMMARY.count} Google reviews
+            {REVIEW_SUMMARY.rating} out of 5, based on {REVIEW_SUMMARY.count} Google reviews
           </p>
         </div>
         <a
@@ -202,7 +202,7 @@ export function ReviewBanner() {
             onTransitionEnd={onEnd}
           >
             {(reduce ? REVIEWS : slides).map((r, i) => (
-              <Card key={`${r.name}-${i}`} name={r.name} date={r.date} quote={r.quote} />
+              <Card key={`${r.name}-${i}`} {...r} />
             ))}
           </div>
         </div>
