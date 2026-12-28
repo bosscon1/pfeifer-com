@@ -52,6 +52,7 @@ function bridge_public_album(?mysqli $db, string $category): array
             'name' => $name,
             'src' => $thumb ? $thumb['url'] : $large['url'],
             'fullSrc' => $large['url'],
+            'bytes' => $large['bytes'],
             'alt' => (isset($meta['alt']) && $meta['alt'] !== '') ? $meta['alt'] : $fallbackAlt,
         ];
         if (isset($folder['dates'][$name])) $photo['date'] = $folder['dates'][$name];

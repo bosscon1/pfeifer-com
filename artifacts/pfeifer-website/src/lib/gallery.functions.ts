@@ -84,6 +84,8 @@ export type GalleryAlbum = {
     city?: string;
     style?: string;
     watermarked?: boolean;
+    /** Size of the full photo file, from the website server. */
+    bytes?: number;
   }[];
   photosPerPage?: number;
 };

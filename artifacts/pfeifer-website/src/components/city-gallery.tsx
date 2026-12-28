@@ -3,6 +3,7 @@ import { PhotoGrid } from "@/components/photo-grid";
 import { GALLERY_CATEGORIES } from "@/lib/gallery";
 import { loadGalleryAlbum, type GalleryAlbum } from "@/lib/gallery.functions";
 import { isLivePfeiferHost, phpLoadPublicGalleryAlbums } from "@/lib/php-bridge";
+import { uniquePhotos } from "@/lib/unique-photos";
 
 async function loadAllAlbums(): Promise<GalleryAlbum[]> {
   if (isLivePfeiferHost()) return Object.values((await phpLoadPublicGalleryAlbums()) ?? {});
@@ -26,13 +27,12 @@ export function CityGallery({ city }: { city: string }) {
     void loadAllAlbums()
       .then((albums) => {
         if (!live) return;
-        setPhotos(
-          albums
-            .flatMap((album) => album.photos)
-            .filter((photo) => townKey(photo.city ?? "") === townKey(city))
-            // Each category arrives sorted; merge them newest first too.
-            .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")),
-        );
+        const inTown = albums
+          .flatMap((album) => album.photos)
+          .filter((photo) => townKey(photo.city ?? "") === townKey(city));
+        // Each category arrives sorted; merge them newest first too.
+        inTown.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+        setPhotos(uniquePhotos(inTown));
       })
       .catch(() => {
         // Leave the section out if the gallery cannot be read.
