@@ -356,39 +356,7 @@ export const MORE_ARTICLES: Article[] = [
     ],
     related: [
       { href: "/decks-by-pfeifer/", label: "Decks by Pfeifer" },
-      { href: "/decking-and-handrails/", label: "Decking and handrails" },
       { href: "/category/suppliers/", label: "Suppliers" },
-    ],
-  },
-  {
-    href: "/decking-and-handrails/",
-    title: "Decking and Handrails",
-    titleTag: "Decking and Handrails",
-    date: "May 16, 2025",
-    excerpt: "The walking surface and the thing that keeps you on it.",
-    description:
-      "Decking and handrail systems for Fayette County decks — composite, aluminum, and wood. Pfeifer Building Company.",
-    image: "/images/deck-stairs.jpg",
-    imageAlt: "Deck stairs and railings",
-    h1: "Decking and Handrails",
-    lede: "Boards and rails are specified together so the deck does not look like two different jobs.",
-    sections: [
-      {
-        heading: "Rails that pass inspection",
-        paragraphs: [
-          "Guard height, infill spacing, and a graspable handrail on stairs are code, not style. Aluminum pickets, composite, cable where the HOA allows it, and wood when it matches the house.",
-        ],
-      },
-      {
-        heading: "Same crew, one punch list",
-        paragraphs: [
-          "We install the walking surface and the rail as one sequence. See decking options for the board choice and the decks page for rebuilds.",
-        ],
-      },
-    ],
-    related: [
-      { href: "/decking-options/", label: "Decking options" },
-      { href: "/decks-by-pfeifer/", label: "Decks" },
     ],
   },
   {

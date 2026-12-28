@@ -75,7 +75,7 @@ function renderBlock(block: ArticleBlock, idx: number, articleHref: string, proj
     return (
       <InlinePhotoPlaceholder
         key={idx}
-        slotId={articlePhotoSlotId(articleHref, idx)}
+        slotId={block.slotId ?? articlePhotoSlotId(articleHref, idx)}
         label={block.label}
         reference={block.reference}
       />

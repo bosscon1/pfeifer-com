@@ -27,12 +27,13 @@ export type LibraryPick = {
 export type ArticleSpot = { slotId: InlinePhotoSlotId; label: string };
 
 /** Articles whose address has its own page layout, so their in-article spots never appear. */
-const OWN_LAYOUT = new Set(["/decking-and-handrails/", "/outdoor-living/"]);
+const OWN_LAYOUT = new Set(["/outdoor-living/"]);
 
 export function articleSpots(article: Article): ArticleSpot[] {
   if (OWN_LAYOUT.has(article.href)) return [];
   return (article.blocks ?? []).flatMap((block, index) => {
-    if (block.type === "photo") {
+    // Blocks with their own slotId are already in the fixed list of page spots.
+    if (block.type === "photo" && !block.slotId) {
       return [{ slotId: articlePhotoSlotId(article.href, index), label: block.label }];
     }
     if (block.type === "gallery") {

@@ -81,6 +81,7 @@ export const SEEDED_REDIRECTS: { from: string; to: string }[] = [
   { from: "/pool-house/", to: "/outdoor-living/" },
   { from: "/pool-houses/", to: "/outdoor-living/" },
   { from: "/pool-houses-by-pfeifer/", to: "/outdoor-living/" },
+  { from: "/decking-and-handrails/", to: "/decking-options/" },
   { from: "/sunrooms/", to: "/sunroom/" },
   { from: "/outdoor-kitchens/", to: "/outdoor-kitchen/" },
   { from: "/fayetteville/", to: "/fayetteville-ga/" },

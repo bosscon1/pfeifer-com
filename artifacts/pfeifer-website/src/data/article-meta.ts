@@ -87,7 +87,6 @@ export const ARTICLE_META: Record<
   "/refuge-in-kedron-hills/": { publishedAt: "2025-05-23", tags: ["peachtree-city", "porches", "outdoor-living"] },
   "/jb-autowerks-in-tyrone/": { publishedAt: "2025-05-20", tags: ["commercial"] },
   "/decking-options/": { publishedAt: "2025-05-16", tags: ["decks", "materials"] },
-  "/decking-and-handrails/": { publishedAt: "2025-05-16", tags: ["decks", "materials"], inBlog: false },
   "/commercial-projects-by-pfeifer/": { publishedAt: "2025-05-10", tags: ["commercial"] },
   "/some-recent-kitchen-projects-by-pfeifer-building-company/": { publishedAt: "2025-04-12", tags: ["kitchens"] },
   "/pfeifer-does-repairs/": { publishedAt: "2025-04-08", tags: ["how-to"] },

@@ -10,11 +10,6 @@ const posts = [
     excerpt:
       "Wood vs. composite is a maintenance decision as much as a budget decision. Trex and KDAT both have a place.",
   },
-  {
-    href: "/decking-and-handrails/",
-    title: "Decking and Handrails",
-    excerpt: "The walking surface and the rail specified together so the deck is one job.",
-  },
 ];
 
 export const Route = createFileRoute("/category/suppliers/")({

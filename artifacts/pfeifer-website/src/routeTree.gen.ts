@@ -46,7 +46,6 @@ import { Route as CowetaCountyHomeownersGuideIndexRouteImport } from './routes/c
 import { Route as CozyWinterBasementRemodelIndexRouteImport } from './routes/cozy-winter-basement-remodel/index'
 import { Route as CustomCabinetryShelvingIndexRouteImport } from './routes/custom-cabinetry-shelving/index'
 import { Route as DeckOrPatioIndexRouteImport } from './routes/deck-or-patio/index'
-import { Route as DeckingAndHandrailsIndexRouteImport } from './routes/decking-and-handrails/index'
 import { Route as DeckingOptionsIndexRouteImport } from './routes/decking-options/index'
 import { Route as DecksByPfeiferIndexRouteImport } from './routes/decks-by-pfeifer/index'
 import { Route as DetachedGarageIndexRouteImport } from './routes/detached-garage/index'
@@ -338,12 +337,6 @@ const DeckOrPatioIndexRoute = DeckOrPatioIndexRouteImport.update({
   path: '/deck-or-patio/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DeckingAndHandrailsIndexRoute =
-  DeckingAndHandrailsIndexRouteImport.update({
-    id: '/decking-and-handrails/',
-    path: '/decking-and-handrails/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const DeckingOptionsIndexRoute = DeckingOptionsIndexRouteImport.update({
   id: '/decking-options/',
   path: '/decking-options/',
@@ -872,7 +865,6 @@ export interface FileRoutesByFullPath {
   '/cozy-winter-basement-remodel/': typeof CozyWinterBasementRemodelIndexRoute
   '/custom-cabinetry-shelving/': typeof CustomCabinetryShelvingIndexRoute
   '/deck-or-patio/': typeof DeckOrPatioIndexRoute
-  '/decking-and-handrails/': typeof DeckingAndHandrailsIndexRoute
   '/decking-options/': typeof DeckingOptionsIndexRoute
   '/decks-by-pfeifer/': typeof DecksByPfeiferIndexRoute
   '/detached-garage/': typeof DetachedGarageIndexRoute
@@ -1004,7 +996,6 @@ export interface FileRoutesByTo {
   '/cozy-winter-basement-remodel': typeof CozyWinterBasementRemodelIndexRoute
   '/custom-cabinetry-shelving': typeof CustomCabinetryShelvingIndexRoute
   '/deck-or-patio': typeof DeckOrPatioIndexRoute
-  '/decking-and-handrails': typeof DeckingAndHandrailsIndexRoute
   '/decking-options': typeof DeckingOptionsIndexRoute
   '/decks-by-pfeifer': typeof DecksByPfeiferIndexRoute
   '/detached-garage': typeof DetachedGarageIndexRoute
@@ -1137,7 +1128,6 @@ export interface FileRoutesById {
   '/cozy-winter-basement-remodel/': typeof CozyWinterBasementRemodelIndexRoute
   '/custom-cabinetry-shelving/': typeof CustomCabinetryShelvingIndexRoute
   '/deck-or-patio/': typeof DeckOrPatioIndexRoute
-  '/decking-and-handrails/': typeof DeckingAndHandrailsIndexRoute
   '/decking-options/': typeof DeckingOptionsIndexRoute
   '/decks-by-pfeifer/': typeof DecksByPfeiferIndexRoute
   '/detached-garage/': typeof DetachedGarageIndexRoute
@@ -1271,7 +1261,6 @@ export interface FileRouteTypes {
     | '/cozy-winter-basement-remodel/'
     | '/custom-cabinetry-shelving/'
     | '/deck-or-patio/'
-    | '/decking-and-handrails/'
     | '/decking-options/'
     | '/decks-by-pfeifer/'
     | '/detached-garage/'
@@ -1403,7 +1392,6 @@ export interface FileRouteTypes {
     | '/cozy-winter-basement-remodel'
     | '/custom-cabinetry-shelving'
     | '/deck-or-patio'
-    | '/decking-and-handrails'
     | '/decking-options'
     | '/decks-by-pfeifer'
     | '/detached-garage'
@@ -1535,7 +1523,6 @@ export interface FileRouteTypes {
     | '/cozy-winter-basement-remodel/'
     | '/custom-cabinetry-shelving/'
     | '/deck-or-patio/'
-    | '/decking-and-handrails/'
     | '/decking-options/'
     | '/decks-by-pfeifer/'
     | '/detached-garage/'
@@ -1668,7 +1655,6 @@ export interface RootRouteChildren {
   CozyWinterBasementRemodelIndexRoute: typeof CozyWinterBasementRemodelIndexRoute
   CustomCabinetryShelvingIndexRoute: typeof CustomCabinetryShelvingIndexRoute
   DeckOrPatioIndexRoute: typeof DeckOrPatioIndexRoute
-  DeckingAndHandrailsIndexRoute: typeof DeckingAndHandrailsIndexRoute
   DeckingOptionsIndexRoute: typeof DeckingOptionsIndexRoute
   DecksByPfeiferIndexRoute: typeof DecksByPfeiferIndexRoute
   DetachedGarageIndexRoute: typeof DetachedGarageIndexRoute
@@ -2022,13 +2008,6 @@ declare module '@tanstack/react-router' {
       path: '/deck-or-patio'
       fullPath: '/deck-or-patio/'
       preLoaderRoute: typeof DeckOrPatioIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/decking-and-handrails/': {
-      id: '/decking-and-handrails/'
-      path: '/decking-and-handrails'
-      fullPath: '/decking-and-handrails/'
-      preLoaderRoute: typeof DeckingAndHandrailsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/decking-options/': {
@@ -2717,7 +2696,6 @@ const rootRouteChildren: RootRouteChildren = {
   CozyWinterBasementRemodelIndexRoute: CozyWinterBasementRemodelIndexRoute,
   CustomCabinetryShelvingIndexRoute: CustomCabinetryShelvingIndexRoute,
   DeckOrPatioIndexRoute: DeckOrPatioIndexRoute,
-  DeckingAndHandrailsIndexRoute: DeckingAndHandrailsIndexRoute,
   DeckingOptionsIndexRoute: DeckingOptionsIndexRoute,
   DecksByPfeiferIndexRoute: DecksByPfeiferIndexRoute,
   DetachedGarageIndexRoute: DetachedGarageIndexRoute,

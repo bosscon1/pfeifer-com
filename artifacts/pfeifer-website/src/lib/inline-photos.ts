@@ -406,11 +406,11 @@ export const INLINE_PHOTO_SLOTS = [
   {
     id: "decking-kdat-lumber",
     group: "Service & Materials Pages",
-    page: "/decking-and-handrails/",
-    pageLabel: "Decking & Handrails",
+    page: "/decking-options/",
+    pageLabel: "Decking Options",
     label: "Kiln-Dried After Treatment (KDAT) Lumber photo",
     reference: "2025/05/kdat-lumber-1024x576.jpg",
-    aspect: "16/9",
+    aspect: "4/3",
   },
   {
     id: "outdoor-living-overview",

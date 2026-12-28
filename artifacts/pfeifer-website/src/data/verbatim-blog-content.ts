@@ -1647,7 +1647,8 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       {
         "type": "photo",
         "label": "kdat-lumber",
-        "reference": "2025/05/kdat-lumber.jpg"
+        "reference": "2025/05/kdat-lumber.jpg",
+        "slotId": "decking-kdat-lumber"
       },
       {
         "type": "heading",

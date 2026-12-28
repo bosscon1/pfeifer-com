@@ -29,7 +29,7 @@ describe("inline-photos registry", () => {
       "/grantville-ga/",
       "/detached-garages/",
       "/covered-porches-by-pfeifer/",
-      "/decking-and-handrails/",
+      "/decking-options/",
       "/outdoor-living/",
     ]) {
       assert.ok(pages.has(requiredPage), `Expected slot for page ${requiredPage}`);
