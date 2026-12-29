@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "AHT1Y3NZRAcgMPBs6-KR0"
+uri = "file://exports/pfeifer-launch-day-checklist.md"
+type = "text"
+title = "Pfeifer launch-day checklist"
+description = "Steps to replace WordPress with the new site, test it, and roll back if needed."
+logical_id = "44591bf3-05ec-47d5-9990-a85d2d71cf65"
+content_hash = "sha256:68e72f208c1dca33eeb1fcec03cbab15b1226f0623dde2e56b8746fd34dd52ac"
+size = 3760
+mtime_ms = 1798580124660
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:7ffdfe48-8b70-4c94-bbb8-261db43c80b9/44591bf3-05ec-47d5-9990-a85d2d71cf65/2600751f-b075-40fa-94b0-98dbbee53503"
+storage_version_token = "1798580125987853"
+content_type = "text/markdown"
