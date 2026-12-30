@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
+import { trackPhoneTaps } from "@/lib/ads-conversions";
 import {
   ANALYTICS_UPDATED_EVENT,
   defaultSiteAnalytics,
@@ -45,6 +46,8 @@ export function GoogleAnalyticsHost() {
       window.removeEventListener(ANALYTICS_UPDATED_EVENT, onUpdated);
     };
   }, []);
+
+  useEffect(() => trackPhoneTaps(), []);
 
   // Inject Google site verification meta tag (applies on root + public routes)
   useEffect(() => {
