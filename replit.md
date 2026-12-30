@@ -51,7 +51,7 @@ The public Pfeifer Building Company website for homeowners and commercial client
 
 ## Gotchas
 
-- Pushing to GitHub `main` publishes straight to the live site (`.github/workflows/deploy-live.yml`), so push only with the user's OK. The test site is being retired. SiteGround blocks the FAQ download from GitHub, so refresh `src/data/faqs-seed.json` from the live `faqs.php` before pushing.
+- Pushing to GitHub `main` publishes straight to the live site (`.github/workflows/deploy-live.yml`), so push only with the user's OK. The test site is being retired. SiteGround blocks the FAQ download from GitHub, so refresh `src/data/faqs-seed.json` (`scripts/fetch-faqs.mjs`) and `src/data/inline-photos-seed.json` (`scripts/fetch-inline-photos.mjs`) from the live site before pushing.
 - The imported package must remain named `@workspace/pfeifer-website` so the managed workflow can target it.
 - Do not restore the original hardcoded development port; the website must use Replit's `PORT`.
 - Live staff admin depends on the repository's external PHP/MySQL setup described in `artifacts/pfeifer-website/README.md`.

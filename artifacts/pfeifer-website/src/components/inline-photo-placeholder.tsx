@@ -56,6 +56,8 @@ export function InlinePhotoPlaceholder({
           <img
             src={imgUrl}
             alt={resolved?.alt || label}
+            width={1200}
+            height={aspect === "16/9" ? 675 : aspect === "1/1" ? 1200 : 900}
             loading="lazy"
             decoding="async"
             style={{ objectPosition: `${focusX}% ${focusY}%` }}
@@ -86,6 +88,9 @@ export function InlinePhotoPlaceholder({
       </>
     );
   }
+
+  // Visitors and search engines never see an empty box; staff still do, to fill it.
+  if (!staff) return null;
 
   return (
     <>

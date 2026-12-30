@@ -193,7 +193,8 @@ export default defineConfig(({ command, isPreview }) => ({
               { path: "/2025/" },
               { path: "/2026/" },
             ],
-            spa: { enabled: true },
+            // Only GitHub Pages needs an app shell; on SiteGround it would replace the home page.
+            spa: { enabled: githubPages },
           }
         : {},
     ),

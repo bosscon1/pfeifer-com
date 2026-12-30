@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import photoSnapshot from "@/data/inline-photos-seed.json";
 import {
   INLINE_PHOTOS_UPDATED_EVENT,
   resolveInlinePhoto,
@@ -14,6 +15,11 @@ type InlinePhotosContextValue = {
   setManifest: (next: InlinePhotoManifest) => void;
 };
 
+// Photos as chosen in Site admin when the site was built, so pre-built pages show
+// them. The live list replaces this as soon as it loads.
+const SNAPSHOT: InlinePhotoManifest =
+  import.meta.env.VITE_PHP_CMS_ENABLED === "true" ? (photoSnapshot as unknown as InlinePhotoManifest) : {};
+
 const InlinePhotosContext = createContext<InlinePhotosContextValue>({
   manifest: {},
   setManifest: () => {},
@@ -26,10 +32,14 @@ export function InlinePhotosProvider({
   initialManifest?: InlinePhotoManifest;
   children: ReactNode;
 }) {
-  const [manifest, setManifest] = useState<InlinePhotoManifest>(initialManifest);
+  const [manifest, setManifest] = useState<InlinePhotoManifest>(() => ({
+    ...SNAPSHOT,
+    ...initialManifest,
+  }));
 
   useEffect(() => {
-    setManifest(initialManifest);
+    // An empty list here means "nothing to add", not "remove every photo".
+    if (Object.keys(initialManifest).length > 0) setManifest(initialManifest);
   }, [initialManifest]);
 
   useEffect(() => {
@@ -47,7 +57,8 @@ export function InlinePhotosProvider({
           : {}),
         ...(liveData && typeof liveData === "object" && !Array.isArray(liveData) ? liveData : {}),
       };
-      if (Object.keys(merged).length > 0) {
+      // A successful live read wins even when empty, so removed photos stay removed.
+      if (liveData || Object.keys(merged).length > 0) {
         setManifest(merged);
       }
     });

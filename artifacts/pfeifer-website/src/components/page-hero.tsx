@@ -43,6 +43,7 @@ export function PageHero({
         <img
           src={withBase(effectiveImage)}
           alt={customHero?.alt || alt}
+          fetchPriority="high"
           style={{ objectPosition: `${focusX}% ${focusY}%` }}
           className="absolute inset-0 size-full object-cover"
         />

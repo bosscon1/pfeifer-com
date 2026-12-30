@@ -73,6 +73,9 @@ RewriteRule ^fayetteville/(.*)$ /fayetteville-ga/$1 [R=301,L]
 RewriteRule ^senoia/(.*)$ /senoia-ga/$1 [R=301,L]
 RewriteRule ^grantville/(.*)$ /grantville-ga/$1 [R=301,L]
 
+# Sitemap addresses used by the old WordPress site
+RewriteRule ^sitemap\.rss$ /sitemap.xml [R=301,L]
+RewriteRule ^sitemap_index\.xml$ /sitemap.xml [R=301,L]
 # Older pages of the WordPress services listing
 RewriteRule ^category/services/page/ /category/services/ [R=301,L]
 RewriteRule ^author/ /about/ [R=301,L]

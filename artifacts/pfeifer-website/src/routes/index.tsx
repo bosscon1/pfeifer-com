@@ -181,6 +181,7 @@ function Home() {
                 <img
                   src={withBase(serviceImages[s.href] || s.image)}
                   alt=""
+                  loading="lazy"
                   decoding="async"
                   className="aspect-16/10 w-full object-cover"
                 />

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { withBase } from "@/lib/preview-base";
 
 export function HeroVideo({
@@ -9,6 +9,16 @@ export function HeroVideo({
   poster: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
+  // Added after load and only on wider screens, so phones never download it.
+  const [showVideo, setShowVideo] = useState(false);
+
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 768px)");
+    const update = () => setShowVideo(wide.matches);
+    update();
+    wide.addEventListener("change", update);
+    return () => wide.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -38,21 +48,32 @@ export function HeroVideo({
       reduce.removeEventListener("change", play);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, []);
+  }, [showVideo, src]);
 
   return (
+    <>
+      <img
+        src={withBase(poster)}
+        alt=""
+        fetchPriority="high"
+        className="absolute inset-0 size-full object-cover"
+      />
+      {showVideo ? (
     <video
+      key={src}
       ref={ref}
       className="absolute inset-0 size-full object-cover"
       autoPlay
       muted
       loop
       playsInline
-      preload="auto"
+      preload="metadata"
       poster={withBase(poster)}
       aria-hidden="true"
     >
       <source src={withBase(src)} type="video/mp4" />
     </video>
+      ) : null}
+    </>
   );
 }
