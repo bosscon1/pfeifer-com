@@ -1,403 +1,283 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin-shell";
 import { parseHtaccessRedirects, type BuiltInRedirect } from "@/lib/htaccess-redirects";
 import { showAdminToast } from "@/lib/admin-toast";
-import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import {
   isLivePfeiferHost,
-  phpAddManualRedirect,
-  phpCompareUrlRedirects,
-  phpListUrlRedirects,
-  phpPublishUrlRedirects,
+  phpRedirectAction,
+  phpRedirectOverview,
   phpSetBuiltInRedirect,
-  phpUpdateUrlRedirect,
+  type RedirectOverview,
 } from "@/lib/php-bridge";
-import {
-  SEEDED_REDIRECTS,
-  WORDPRESS_CANDIDATES,
-  isHiddenPath,
-  listLivePaths,
-  normalizePath,
-  suggestDestination,
-} from "@/lib/url-paths";
+import { isHiddenPath, listLivePaths, normalizePath, suggestDestination } from "@/lib/url-paths";
 import { withBase } from "@/lib/preview-base";
-import {
-  addManualRedirect,
-  compareUrlRedirects,
-  listUrlRedirects,
-  publishUrlRedirects,
-  updateUrlRedirect,
-  type RedirectRow,
-} from "@/lib/url-redirects.functions";
 import htaccess from "../../../public/.htaccess?raw";
 
 const BUILT_IN = parseHtaccessRedirects(htaccess);
+const PAGES = listLivePaths();
+/** Addresses the server can redirect: no spaces or unusual characters. */
+const REDIRECTABLE = /^\/[a-z0-9_./-]*$/;
 
 export const Route = createFileRoute("/admin/redirects")({
   head: () => ({
     meta: [
-      { title: "URL redirects | Site admin" },
+      { title: "404s and redirects | Site admin" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   component: AdminRedirects,
 });
 
+function when(iso: string | undefined): string {
+  return iso
+    ? new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })
+    : "—";
+}
+
+const headCell = "px-3 py-2 font-semibold";
+const actionButton =
+  "min-h-11 px-3 font-sans text-xs font-bold uppercase tracking-wide disabled:opacity-40";
+
 function AdminRedirects() {
-  const { user, isPending } = useCurrentUserState();
-  const userId = user?.id ?? null;
   const liveHost = isLivePfeiferHost();
-  const [rows, setRows] = useState<RedirectRow[]>([]);
-  const [livePaths, setLivePaths] = useState<string[]>(() => listLivePaths());
-  const [note, setNote] = useState("");
+  const [data, setData] = useState<RedirectOverview | null>(null);
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState<"load" | "scan" | "save" | "publish" | null>("load");
   const [manual, setManual] = useState("");
-  const [filter, setFilter] = useState<"open" | "published" | "ignored" | "all">("open");
+
+  async function load(task: () => Promise<RedirectOverview>, done?: string): Promise<boolean> {
+    setBusy(true);
+    setError("");
+    try {
+      const next = await task();
+      setData(next);
+      if (done) showAdminToast(done);
+      return true;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "That did not work. Please try again.");
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
 
   useEffect(() => {
-    if (!liveHost && (isPending || !userId)) return;
-    let live = true;
-    const loader = liveHost
-      ? phpListUrlRedirects().then((data) => ({ rows: data.rows, livePaths: listLivePaths() }))
-      : listUrlRedirects();
-    void loader
-      .then((data) => {
-        if (!live) return;
-        setRows(data.rows);
-        setLivePaths(data.livePaths);
-        setBusy(null);
-      })
-      .catch((err) => {
-        if (!live) return;
-        setError(err instanceof Error ? err.message : "Could not load redirects.");
-        setBusy(null);
-      });
-    return () => {
-      live = false;
-    };
-  }, [isPending, userId, liveHost]);
+    if (liveHost) void load(phpRedirectOverview);
+  }, [liveHost]);
 
-  // Built-in redirects and changes to them are listed separately below.
-  const added = useMemo(
-    () => rows.filter((r) => r.source !== "htaccess" && r.source !== "edited"),
-    [rows],
-  );
-  const changes = useMemo(
-    () =>
-      new Map(
-        rows.flatMap((r) => (r.source === "edited" && r.toPath ? [[r.fromPath, r.toPath]] : [])),
-      ),
-    [rows],
-  );
+  const publish = (from: string, to: string) =>
+    load(() => phpRedirectAction({ action: "redirect", from, to }), "Redirect published.");
 
   async function setBuiltIn(from: string, to: string | null) {
-    setBusy("save");
-    setError("");
-    try {
-      const result = await phpSetBuiltInRedirect({ from, to });
-      setRows(result.rows);
-      setNote(result.fileNote);
-      showAdminToast(to ? "Redirect changed." : "Original redirect restored.");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not change that redirect.");
-    } finally {
-      setBusy(null);
-    }
+    await load(
+      async () => {
+        await phpSetBuiltInRedirect({ from, to });
+        return phpRedirectOverview();
+      },
+      to ? "Redirect changed." : "Original redirect restored.",
+    );
   }
 
-  const counts = useMemo(() => {
-    return {
-      detected: added.filter((r) => r.status === "detected").length,
-      ready: added.filter((r) => r.status === "ready").length,
-      published: added.filter((r) => r.status === "published").length,
-      ignored: added.filter((r) => r.status === "ignored").length,
-    };
-  }, [added]);
-
-  const visible = added.filter((r) => {
-    if (filter === "all") return true;
-    if (filter === "open") return r.status === "detected" || r.status === "ready";
-    return r.status === filter;
-  });
-
-  async function scan() {
-    setBusy("scan");
-    setError("");
-    try {
-      if (liveHost) {
-        const live = listLivePaths();
-        const liveSet = new Set(live);
-        const seededFrom = new Set(SEEDED_REDIRECTS.map((r) => normalizePath(r.from)));
-        const candidates = WORDPRESS_CANDIDATES.map(normalizePath)
-          .filter((from) => from !== "/" && !isHiddenPath(from) && !liveSet.has(from) && !seededFrom.has(from))
-          .map((from) => ({ from, suggestedTo: suggestDestination(from, live) }));
-        const result = await phpCompareUrlRedirects({
-          seeded: SEEDED_REDIRECTS,
-          candidates,
-        });
-        setRows(result.rows);
-        setNote(result.note);
-      } else {
-        const result = await compareUrlRedirects();
-        setRows(result.rows);
-        setNote(result.note);
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Compare failed.");
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  async function addManual() {
-    setBusy("save");
-    setError("");
-    try {
-      if (liveHost) {
-        const from = normalizePath(manual);
-        const live = listLivePaths();
-        if (from === "/" || isHiddenPath(from)) {
-          throw new Error("That path is reserved.");
-        }
-        if (live.includes(from)) {
-          throw new Error("That path is already a live page.");
-        }
-        const next = await phpAddManualRedirect({
-          path: from,
-          suggestedTo: suggestDestination(from, live),
-        });
-        setRows(next);
-      } else {
-        const next = await addManualRedirect({ data: { path: manual } });
-        setRows(next);
-      }
-      setManual("");
-      showAdminToast("Redirect path added.");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not add that path.");
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  async function setTarget(row: RedirectRow, toPath: string) {
-    setBusy("save");
-    setError("");
-    try {
-      const payload = {
-        id: row.id,
-        toPath: toPath || null,
-        status: (toPath ? "ready" : "detected") as RedirectRow["status"],
-      };
-      const next = liveHost
-        ? await phpUpdateUrlRedirect(payload)
-        : await updateUrlRedirect({ data: payload });
-      setRows(next);
-      showAdminToast("Redirect destination saved.");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not save that destination.");
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  async function setStatus(row: RedirectRow, status: RedirectRow["status"]) {
-    setBusy("save");
-    setError("");
-    try {
-      const payload = { id: row.id, toPath: row.toPath, status };
-      const next = liveHost
-        ? await phpUpdateUrlRedirect(payload)
-        : await updateUrlRedirect({ data: payload });
-      setRows(next);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not update that row.");
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  async function publish() {
-    setBusy("publish");
-    setError("");
-    try {
-      const result = liveHost ? await phpPublishUrlRedirects() : await publishUrlRedirects();
-      setRows(result.rows);
-      setNote(result.fileNote);
-      showAdminToast("Redirects published.");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Publish failed.");
-    } finally {
-      setBusy(null);
-    }
-  }
+  const published = (data?.rows ?? [])
+    .filter((r) => r.status === "published" && r.source !== "htaccess" && r.toPath)
+    .sort((a, b) => (data?.used[b.fromPath]?.hits ?? 0) - (data?.used[a.fromPath]?.hits ?? 0));
+  const changes = new Map(
+    (data?.rows ?? []).flatMap((r) =>
+      r.source === "edited" && r.toPath ? [[r.fromPath, r.toPath]] : [],
+    ),
+  );
+  const manualPath = manual.trim() ? normalizePath(manual) : "";
+  const manualProblem = !manualPath
+    ? ""
+    : manualPath === "/" || isHiddenPath(manualPath) || !REDIRECTABLE.test(manualPath)
+      ? "That address cannot be redirected."
+      : PAGES.includes(manualPath)
+        ? "That address is already a page."
+        : "";
 
   return (
     <AdminShell title="404s and redirects">
-      <p className="max-w-2xl text-sm text-muted">
-        Compare this rebuild to known WordPress leftovers, add a path by hand, pick a live page,
-        then publish a 301. Do not send unknown URLs to the homepage unless that is the real
-        replacement. WordPress on the live domain is unchanged until cutover.
-      </p>
+      {!liveHost ? (
+        <p className="text-sm font-semibold text-ink">
+          Missing pages and redirects are recorded on the live website. Open this page there.
+        </p>
+      ) : null}
+      {error ? (
+        <p role="alert" className="mb-4 text-sm text-danger">
+          {error}
+        </p>
+      ) : null}
 
-      <div className="mt-6 flex flex-wrap gap-3">
-        <button
-          type="button"
-          disabled={busy !== null}
-          onClick={() => void scan()}
-          className="min-h-11 bg-pfeifer px-4 font-sans text-sm font-bold uppercase tracking-wide text-paper hover:bg-pfeifer-dark disabled:opacity-60"
-        >
-          {busy === "scan" ? "Comparing…" : "Compare to WordPress leftovers"}
-        </button>
-        <button
-          type="button"
-          disabled={busy !== null || counts.ready === 0}
-          onClick={() => void publish()}
-          className="min-h-11 border border-pfeifer px-4 font-sans text-sm font-bold uppercase tracking-wide text-pfeifer disabled:opacity-60"
-        >
-          {busy === "publish" ? "Publishing…" : `Publish ready 301s (${counts.ready})`}
-        </button>
-      </div>
-
-      <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Need a destination" value={counts.detected} />
-        <Stat label="Ready to publish" value={counts.ready} />
-        <Stat label="Published 301s" value={counts.published} />
-        <Stat label="Ignored" value={counts.ignored} />
-      </dl>
-
-      {note ? <p className="mt-4 text-sm text-pfeifer">{note}</p> : null}
-      {error ? <p className="mt-4 text-sm text-danger">{error}</p> : null}
-
-      <form
-        className="mt-8 flex flex-col gap-3 sm:flex-row"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void addManual();
-        }}
-      >
-        <input
-          value={manual}
-          onChange={(e) => setManual(e.target.value)}
-          placeholder="/old-wordpress-path/"
-          className="min-h-11 flex-1 border border-line bg-paper px-3"
-        />
-        <button
-          type="submit"
-          disabled={busy !== null || !manual.trim()}
-          className="min-h-11 border border-line px-4 text-sm font-semibold disabled:opacity-60"
-        >
-          Add path
-        </button>
-      </form>
-
-      <div className="mt-8 flex flex-wrap gap-2">
-        {(
-          [
-            ["open", "Open"],
-            ["published", "Published"],
-            ["ignored", "Ignored"],
-            ["all", "All"],
-          ] as const
-        ).map(([id, label]) => (
+      <section>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-display text-xl text-ink">
+            Pages not found ({data?.notFound.length ?? 0})
+          </h2>
           <button
-            key={id}
             type="button"
-            onClick={() => setFilter(id)}
-            className={`min-h-10 px-3 text-sm ${
-              filter === id ? "bg-pfeifer text-paper" : "border border-line bg-paper"
-            }`}
+            disabled={!liveHost || busy}
+            onClick={() => void load(phpRedirectOverview)}
+            className={`${actionButton} border border-line bg-paper`}
           >
-            {label}
+            Refresh
           </button>
-        ))}
-      </div>
-
-      <div className="mt-4 overflow-x-auto border border-line bg-paper">
-        <table className="w-full min-w-[40rem] text-left text-sm">
-          <thead className="bg-cream text-xs uppercase tracking-wide text-muted">
-            <tr>
-              <th className="px-3 py-2 font-semibold">Missing path</th>
-              <th className="px-3 py-2 font-semibold">Send visitors to</th>
-              <th className="px-3 py-2 font-semibold">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {visible.length === 0 ? (
+        </div>
+        <p className="mt-1 max-w-2xl text-sm text-muted">
+          Addresses visitors or search engines asked for that do not exist, newest first. Pick a
+          page and publish to send them there from now on. It is fine to dismiss junk addresses.
+        </p>
+        <div className="mt-3 overflow-x-auto border border-line bg-paper">
+          <table className="w-full min-w-[44rem] text-left text-sm">
+            <thead className="bg-cream text-xs uppercase tracking-wide text-muted">
               <tr>
-                <td colSpan={3} className="px-3 py-8 text-muted">
-                  {busy === "load"
-                    ? "Loading…"
-                    : "Nothing in this list yet. Run the compare or add a path."}
-                </td>
+                <th className={headCell}>Last seen</th>
+                <th className={headCell}>Missing address</th>
+                <th className={headCell}>Times</th>
+                <th className={headCell}>Send visitors to</th>
               </tr>
-            ) : (
-              visible.map((row) => (
-                <tr key={row.id} className="border-t border-line align-top">
-                  <td className="px-3 py-3">
-                    <code className="text-ink">{row.fromPath}</code>
-                    <p className="mt-1 text-xs text-muted">{row.note}</p>
-                  </td>
-                  <td className="px-3 py-3">
-                    <select
-                      className="w-full min-h-11 border border-line bg-paper px-2"
-                      value={row.toPath ?? ""}
-                      onChange={(e) => void setTarget(row, e.target.value)}
-                      disabled={row.status === "published" || busy !== null}
-                    >
-                      <option value="">Pick a live page</option>
-                      {row.suggestedTo ? (
-                        <option value={row.suggestedTo}>Suggested: {row.suggestedTo}</option>
-                      ) : null}
-                      {livePaths.map((p) => (
-                        <option key={p} value={p}>
-                          {p}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                  <td className="px-3 py-3">
-                    <p className="capitalize">{row.status}</p>
-                    {row.status !== "published" && row.status !== "ignored" ? (
-                      <button
-                        type="button"
-                        className="mt-2 text-xs text-muted underline"
-                        onClick={() => void setStatus(row, "ignored")}
-                      >
-                        Ignore
-                      </button>
-                    ) : null}
-                    {row.status === "published" ? (
-                      <button
-                        type="button"
-                        className="mt-2 text-xs text-pfeifer underline"
-                        onClick={() => void setStatus(row, "ready")}
-                      >
-                        Unpublish to edit
-                      </button>
-                    ) : null}
-                    {row.status === "ignored" ? (
-                      <button
-                        type="button"
-                        className="mt-2 text-xs text-pfeifer underline"
-                        onClick={() => void setStatus(row, "detected")}
-                      >
-                        Restore
-                      </button>
-                    ) : null}
+            </thead>
+            <tbody>
+              {data && data.notFound.length > 0 ? (
+                data.notFound.map((row) => (
+                  <MissingRow
+                    key={row.path}
+                    row={row}
+                    busy={busy}
+                    onPublish={(to) => void publish(row.path, to)}
+                    onDismiss={() =>
+                      void load(() => phpRedirectAction({ action: "dismiss", from: row.path }))
+                    }
+                  />
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={4} className="px-3 py-8 text-muted">
+                    {busy
+                      ? "Loading…"
+                      : data
+                        ? "No missing pages recorded."
+                        : liveHost
+                          ? "The list could not be loaded."
+                          : "Nothing to show here."}
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        <form
+          className="mt-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const form = e.currentTarget;
+            const to = String(new FormData(form).get("to") ?? "");
+            if (!manualPath || manualProblem || !to) return;
+            void publish(manualPath, to).then((ok) => {
+              if (!ok) return;
+              setManual("");
+              form.reset();
+            });
+          }}
+        >
+          <p className="text-sm font-semibold text-ink">Redirect an address that is not listed</p>
+          <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+            <input
+              value={manual}
+              onChange={(e) => setManual(e.target.value)}
+              aria-label="Old address"
+              placeholder="/old-page/"
+              className="min-h-11 flex-1 border border-line bg-paper px-3 text-sm"
+            />
+            <PagePicker name="to" label="New page for that address" />
+            <button
+              type="submit"
+              disabled={!liveHost || busy || !manualPath || Boolean(manualProblem)}
+              className={`${actionButton} bg-pfeifer text-paper`}
+            >
+              Publish 301
+            </button>
+          </div>
+          {manualProblem ? <p className="mt-1 text-sm text-danger">{manualProblem}</p> : null}
+        </form>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-xl text-ink">Published redirects ({published.length})</h2>
+        <p className="mt-1 max-w-2xl text-sm text-muted">
+          Redirects you have published or changed, most used first. Uses are counted by the live
+          site and include search engines. A returning browser may remember a redirect for an hour
+          without being counted again.
+        </p>
+        <div className="mt-3 overflow-x-auto border border-line bg-paper">
+          <table className="w-full min-w-[44rem] text-left text-sm">
+            <thead className="bg-cream text-xs uppercase tracking-wide text-muted">
+              <tr>
+                <th className={headCell}>Old address</th>
+                <th className={headCell}>Sends visitors to</th>
+                <th className={headCell}>Times used</th>
+                <th className={headCell}>Last used</th>
+                <th className={headCell} aria-label="Actions" />
+              </tr>
+            </thead>
+            <tbody>
+              {published.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="px-3 py-8 text-muted">
+                    No redirects published yet.
+                  </td>
+                </tr>
+              ) : (
+                published.map((row) => (
+                  <tr key={row.fromPath} className="border-t border-line align-top">
+                    <td className="break-all px-3 py-3">
+                      <code>{row.fromPath}</code>
+                    </td>
+                    <td className="break-all px-3 py-3">
+                      <a
+                        href={withBase(row.toPath!)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-pfeifer"
+                      >
+                        {row.toPath}
+                      </a>
+                    </td>
+                    <td className="px-3 py-3">{data?.used[row.fromPath]?.hits ?? 0}</td>
+                    <td className="px-3 py-3">{when(data?.used[row.fromPath]?.lastUsed)}</td>
+                    <td className="px-3 py-3">
+                      <button
+                        type="button"
+                        disabled={busy}
+                        className="text-xs text-muted underline"
+                        onClick={() => {
+                          const question =
+                            row.source === "edited"
+                              ? `Put the original redirect back for ${row.fromPath}?`
+                              : `Remove the redirect for ${row.fromPath}?`;
+                          if (window.confirm(question)) {
+                            void load(() =>
+                              phpRedirectAction({ action: "remove", from: row.fromPath }),
+                            );
+                          }
+                        }}
+                      >
+                        {row.source === "edited" ? "Restore original" : "Remove"}
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <BuiltInRedirects
         changes={changes}
-        livePaths={livePaths}
-        canEdit={liveHost && busy === null}
+        livePaths={PAGES}
+        canEdit={liveHost && !busy}
         onChange={(from, to) => void setBuiltIn(from, to)}
       />
 
@@ -407,6 +287,94 @@ function AdminRedirects() {
         </Link>
       </p>
     </AdminShell>
+  );
+}
+
+function PagePicker({
+  label,
+  suggested,
+  value,
+  onChange,
+  name,
+}: {
+  label: string;
+  suggested?: string | null;
+  value?: string;
+  onChange?: (value: string) => void;
+  name?: string;
+}) {
+  return (
+    <select
+      name={name}
+      aria-label={label}
+      value={value}
+      onChange={onChange ? (e) => onChange(e.target.value) : undefined}
+      className="min-h-11 w-full max-w-xs border border-line bg-paper px-2 text-sm"
+    >
+      <option value="">Pick a page</option>
+      {suggested ? <option value={suggested}>Suggested: {suggested}</option> : null}
+      {PAGES.filter((p) => p !== suggested).map((p) => (
+        <option key={p} value={p}>
+          {p}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+function MissingRow({
+  row,
+  busy,
+  onPublish,
+  onDismiss,
+}: {
+  row: RedirectOverview["notFound"][number];
+  busy: boolean;
+  onPublish: (to: string) => void;
+  onDismiss: () => void;
+}) {
+  const [to, setTo] = useState("");
+  const usable = REDIRECTABLE.test(row.path);
+  return (
+    <tr className="border-t border-line align-top">
+      <td className="whitespace-nowrap px-3 py-3">{when(row.lastSeen)}</td>
+      <td className="break-all px-3 py-3">
+        <code>{row.path}</code>
+      </td>
+      <td className="px-3 py-3">{row.hits}</td>
+      <td className="px-3 py-3">
+        <div className="flex flex-wrap items-center gap-2">
+          {usable ? (
+            <>
+              <PagePicker
+                label={`New page for ${row.path}`}
+                suggested={suggestDestination(row.path, PAGES)}
+                value={to}
+                onChange={setTo}
+              />
+              <button
+                type="button"
+                disabled={busy || !to}
+                onClick={() => onPublish(to)}
+                className={`${actionButton} bg-pfeifer text-paper`}
+              >
+                Publish 301
+              </button>
+            </>
+          ) : (
+            <span className="text-xs text-muted">Unusual characters, cannot be redirected.</span>
+          )}
+          <button
+            type="button"
+            disabled={busy}
+            onClick={onDismiss}
+            className="text-xs text-muted underline"
+          >
+            Dismiss
+          </button>
+        </div>
+      </td>
+    </tr>
   );
 }
 
@@ -428,12 +396,15 @@ function BuiltInRedirects({
   );
 
   return (
-    <section className="mt-10">
-      <h2 className="font-display text-xl text-ink">Built-in redirects ({BUILT_IN.length})</h2>
-      <p className="mt-1 max-w-2xl text-sm text-muted">
+    <details className="mt-10">
+      <summary className="cursor-pointer font-display text-xl text-ink">
+        Built-in redirects ({BUILT_IN.length})
+      </summary>
+      <p className="mt-2 max-w-2xl text-sm text-muted">
         These come with the website. Pick a different page to change one; it takes effect right
         away and stays in place after site updates. “…” means anything after that point, and those
-        cannot be changed here.
+        cannot be changed here. Uses of built-in redirects are only counted once you have changed
+        where one goes.
       </p>
       <input
         type="search"
@@ -479,7 +450,7 @@ function BuiltInRedirects({
           </tbody>
         </table>
       </div>
-    </section>
+    </details>
   );
 }
 
@@ -530,15 +501,6 @@ function Destination({
           Changed. Restore {redirect.to}
         </button>
       ) : null}
-    </div>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="border border-line bg-paper px-3 py-3">
-      <dt className="text-xs uppercase tracking-wide text-muted">{label}</dt>
-      <dd className="mt-1 font-display text-2xl">{value}</dd>
     </div>
   );
 }

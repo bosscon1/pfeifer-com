@@ -634,6 +634,32 @@ export async function phpSaveSiteAnalytics(data: {
   return body.analytics;
 }
 
+export type RedirectOverview = {
+  rows: RedirectRow[];
+  notFound: { path: string; hits: number; lastSeen: string }[];
+  used: Record<string, { hits: number; lastUsed: string }>;
+  fileNote?: string;
+};
+
+export async function phpRedirectOverview(): Promise<RedirectOverview> {
+  return phpJson<RedirectOverview>("/api/bridge/url-redirects.php", {
+    method: "GET",
+    cache: "no-store",
+  });
+}
+
+export async function phpRedirectAction(
+  data:
+    | { action: "redirect"; from: string; to: string }
+    | { action: "remove" | "dismiss"; from: string },
+): Promise<RedirectOverview> {
+  return phpJson<RedirectOverview>("/api/bridge/url-redirects.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+}
+
 export async function phpListUrlRedirects(): Promise<{ rows: RedirectRow[] }> {
   const body = await phpJson<{ rows: RedirectRow[] }>("/api/bridge/url-redirects.php", {
     method: "GET",

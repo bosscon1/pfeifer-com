@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/lib.php';
+require __DIR__ . '/redirect-lib.php';
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
@@ -164,16 +164,49 @@ function bridge_redirects_sync_files(mysqli $db): string
         : $count . ' redirect(s) from admin are live.';
 }
 
+/** Everything the admin page shows. */
+function bridge_redirects_overview(mysqli $db): array
+{
+    bridge_visits_ensure_tables($db);
+    $rows = bridge_redirects_list_rows($db);
+    $live = [];
+    foreach ($rows as $row) {
+        if ($row['status'] === 'published') {
+            $live[$row['fromPath']] = true;
+        }
+    }
+    $missing = [];
+    $res = $db->query('SELECT path, hits, last_seen FROM pfeifer_404_log ORDER BY last_seen DESC, path ASC');
+    while ($row = $res->fetch_assoc()) {
+        if (!isset($live[$row['path']])) {
+            $missing[] = [
+                'path' => (string) $row['path'],
+                'hits' => (int) $row['hits'],
+                'lastSeen' => str_replace(' ', 'T', (string) $row['last_seen']) . 'Z',
+            ];
+        }
+    }
+    $used = [];
+    $res = $db->query('SELECT path, hits, last_used FROM pfeifer_redirect_hits');
+    while ($row = $res->fetch_assoc()) {
+        $used[(string) $row['path']] = [
+            'hits' => (int) $row['hits'],
+            'lastUsed' => str_replace(' ', 'T', (string) $row['last_used']) . 'Z',
+        ];
+    }
+    return ['ok' => true, 'rows' => $rows, 'notFound' => $missing, 'used' => (object) $used];
+}
+
 $user = bridge_require_user();
 
 if ($method === 'GET') {
     $db = null;
     try {
         $db = bridge_db();
-        $rows = bridge_redirects_list_rows($db);
+        $overview = bridge_redirects_overview($db);
         bridge_redirects_sync_files($db);
         $db->close();
-        bridge_json(['ok' => true, 'rows' => $rows]);
+        bridge_json($overview);
     } catch (Throwable $e) {
         if ($db instanceof mysqli) {
             $db->close();
@@ -201,6 +234,43 @@ $db = null;
 try {
     $db = bridge_db();
     bridge_redirects_ensure_table($db);
+
+    if ($action === 'redirect' || $action === 'remove' || $action === 'dismiss') {
+        $from = bridge_redirects_normalize_path((string) ($body['from'] ?? ''));
+        $note = '';
+        if ($action === 'redirect') {
+            $to = bridge_redirects_normalize_path((string) ($body['to'] ?? ''));
+            if ($from === '/' || bridge_redirects_is_hidden($from) || !bridge_redirects_safe_path($from)
+                || !bridge_redirects_safe_path($to) || $from === $to || trim((string) ($body['to'] ?? '')) === '') {
+                $db->close();
+                bridge_json(['ok' => false, 'error' => 'That address cannot be redirected there.'], 400);
+            }
+            $stmt = $db->prepare(
+                'INSERT INTO pfeifer_url_redirects (from_path, to_path, status, source, note, updated_by)
+                 VALUES (?, ?, \'published\', \'manual\', \'Published in admin.\', ?)
+                 ON DUPLICATE KEY UPDATE to_path = VALUES(to_path), status = \'published\', source = \'manual\',
+                    note = VALUES(note), updated_by = VALUES(updated_by)'
+            );
+            $stmt->bind_param('sss', $from, $to, $user['email']);
+        } elseif ($action === 'remove') {
+            $stmt = $db->prepare('DELETE FROM pfeifer_url_redirects WHERE from_path = ?');
+            $stmt->bind_param('s', $from);
+        } else {
+            bridge_visits_ensure_tables($db);
+            // The log keeps the address exactly as visited.
+            $from = (string) ($body['from'] ?? '');
+            $stmt = $db->prepare('DELETE FROM pfeifer_404_log WHERE path = ?');
+            $stmt->bind_param('s', $from);
+        }
+        $stmt->execute();
+        $stmt->close();
+        if ($action !== 'dismiss') {
+            $note = bridge_redirects_sync_files($db);
+        }
+        $overview = bridge_redirects_overview($db);
+        $db->close();
+        bridge_json($overview + ['fileNote' => $note]);
+    }
 
     if ($action === 'compare') {
         $seeded = is_array($body['seeded'] ?? null) ? $body['seeded'] : [];

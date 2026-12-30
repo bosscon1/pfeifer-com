@@ -3,6 +3,9 @@
 
 RewriteEngine On
 
+# Missing pages get the site's own page and are listed in Site admin
+ErrorDocument 404 /api/bridge/not-found.php
+
 # HTTPS (SiteGround usually handles this in the panel; keep as a fallback)
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
