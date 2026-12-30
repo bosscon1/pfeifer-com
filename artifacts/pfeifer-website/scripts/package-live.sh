@@ -9,7 +9,7 @@ seed=src/data/faqs-seed.json
 backup="$(mktemp)"
 cp "$seed" "$backup"
 trap 'cp "$backup" "$seed"; rm -f "$backup"' EXIT
-FAQ_SNAPSHOT_URL="${FAQ_SNAPSHOT_URL:-https://test.pfeiferbuild.com/api/bridge/faqs.php}" node scripts/fetch-faqs.mjs
+FAQ_SNAPSHOT_URL="${FAQ_SNAPSHOT_URL:-https://pfeiferbuild.com/api/bridge/faqs.php}" node scripts/fetch-faqs.mjs
 
 VITE_ALLOW_INDEXING=true VITE_PHP_CMS_ENABLED=true BASE_PATH=/ PORT=8080 npm run build:static
 printf 'User-agent: *\nDisallow: /admin/\nDisallow: /login/\n\nSitemap: https://pfeiferbuild.com/sitemap.xml\n' > dist/client/robots.txt
