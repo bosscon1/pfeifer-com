@@ -4,6 +4,7 @@ import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { useSiteContact } from "@/components/site-contact-provider";
 import { TurnstileWidget } from "@/components/turnstile-widget";
 import { PROJECT_TYPES } from "@/data/site";
+import { trackFormSent } from "@/lib/ads-conversions";
 import { recordClientError } from "@/lib/error-log";
 import { isLivePfeiferHost, phpLoadPublicTurnstile } from "@/lib/php-bridge";
 import { defaultPublicTurnstile, type PublicTurnstileConfig } from "@/lib/turnstile";
@@ -100,6 +101,7 @@ export function BidForm({ variant = "default" }: { variant?: "default" | "blueGr
           }
           return;
         }
+        trackFormSent();
         setStatus("ok");
         setMessage(
           body.message ||
