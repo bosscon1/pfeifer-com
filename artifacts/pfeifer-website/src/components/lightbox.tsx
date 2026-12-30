@@ -1,3 +1,4 @@
+import { sizedUrl } from "@/lib/responsive-image";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -102,7 +103,7 @@ export function Lightbox({
       >
         <div className="relative inline-flex max-h-[78dvh] max-w-full items-center justify-center">
           <img
-            src={withBase(photo.fullSrc ?? photo.src)}
+            src={sizedUrl(photo.fullSrc ?? photo.src, 1600) ?? withBase(photo.fullSrc ?? photo.src)}
             alt={photo.alt}
             className="max-h-[78dvh] w-auto max-w-full object-contain"
           />

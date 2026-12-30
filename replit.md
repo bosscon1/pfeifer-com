@@ -51,7 +51,10 @@ The public Pfeifer Building Company website for homeowners and commercial client
 
 ## Gotchas
 
-- Pushing to GitHub `main` publishes straight to the live site (`.github/workflows/deploy-live.yml`), so push only with the user's OK. The test site is being retired. SiteGround blocks the FAQ download from GitHub, so refresh `src/data/faqs-seed.json` (`scripts/fetch-faqs.mjs`) and `src/data/inline-photos-seed.json` (`scripts/fetch-inline-photos.mjs`) from the live site before pushing.
+- Pushing to GitHub `main` publishes straight to the live site (`.github/workflows/deploy-live.yml`), so push only with the user's OK. The test site is being retired. SiteGround blocks the FAQ download from GitHub, so refresh `src/data/faqs-seed.json` (`scripts/fetch-faqs.mjs`), `src/data/inline-photos-seed.json` (`scripts/fetch-inline-photos.mjs`) and `src/data/heroes-seed.json` (`scripts/fetch-page-heroes.mjs`) from the live site before pushing.
+- After adding or replacing a picture in `public/images`, run `scripts/make-image-sizes.sh` and commit the WebP copies. Uploads get theirs on the server (`api/bridge/image.php`).
+- Do not import `@/data/articles` at the top of a route file; use `loadArticle`, or every visitor downloads all article text.
+- After sitemap changes, build, run `scripts/make-llms.mjs` and commit `public/llms.txt`.
 - The imported package must remain named `@workspace/pfeifer-website` so the managed workflow can target it.
 - Do not restore the original hardcoded development port; the website must use Replit's `PORT`.
 - Live staff admin depends on the repository's external PHP/MySQL setup described in `artifacts/pfeifer-website/README.md`.

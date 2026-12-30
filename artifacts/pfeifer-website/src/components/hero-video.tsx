@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { HeroPicture } from "@/components/hero-picture";
 import { withBase } from "@/lib/preview-base";
 
 export function HeroVideo({
@@ -52,12 +53,7 @@ export function HeroVideo({
 
   return (
     <>
-      <img
-        src={withBase(poster)}
-        alt=""
-        fetchPriority="high"
-        className="absolute inset-0 size-full object-cover"
-      />
+      <HeroPicture src={poster} alt="" />
       {showVideo ? (
     <video
       key={src}

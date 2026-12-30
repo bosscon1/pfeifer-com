@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   CheckCircle2,
@@ -13,7 +13,6 @@ import {
   X,
   AlertCircle,
 } from "lucide-react";
-import { HeaderImageModal } from "@/components/header-image-modal";
 import { signOut } from "@/lib/auth/client";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { clearSiteAndBrowserCache } from "@/lib/clear-cache";
@@ -26,6 +25,11 @@ import {
   type PhpBridgeUser,
 } from "@/lib/php-bridge";
 import { isStaffEmail } from "@/lib/staff-email";
+
+// Staff only, so visitors never download it.
+const HeaderImageModal = lazy(() =>
+  import("@/components/header-image-modal").then((m) => ({ default: m.HeaderImageModal })),
+);
 
 export type ActiveStaff = { email: string; name: string; mode: "php" | "preview" };
 
@@ -343,12 +347,14 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
       </div>
 
       {headerModalOpen ? (
+        <Suspense>
         <HeaderImageModal
           staff={staff}
           pathname={pathname}
           gallery={gallery}
           onClose={() => setHeaderModalOpen(false)}
         />
+        </Suspense>
       ) : null}
 
       {uploadOpen && gallery ? (

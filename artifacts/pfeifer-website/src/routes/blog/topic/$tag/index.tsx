@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { BlogShell } from "@/components/blog-listing";
-import { articlesByTag, isTag, TAG_LABEL } from "@/data/taxonomy";
+import { isTag, TAG_LABEL } from "@/data/tags";
+import { articlesByTag } from "@/data/taxonomy";
 import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/topic/$tag/")({

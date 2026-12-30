@@ -1,13 +1,12 @@
+import { responsiveImage } from "@/lib/responsive-image";
 import {
   useCallback,
   useRef,
   useState,
   type KeyboardEvent,
-  type PointerEvent,
-} from "react";
+  type PointerEvent, lazy, Suspense } from "react";
 import { ChevronLeft, ChevronRight, Upload } from "lucide-react";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
-import { InlinePhotoSwapModal } from "@/components/inline-photo-swap-modal";
 import {
   useInlinePhoto,
   useInlinePhotosManifest,
@@ -21,6 +20,11 @@ import {
 } from "@/lib/before-after";
 import type { InlinePhotoAspect, InlinePhotoSlotId } from "@/lib/inline-photos";
 import { withBase } from "@/lib/preview-base";
+
+// Staff only, so visitors never download it.
+const InlinePhotoSwapModal = lazy(() =>
+  import("@/components/inline-photo-swap-modal").then((m) => ({ default: m.InlinePhotoSwapModal })),
+);
 
 export type BeforeAfterSlot = {
   slotId?: InlinePhotoSlotId;
@@ -147,7 +151,8 @@ export function BeforeAfterSlider({
         >
           {/* After photo (base layer, visible to the right of the divider) */}
           <img
-            src={afterUrl}
+            {...responsiveImage(afterUrl, "(min-width: 768px) 700px, 100vw")}
+            loading="lazy"
             alt={resolvedAfter.alt || after.label}
             decoding="async"
             draggable={false}
@@ -163,7 +168,8 @@ export function BeforeAfterSlider({
             style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
           >
             <img
-              src={beforeUrl}
+              {...responsiveImage(beforeUrl, "(min-width: 768px) 700px, 100vw")}
+              loading="lazy"
               alt={resolvedBefore.alt || before.label}
               decoding="async"
               draggable={false}
@@ -254,6 +260,7 @@ export function BeforeAfterSlider({
       </figure>
 
       {swapSlotId ? (
+        <Suspense>
         <InlinePhotoSwapModal
           slotId={swapSlotId}
           fallbackLabel={swapSlotId === before.slotId ? before.label : after.label}
@@ -262,6 +269,7 @@ export function BeforeAfterSlider({
           onUpdated={setManifest}
           onClose={() => setSwapSlotId(null)}
         />
+        </Suspense>
       ) : null}
     </div>
   );

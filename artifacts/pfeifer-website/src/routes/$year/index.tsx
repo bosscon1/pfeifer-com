@@ -5,8 +5,10 @@ import { articlesByYear, uniqueMonths } from "@/data/taxonomy";
 import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/$year/")({
-  beforeLoad: ({ params }) => {
+  beforeLoad: async ({ params }) => {
     if (!/^\d{4}$/.test(params.year)) throw notFound();
+    // Loaded here so that other pages do not download every article.
+    const { articlesByYear } = await import("@/data/taxonomy");
     if (articlesByYear(params.year).length === 0) throw notFound();
   },
   head: ({ params }) =>

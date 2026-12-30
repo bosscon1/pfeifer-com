@@ -1,0 +1,465 @@
+{
+ "pages": {
+  "/blog/": {
+   "url": "/uploads/page-heroes/hero-blog-b4c6ec5c6ae3.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/about/": {
+   "url": "/uploads/page-heroes/hero-about-02d79a29f4d5.jpg",
+   "focusX": 51,
+   "focusY": 85,
+   "overlay": 35
+  },
+  "/contact/": {
+   "url": "/uploads/page-heroes/hero-contact-68eae590cdfa.jpg",
+   "focusX": 51,
+   "focusY": 31,
+   "overlay": 55
+  },
+  "/sunroom/": {
+   "url": "/uploads/galleries/porches/covered-porch-vaulted-screened-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/home-bar/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-curved-granite-bar-brooks-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/deck-or-patio/": {
+   "url": "/uploads/galleries/outdoor-spaces/outdoor-living-covered-porch-patio-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/home-addition/": {
+   "url": "/uploads/galleries/additions/home-addition-triangular-gable-window-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/smart-storage/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-illuminated-bottle-shelves-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/historic-homes/": {
+   "url": "/uploads/galleries/porches/covered-porch-white-columns-senoia-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/kitchen-design/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-white-farmhouse-sink-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/outdoor-living/": {
+   "url": "/uploads/galleries/outdoor-spaces/outdoor-living-white-exposed-roof-trusses-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/why-hire-local/": {
+   "url": "/uploads/galleries/porches/covered-porch-two-story-white-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/decking-options/": {
+   "url": "/uploads/galleries/decks/custom-deck-white-railings-senoia-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/detached-garage/": {
+   "url": "/uploads/galleries/garages/detached-garage-white-paneled-doors-brooks-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/exterior-siding/": {
+   "url": "/uploads/galleries/additions/home-addition-black-shutters-and-brick-senoia-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/kitchen-islands/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-veined-stone-island-newnan-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/lighting-design/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-glass-pendant-island-lights-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/outdoor-kitchen/": {
+   "url": "/uploads/galleries/porches/covered-porch-stone-outdoor-kitchen-senoia-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/adding-a-pergola/": {
+   "url": "/uploads/galleries/porches/covered-porch-timber-pergola-roof-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/before-and-after/": {
+   "url": "/uploads/page-heroes/hero-before-and-after-cf62d7048533.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 35
+  },
+  "/in-law-additions/": {
+   "url": "/uploads/galleries/garages/detached-garage-exterior-staircase-with-railings-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/tenant-buildouts/": {
+   "url": "/uploads/galleries/commercial/commercial-build-polished-reflective-concrete-floors-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/your-dream-porch/": {
+   "url": "/uploads/galleries/porches/covered-porch-french-doors-with-transoms-brooks-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/building-a-garage/": {
+   "url": "/uploads/galleries/decks/custom-deck-three-white-garage-doors-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/durable-materials/": {
+   "url": "/uploads/galleries/porches/covered-porch-screened-metal-roof-senoia-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/finished-basement/": {
+   "url": "/uploads/galleries/basements/finished-basement-open-living-area-woolsey-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/outdoor-pavilions/": {
+   "url": "/uploads/galleries/outdoor-spaces/outdoor-living-stone-fireplace-pavilion-brooks-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/functional-kitchen/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-veined-marble-island-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/kitchen-remodeling/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-large-white-island-senoia-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/the-modern-kitchen/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-white-island-grantville-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/the-right-flooring/": {
+   "url": "/uploads/galleries/commercial/commercial-build-polished-concrete-floor-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/bathroom-remodeling/": {
+   "url": "/uploads/galleries/bathrooms/bathroom-remodel-white-double-vanities-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/best-deck-materials/": {
+   "url": "/uploads/galleries/decks/custom-deck-multi-level-stepped-senoia-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/commercial-projects/": {
+   "url": "/uploads/galleries/commercial/commercial-build-vertical-metal-siding-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/screened-in-porches/": {
+   "url": "/uploads/galleries/porches/covered-porch-screened-gable-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/attached-vs-detached/": {
+   "url": "/uploads/galleries/additions/home-addition-white-garage-senoia-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/kitchen-remodeling-2/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-large-marble-island-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/open-concept-kitchen/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-dark-wood-beam-opening-fayetteville-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/decking-and-handrails/": {
+   "url": "/uploads/galleries/decks/custom-deck-horizontal-cable-railing-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/walk-in-shower-vs-tub/": {
+   "url": "/uploads/galleries/bathrooms/bathroom-remodel-glass-shower-soaking-tub-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/basement-remodel-ideas/": {
+   "url": "/uploads/galleries/basements/finished-basement-wood-dining-table-woolsey-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/jb-autowerks-in-tyrone/": {
+   "url": "/uploads/page-heroes/hero-jb-autowerks-in-tyrone-994040369a47.webp",
+   "focusX": 47,
+   "focusY": 11,
+   "overlay": 30
+  },
+  "/refuge-in-kedron-hills/": {
+   "url": "/uploads/page-heroes/hero-refuge-in-kedron-hills-14dc4aa88e2f.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/residential-remodeling/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-gold-island-faucet-peachtree-city-ga-02.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/winter-kitchen-remodel/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-white-island-pendants-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/home-addition-vs-buying/": {
+   "url": "/uploads/galleries/porches/covered-porch-stone-outdoor-kitchen-grantville-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/modern-sunroom-addition/": {
+   "url": "/uploads/galleries/porches/covered-porch-stone-fireplace-and-mantel-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/perfect-detached-garage/": {
+   "url": "/uploads/galleries/garages/detached-garage-steep-gray-gable-roof-fayetteville-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/your-deck-in-the-winter/": {
+   "url": "/uploads/galleries/decks/custom-deck-gray-adirondack-chairs-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/custom-cabinetry-shelving/": {
+   "url": "/uploads/galleries/additions/home-addition-built-in-fireplace-shelving-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/perfect-downstairs-living/": {
+   "url": "/uploads/galleries/basements/finished-basement-wooden-dining-table-woolsey-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/building-a-detached-garage/": {
+   "url": "/uploads/galleries/garages/detached-garage-white-gabled-facade-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/screened-and-covered-porch/": {
+   "url": "/uploads/galleries/porches/covered-porch-screened-gable-fayetteville-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/trusted-bathroom-installer/": {
+   "url": "/uploads/galleries/bathrooms/bathroom-remodel-black-framed-glass-shower-brooks-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/building-an-outdoor-kitchen/": {
+   "url": "/uploads/galleries/porches/covered-porch-stone-outdoor-kitchen-brooks-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/luxury-bathroom-transitions/": {
+   "url": "/uploads/galleries/bathrooms/bathroom-remodel-glass-marble-shower-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/starting-a-bathroom-remodel/": {
+   "url": "/uploads/galleries/bathrooms/bathroom-remodel-white-freestanding-soaking-tub-senoia-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/cozy-winter-basement-remodel/": {
+   "url": "/uploads/galleries/basements/finished-basement-wood-look-flooring-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/opening-up-your-living-space/": {
+   "url": "/uploads/galleries/additions/home-addition-expansive-window-walls-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/colder-months-bathroom-issues/": {
+   "url": "/uploads/galleries/bathrooms/bathroom-remodel-dark-framed-vanity-mirrors-sharpsburg-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/commercial-projects-by-pfeifer/": {
+   "url": "/uploads/galleries/commercial/commercial-build-white-overhead-doors-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/coweta-county-homeowners-guide/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-dark-wood-cabinetry-senoia-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/peachtree-city-homeowners-guide/": {
+   "url": "/uploads/galleries/porches/covered-porch-twin-hanging-swings-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/remodel-timeline-what-to-expect/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-large-island-senoia-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/selecting-residential-contractor/": {
+   "url": "/uploads/galleries/additions/home-addition-covered-porch-with-chimney-turin-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/outdoor-fireplace-and-porch-ideas/": {
+   "url": "/uploads/galleries/porches/covered-porch-brick-fireplace-and-television-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/planning-a-commercial-construction/": {
+   "url": "/uploads/galleries/commercial/commercial-build-exposed-steel-frame-fairburn-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/what-commercial-construction-actually-looks-like/": {
+   "url": "/uploads/galleries/commercial/commercial-build-bold-facade-lettering-tyrone-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
+  "/some-recent-kitchen-projects-by-pfeifer-building-company/": {
+   "url": "/uploads/galleries/kitchens/kitchen-remodel-island-pendant-lights-peachtree-city-ga-01.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  }
+ },
+ "galleries": {
+  "decks": {
+   "featuredUrl": "/uploads/galleries/decks/custom-deck-elevated-white-railed-peachtree-city-ga-01.webp",
+   "overlay": 55,
+   "videoUrl": null
+  },
+  "kitchens": {
+   "featuredUrl": "/uploads/galleries/kitchens/kitchen-remodel-veined-marble-island-tyrone-ga-01.webp",
+   "overlay": 55,
+   "videoUrl": null
+  },
+  "bathrooms": {
+   "featuredUrl": "/uploads/galleries/bathrooms/bathroom-remodel-beige-tiled-tub-wall-senoia-ga-01.webp",
+   "overlay": 55,
+   "videoUrl": null
+  },
+  "garages": {
+   "featuredUrl": "/uploads/galleries/garages/detached-garage-three-decorative-doors-peachtree-city-ga-01.webp",
+   "overlay": 55,
+   "videoUrl": null
+  },
+  "additions": {
+   "featuredUrl": "/uploads/galleries/additions/home-addition-covered-porch-with-chimney-turin-ga-01.webp",
+   "overlay": 55,
+   "videoUrl": null
+  },
+  "basements": {
+   "featuredUrl": "/uploads/galleries/basements/finished-basement-beige-kitchen-island-peachtree-city-ga-01.webp",
+   "overlay": 55,
+   "videoUrl": null
+  },
+  "commercial": {
+   "featuredUrl": "/uploads/galleries/commercial/commercial-build-white-brick-corner-fairburn-ga-01.webp",
+   "overlay": 55,
+   "videoUrl": null
+  },
+  "porches": {
+   "featuredUrl": "/uploads/galleries/porches/covered-porch-wood-stairs-and-columns-tyrone-ga-01.webp",
+   "overlay": 55,
+   "videoUrl": null
+  },
+  "outdoor-spaces": {
+   "featuredUrl": "/uploads/galleries/outdoor-spaces/outdoor-living-white-gabled-pool-pavilion-tyrone-ga-01.webp",
+   "overlay": 35,
+   "videoUrl": null
+  }
+ }
+}

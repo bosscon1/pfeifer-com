@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { authClient, authEnabled } from "./client";
 
 /** Normalized user shape used across the app, auth on or off. */
@@ -57,6 +57,15 @@ export type CurrentUserState = {
  */
 export function useCurrentUserState(): CurrentUserState {
   if (!authEnabled) return { user: DEV_USER, isPending: false };
+  // The live site signs staff in through the PHP bridge; it has no /api/auth.
+  // "Pending" until the page has loaded, so it first matches the pre-built HTML.
+  if (import.meta.env.VITE_PHP_CMS_ENABLED === "true") {
+    // eslint-disable-next-line react-hooks/rules-of-hooks -- fixed at build time
+    const [loaded, setLoaded] = useState(false);
+    // eslint-disable-next-line react-hooks/rules-of-hooks -- fixed at build time
+    useEffect(() => setLoaded(true), []);
+    return { user: null, isPending: !loaded };
+  }
   // eslint-disable-next-line react-hooks/rules-of-hooks -- authEnabled is constant for the app's lifetime
   const { data, isPending } = authClient.useSession();
   const rawUser = data?.user;

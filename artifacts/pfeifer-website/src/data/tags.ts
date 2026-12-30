@@ -31,3 +31,7 @@ export const TAG_LABEL: Record<Tag, string> = {
   materials: "Materials",
   "how-to": "How-to",
 };
+
+export function isTag(value: string): value is Tag {
+  return (TAGS as readonly string[]).includes(value);
+}

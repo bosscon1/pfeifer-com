@@ -1,9 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import { HeroPicture } from "@/components/hero-picture";
 import { HeroVideo } from "@/components/hero-video";
 import { useSiteContact } from "@/components/site-contact-provider";
 import { galleryForPathname } from "@/lib/gallery-routes";
 import { usePageHeroOverride } from "@/lib/page-heroes";
-import { withBase } from "@/lib/preview-base";
 
 export function PageHero({
   image,
@@ -40,12 +40,10 @@ export function PageHero({
       {video ? (
         <HeroVideo src={video} poster={effectiveImage} />
       ) : (
-        <img
-          src={withBase(effectiveImage)}
+        <HeroPicture
+          src={effectiveImage}
           alt={customHero?.alt || alt}
-          fetchPriority="high"
           style={{ objectPosition: `${focusX}% ${focusY}%` }}
-          className="absolute inset-0 size-full object-cover"
         />
       )}
       <div className="absolute inset-0" style={{ backgroundColor: `rgba(28, 31, 36, ${wash})` }} />

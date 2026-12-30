@@ -133,6 +133,7 @@ function Contact() {
                     title="Map to Pfeifer Building Company in Tyrone, GA"
                     src={GOOGLE_MAPS_EMBED_SRC}
                     referrerPolicy="no-referrer-when-downgrade"
+                    loading="lazy"
                     className="size-full border-0"
                   />
                 </div>

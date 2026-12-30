@@ -120,10 +120,6 @@ export function SiteFooter() {
             <Link to="/terms-of-service/" className="text-cream/65 no-underline hover:text-paper">
               Terms of Service
             </Link>
-            {" · "}
-            <a href="/internal/fonts/" className="text-cream/40 no-underline hover:text-cream/70">
-              Type reference
-            </a>
           </p>
           <p>We use only the cookies your browser needs to load the page.</p>
         </div>

@@ -1,3 +1,4 @@
+import { responsiveImage } from "@/lib/responsive-image";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
@@ -58,13 +59,7 @@ export const Route = createFileRoute("/")({
       path: "/",
       image: "/images/hero-porch.jpg",
     });
-    return {
-      ...base,
-      links: [
-        ...base.links,
-        { rel: "preload", as: "image", href: withBase("/images/hero-porch.jpg") },
-      ],
-    };
+    return base;
   },
   component: Home,
 });
@@ -179,7 +174,7 @@ function Home() {
                 className="group overflow-hidden border border-white/20 bg-paper text-ink no-underline shadow-md"
               >
                 <img
-                  src={withBase(serviceImages[s.href] || s.image)}
+                  {...responsiveImage(serviceImages[s.href] || s.image, "(min-width: 1024px) 368px, (min-width: 640px) 50vw, 100vw")}
                   alt=""
                   loading="lazy"
                   decoding="async"

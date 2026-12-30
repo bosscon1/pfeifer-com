@@ -15,6 +15,7 @@ import { FAQ_GROUPS, faqGroupForPath, faqsForCategory } from "@/lib/faq";
 import { useFaqs } from "@/lib/faq-store";
 import type { GalleryCategory } from "@/lib/gallery";
 import { galleryForPathname } from "@/lib/gallery-routes";
+import { GALLERY_HERO_SNAPSHOT } from "@/lib/hero-snapshot";
 import type { InlinePhotoSlotId } from "@/lib/inline-photos";
 import { useLiveGallery } from "@/lib/use-live-gallery";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
@@ -104,9 +105,11 @@ export function ServicePage({
     return () => window.clearTimeout(id);
   }, [pathname, hash]);
 
-  const effectiveImage = liveAlbum?.featuredUrl || image;
-  const effectiveVideo = liveAlbum ? liveAlbum.videoUrl || undefined : video;
-  const effectiveOverlay = liveAlbum ? liveAlbum.overlay : overlay;
+  // Until the live gallery answers, use the header saved at the last publish.
+  const header = liveAlbum ?? (category ? GALLERY_HERO_SNAPSHOT[category] : undefined);
+  const effectiveImage = header?.featuredUrl || image;
+  const effectiveVideo = header ? header.videoUrl || undefined : video;
+  const effectiveOverlay = header ? header.overlay : overlay;
   const effectivePhotos = liveAlbum && liveAlbum.photos.length > 0 ? liveAlbum.photos : photos;
   const effectiveLayout = liveAlbum && liveAlbum.photos.length > 0 ? "masonry" : photoLayout;
 

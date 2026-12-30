@@ -6,7 +6,6 @@ import { PageHero } from "@/components/page-hero";
 import type { Article, ArticleBlock } from "@/data/articles";
 import { articleIso, articleTags, blogArticles, TAG_LABEL, type Tag } from "@/data/taxonomy";
 import { articlePhotoSlotId } from "@/lib/inline-photos";
-import { routeHead } from "@/lib/seo";
 
 function renderBlock(block: ArticleBlock, idx: number, articleHref: string, projectName: string) {
   if (block.type === "heading") {
@@ -211,14 +210,4 @@ export function ArticlePage({ article }: { article: Article }) {
       <CtaBand />
     </main>
   );
-}
-
-export function articleHead(article: Article) {
-  return routeHead({
-    title: article.titleTag,
-    description: article.description,
-    path: article.href,
-    type: "article",
-    image: article.image,
-  });
 }

@@ -1,29 +1,16 @@
 import { ARTICLES, type Article } from "@/data/articles";
-import { TAGS, TAG_LABEL, type Tag } from "@/data/tags";
+import { TAGS, TAG_LABEL, type Tag, isTag } from "@/data/tags";
+import { MONTH_NAMES, monthLabel } from "@/data/months";
 
 export type { Tag };
-export { TAGS, TAG_LABEL };
-const MONTH_NAME = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
+export { TAGS, TAG_LABEL, isTag, monthLabel };
 
 export const POSTS_PER_PAGE = 10;
 
 export function parseDisplayDate(date: string): string {
   const m = date.trim().match(/^([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})$/);
   if (!m) return "1970-01-01";
-  const month = MONTH_NAME.findIndex((n) => n.toLowerCase() === m[1].toLowerCase());
+  const month = MONTH_NAMES.findIndex((n) => n.toLowerCase() === m[1].toLowerCase());
   if (month < 0) return "1970-01-01";
   return `${m[3]}-${String(month + 1).padStart(2, "0")}-${String(Number(m[2])).padStart(2, "0")}`;
 }
@@ -56,11 +43,6 @@ export function articlesByYear(year: string): Article[] {
 
 export function articlesByTag(tag: string): Article[] {
   return blogArticles().filter((a) => articleTags(a).includes(tag as Tag));
-}
-
-export function monthLabel(year: string, month: string): string {
-  const i = Number(month) - 1;
-  return `${MONTH_NAME[i] ?? month} ${year}`;
 }
 
 export function monthPath(iso: string): string {
@@ -109,9 +91,6 @@ export function usedTags(): { tag: Tag; label: string; count: number; href: stri
   }));
 }
 
-export function isTag(value: string): value is Tag {
-  return (TAGS as readonly string[]).includes(value);
-}
 
 export function pageCount(total = blogArticles().length): number {
   return Math.max(1, Math.ceil(total / POSTS_PER_PAGE));

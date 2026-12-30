@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArticlePage, articleHead } from "@/components/article-page";
-import { ARTICLES } from "@/data/articles";
-
-const article = ARTICLES.find((a) => a.href === "/detached-garage/")!;
+import { ArticlePage } from "@/components/article-page";
+import { articleHead } from "@/lib/article-head";
+import { loadArticle } from "@/lib/load-article";
 
 export const Route = createFileRoute("/detached-garage/")({
-  head: () => articleHead(article),
-  component: () => <ArticlePage article={article} />,
+  loader: () => loadArticle("/detached-garage/"),
+  head: ({ loaderData }) => (loaderData ? articleHead(loaderData) : {}),
+  component: () => <ArticlePage article={Route.useLoaderData()} />,
 });

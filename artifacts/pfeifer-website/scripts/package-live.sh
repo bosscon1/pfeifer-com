@@ -13,6 +13,7 @@ FAQ_SNAPSHOT_URL="${FAQ_SNAPSHOT_URL:-https://pfeiferbuild.com/api/bridge/faqs.p
 
 # Same for page photos. If the download fails, the committed copy is used.
 node scripts/fetch-inline-photos.mjs || true
+node scripts/fetch-page-heroes.mjs || true
 
 VITE_ALLOW_INDEXING=true VITE_PHP_CMS_ENABLED=true BASE_PATH=/ PORT=8080 npm run build:static
 printf 'User-agent: *\nDisallow: /admin/\nDisallow: /login/\n\nSitemap: https://pfeiferbuild.com/sitemap.xml\n' > dist/client/robots.txt

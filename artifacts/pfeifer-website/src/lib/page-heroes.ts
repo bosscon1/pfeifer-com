@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PAGE_HERO_SNAPSHOT } from "@/lib/hero-snapshot";
 import { loadPageHeroes, type PageHeroMap, type PageHeroOverride } from "@/lib/page-heroes.functions";
 import { isLivePfeiferHost, phpLoadPageHeroes } from "@/lib/php-bridge";
 
@@ -24,7 +25,7 @@ export function fetchPageHeroes(force = false): Promise<PageHeroMap> {
     })
     .catch(() => {
       inflight = null;
-      return cachedMap ?? {};
+      return cachedMap ?? PAGE_HERO_SNAPSHOT;
     });
   return inflight;
 }
@@ -39,7 +40,7 @@ export function notifyPageHeroUpdated(heroes?: PageHeroMap) {
 
 export function usePageHeroOverride(pathname: string, enabled = true): PageHeroOverride | null {
   const key = normalizeHeroPath(pathname);
-  const [map, setMap] = useState<PageHeroMap | null>(() => cachedMap);
+  const [map, setMap] = useState<PageHeroMap>(() => cachedMap ?? PAGE_HERO_SNAPSHOT);
 
   useEffect(() => {
     if (!enabled) return;
@@ -64,6 +65,6 @@ export function usePageHeroOverride(pathname: string, enabled = true): PageHeroO
     };
   }, [enabled]);
 
-  if (!enabled || !map) return null;
+  if (!enabled) return null;
   return map[key] ?? null;
 }

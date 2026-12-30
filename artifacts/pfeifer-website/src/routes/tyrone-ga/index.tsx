@@ -15,7 +15,7 @@ export const Route = createFileRoute("/tyrone-ga/")({
       city="Tyrone"
       county="Fayette County"
       title="General Contractor and Remodeling in Tyrone, GA"
-      lede="Pfeifer Building Company is a licensed general contractor with our office at 1415 Senoia Rd suite B in Tyrone, GA. Since 1997 we’ve built additions, garages, porches and decks and remodeled homes for Tyrone homeowners and businesses."
+      lede="Pfeifer Building Company is a licensed general contractor with our office at 1415 Senoia Road, Suite B in Tyrone, GA. Since 1997 we’ve built additions, garages, porches and decks and remodeled homes for Tyrone homeowners and businesses."
       photoSlotId="city-tyrone"
       photoLabel="Tyrone, GA inline project photo"
       photoReference="2025/05/20250709_120755-1024x768.jpg"
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/tyrone-ga/")({
         },
         {
           heading: "Our Tyrone Office",
-          body: "Visit or call our Tyrone office at 1415 Senoia Rd suite B, Tyrone, GA 30290. Our office hours are Monday to Friday, 9am to 4pm Eastern, excluding holidays, and project managers are reachable by phone or text throughout your build.",
+          body: "Visit or call our Tyrone office at 1415 Senoia Road, Suite B, Tyrone, GA 30290. Our office hours are Monday to Friday, 9am to 4pm Eastern, excluding holidays, and project managers are reachable by phone or text throughout your build.",
           links: [{ href: "/contact/", label: "Schedule a consultation" }],
         },
       ]}

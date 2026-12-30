@@ -1,3 +1,4 @@
+import { responsiveImage } from "@/lib/responsive-image";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Lightbox, type LightboxPhoto } from "@/components/lightbox";
@@ -163,7 +164,13 @@ export function PhotoGrid({
                       onClick={() => setOpen(index)}
                       aria-label={`View larger: ${item.alt}`}
                     >
-                      <img src={withBase(item.src)} alt={item.alt} loading="lazy" className="block w-full" />
+                      <img
+                        {...responsiveImage(item.src, "(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw")}
+                        alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="block w-full"
+                      />
                       {item.watermarked ? null : <WatermarkOverlay variant="thumbnail" />}
                     </button>
                   </figure>
@@ -184,7 +191,7 @@ export function PhotoGrid({
                     aria-label={`View larger: ${item.alt}`}
                   >
                     <img
-                      src={withBase(item.src)}
+                      {...responsiveImage(item.src, "(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw")}
                       alt={item.alt}
                       loading="lazy"
                       className="aspect-16/10 w-full object-cover"

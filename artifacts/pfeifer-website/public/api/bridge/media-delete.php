@@ -25,6 +25,12 @@ try {
         : preg_replace('/\.jpg$/', '-thumb.jpg', $name);
     @unlink($path);
     @unlink(bridge_media_path($category, $thumb));
+    // A later upload may reuse the name, so its smaller copies must go too.
+    foreach ([$name, $thumb] as $gone) {
+        foreach (glob(dirname(__DIR__, 2) . '/uploads/w/*/uploads/galleries/' . $category . '/' . $gone . '.webp') ?: [] as $copy) {
+            @unlink($copy);
+        }
+    }
     $db = bridge_db();
     bridge_delete_gallery_photo_meta($db, $category, $name);
     $current = bridge_settings_for_category($db, $category);

@@ -10,13 +10,13 @@ describe("built-in redirects list", () => {
   it("lists every 301 rule except https, www and trailing slash", () => {
     const rules = text.split("\n").filter((l) => /^(Redirect 301|RewriteRule .*R=301)/.test(l));
     assert.equal(list.length, rules.length - 3);
-    assert.equal(list.length, 57);
+    assert.equal(list.length, 61);
     assert.deepEqual(list.find((r) => r.from === "/home/"), { from: "/home/", to: "/", pattern: false });
     assert.equal(list.find((r) => r.from === "/decks/")?.to, "/decks-by-pfeifer/");
   });
 
   it("checks admin changes before the built-in list", () => {
-    assert.ok(text.indexOf("uploads/redirects") < text.indexOf("RewriteRule ^home/"));
+    assert.ok(text.indexOf("uploads/redirects") < text.indexOf("RewriteRule ^home("));
     // Apache would apply a Redirect line even when an admin change should win.
     assert.doesNotMatch(text, /^Redirect /m);
   });

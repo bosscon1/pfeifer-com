@@ -12,7 +12,11 @@ export function parseHtaccessRedirects(text: string): BuiltInRedirect[] {
     // The trailing-slash rule is housekeeping, not a page redirect.
     if (!rule || rule[2] === "/$1/") return [];
     const source = rule[1]!;
-    const from = source.replace(/\\\./g, ".").replace(/\(\.\*\)\$$|\/\?\$$|\$$/, (end) => (end === "/?$" ? "/" : ""));
+    // "(?:/|$)(.*)$" means the address itself, with or without its slash, and anything below it.
+    const from = source
+      .replace(/\\\./g, ".")
+      .replace(/\(\?:\/\|\$\)\(\.\*\)\$$/, "/")
+      .replace(/\(\.\*\)\$$|\/\?\$$|\$$/, (end) => (end === "/?$" ? "/" : ""));
     const pattern = !source.endsWith("$");
     return [{ from: `/${from}${pattern ? "…" : ""}`, to: rule[2]!.replace(/\$1$/, ""), pattern }];
   });

@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import { ImageIcon, Upload } from "lucide-react";
-import { InlinePhotoSwapModal } from "@/components/inline-photo-swap-modal";
 import {
   useInlinePhoto,
   useInlinePhotosManifest,
@@ -8,7 +7,12 @@ import {
 } from "@/components/inline-photos-provider";
 import { useStaffSession } from "@/components/staff-admin-bar";
 import type { InlinePhotoAspect, InlinePhotoSlotId } from "@/lib/inline-photos";
-import { withBase } from "@/lib/preview-base";
+import { responsiveImage } from "@/lib/responsive-image";
+
+// Staff only, so visitors never download it.
+const InlinePhotoSwapModal = lazy(() =>
+  import("@/components/inline-photo-swap-modal").then((m) => ({ default: m.InlinePhotoSwapModal })),
+);
 
 export function InlinePhotoPlaceholder({
   slotId,
@@ -42,8 +46,8 @@ export function InlinePhotoPlaceholder({
 
   if (resolved || fallbackSrc) {
     const imgUrl = resolved?.updatedAt
-      ? `${withBase(resolved.src)}?v=${encodeURIComponent(resolved.updatedAt)}`
-      : withBase(resolved?.src ?? fallbackSrc!);
+      ? `${resolved.src}?v=${encodeURIComponent(resolved.updatedAt)}`
+      : (resolved?.src ?? fallbackSrc!);
 
     const focusX = typeof resolved?.focusX === "number" ? resolved.focusX : 50;
     const focusY = typeof resolved?.focusY === "number" ? resolved.focusY : 50;
@@ -54,7 +58,7 @@ export function InlinePhotoPlaceholder({
           className={`group relative my-6 overflow-hidden border border-line bg-cream/50 ${aspectClass} ${className}`}
         >
           <img
-            src={imgUrl}
+            {...responsiveImage(imgUrl, "(min-width: 768px) 560px, 100vw")}
             alt={resolved?.alt || label}
             width={1200}
             height={aspect === "16/9" ? 675 : aspect === "1/1" ? 1200 : 900}
@@ -75,6 +79,7 @@ export function InlinePhotoPlaceholder({
           ) : null}
         </figure>
         {swapOpen && slotId ? (
+          <Suspense>
           <InlinePhotoSwapModal
             slotId={slotId}
             manifest={manifest}
@@ -84,6 +89,7 @@ export function InlinePhotoPlaceholder({
             fallbackReference={reference}
             fallbackAspect={aspect}
           />
+          </Suspense>
         ) : null}
       </>
     );
@@ -121,12 +127,14 @@ export function InlinePhotoPlaceholder({
         ) : null}
       </figure>
       {swapOpen && slotId ? (
+        <Suspense>
         <InlinePhotoSwapModal
           slotId={slotId}
           manifest={manifest}
           onUpdated={setManifest}
           onClose={() => setSwapOpen(false)}
         />
+        </Suspense>
       ) : null}
     </>
   );

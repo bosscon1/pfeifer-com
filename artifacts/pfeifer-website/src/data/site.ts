@@ -7,7 +7,7 @@ export const SITE = {
   phoneHref: "tel:7704871380",
   email: "office@pfeiferbuild.com",
   emailHref: "mailto:office@pfeiferbuild.com",
-  addressLine: "1415 Senoia Rd suite B",
+  addressLine: "1415 Senoia Road, Suite B",
   cityLine: "Tyrone GA 30290",
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Pfeifer+Building+Company+LLC+1415+Senoia+Rd+suite+B+Tyrone+GA+30290",

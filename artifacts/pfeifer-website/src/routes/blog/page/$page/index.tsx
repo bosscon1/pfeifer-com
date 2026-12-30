@@ -4,10 +4,12 @@ import { blogArticles, pageCount, pageSlice } from "@/data/taxonomy";
 import { routeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/page/$page/")({
-  beforeLoad: ({ params }) => {
+  beforeLoad: async ({ params }) => {
     const n = Number(params.page);
     if (!Number.isInteger(n) || n < 1) throw notFound();
     if (n === 1) throw redirect({ to: "/blog/" });
+    // Loaded here so that other pages do not download every article.
+    const { blogArticles, pageCount } = await import("@/data/taxonomy");
     const total = blogArticles().length;
     if (n > pageCount(total)) throw notFound();
   },

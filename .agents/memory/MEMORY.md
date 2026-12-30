@@ -4,3 +4,5 @@
 - [Pfeifer section color pacing](pfeifer-section-color-pacing.md) — interrupt adjacent blue bands with a distinct neutral section while preserving the page's content order.- [Pfeifer FAQs](pfeifer-faqs.md) — admin-edited FAQs, nightly rebuild for search, how to test the PHP bridge locally
 
 - [Pfeifer admin persistence](pfeifer-admin-persistence.md) — deploys wipe all but uploads/; how redirect overrides work
+
+- [Pfeifer page speed](pfeifer-page-speed.md) — keep article data out of entry bundle; compare Lighthouse medians
