@@ -5,7 +5,7 @@ require __DIR__ . '/lib.php';
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($method === 'GET') {
-    $isAdmin = bridge_current_user() !== null;
+    $isAdmin = bridge_user() !== null;
     if (!$isAdmin) {
         $cached = bridge_cache_read('turnstile-public');
         if ($cached !== null) {

@@ -14,3 +14,17 @@ mtime_ms = 1798580124660
 storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:7ffdfe48-8b70-4c94-bbb8-261db43c80b9/44591bf3-05ec-47d5-9990-a85d2d71cf65/2600751f-b075-40fa-94b0-98dbbee53503"
 storage_version_token = "1798580125987853"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "hpNLAlduSP4s2CWagfhif"
+uri = "file://exports/pfeifer-live-site.zip"
+type = "unspecified"
+title = "Pfeifer live site upload"
+description = "Website files for the live pfeiferbuild.com folder. Add uploads/ and api/bridge/config.php from the test site."
+logical_id = "af15c3a4-cfe9-4aef-9c9a-21fc83f951f7"
+content_hash = "sha256:543b01755dab79df02cbd8f627ae3f30c0c876179988b38f1d618aff11845285"
+size = 15458589
+mtime_ms = 1798589292551
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:7ffdfe48-8b70-4c94-bbb8-261db43c80b9/af15c3a4-cfe9-4aef-9c9a-21fc83f951f7/743ef63a-19df-41ec-b535-b026294c1e4e"
+storage_version_token = "1798589353199183"
+content_type = "application/octet-stream"

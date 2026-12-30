@@ -189,6 +189,9 @@ export default defineConfig(({ command, isPreview }) => ({
               { path: "/what-sets-pfeifer-apart/" },
               { path: "/terms-of-service/" },
               { path: "/privacy-policy/" },
+              // Nothing links to the year archives, so the crawl cannot find them.
+              { path: "/2025/" },
+              { path: "/2026/" },
             ],
             spa: { enabled: true },
           }

@@ -8,6 +8,10 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# One address for the live site: no www
+RewriteCond %{HTTP_HOST} ^www\.pfeiferbuild\.com$ [NC]
+RewriteRule ^ https://pfeiferbuild.com%{REQUEST_URI} [L,R=301]
+
 # Trailing slash for extensionless paths
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_URI} !(.*)/$
@@ -69,6 +73,8 @@ RewriteRule ^fayetteville/(.*)$ /fayetteville-ga/$1 [R=301,L]
 RewriteRule ^senoia/(.*)$ /senoia-ga/$1 [R=301,L]
 RewriteRule ^grantville/(.*)$ /grantville-ga/$1 [R=301,L]
 
+# Older pages of the WordPress services listing
+RewriteRule ^category/services/page/ /category/services/ [R=301,L]
 RewriteRule ^author/ /about/ [R=301,L]
 RewriteRule ^tag/ /blog/ [R=301,L]
 RewriteRule ^category/blogposts/?$ /blog/ [R=301,L]
