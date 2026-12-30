@@ -1,4 +1,4 @@
-name: Deploy Staging to SiteGround
+name: Deploy to pfeiferbuild.com
 
 on:
   push:
@@ -7,44 +7,18 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-siteground-staging
+  group: deploy-siteground-live
   cancel-in-progress: false
 
 jobs:
-  deploy-staging:
+  deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Validate SiteGround staging secrets
-        env:
-          SITEGROUND_HOST: ${{ secrets.SITEGROUND_HOST }}
-          SITEGROUND_USER: ${{ secrets.SITEGROUND_USER }}
-          SITEGROUND_SSH_KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
-          SITEGROUND_STAGING_PATH: ${{ secrets.SITEGROUND_STAGING_PATH }}
-        run: |
-          set -euo pipefail
-          for name in SITEGROUND_HOST SITEGROUND_USER SITEGROUND_SSH_KEY SITEGROUND_STAGING_PATH; do
-            if [ -z "${!name:-}" ]; then
-              echo "Missing required GitHub secret: $name" >&2
-              exit 1
-            fi
-          done
-
-          trimmed="${SITEGROUND_STAGING_PATH%/}"
-          if [[ "$trimmed" =~ (^|/)pfeiferbuild\.com/public_html$ ]]; then
-            echo "Refusing to deploy: SITEGROUND_STAGING_PATH points to the live pfeiferbuild.com root folder." >&2
-            exit 1
-          fi
-
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
         with:
           version: 10
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: pnpm
@@ -52,71 +26,45 @@ jobs:
       - name: Install website dependencies
         run: pnpm install --filter @workspace/pfeifer-website... --frozen-lockfile
 
-      - name: Build static site for SiteGround staging
+      - name: Build the live site
+        run: pnpm --filter @workspace/pfeifer-website run package:live
+
+      - name: Publish to SiteGround
         env:
-          VITE_PHP_CMS_ENABLED: "true"
-          BASE_PATH: "/"
-          PORT: "8080"
+          HOST: ${{ secrets.SITEGROUND_HOST }}
+          SSH_USER: ${{ secrets.SITEGROUND_USER }}
+          KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
+          PASSPHRASE: ${{ secrets.SITEGROUND_SSH_PASSPHRASE }}
+          LIVE_PATH: ${{ secrets.SITEGROUND_LIVE_PATH }}
         run: |
           set -euo pipefail
-          pnpm --filter @workspace/pfeifer-website run build:static
-          test -s artifacts/pfeifer-website/dist/client/index.html
-          printf 'User-agent: *\nDisallow: /\n' > artifacts/pfeifer-website/dist/client/robots.txt
+          for name in HOST SSH_USER KEY LIVE_PATH; do
+            if [ -z "${!name:-}" ]; then echo "Missing GitHub secret for $name" >&2; exit 1; fi
+          done
 
-      - name: Deploy files to SiteGround staging over SSH
-        env:
-          SITEGROUND_HOST: ${{ secrets.SITEGROUND_HOST }}
-          SITEGROUND_USER: ${{ secrets.SITEGROUND_USER }}
-          SITEGROUND_SSH_KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
-          SITEGROUND_SSH_PASSPHRASE: ${{ secrets.SITEGROUND_SSH_PASSPHRASE }}
-          SITEGROUND_STAGING_PATH: ${{ secrets.SITEGROUND_STAGING_PATH }}
-        run: |
-          set -euo pipefail
-
-          mkdir -p "$HOME/.ssh"
-          chmod 700 "$HOME/.ssh"
-          ssh-keyscan -p 18765 -H "$SITEGROUND_HOST" >> "$HOME/.ssh/known_hosts"
-
-          key_file="$(mktemp)"
-          askpass_file="$(mktemp)"
-          cleanup() {
-            rm -f "$key_file" "$askpass_file"
-            if [ -n "${SSH_AGENT_PID:-}" ]; then
-              ssh-agent -k >/dev/null 2>&1 || true
-            fi
-          }
-          trap cleanup EXIT
-
-          printf '%s\n' "$SITEGROUND_SSH_KEY" | tr -d '\r' > "$key_file"
-          chmod 600 "$key_file"
-
+          mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
+          ssh-keyscan -p 18765 -H "$HOST" >> "$HOME/.ssh/known_hosts"
+          printf '%s\n' "$KEY" | tr -d '\r' > "$RUNNER_TEMP/key"
+          chmod 600 "$RUNNER_TEMP/key"
           eval "$(ssh-agent -s)" >/dev/null
-
-          if [ -n "${SITEGROUND_SSH_PASSPHRASE:-}" ]; then
-            printf '#!/bin/sh\nprintf "%%s\\n" "$SITEGROUND_SSH_PASSPHRASE"\n' > "$askpass_file"
-            chmod 700 "$askpass_file"
-            DISPLAY=:0 SSH_ASKPASS="$askpass_file" SSH_ASKPASS_REQUIRE=force ssh-add "$key_file" </dev/null
+          trap 'rm -f "$RUNNER_TEMP/key" "$RUNNER_TEMP/askpass"; ssh-agent -k >/dev/null' EXIT
+          if [ -n "${PASSPHRASE:-}" ]; then
+            printf '#!/bin/sh\nprintf "%%s\\n" "$PASSPHRASE"\n' > "$RUNNER_TEMP/askpass"
+            chmod 700 "$RUNNER_TEMP/askpass"
+            DISPLAY=:0 SSH_ASKPASS="$RUNNER_TEMP/askpass" SSH_ASKPASS_REQUIRE=force ssh-add "$RUNNER_TEMP/key" </dev/null
           else
-            ssh-add "$key_file" </dev/null
+            ssh-add "$RUNNER_TEMP/key" </dev/null
           fi
 
-          raw_path="${SITEGROUND_STAGING_PATH%/}"
-          resolved_path="$(ssh -p 18765 -o BatchMode=yes "$SITEGROUND_USER@$SITEGROUND_HOST" "cd $raw_path && pwd")"
-          if [ -z "$resolved_path" ]; then
-            echo "Could not resolve staging directory on SiteGround." >&2
+          # Only ever publish into the live site's own folder.
+          target="$(ssh -p 18765 -o BatchMode=yes "$SSH_USER@$HOST" "cd ${LIVE_PATH%/} && pwd && test -f api/bridge/config.php")" \
+            || { echo "Could not find the live website folder with api/bridge/config.php." >&2; exit 1; }
+          if [[ ! "$target" =~ /pfeiferbuild\.com/public_html$ ]]; then
+            echo "Refusing to publish: SITEGROUND_LIVE_PATH is not the pfeiferbuild.com web folder." >&2
             exit 1
           fi
 
-          if [[ "$resolved_path" =~ (^|/)pfeiferbuild\.com/public_html$ ]]; then
-            echo "Refusing to deploy: resolved remote path points to live pfeiferbuild.com/public_html." >&2
-            exit 1
-          fi
-
-          echo "Syncing dist/client to SiteGround staging directory..."
-          rsync -avz --delete \
-            --exclude='uploads/' \
-            --exclude='uploads/**' \
-            --exclude='api/bridge/config.php' \
+          # Nothing on the server is deleted. Photos and settings are left alone.
+          rsync -avz --exclude='uploads/' --exclude='api/bridge/config.php' \
             -e "ssh -p 18765 -o BatchMode=yes" \
-            artifacts/pfeifer-website/dist/client/ \
-            "$SITEGROUND_USER@$SITEGROUND_HOST:$resolved_path/"
+            artifacts/pfeifer-website/dist/client/ "$SSH_USER@$HOST:$target/"
