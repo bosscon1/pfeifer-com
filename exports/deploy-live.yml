@@ -1,0 +1,70 @@
+name: Deploy to pfeiferbuild.com
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-siteground-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install website dependencies
+        run: pnpm install --filter @workspace/pfeifer-website... --frozen-lockfile
+
+      - name: Build the live site
+        run: pnpm --filter @workspace/pfeifer-website run package:live
+
+      - name: Publish to SiteGround
+        env:
+          HOST: ${{ secrets.SITEGROUND_HOST }}
+          SSH_USER: ${{ secrets.SITEGROUND_USER }}
+          KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
+          PASSPHRASE: ${{ secrets.SITEGROUND_SSH_PASSPHRASE }}
+          LIVE_PATH: ${{ secrets.SITEGROUND_LIVE_PATH }}
+        run: |
+          set -euo pipefail
+          for name in HOST SSH_USER KEY LIVE_PATH; do
+            if [ -z "${!name:-}" ]; then echo "Missing GitHub secret for $name" >&2; exit 1; fi
+          done
+
+          mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
+          ssh-keyscan -p 18765 -H "$HOST" >> "$HOME/.ssh/known_hosts"
+          printf '%s\n' "$KEY" | tr -d '\r' > "$RUNNER_TEMP/key"
+          chmod 600 "$RUNNER_TEMP/key"
+          eval "$(ssh-agent -s)" >/dev/null
+          trap 'rm -f "$RUNNER_TEMP/key" "$RUNNER_TEMP/askpass"; ssh-agent -k >/dev/null' EXIT
+          if [ -n "${PASSPHRASE:-}" ]; then
+            printf '#!/bin/sh\nprintf "%%s\\n" "$PASSPHRASE"\n' > "$RUNNER_TEMP/askpass"
+            chmod 700 "$RUNNER_TEMP/askpass"
+            DISPLAY=:0 SSH_ASKPASS="$RUNNER_TEMP/askpass" SSH_ASKPASS_REQUIRE=force ssh-add "$RUNNER_TEMP/key" </dev/null
+          else
+            ssh-add "$RUNNER_TEMP/key" </dev/null
+          fi
+
+          # Only ever publish into the live site's own folder.
+          target="$(ssh -p 18765 -o BatchMode=yes "$SSH_USER@$HOST" "cd ${LIVE_PATH%/} && pwd && test -f api/bridge/config.php")" \
+            || { echo "Could not find the live website folder with api/bridge/config.php." >&2; exit 1; }
+          if [[ ! "$target" =~ /pfeiferbuild\.com/public_html$ ]]; then
+            echo "Refusing to publish: SITEGROUND_LIVE_PATH is not the pfeiferbuild.com web folder." >&2
+            exit 1
+          fi
+
+          # Nothing on the server is deleted. Photos and settings are left alone.
+          rsync -avz --exclude='uploads/' --exclude='api/bridge/config.php' \
+            -e "ssh -p 18765 -o BatchMode=yes" \
+            artifacts/pfeifer-website/dist/client/ "$SSH_USER@$HOST:$target/"
