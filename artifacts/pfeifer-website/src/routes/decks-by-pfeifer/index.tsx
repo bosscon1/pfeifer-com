@@ -34,7 +34,7 @@ export const Route = createFileRoute("/decks-by-pfeifer/")({
     } catch {
       return {
         featuredUrl: "/images/hero-decks.jpg",
-        videoUrl: "/videos/hero-decks.mp4",
+        videoUrl: null,
         overlay: 55,
         photos: [] as { src: string; fullSrc: string; alt: string; name: string }[],
       };
@@ -48,7 +48,6 @@ function Page() {
   return (
     <ServicePage
       image={album.featuredUrl || "/images/hero-decks.jpg"}
-      video={album.videoUrl || undefined}
       overlay={album.overlay}
       eyebrow="Trex Certified Pro"
       title="Deck Builders in Peachtree City and Fayette and Coweta County"
