@@ -30,7 +30,11 @@ function Page() {
       />
       <article className="mx-auto max-w-3xl px-4 py-14">
         <p className="mb-6 leading-relaxed text-muted">
-          Google may ask you to sign in before you can apply. If the form below is blank,{" "}
+          Fill out the form below. To include a resume, email it to{" "}
+          <a href={contact.emailHref} className="text-pfeifer underline">
+            {contact.email}
+          </a>
+          . If the form is blank,{" "}
           <a
             href={APPLICATION_FORM.replace("?embedded=true", "")}
             target="_blank"
