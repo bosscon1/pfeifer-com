@@ -51,7 +51,7 @@ The public Pfeifer Building Company website for homeowners and commercial client
 
 ## Gotchas
 
-- The test site stays hidden from search engines. The live site is built with `pnpm --filter @workspace/pfeifer-website run package:live`, which allows indexing and writes `exports/pfeifer-live-site.zip` for manual upload. Pushing to GitHub updates only the test site.
+- Pushing to GitHub `main` publishes straight to the live site (`.github/workflows/deploy-live.yml`), so push only with the user's OK. The test site is being retired. SiteGround blocks the FAQ download from GitHub, so refresh `src/data/faqs-seed.json` from the live `faqs.php` before pushing.
 - The imported package must remain named `@workspace/pfeifer-website` so the managed workflow can target it.
 - Do not restore the original hardcoded development port; the website must use Replit's `PORT`.
 - Live staff admin depends on the repository's external PHP/MySQL setup described in `artifacts/pfeifer-website/README.md`.
