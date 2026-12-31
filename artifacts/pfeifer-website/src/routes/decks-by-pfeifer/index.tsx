@@ -97,6 +97,22 @@ function Page() {
             fallbackSrc: "/images/porch.jpg",
           },
         },
+        {
+          heading: "Deck Railings",
+          body: "We install railings as part of our deck projects, with brands including Trex, Fortress and Yellawood. We don’t take on railing-only jobs.",
+          bullets: [
+            { text: "Wood railings" },
+            { text: "Composite railings" },
+            { text: "Aluminum or metal railings" },
+            { text: "Cable railings" },
+          ],
+          photo: {
+            slotId: "decks-railing",
+            label: "Deck with black cable railing in Newnan",
+            reference: "Deck railing project photography",
+            fallbackSrc: "/images/deck-railing.jpg",
+          },
+        },
       ]}
       photos={album.photos.length ? album.photos : FALLBACK_PHOTOS}
       photoLayout="masonry"

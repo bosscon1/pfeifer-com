@@ -344,6 +344,16 @@ export const INLINE_PHOTO_SLOTS = [
     aspect: "4/3",
   },
   {
+    id: "decks-railing",
+    stock: true,
+    group: "Service & Materials Pages",
+    page: "/decks-by-pfeifer/",
+    pageLabel: "Decks by Pfeifer",
+    label: "Deck with cable railing",
+    reference: "Deck railing project photography",
+    aspect: "4/3",
+  },
+  {
     id: "kitchens-remodel",
     stock: true,
     group: "Service & Materials Pages",
