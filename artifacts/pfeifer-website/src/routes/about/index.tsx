@@ -67,7 +67,7 @@ function About() {
         </p>
         <p className="mt-5 leading-relaxed text-muted">
           Pfeifer Building Company was listed in Qualified Remodeler magazine’s Top 500 for eight
-          consecutive years through 2013, and has received multiple awards for excellence in
+          consecutive years, and has received multiple awards for excellence in
           construction and customer service.
         </p>
       </article>

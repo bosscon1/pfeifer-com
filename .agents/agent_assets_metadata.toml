@@ -28,3 +28,17 @@ mtime_ms = 1798589292551
 storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:7ffdfe48-8b70-4c94-bbb8-261db43c80b9/af15c3a4-cfe9-4aef-9c9a-21fc83f951f7/743ef63a-19df-41ec-b535-b026294c1e4e"
 storage_version_token = "1798589353199183"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "BL2xrmSdmMybkF8e3j8CB"
+uri = "file://attached_assets/pfeifer-proposed-titles.docx"
+type = "word_document"
+title = "Proposed search titles"
+description = "Current and proposed titles for the 66 pages with short titles."
+logical_id = "19025a0c-d8bf-43b1-9b6c-e12b2c4ee8c6"
+content_hash = "sha256:393dbe401716fc72ece0724f54b0952495616d6a2011688a88b4f0d6a1b37982"
+size = 39222
+mtime_ms = 1798729761421
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:7ffdfe48-8b70-4c94-bbb8-261db43c80b9/19025a0c-d8bf-43b1-9b6c-e12b2c4ee8c6/bd8f39f2-a500-4e53-9ef4-a7a9fa1a743d"
+storage_version_token = "1798729762002057"
+content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
