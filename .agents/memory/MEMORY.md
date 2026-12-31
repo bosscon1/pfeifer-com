@@ -5,4 +5,5 @@
 
 - [Pfeifer admin persistence](pfeifer-admin-persistence.md) — deploys wipe all but uploads/; how redirect overrides work
 
+- [Pfeifer photo permission](pfeifer-photo-permission.md) — website and user-uploaded project photos are cleared; don't ask again
 - [Pfeifer page speed](pfeifer-page-speed.md) — keep article data out of entry bundle; compare Lighthouse medians
