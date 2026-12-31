@@ -24,12 +24,21 @@ export const Route = createFileRoute("/tyrone-ga/")({
         "We’re based right here in Tyrone, close to our suppliers and our customers in Fayette and Coweta counties. That local base keeps project managers accessible and makes site visits, permitting, and post-project support straightforward.",
         "We pull all required permits on your behalf and offer both fixed-price and cost-plus contracts, so whether you are planning a home addition, a detached garage, or a kitchen remodel, you know how the numbers work from day one.",
       ]}
+      project={{
+        name: "JB Autowerks",
+        paragraphs: [
+          "A steel building of almost 11,000 sq. ft. for a growing automotive business, with about 2,200 sq. ft. set aside for offices, lobby, breakroom and bathrooms.",
+          "Building design, planning, zoning and the land disturbance permit took about 9 months. The building permit came three months later.",
+        ],
+        href: "/jb-autowerks-in-tyrone/",
+        photoSlotId: "article-jb-autowerks-in-tyrone-18",
+        photoLabel: "Steel erection at JB Autowerks in Tyrone",
+      }}
       localSections={[
         {
           heading: "Residential & Commercial Work in Tyrone",
           body: "In addition to home additions, detached garages, porches, decks, and interior remodels across Tyrone neighborhoods, Pfeifer Building Company handles commercial buildings, renovations, and tenant buildouts — including our JB Autowerks commercial automotive facility right here in Tyrone.",
           links: [
-            { href: "/jb-autowerks-in-tyrone/", label: "Read about JB Autowerks in Tyrone" },
             { href: "/commercial-buildings/", label: "Explore commercial construction" },
           ],
         },

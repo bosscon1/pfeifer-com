@@ -23,6 +23,16 @@ export const Route = createFileRoute("/peachtree-city-ga/")({
         "Because our office is right up the road in Tyrone, our crews and project managers work in Peachtree City neighborhoods every week. From golf-cart-path subdivisions to established ranch and two-story homes, we understand local setbacks, architectural standards, and how to match new construction cleanly to your existing home.",
         "We are a licensed Georgia general contractor carrying $3 million in liability insurance, offering both fixed-price and cost-plus contract options so you can choose the approach that fits your project.",
       ]}
+      project={{
+        name: "Refuge in Kedron Hills",
+        paragraphs: [
+          "We removed the client’s existing deck, installed new footings and built a new Trex deck with a screened-in covered porch. The porch has a vaulted ceiling, a roof that matches the house, Fypon trim and Trex Signature Rod Rail.",
+          "From the client’s Google review: “Their craftsmanship is excellent. We could not be happier.”",
+        ],
+        href: "/refuge-in-kedron-hills/",
+        photoSlotId: "article-refuge-in-kedron-hills-21",
+        photoLabel: "Finished deck and screened porch at Refuge in Kedron Hills",
+      }}
       localSections={[
         {
           heading: "Permits and HOA Drawings",

@@ -24,6 +24,14 @@ export type CityLocalSection = {
   links?: ReadonlyArray<{ href: string; label: string }>;
 };
 
+export type CityProject = {
+  name: string;
+  paragraphs: ReadonlyArray<string>;
+  href: string;
+  photoSlotId: InlinePhotoSlotId;
+  photoLabel: string;
+};
+
 export function CityPage({
   city,
   county,
@@ -38,6 +46,7 @@ export function CityPage({
   photoLabel,
   photoReference,
   photoCaption,
+  project,
 }: {
   city: string;
   county: string;
@@ -52,6 +61,7 @@ export function CityPage({
   photoLabel?: string;
   photoReference?: string;
   photoCaption?: string;
+  project?: CityProject;
 }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const faqs = faqsForTown(useFaqs(), city.toLowerCase().replace(/ /g, "-")).map((f) => ({
@@ -174,6 +184,35 @@ export function CityPage({
       {localSections && localSections.length > 0 ? (
         <section className="bg-paper py-14 sm:py-16">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            {project ? (
+              <div className="mb-14 grid items-center gap-10 lg:grid-cols-12">
+                <div className="lg:col-span-5">
+                  <InlinePhotoPlaceholder
+                    slotId={project.photoSlotId}
+                    label={project.photoLabel}
+                    className="my-0"
+                  />
+                </div>
+                <div className="lg:col-span-7">
+                  <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
+                    Featured {city} project
+                  </p>
+                  <h2 className="mt-2 font-display text-3xl font-semibold text-ink">{project.name}</h2>
+                  {project.paragraphs.map((p) => (
+                    <p key={p.slice(0, 40)} className="mt-4 text-base leading-8 text-muted">
+                      {p}
+                    </p>
+                  ))}
+                  <Link
+                    to={project.href}
+                    className="mt-4 inline-flex min-h-10 items-center gap-1.5 font-sans text-sm font-semibold text-pfeifer no-underline hover:underline"
+                  >
+                    <span>See how we built it</span>
+                    <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            ) : null}
             <div className="grid gap-10 md:grid-cols-2">
               {localSections.map((sec) => (
                 <article key={sec.heading} className="border-t-2 border-pfeifer/70 pt-5">
