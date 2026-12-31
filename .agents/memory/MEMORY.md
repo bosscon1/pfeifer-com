@@ -7,3 +7,4 @@
 
 - [Pfeifer photo permission](pfeifer-photo-permission.md) — website and user-uploaded project photos are cleared; don't ask again
 - [Pfeifer page speed](pfeifer-page-speed.md) — keep article data out of entry bundle; compare Lighthouse medians
+- [Pfeifer town priorities](pfeifer-town-priorities.md) — tier 1: Peachtree City, Fayetteville, Senoia, Newnan; tier 2: Sharpsburg, Tyrone
