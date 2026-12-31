@@ -7,9 +7,9 @@ describe("built-in redirects list", () => {
   const text = readFileSync(new URL("../../public/.htaccess", import.meta.url), "utf8");
   const list = parseHtaccessRedirects(text);
 
-  it("lists every 301 rule except https, www and trailing slash", () => {
+  it("lists every 301 rule except https, www, other domains and trailing slash", () => {
     const rules = text.split("\n").filter((l) => /^(Redirect 301|RewriteRule .*R=301)/.test(l));
-    assert.equal(list.length, rules.length - 3);
+    assert.equal(list.length, rules.length - 4);
     assert.equal(list.length, 63);
     assert.deepEqual(list.find((r) => r.from === "/home/"), { from: "/home/", to: "/", pattern: false });
     assert.equal(list.find((r) => r.from === "/decks/")?.to, "/decks-by-pfeifer/");

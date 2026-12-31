@@ -154,6 +154,8 @@ export function BeforeAfterSlider({
             {...responsiveImage(afterUrl, "(min-width: 768px) 700px, 100vw")}
             loading="lazy"
             alt={resolvedAfter.alt || after.label}
+            width={1200}
+            height={900}
             decoding="async"
             draggable={false}
             style={{
@@ -171,6 +173,8 @@ export function BeforeAfterSlider({
               {...responsiveImage(beforeUrl, "(min-width: 768px) 700px, 100vw")}
               loading="lazy"
               alt={resolvedBefore.alt || before.label}
+              width={1200}
+              height={900}
               decoding="async"
               draggable={false}
               style={{

@@ -36,7 +36,6 @@ const companyLinks: NavLinkItem[] = [
   },
   { href: "/frequently-asked-questions/", label: "FAQs" },
   { href: "/employment/", label: "Employment" },
-  { href: "/login/", label: "Staff admin sign in", dividerBefore: true },
 ];
 // Same order as the Services menu; galleries without a Services entry come last.
 const portfolioLinks: NavLinkItem[] = [

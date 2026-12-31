@@ -7,6 +7,7 @@ import {
 } from "@/components/inline-photos-provider";
 import { useStaffSession } from "@/components/staff-admin-bar";
 import type { InlinePhotoAspect, InlinePhotoSlotId } from "@/lib/inline-photos";
+import { readableAlt } from "@/lib/image-alt";
 import { responsiveImage } from "@/lib/responsive-image";
 
 // Staff only, so visitors never download it.
@@ -59,7 +60,7 @@ export function InlinePhotoPlaceholder({
         >
           <img
             {...responsiveImage(imgUrl, "(min-width: 768px) 560px, 100vw")}
-            alt={resolved?.alt || label}
+            alt={readableAlt(resolved?.alt) ?? label}
             width={1200}
             height={aspect === "16/9" ? 675 : aspect === "1/1" ? 1200 : 900}
             loading="lazy"

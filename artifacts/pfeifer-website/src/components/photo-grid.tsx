@@ -167,6 +167,8 @@ export function PhotoGrid({
                       <img
                         {...responsiveImage(item.src, "(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw")}
                         alt={item.alt}
+                        width={1200}
+                        height={900}
                         loading="lazy"
                         decoding="async"
                         className="block w-full"
@@ -193,6 +195,8 @@ export function PhotoGrid({
                     <img
                       {...responsiveImage(item.src, "(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw")}
                       alt={item.alt}
+                      width={1200}
+                      height={750}
                       loading="lazy"
                       className="aspect-16/10 w-full object-cover"
                     />

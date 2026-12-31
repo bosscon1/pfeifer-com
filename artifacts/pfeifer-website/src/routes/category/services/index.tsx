@@ -28,7 +28,7 @@ function ServicesIndex() {
         <div className="grid gap-6 sm:grid-cols-2">
           {SERVICES.map((s) => (
             <Link key={s.href} to={s.href} className="flex gap-4 border border-line p-4 no-underline">
-              <img {...responsiveImage(s.image, "112px")} alt="" loading="lazy" className="size-28 shrink-0 object-cover" />
+              <img {...responsiveImage(s.image, "112px")} alt={s.title} width={112} height={112} loading="lazy" className="size-28 shrink-0 object-cover" />
               <div>
                 <h2 className="font-display text-2xl text-ink">{s.title}</h2>
                 <p className="mt-2 text-sm text-muted">{s.blurb}</p>

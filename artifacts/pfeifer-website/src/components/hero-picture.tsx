@@ -14,6 +14,8 @@ export function HeroPicture({ src, alt, style }: { src: string; alt: string; sty
         srcSet={image.srcSet}
         src={image.src}
         alt={alt}
+        width={1600}
+        height={900}
         fetchPriority="high"
         style={style}
         className="absolute inset-0 size-full object-cover"

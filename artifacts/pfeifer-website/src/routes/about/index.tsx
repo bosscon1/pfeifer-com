@@ -66,9 +66,9 @@ function About() {
           clients, commercial and industrial customers, and government municipalities.
         </p>
         <p className="mt-5 leading-relaxed text-muted">
-          Recognized among the top 500 building companies nationally by several trade magazines,
-          Pfeifer Building Company has received multiple awards for excellence in construction and
-          customer service.
+          Pfeifer Building Company was listed in Qualified Remodeler magazine’s Top 500 for eight
+          consecutive years through 2013, and has received multiple awards for excellence in
+          construction and customer service.
         </p>
       </article>
       <section className="bg-cream py-16">

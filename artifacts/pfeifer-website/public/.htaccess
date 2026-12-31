@@ -15,6 +15,11 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.pfeiferbuild\.com$ [NC]
 RewriteRule ^ https://pfeiferbuild.com%{REQUEST_URI} [L,R=301]
 
+# Our other domains that showed a copy of the site. .well-known stays for certificate renewal.
+RewriteCond %{HTTP_HOST} ^(www\.)?(pfeiferbuildingco|pfeiferservices)\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://pfeiferbuild.com%{REQUEST_URI} [L,R=301]
+
 # Smaller copies of uploaded photos, made the first time they are asked for
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^uploads/w/(480|828|1200|1600)/((?:uploads|images)/[A-Za-z0-9_./-]+)\.webp$ /api/bridge/image.php?w=$1&src=$2 [END]

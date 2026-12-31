@@ -145,7 +145,7 @@ function Home() {
               to="/about/"
               className="mt-6 inline-flex min-h-11 items-center gap-2 font-sans text-sm font-bold uppercase tracking-wide text-pfeifer no-underline"
             >
-              READ MORE <ArrowRight className="size-4" />
+              READ OUR STORY <ArrowRight className="size-4" />
             </Link>
           </div>
         </div>
@@ -175,7 +175,9 @@ function Home() {
               >
                 <img
                   {...responsiveImage(serviceImages[s.href] || s.image, "(min-width: 1024px) 368px, (min-width: 640px) 50vw, 100vw")}
-                  alt=""
+                  alt={s.title}
+                  width={1200}
+                  height={750}
                   loading="lazy"
                   decoding="async"
                   className="aspect-16/10 w-full object-cover"

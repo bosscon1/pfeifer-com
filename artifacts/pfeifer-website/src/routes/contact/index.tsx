@@ -15,7 +15,7 @@ const GOOGLE_MAPS_EMBED_SRC =
 export const Route = createFileRoute("/contact/")({
   head: () =>
     routeHead({
-      title: "Get in Touch",
+      title: "Contact Pfeifer Building Company | Tyrone, GA",
       description:
         "Contact Pfeifer Building Company in Tyrone, GA. Call 770-487-1380 or email office@pfeiferbuild.com.",
       path: "/contact/",

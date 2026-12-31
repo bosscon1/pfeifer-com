@@ -1,3 +1,4 @@
+import { readableAlt } from "@/lib/image-alt";
 import { Link } from "@tanstack/react-router";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { CtaBand } from "@/components/cta-band";
@@ -75,7 +76,7 @@ function renderBlock(block: ArticleBlock, idx: number, articleHref: string, proj
       <InlinePhotoPlaceholder
         key={idx}
         slotId={block.slotId ?? articlePhotoSlotId(articleHref, idx)}
-        label={block.label}
+        label={readableAlt(block.label) ?? projectName}
         reference={block.reference}
       />
     );
@@ -112,7 +113,7 @@ function renderBlock(block: ArticleBlock, idx: number, articleHref: string, proj
         <InlinePhotoPlaceholder
           key={`${photo.reference}-${i}`}
           slotId={articlePhotoSlotId(articleHref, idx, i)}
-          label={photo.label}
+          label={readableAlt(photo.label) ?? projectName}
           reference={photo.reference}
           className="my-0"
         />
