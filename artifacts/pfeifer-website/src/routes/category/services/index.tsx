@@ -8,7 +8,7 @@ import { SERVICES } from "@/data/site";
 export const Route = createFileRoute("/category/services/")({
   head: () =>
     routeHead({
-      title: "Services offered by Pfeifer",
+      title: "Remodeling and Building Services We Offer | Pfeifer",
       description: "Decks, kitchens, baths, garages, additions, basements, and commercial construction in Fayette and Coweta Counties.",
       path: "/category/services/",
     }),

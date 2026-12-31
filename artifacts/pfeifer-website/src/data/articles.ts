@@ -2,6 +2,7 @@ import { MORE_ARTICLES } from "@/data/more-articles";
 import { CATALOG_ARTICLES } from "@/data/catalog-articles";
 import { RECENT_ARTICLES } from "@/data/recent-articles";
 import { ARTICLE_META } from "@/data/article-meta";
+import { SEARCH_TITLES } from "@/data/search-titles";
 import { VERBATIM_BLOG_CONTENT } from "@/data/verbatim-blog-content";
 import type { Article } from "@/data/article-types";
 
@@ -395,6 +396,7 @@ export const ARTICLES: Article[] = [
           blocks: verbatim.blocks,
         }
       : {}),
+    titleTag: SEARCH_TITLES[a.href] ?? a.titleTag,
     publishedAt: a.publishedAt ?? meta?.publishedAt,
     tags: a.tags ?? meta?.tags,
     inBlog: a.inBlog ?? meta?.inBlog ?? true,

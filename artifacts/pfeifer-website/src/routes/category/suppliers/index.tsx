@@ -15,7 +15,7 @@ const posts = [
 export const Route = createFileRoute("/category/suppliers/")({
   head: () =>
     routeHead({
-      title: "Suppliers",
+      title: "Decking Suppliers & Materials We Use: Trex, KDAT | Pfeifer",
       description: "Suppliers, brands, and products Pfeifer Building Company uses on Fayette and Coweta jobs — decking, rails, and more.",
       path: "/category/suppliers/",
     }),

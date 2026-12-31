@@ -6537,7 +6537,7 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       },
       {
         "type": "paragraph",
-        "text": "Hiring a local contractor offers advantages that go far beyond convenience. Pfeifer Building Company has been part of the Fayette and Coweta County community for more than three decades, and their roots in the area shape everything they do. For homeowners seeking reliability, accountability, and quality, working with a local contractor is the best choice."
+        "text": "Hiring a local contractor offers advantages that go far beyond convenience. Pfeifer Building Company has been part of the Fayette and Coweta County community for nearly three decades, and their roots in the area shape everything they do. For homeowners seeking reliability, accountability, and quality, working with a local contractor is the best choice."
       },
       {
         "type": "paragraph",
