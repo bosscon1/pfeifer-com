@@ -56,3 +56,17 @@ mtime_ms = 1798746620926
 storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:7ffdfe48-8b70-4c94-bbb8-261db43c80b9/47e01f7a-b90f-412d-849d-a30646ffe22f/19f398d7-2634-4c10-b08f-4e8911f3e5c7"
 storage_version_token = "1798746621371231"
 content_type = "image/webp"
+
+[[outputs]]
+id = "10CtMe5c2fr64uEd1p3kw"
+uri = "file://attached_assets/blurred-balcony/blurred-balcony-photo.zip"
+type = "unspecified"
+title = "Blurred balcony photo (2 files to upload)"
+description = "Full photo and thumbnail, same filenames as the live ones"
+logical_id = "75addd78-38c9-45d5-8275-0b649343fa14"
+content_hash = "sha256:0085c5750a11b8ffcffde1b9ecda3e6833ec681098173ac2f265c6c6f225f9ea"
+size = 739253
+mtime_ms = 1798746799028
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:7ffdfe48-8b70-4c94-bbb8-261db43c80b9/75addd78-38c9-45d5-8275-0b649343fa14/a4e4c397-98fd-41c2-b8f6-f07cab8148a8"
+storage_version_token = "1798746800031756"
+content_type = "application/octet-stream"
