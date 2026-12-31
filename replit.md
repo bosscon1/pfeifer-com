@@ -52,6 +52,7 @@ The public Pfeifer Building Company website for homeowners and commercial client
 ## Gotchas
 
 - Pushing to GitHub `main` publishes straight to the live site (`.github/workflows/deploy-live.yml`), so push only with the user's OK. The test site is being retired. SiteGround blocks the FAQ download from GitHub, so refresh `src/data/faqs-seed.json` (`scripts/fetch-faqs.mjs`), `src/data/inline-photos-seed.json` (`scripts/fetch-inline-photos.mjs`) and `src/data/heroes-seed.json` (`scripts/fetch-page-heroes.mjs`) from the live site before pushing.
+- Project photos added to `public/images` must carry the watermark, like uploads: run `node scripts/watermark-images.mjs <files>` once per new photo, first.
 - After adding or replacing a picture in `public/images`, run `scripts/make-image-sizes.sh` and commit the WebP copies. Uploads get theirs on the server (`api/bridge/image.php`).
 - Do not import `@/data/articles` at the top of a route file; use `loadArticle`, or every visitor downloads all article text.
 - After sitemap changes, build, run `scripts/make-llms.mjs` and commit `public/llms.txt`.
