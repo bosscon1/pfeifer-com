@@ -71,7 +71,6 @@ import { Route as JbAutowerksInTyroneIndexRouteImport } from './routes/jb-autowe
 import { Route as KitchenDesignIndexRouteImport } from './routes/kitchen-design/index'
 import { Route as KitchenIslandsIndexRouteImport } from './routes/kitchen-islands/index'
 import { Route as KitchenRemodeling2IndexRouteImport } from './routes/kitchen-remodeling-2/index'
-import { Route as KitchenRemodelingIndexRouteImport } from './routes/kitchen-remodeling/index'
 import { Route as KitchensIndexRouteImport } from './routes/kitchens/index'
 import { Route as LaundryRoomDesignIndexRouteImport } from './routes/laundry-room-design/index'
 import { Route as LightingDesignIndexRouteImport } from './routes/lighting-design/index'
@@ -100,7 +99,6 @@ import { Route as PoppingTheTopIndexRouteImport } from './routes/popping-the-top
 import { Route as PrivacyPolicyIndexRouteImport } from './routes/privacy-policy/index'
 import { Route as RefugeInKedronHillsIndexRouteImport } from './routes/refuge-in-kedron-hills/index'
 import { Route as RemodelTimelineWhatToExpectIndexRouteImport } from './routes/remodel-timeline-what-to-expect/index'
-import { Route as ResidentialRemodelingIndexRouteImport } from './routes/residential-remodeling/index'
 import { Route as ScreenedAndCoveredPorchIndexRouteImport } from './routes/screened-and-covered-porch/index'
 import { Route as ScreenedInPorchesIndexRouteImport } from './routes/screened-in-porches/index'
 import { Route as SecondStoryAdditionIndexRouteImport } from './routes/second-story-addition/index'
@@ -467,11 +465,6 @@ const KitchenRemodeling2IndexRoute = KitchenRemodeling2IndexRouteImport.update({
   path: '/kitchen-remodeling-2/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const KitchenRemodelingIndexRoute = KitchenRemodelingIndexRouteImport.update({
-  id: '/kitchen-remodeling/',
-  path: '/kitchen-remodeling/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const KitchensIndexRoute = KitchensIndexRouteImport.update({
   id: '/kitchens/',
   path: '/kitchens/',
@@ -622,12 +615,6 @@ const RemodelTimelineWhatToExpectIndexRoute =
   RemodelTimelineWhatToExpectIndexRouteImport.update({
     id: '/remodel-timeline-what-to-expect/',
     path: '/remodel-timeline-what-to-expect/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ResidentialRemodelingIndexRoute =
-  ResidentialRemodelingIndexRouteImport.update({
-    id: '/residential-remodeling/',
-    path: '/residential-remodeling/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ScreenedAndCoveredPorchIndexRoute =
@@ -890,7 +877,6 @@ export interface FileRoutesByFullPath {
   '/kitchen-design/': typeof KitchenDesignIndexRoute
   '/kitchen-islands/': typeof KitchenIslandsIndexRoute
   '/kitchen-remodeling-2/': typeof KitchenRemodeling2IndexRoute
-  '/kitchen-remodeling/': typeof KitchenRemodelingIndexRoute
   '/kitchens/': typeof KitchensIndexRoute
   '/laundry-room-design/': typeof LaundryRoomDesignIndexRoute
   '/lighting-design/': typeof LightingDesignIndexRoute
@@ -919,7 +905,6 @@ export interface FileRoutesByFullPath {
   '/privacy-policy/': typeof PrivacyPolicyIndexRoute
   '/refuge-in-kedron-hills/': typeof RefugeInKedronHillsIndexRoute
   '/remodel-timeline-what-to-expect/': typeof RemodelTimelineWhatToExpectIndexRoute
-  '/residential-remodeling/': typeof ResidentialRemodelingIndexRoute
   '/screened-and-covered-porch/': typeof ScreenedAndCoveredPorchIndexRoute
   '/screened-in-porches/': typeof ScreenedInPorchesIndexRoute
   '/second-story-addition/': typeof SecondStoryAdditionIndexRoute
@@ -1021,7 +1006,6 @@ export interface FileRoutesByTo {
   '/kitchen-design': typeof KitchenDesignIndexRoute
   '/kitchen-islands': typeof KitchenIslandsIndexRoute
   '/kitchen-remodeling-2': typeof KitchenRemodeling2IndexRoute
-  '/kitchen-remodeling': typeof KitchenRemodelingIndexRoute
   '/kitchens': typeof KitchensIndexRoute
   '/laundry-room-design': typeof LaundryRoomDesignIndexRoute
   '/lighting-design': typeof LightingDesignIndexRoute
@@ -1050,7 +1034,6 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyIndexRoute
   '/refuge-in-kedron-hills': typeof RefugeInKedronHillsIndexRoute
   '/remodel-timeline-what-to-expect': typeof RemodelTimelineWhatToExpectIndexRoute
-  '/residential-remodeling': typeof ResidentialRemodelingIndexRoute
   '/screened-and-covered-porch': typeof ScreenedAndCoveredPorchIndexRoute
   '/screened-in-porches': typeof ScreenedInPorchesIndexRoute
   '/second-story-addition': typeof SecondStoryAdditionIndexRoute
@@ -1153,7 +1136,6 @@ export interface FileRoutesById {
   '/kitchen-design/': typeof KitchenDesignIndexRoute
   '/kitchen-islands/': typeof KitchenIslandsIndexRoute
   '/kitchen-remodeling-2/': typeof KitchenRemodeling2IndexRoute
-  '/kitchen-remodeling/': typeof KitchenRemodelingIndexRoute
   '/kitchens/': typeof KitchensIndexRoute
   '/laundry-room-design/': typeof LaundryRoomDesignIndexRoute
   '/lighting-design/': typeof LightingDesignIndexRoute
@@ -1182,7 +1164,6 @@ export interface FileRoutesById {
   '/privacy-policy/': typeof PrivacyPolicyIndexRoute
   '/refuge-in-kedron-hills/': typeof RefugeInKedronHillsIndexRoute
   '/remodel-timeline-what-to-expect/': typeof RemodelTimelineWhatToExpectIndexRoute
-  '/residential-remodeling/': typeof ResidentialRemodelingIndexRoute
   '/screened-and-covered-porch/': typeof ScreenedAndCoveredPorchIndexRoute
   '/screened-in-porches/': typeof ScreenedInPorchesIndexRoute
   '/second-story-addition/': typeof SecondStoryAdditionIndexRoute
@@ -1286,7 +1267,6 @@ export interface FileRouteTypes {
     | '/kitchen-design/'
     | '/kitchen-islands/'
     | '/kitchen-remodeling-2/'
-    | '/kitchen-remodeling/'
     | '/kitchens/'
     | '/laundry-room-design/'
     | '/lighting-design/'
@@ -1315,7 +1295,6 @@ export interface FileRouteTypes {
     | '/privacy-policy/'
     | '/refuge-in-kedron-hills/'
     | '/remodel-timeline-what-to-expect/'
-    | '/residential-remodeling/'
     | '/screened-and-covered-porch/'
     | '/screened-in-porches/'
     | '/second-story-addition/'
@@ -1417,7 +1396,6 @@ export interface FileRouteTypes {
     | '/kitchen-design'
     | '/kitchen-islands'
     | '/kitchen-remodeling-2'
-    | '/kitchen-remodeling'
     | '/kitchens'
     | '/laundry-room-design'
     | '/lighting-design'
@@ -1446,7 +1424,6 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/refuge-in-kedron-hills'
     | '/remodel-timeline-what-to-expect'
-    | '/residential-remodeling'
     | '/screened-and-covered-porch'
     | '/screened-in-porches'
     | '/second-story-addition'
@@ -1548,7 +1525,6 @@ export interface FileRouteTypes {
     | '/kitchen-design/'
     | '/kitchen-islands/'
     | '/kitchen-remodeling-2/'
-    | '/kitchen-remodeling/'
     | '/kitchens/'
     | '/laundry-room-design/'
     | '/lighting-design/'
@@ -1577,7 +1553,6 @@ export interface FileRouteTypes {
     | '/privacy-policy/'
     | '/refuge-in-kedron-hills/'
     | '/remodel-timeline-what-to-expect/'
-    | '/residential-remodeling/'
     | '/screened-and-covered-porch/'
     | '/screened-in-porches/'
     | '/second-story-addition/'
@@ -1680,7 +1655,6 @@ export interface RootRouteChildren {
   KitchenDesignIndexRoute: typeof KitchenDesignIndexRoute
   KitchenIslandsIndexRoute: typeof KitchenIslandsIndexRoute
   KitchenRemodeling2IndexRoute: typeof KitchenRemodeling2IndexRoute
-  KitchenRemodelingIndexRoute: typeof KitchenRemodelingIndexRoute
   KitchensIndexRoute: typeof KitchensIndexRoute
   LaundryRoomDesignIndexRoute: typeof LaundryRoomDesignIndexRoute
   LightingDesignIndexRoute: typeof LightingDesignIndexRoute
@@ -1709,7 +1683,6 @@ export interface RootRouteChildren {
   PrivacyPolicyIndexRoute: typeof PrivacyPolicyIndexRoute
   RefugeInKedronHillsIndexRoute: typeof RefugeInKedronHillsIndexRoute
   RemodelTimelineWhatToExpectIndexRoute: typeof RemodelTimelineWhatToExpectIndexRoute
-  ResidentialRemodelingIndexRoute: typeof ResidentialRemodelingIndexRoute
   ScreenedAndCoveredPorchIndexRoute: typeof ScreenedAndCoveredPorchIndexRoute
   ScreenedInPorchesIndexRoute: typeof ScreenedInPorchesIndexRoute
   SecondStoryAdditionIndexRoute: typeof SecondStoryAdditionIndexRoute
@@ -2185,13 +2158,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KitchenRemodeling2IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/kitchen-remodeling/': {
-      id: '/kitchen-remodeling/'
-      path: '/kitchen-remodeling'
-      fullPath: '/kitchen-remodeling/'
-      preLoaderRoute: typeof KitchenRemodelingIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/kitchens/': {
       id: '/kitchens/'
       path: '/kitchens'
@@ -2386,13 +2352,6 @@ declare module '@tanstack/react-router' {
       path: '/remodel-timeline-what-to-expect'
       fullPath: '/remodel-timeline-what-to-expect/'
       preLoaderRoute: typeof RemodelTimelineWhatToExpectIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/residential-remodeling/': {
-      id: '/residential-remodeling/'
-      path: '/residential-remodeling'
-      fullPath: '/residential-remodeling/'
-      preLoaderRoute: typeof ResidentialRemodelingIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/screened-and-covered-porch/': {
@@ -2721,7 +2680,6 @@ const rootRouteChildren: RootRouteChildren = {
   KitchenDesignIndexRoute: KitchenDesignIndexRoute,
   KitchenIslandsIndexRoute: KitchenIslandsIndexRoute,
   KitchenRemodeling2IndexRoute: KitchenRemodeling2IndexRoute,
-  KitchenRemodelingIndexRoute: KitchenRemodelingIndexRoute,
   KitchensIndexRoute: KitchensIndexRoute,
   LaundryRoomDesignIndexRoute: LaundryRoomDesignIndexRoute,
   LightingDesignIndexRoute: LightingDesignIndexRoute,
@@ -2754,7 +2712,6 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyIndexRoute: PrivacyPolicyIndexRoute,
   RefugeInKedronHillsIndexRoute: RefugeInKedronHillsIndexRoute,
   RemodelTimelineWhatToExpectIndexRoute: RemodelTimelineWhatToExpectIndexRoute,
-  ResidentialRemodelingIndexRoute: ResidentialRemodelingIndexRoute,
   ScreenedAndCoveredPorchIndexRoute: ScreenedAndCoveredPorchIndexRoute,
   ScreenedInPorchesIndexRoute: ScreenedInPorchesIndexRoute,
   SecondStoryAdditionIndexRoute: SecondStoryAdditionIndexRoute,

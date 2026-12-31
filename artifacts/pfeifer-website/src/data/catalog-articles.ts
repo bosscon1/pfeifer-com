@@ -473,7 +473,7 @@ export const CATALOG_ARTICLES: Article[] = [
   }),
   post({
     href: "/home-addition/",
-    title: "Home Addition",
+    title: "Planning a Home Addition",
     date: "November 28, 2025",
     excerpt: "More house on the lot you already own — if the setbacks and the foundation agree.",
     lede: "An addition is a small new house tied into an old one. Sequence matters.",
@@ -483,7 +483,7 @@ export const CATALOG_ARTICLES: Article[] = [
       s("Start on site", "We walk the lot before we love a footprint. Permits in Fayette and Coweta are part of the job. The service page is the overview; this is the short version."),
     ],
     related: [
-      { href: "/home-addition-contractor/", label: "Home additions" },
+      { href: "/home-addition-contractor/", label: "Home addition builders" },
       { href: "/home-addition-vs-buying/", label: "Addition vs. buying" },
     ],
   }),
@@ -729,24 +729,9 @@ export const CATALOG_ARTICLES: Article[] = [
     ],
   }),
   post({
-    href: "/residential-remodeling/",
-    title: "Residential Remodeling",
-    date: "September 28, 2025",
-    excerpt: "Kitchens, baths, additions, and the rest of the house — one GC.",
-    lede: "Residential remodeling is most of the calendar. Commercial is the rest.",
-    tags: ["how-to", "kitchens"],
-    sections: [
-      s("The work", "Decks, porches, kitchens, baths, garages, additions, basements, full-home. Fixed-price or cost-plus options. Permits. A punch list that actually closes."),
-      s("Where", "Fayette and Coweta only. If that is your house, start on get-started or call the office."),
-    ],
-    related: [
-      { href: "/category/services/", label: "Services" },
-      { href: "/contact/", label: "Get started" },
-    ],
-  }),
-  post({
     href: "/detached-garage/",
-    title: "Detached Garage",
+    title: "Planning a Detached Garage",
+    titleTag: "Planning a Detached Garage: Permits and Timing",
     date: "September 26, 2025",
     excerpt: "A building in the yard with its own permit and its own roof.",
     lede: "Short version of the detached-garage conversation we have every week.",
@@ -756,7 +741,7 @@ export const CATALOG_ARTICLES: Article[] = [
       s("Longer reads", "Detached garages service page, building a garage, attached vs. detached. This slug exists because the old site used it."),
     ],
     related: [
-      { href: "/detached-garages/", label: "Detached garages" },
+      { href: "/detached-garages/", label: "Detached garage builders" },
       { href: "/attached-vs-detached/", label: "Attached vs. detached" },
     ],
   }),
@@ -806,22 +791,6 @@ export const CATALOG_ARTICLES: Article[] = [
     related: [
       { href: "/bathroom-remodels/", label: "Bathroom remodels" },
       { href: "/walk-in-shower-vs-tub/", label: "Walk-in vs. tub" },
-    ],
-  }),
-  post({
-    href: "/kitchen-remodeling/",
-    title: "Kitchen Remodeling",
-    date: "September 12, 2025",
-    excerpt: "The 2025 kitchen note — same shop, same counties, same punch list.",
-    lede: "We have more than one kitchen article because people search more than one phrase. The job is the same.",
-    tags: ["kitchens", "how-to"],
-    sections: [
-      s("What we do", "Cabinets, counters, tile, lighting, and opening a wall when the structure allows. Fixed-price or cost-plus contracts. Fayette and Coweta."),
-      s("Where to go next", "Kitchens service page, kitchen remodeling (2026), functional kitchen, islands. Pick the one that matches the question. Then call."),
-    ],
-    related: [
-      { href: "/kitchens/", label: "Kitchens" },
-      { href: "/kitchen-remodeling-2/", label: "Kitchen remodeling (2026)" },
     ],
   }),
   post({

@@ -208,7 +208,7 @@ export const RECENT_ARTICLES: Article[] = [
     related: [
       { href: "/kitchens/", label: "Kitchen remodels" },
       { href: "/open-concept-kitchen/", label: "Open concept kitchen" },
-      { href: "/residential-remodeling/", label: "Residential remodeling" },
+      { href: "/transparent-pricing/", label: "Transparent pricing" },
     ],
   },
   {

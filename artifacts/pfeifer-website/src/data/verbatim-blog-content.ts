@@ -1743,7 +1743,7 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
     ]
   },
   "/detached-garage/": {
-    "title": "Detached Garage",
+    "title": "Planning a Detached Garage",
     "blocks": [
       {
         "type": "heading",
@@ -2495,7 +2495,7 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
     ]
   },
   "/home-addition/": {
-    "title": "Home Addition",
+    "title": "Planning a Home Addition",
     "blocks": [
       {
         "type": "photo",
@@ -3038,7 +3038,31 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
         "text": "One thing we are straightforward about with our clients: supply chain timelines for cabinetry and appliances have to be factored in before the first nail is pulled. We do not start demolition until we know your cabinets are ordered and have a firm delivery window. Starting demo without materials staged is one of the most common ways kitchen projects drag on longer than they should."
       },
       {
+        "type": "heading",
+        "level": 2,
+        "text": "Kitchen Remodeling Trends"
+      },
+      {
+        "type": "photo",
+        "label": "2020-11-18 14.31.44",
+        "reference": "2025/02/2020-11-18-14.31.44-1-scaled.jpg",
+        "slotId": "article-kitchen-remodeling-1"
+      },
+      {
         "type": "paragraph",
+        "text": "One of the strongest trends is the use of open layouts. Families want kitchens that flow naturally into living and dining spaces. By removing walls and using large islands as gathering points, homeowners create spaces that feel larger and more inviting. Pfeifer Building Company designs kitchens with these modern layouts in mind, ensuring that traffic flows smoothly while still allowing for plenty of storage and work surfaces."
+      },
+      {
+        "type": "paragraph",
+        "text": "Another trend is the rise of custom cabinetry. Instead of settling for standard options, homeowners are choosing cabinets that maximize every inch of space. Features such as pull-out shelves, hidden storage, and soft-close drawers combine convenience with elegance. Pfeifer partners with leading cabinet makers to provide designs that are as functional as they are stylish."
+      },
+      {
+        "type": "paragraph",
+        "text": "Finally, finishes are becoming more personalized. Matte black hardware, farmhouse sinks, and energy-efficient appliances are making their way into more kitchens. With Pfeifer’s guidance, homeowners can combine timeless design with modern features to create a space that is both beautiful and practical. By staying ahead of trends and focusing on quality, Pfeifer Building Company helps transform kitchens into stunning, functional spaces that increase home value and daily enjoyment."
+      },
+      {
+        "type": "heading",
+        "level": 2,
         "text": "Why Local Experience Matters"
       },
       {
@@ -3052,55 +3076,6 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       {
         "type": "paragraph",
         "text": "Ready to get started? Call Pfeifer Building Company at 770.487.1380 or visit pfeiferbuild.com to schedule your free consultation. Serving Fayette and Coweta Counties since 1997."
-      }
-    ]
-  },
-  "/kitchen-remodeling/": {
-    "title": "Kitchen Remodeling",
-    "blocks": [
-      {
-        "type": "heading",
-        "level": 2,
-        "text": "Kitchen Remodeling Trends"
-      },
-      {
-        "type": "photo",
-        "label": "2020-11-18 14.31.44",
-        "reference": "2025/02/2020-11-18-14.31.44-1-scaled.jpg"
-      },
-      {
-        "type": "heading",
-        "level": 2,
-        "text": "Kitchen Remodeling Trends for Fayette and Coweta County Homes"
-      },
-      {
-        "type": "paragraph",
-        "text": "The kitchen is often called the heart of the home, and remodeling this space is one of the most effective ways to refresh and modernize a property. Homeowners in Fayette and Coweta Counties are embracing new trends that balance style, function, and durability. Pfeifer Building Company has years of experience working with top cabinet manufacturers, tile suppliers, and countertop fabricators, making them the perfect partner for bringing these trends to life."
-      },
-      {
-        "type": "paragraph",
-        "text": "One of the strongest trends is the use of open layouts. Families want kitchens that flow naturally into living and dining spaces. By removing walls and using large islands as gathering points, homeowners create spaces that feel larger and more inviting. Pfeifer Building Company designs kitchens with these modern layouts in mind, ensuring that traffic flows smoothly while still allowing for plenty of storage and work surfaces."
-      },
-      {
-        "type": "paragraph",
-        "text": "Another trend is the rise of custom cabinetry. Instead of settling for standard options, homeowners are choosing cabinets that maximize every inch of space. Features such as pull-out shelves, hidden storage, and soft-close drawers combine convenience with elegance. Pfeifer partners with leading cabinet makers to provide designs that are as functional as they are stylish."
-      },
-      {
-        "type": "paragraph",
-        "text": "Countertops are also evolving. Natural stone remains popular, but many homeowners are exploring engineered quartz for its durability and low maintenance. Paired with bold tile backsplashes, countertops become a focal point of the kitchen. Pfeifer Building Company works closely with local suppliers to source the best materials, ensuring that each kitchen remodel meets the homeowner’s vision."
-      },
-      {
-        "type": "paragraph",
-        "text": "Finally, finishes are becoming more personalized. Matte black hardware, farmhouse sinks, and energy-efficient appliances are making their way into more kitchens. With Pfeifer’s guidance, homeowners can combine timeless design with modern features to create a space that is both beautiful and practical. By staying ahead of trends and focusing on quality, Pfeifer Building Company helps transform kitchens into stunning, functional spaces that increase home value and daily enjoyment."
-      },
-      {
-        "type": "heading",
-        "level": 2,
-        "text": "Recent Kitchen Remodels"
-      },
-      {
-        "type": "paragraph",
-        "text": "See our work!"
       }
     ]
   },
@@ -5034,60 +5009,6 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
       {
         "type": "paragraph",
         "text": "Write out your project scope in plain language and separate your must-haves from your nice-to-haves. Then ask for a phase-by-phase schedule before you sign anything. That one step will make the entire home remodel timeline easier to understand and manage."
-      }
-    ]
-  },
-  "/residential-remodeling/": {
-    "title": "Residential Remodeling",
-    "blocks": [
-      {
-        "type": "heading",
-        "level": 2,
-        "text": "Transparent Pricing in Residential Remodeling"
-      },
-      {
-        "type": "photo",
-        "label": "2019-10-04 14.48.35",
-        "reference": "2025/02/2019-10-04-14.48.35-scaled.jpg"
-      },
-      {
-        "type": "heading",
-        "level": 2,
-        "text": "Understanding Transparent Pricing in Residential Remodeling"
-      },
-      {
-        "type": "paragraph",
-        "text": "Remodeling a home is a significant investment, and homeowners often worry about unexpected costs. Transparent pricing is the best way to ensure that a project stays on budget and that clients remain comfortable throughout the process. Pfeifer Building Company offers both fixed-price and cost-plus contracts to provide complete clarity from start to finish."
-      },
-      {
-        "type": "paragraph",
-        "text": "With a fixed-price contract, you know the full cost before work begins. With a cost-plus contract, the homeowner pays the actual cost of labor and materials, plus a clearly defined fee for the contractor’s overhead and profit, with receipts and invoices shared along the way. We’ll help you choose the contract option that fits your project."
-      },
-      {
-        "type": "paragraph",
-        "text": "This approach also builds trust. Homeowners appreciate knowing that their contractor is not cutting corners to save money. Instead, Pfeifer Building Company has every incentive to select the best materials and skilled trades because the costs are clearly documented. Clients benefit from high-quality workmanship while staying in control of their budget."
-      },
-      {
-        "type": "paragraph",
-        "text": "Another advantage of transparent pricing is flexibility. If a homeowner decides to upgrade finishes or add features mid-project, the cost adjustment is straightforward. Pfeifer provides updated estimates quickly, so there are no surprises later. This open communication keeps projects moving smoothly and reduces stress."
-      },
-      {
-        "type": "paragraph",
-        "text": "Homeowners in Fayette and Coweta Counties consistently praise Pfeifer’s transparent approach. By eliminating confusion and focusing on honesty, the company has built a reputation for reliability and fairness. Transparent pricing not only protects the client’s investment but also reinforces Pfeifer’s commitment to long-term customer satisfaction."
-      },
-      {
-        "type": "heading",
-        "level": 2,
-        "text": "Recent Project"
-      },
-      {
-        "type": "paragraph",
-        "text": "See our work!"
-      },
-      {
-        "type": "photo",
-        "label": "Residential Remodeling — Project photo 2",
-        "reference": "2025/02/20171122_121842-570x1024.jpg"
       }
     ]
   },

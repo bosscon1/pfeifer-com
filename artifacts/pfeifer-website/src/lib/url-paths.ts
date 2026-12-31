@@ -71,6 +71,8 @@ export const SEEDED_REDIRECTS: { from: string; to: string }[] = [
   { from: "/newnan/", to: "/newnan-ga/" },
   { from: "/portfolio/", to: "/before-and-after/" },
   { from: "/services2/", to: "/category/services/" },
+  { from: "/residential-remodeling/", to: "/transparent-pricing/" },
+  { from: "/kitchen-remodeling/", to: "/kitchen-remodeling-2/" },
   { from: "/gallery/", to: "/category/services/" },
   { from: "/our-work/", to: "/category/services/" },
   { from: "/feed/", to: "/blog/" },

@@ -84,6 +84,10 @@ RewriteRule ^services2(?:/|$)(.*)$ /category/services/ [R=301,L]
 # The old WordPress logo file
 RewriteRule ^wp-content/uploads/2025/03/cropped-Pfeifer-Blue-Logo-2025\.png$ /images/logo.png [R=301,L]
 
+# Pages merged into another page
+RewriteRule ^residential-remodeling(?:/|$)(.*)$ /transparent-pricing/ [R=301,L]
+RewriteRule ^kitchen-remodeling(?:/|$)(.*)$ /kitchen-remodeling-2/ [R=301,L]
+
 # Sitemap addresses used by the old WordPress site
 RewriteRule ^page-sitemap\.xml$ /sitemap.xml [R=301,L]
 RewriteRule ^post-sitemap\.xml$ /sitemap.xml [R=301,L]
