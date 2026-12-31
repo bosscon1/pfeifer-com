@@ -33,17 +33,39 @@ export const Route = createFileRoute("/peachtree-city-ga/")({
         photoSlotId: "article-refuge-in-kedron-hills-21",
         photoLabel: "Finished deck and screened porch at Refuge in Kedron Hills",
       }}
+      recentProjects={{
+        intro:
+          "Our Peachtree City work includes projects in The Preserve, Smokerise Corners, Kedron Estates, Kedron Hills, Oakdale, Waterford Green, Camp Creek Estates, Interlochen and Cresswind.",
+        items: [
+          {
+            neighborhood: "Smokerise Corners",
+            name: "Poolside pavilion with fireplace",
+            body: "A dual-gable covered pavilion tied into the house roof, with a stucco-finished masonry wood-burning fireplace, cedar mantel and a vaulted beadboard ceiling with exposed cedar beams to match the living room. We coordinated our work with the pool builder.",
+          },
+          {
+            neighborhood: "The Preserve",
+            name: "Detached office and golf simulator garage",
+            body: "A 20 × 20 conditioned garage with a ductless mini-split, epoxy floor and shingles matched to the main house. It sat close to a setback line, so a foundation survey was approved before framing continued.",
+          },
+          {
+            neighborhood: "Kedron Estates",
+            name: "Composite deck and covered patio",
+            body: "A 534 sq. ft. Trex Enhance deck with black Fortress steel railing and stairs moved to reach the pool deck. Underneath, a drainage ceiling with lights and fans keeps a new paver patio dry.",
+            quote: "“Brian and Brooks and their team did a fantastic job on the deck.” — Thomas Boyle, Google review",
+          },
+        ],
+      }}
       localSections={[
         {
           heading: "Permits and HOA Drawings",
-          body: "We pull all required permits on your behalf — backed by 500+ construction permits pulled in Peachtree City in the last 10 years. We also use design software to produce clear renderings for you and for submittal to your HOA, city, or county.",
+          body: "We pull all required permits on your behalf — backed by 500+ construction permits pulled in Peachtree City in the last 10 years. We also use design software to produce clear renderings for you and for submittal to your HOA, city, or county. HOA approval is the homeowner’s responsibility. On some Peachtree City projects, building close to a setback line has required a foundation survey, approved by the city before work continues, which can add about 2 to 4 weeks to permitting.",
           links: [
             { href: "/before-and-after/", label: "See Peachtree City before & after work" },
           ],
         },
         {
           heading: "Additions, Garages, Porches & Decks in Peachtree City",
-          body: "Peachtree City homeowners call us most often for architecturally matched home additions, detached garages with bonus rooms, screened and covered porches with fireplaces, and wood or composite decks built by a Trex Certified Pro.",
+          body: "Peachtree City homeowners call us for architecturally matched home additions, detached garages with bonus rooms, screened and covered porches with fireplaces, and wood or composite decks built by a Trex Certified Pro.",
           links: [
             { href: "/home-addition-contractor/", label: "Explore home additions" },
             { href: "/covered-porches-by-pfeifer/", label: "Explore covered porches" },

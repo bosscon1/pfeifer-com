@@ -32,6 +32,11 @@ export type CityProject = {
   photoLabel: string;
 };
 
+export type CityRecentProjects = {
+  intro: string;
+  items: ReadonlyArray<{ neighborhood: string; name: string; body: string; quote?: string }>;
+};
+
 export function CityPage({
   city,
   county,
@@ -47,6 +52,7 @@ export function CityPage({
   photoReference,
   photoCaption,
   project,
+  recentProjects,
 }: {
   city: string;
   county: string;
@@ -62,6 +68,7 @@ export function CityPage({
   photoReference?: string;
   photoCaption?: string;
   project?: CityProject;
+  recentProjects?: CityRecentProjects;
 }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const faqs = faqsForTown(useFaqs(), city.toLowerCase().replace(/ /g, "-")).map((f) => ({
@@ -210,6 +217,28 @@ export function CityPage({
                     <span>See how we built it</span>
                     <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
                   </Link>
+                </div>
+              </div>
+            ) : null}
+            {recentProjects ? (
+              <div className="mb-14">
+                <h2 className="font-display text-3xl font-semibold text-ink">
+                  More {city} projects
+                </h2>
+                <p className="mt-3 max-w-3xl text-base leading-8 text-muted">{recentProjects.intro}</p>
+                <div className="mt-8 grid gap-8 md:grid-cols-3">
+                  {recentProjects.items.map((item) => (
+                    <article key={item.name} className="border-t border-line pt-5">
+                      <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
+                        {item.neighborhood}
+                      </p>
+                      <h3 className="mt-2 font-display text-xl font-semibold text-ink">{item.name}</h3>
+                      <p className="mt-3 text-base leading-7 text-muted">{item.body}</p>
+                      {item.quote ? (
+                        <p className="mt-3 text-base italic leading-7 text-muted">{item.quote}</p>
+                      ) : null}
+                    </article>
+                  ))}
                 </div>
               </div>
             ) : null}
