@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CityGallery } from "@/components/city-gallery";
 import { CtaBand } from "@/components/cta-band";
+import { Lightbox } from "@/components/lightbox";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
 import { ReviewBanner } from "@/components/review-banner";
@@ -37,8 +39,53 @@ export type CityProject = {
 
 export type CityRecentProjects = {
   intro: string;
-  items: ReadonlyArray<{ neighborhood: string; name: string; body: string; quote?: string }>;
+  items: ReadonlyArray<{ neighborhood: string; name: string; body: string;
+    quote?: string;
+    photos?: ReadonlyArray<{ src: string; alt: string }>;
+  }>;
 };
+
+/** Every photo of one project; tap one to see it whole. */
+function ProjectPhotos({ photos }: { photos: ReadonlyArray<{ src: string; alt: string }> }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const step = (by: number) =>
+    setOpen((i) => (i === null ? i : (i + by + photos.length) % photos.length));
+
+  return (
+    <>
+      <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {photos.map((photo, i) => (
+          <button
+            key={photo.src}
+            type="button"
+            onClick={() => setOpen(i)}
+            aria-label={`View larger: ${photo.alt}`}
+            className="block cursor-zoom-in overflow-hidden bg-cream"
+          >
+            <img
+              {...responsiveImage(photo.src, "(min-width: 768px) 280px, 50vw")}
+              alt={photo.alt}
+              width={1200}
+              height={1200}
+              loading="lazy"
+              decoding="async"
+              className="aspect-square w-full object-cover"
+            />
+          </button>
+        ))}
+      </div>
+      {open !== null ? (
+        <Lightbox
+          items={photos.map((p) => ({ ...p }))}
+          index={open}
+          onClose={() => setOpen(null)}
+          onPrev={() => step(-1)}
+          onNext={() => step(1)}
+        />
+      ) : null}
+    </>
+  );
+}
 
 export function CityPage({
   city,
@@ -248,17 +295,18 @@ export function CityPage({
                   More {city} projects
                 </h2>
                 <p className="mt-3 max-w-3xl text-base leading-8 text-muted">{recentProjects.intro}</p>
-                <div className="mt-8 grid gap-8 md:grid-cols-3">
+                <div className="mt-8 space-y-10">
                   {recentProjects.items.map((item) => (
                     <article key={item.name} className="border-t border-line pt-5">
                       <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">
                         {item.neighborhood}
                       </p>
                       <h3 className="mt-2 font-display text-xl font-semibold text-ink">{item.name}</h3>
-                      <p className="mt-3 text-base leading-7 text-muted">{item.body}</p>
+                      <p className="mt-3 max-w-3xl text-base leading-7 text-muted">{item.body}</p>
                       {item.quote ? (
-                        <p className="mt-3 text-base italic leading-7 text-muted">{item.quote}</p>
+                        <p className="mt-3 max-w-3xl text-base italic leading-7 text-muted">{item.quote}</p>
                       ) : null}
+                      {item.photos ? <ProjectPhotos photos={item.photos} /> : null}
                     </article>
                   ))}
                 </div>

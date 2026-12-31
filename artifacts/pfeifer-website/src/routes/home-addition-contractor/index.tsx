@@ -40,10 +40,9 @@ function Page() {
             { text: "Kitchen extensions and bump-outs" },
           ],
           photo: {
-            slotId: "additions-room",
-            label: "Home addition project",
-            reference: "Home addition project photography",
-            fallbackSrc: "/images/addition.jpg",
+            slotId: "additions-types-construction",
+            label: "Two-story home addition framed and sheathed during construction",
+            reference: "Addition construction photography",
           },
         },
         {
@@ -66,6 +65,11 @@ function Page() {
               text: "We complete inspections and walk through the finished space with you.",
             },
           ],
+          photo: {
+            slotId: "additions-process-construction",
+            label: "Home addition with roof framing under way and lumber staged on site",
+            reference: "Addition construction photography",
+          },
         },
         {
           heading: "Why Homeowners Choose Pfeifer",
@@ -91,6 +95,11 @@ function Page() {
               text: "– We stand behind every nail and beam.",
             },
           ],
+          photo: {
+            slotId: "additions-why-construction",
+            label: "Garage addition under construction, tied into the existing roofline of a home",
+            reference: "Addition construction photography",
+          },
         },
       ]}
       photos={[
