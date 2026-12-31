@@ -353,6 +353,15 @@ export const INLINE_PHOTO_SLOTS = [
     aspect: "4/3",
   },
   {
+    id: "city-senoia-project",
+    group: "Service & Materials Pages",
+    page: "/senoia-ga/",
+    pageLabel: "Senoia",
+    label: "Fox Hall screened porch",
+    reference: "Senoia featured project photography",
+    aspect: "4/3",
+  },
+  {
     id: "decks-railing",
     stock: true,
     group: "Service & Materials Pages",
