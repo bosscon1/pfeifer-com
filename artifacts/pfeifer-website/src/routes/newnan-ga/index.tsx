@@ -22,8 +22,23 @@ export const Route = createFileRoute("/newnan-ga/")({
       whyHeading="Design-Build Remodeling in Newnan"
       whyParagraphs={[
         "As a one-stop design-build team, we take your Newnan project from concept sketches to final inspection, so you work with one licensed general contractor from start to finish rather than juggling separate designers and builders.",
-        "We work across Newnan and Coweta County — from established neighborhoods to larger county lots — handling Coweta County permitting, HOA drawings, and both fixed-price and cost-plus contracts.",
+        "We work across Newnan and Coweta County, from neighborhoods such as Big Horn and Olympia Park to larger county lots. Many homes with a Newnan address are outside the city limits, so permits may come from either the City of Newnan or Coweta County. We can provide HOA drawings, though HOA approval is the homeowner’s responsibility, and we offer both fixed-price and cost-plus contracts.",
       ]}
+      project={{
+        name: "Detached garage in Big Horn",
+        paragraphs: [
+          "A 26 × 26 detached garage with a cathedral ceiling, an 18-foot carriage-style door, James Hardie board-and-batten siding and a shake-sided gable, with shingles and gutters matched to the home.",
+          "The lot is wooded, so we built concrete stem walls on two sides and graded a swale to carry water away. The garage was permitted through Coweta County and completed in August 2026.",
+        ],
+        photoSlotId: "city-newnan-project",
+        photoLabel: "Completed detached garage in Big Horn, Newnan",
+        photoSrc: "/images/newnan-garage.jpg",
+        morePhotos: [
+          { src: "/images/newnan-garage-framing.jpg", alt: "Detached garage framed and sheathed during construction in Newnan" },
+          { src: "/images/newnan-garage-interior.jpg", alt: "Garage interior with exposed cathedral ceiling framing" },
+          { src: "/images/newnan-garage-drainage.jpg", alt: "Graded drainage swale beside the new garage on a wooded lot" },
+        ],
+      }}
       localSections={[
         {
           heading: "Home Additions in Newnan",

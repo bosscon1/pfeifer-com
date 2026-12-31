@@ -10,6 +10,7 @@ import { CORE_SERVICES, PRIORITY_CITIES } from "@/data/site";
 import { faqsForTown } from "@/lib/faq";
 import { useFaqs } from "@/lib/faq-store";
 import type { InlinePhotoSlotId } from "@/lib/inline-photos";
+import { responsiveImage } from "@/lib/responsive-image";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export type CityHighlight = {
@@ -27,9 +28,11 @@ export type CityLocalSection = {
 export type CityProject = {
   name: string;
   paragraphs: ReadonlyArray<string>;
-  href: string;
+  href?: string;
   photoSlotId: InlinePhotoSlotId;
   photoLabel: string;
+  photoSrc?: string;
+  morePhotos?: ReadonlyArray<{ src: string; alt: string }>;
 };
 
 export type CityRecentProjects = {
@@ -197,6 +200,7 @@ export function CityPage({
                   <InlinePhotoPlaceholder
                     slotId={project.photoSlotId}
                     label={project.photoLabel}
+                    fallbackSrc={project.photoSrc}
                     className="my-0"
                   />
                 </div>
@@ -210,14 +214,32 @@ export function CityPage({
                       {p}
                     </p>
                   ))}
-                  <Link
-                    to={project.href}
-                    className="mt-4 inline-flex min-h-10 items-center gap-1.5 font-sans text-sm font-semibold text-pfeifer no-underline hover:underline"
-                  >
-                    <span>See how we built it</span>
-                    <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
-                  </Link>
+                  {project.href ? (
+                    <Link
+                      to={project.href}
+                      className="mt-4 inline-flex min-h-10 items-center gap-1.5 font-sans text-sm font-semibold text-pfeifer no-underline hover:underline"
+                    >
+                      <span>See how we built it</span>
+                      <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
+                    </Link>
+                  ) : null}
                 </div>
+                {project.morePhotos ? (
+                  <div className="grid gap-4 sm:grid-cols-3 lg:col-span-12">
+                    {project.morePhotos.map((photo) => (
+                      <img
+                        key={photo.src}
+                        {...responsiveImage(photo.src, "(min-width: 640px) 360px, 100vw")}
+                        alt={photo.alt}
+                        width={1200}
+                        height={900}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                    ))}
+                  </div>
+                ) : null}
               </div>
             ) : null}
             {recentProjects ? (

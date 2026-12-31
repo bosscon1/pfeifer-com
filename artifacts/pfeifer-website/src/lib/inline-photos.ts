@@ -344,6 +344,15 @@ export const INLINE_PHOTO_SLOTS = [
     aspect: "4/3",
   },
   {
+    id: "city-newnan-project",
+    group: "Service & Materials Pages",
+    page: "/newnan-ga/",
+    pageLabel: "Newnan",
+    label: "Big Horn detached garage",
+    reference: "Newnan featured project photography",
+    aspect: "4/3",
+  },
+  {
     id: "decks-railing",
     stock: true,
     group: "Service & Materials Pages",
