@@ -42,3 +42,17 @@ mtime_ms = 1798729761421
 storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:7ffdfe48-8b70-4c94-bbb8-261db43c80b9/19025a0c-d8bf-43b1-9b6c-e12b2c4ee8c6/bd8f39f2-a500-4e53-9ef4-a7a9fa1a743d"
 storage_version_token = "1798729762002057"
 content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+[[outputs]]
+id = "MIGcQJscQqcsVHveYXGsh"
+uri = "file://attached_assets/blurred-balcony/detached-garage-columned-upper-balcony-senoia-ga-01.webp"
+type = "image"
+title = "Balcony photo with face blurred"
+description = "Not yet on the live site"
+logical_id = "47e01f7a-b90f-412d-849d-a30646ffe22f"
+content_hash = "sha256:a351a2931f8856ee314e50c0a82025ee98d62deed42d7d242dd612f77f95472b"
+size = 603596
+mtime_ms = 1798746620926
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:7ffdfe48-8b70-4c94-bbb8-261db43c80b9/47e01f7a-b90f-412d-849d-a30646ffe22f/19f398d7-2634-4c10-b08f-4e8911f3e5c7"
+storage_version_token = "1798746621371231"
+content_type = "image/webp"
