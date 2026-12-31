@@ -16,6 +16,7 @@ import {
 import { signOut } from "@/lib/auth/client";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { clearSiteAndBrowserCache } from "@/lib/clear-cache";
+import { VersionStatus } from "@/components/version-status";
 import { uploadGalleryPhotos } from "@/lib/gallery.functions";
 import { galleryForPathname, notifyGalleryUpdated } from "@/lib/gallery-routes";
 import {
@@ -232,7 +233,7 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
                 <Images className="size-3.5" />
                 <span>Photos</span>
                 <ChevronDown
-                  className={`size-3.5 transition-transform duration-150 ${
+                  className={`hidden size-3.5 transition-transform duration-150 sm:block ${
                     photosMenuOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -302,7 +303,9 @@ export function StaffAdminBar({ staff }: { staff: ActiveStaff }) {
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <VersionStatus live={staff.mode === "php"} />
+
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
               disabled={clearingCache}
