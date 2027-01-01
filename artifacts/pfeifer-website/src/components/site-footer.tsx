@@ -145,7 +145,13 @@ export function SiteFooter() {
               Terms of Service
             </Link>
           </p>
-          <p>We use only the cookies your browser needs to load the page.</p>
+          <p>
+            We use cookies for site visitor statistics and advertising. See our{" "}
+            <Link to="/privacy-policy/" className="text-cream/65 underline hover:text-paper">
+              Privacy Policy
+            </Link>
+            .
+          </p>
         </div>
       </div>
     </footer>
