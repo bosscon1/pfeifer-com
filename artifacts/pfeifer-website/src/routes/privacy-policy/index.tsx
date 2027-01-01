@@ -22,7 +22,7 @@ function PrivacyPolicyPage() {
         alt="Pfeifer Building Company office and residential projects"
         eyebrow="Legal"
         title="Privacy Policy"
-        lede="Effective Date: December 26, 2026"
+        lede="Effective Date: January 1, 2027"
       />
       <article className="mx-auto max-w-3xl space-y-8 px-4 py-14 text-muted leading-relaxed">
         <p>
@@ -98,6 +98,10 @@ function PrivacyPolicyPage() {
             We use cookies and similar technologies to collect information about how you interact
             with our Services. You can control cookies through your browser settings, but disabling
             cookies may affect your experience with our Services.
+          </p>
+          <p className="mt-3">
+            We use Google Analytics and Google Ads, which use cookies to measure visits and how well
+            our advertising on Google performs.
           </p>
         </section>
 
