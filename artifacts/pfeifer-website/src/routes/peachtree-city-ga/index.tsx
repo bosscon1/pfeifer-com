@@ -15,7 +15,7 @@ export const Route = createFileRoute("/peachtree-city-ga/")({
       city="Peachtree City"
       county="Fayette County"
       title="Remodeling Contractor in Peachtree City, GA"
-      lede="Pfeifer Building Company builds home additions, detached garages, covered porches and decks, and remodels kitchens, bathrooms and basements in Peachtree City. Our office is nearby in Tyrone, and we’ve pulled 500+ construction permits in Peachtree City in the last 10 years."
+      lede="Pfeifer Building Company builds home additions, detached garages, covered porches and decks, and remodels kitchens, bathrooms and basements in Peachtree City. Our office is nearby in Tyrone, and we’ve pulled 500+ construction permits in Fayette and Coweta Counties in the last 10 years."
       photoSlotId="city-peachtree-city"
       photoLabel="Peachtree City, GA inline project photo"
       photoReference="2025/08/20250709_165010-1024x768.jpg"
@@ -83,7 +83,7 @@ export const Route = createFileRoute("/peachtree-city-ga/")({
       localSections={[
         {
           heading: "Permits and HOA Drawings",
-          body: "We pull all required permits on your behalf — backed by 500+ construction permits pulled in Peachtree City in the last 10 years. We also use design software to produce clear renderings for you and for submittal to your HOA, city, or county. HOA approval is the homeowner’s responsibility. On some Peachtree City projects, building close to a setback line has required a foundation survey, approved by the city before work continues, which can add about 2 to 4 weeks to permitting.",
+          body: "We pull all required permits on your behalf — backed by 500+ construction permits pulled in Fayette and Coweta Counties in the last 10 years. We also use design software to produce clear renderings for you and for submittal to your HOA, city, or county. HOA approval is the homeowner’s responsibility. On some Peachtree City projects, building close to a setback line has required a foundation survey, approved by the city before work continues, which can add about 2 to 4 weeks to permitting.",
           links: [
             { href: "/before-and-after/", label: "See Peachtree City before & after work" },
           ],

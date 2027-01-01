@@ -19,7 +19,7 @@ import { isLivePfeiferHost, phpLoadPublicGalleryAlbums } from "@/lib/php-bridge"
 const TRUST_POINTS = [
   "Building and remodeling since 1997",
   "Licensed general contractor with $3 million in liability insurance",
-  "500+ construction permits pulled in Peachtree City in the last 10 years",
+  "500+ construction permits pulled in Fayette and Coweta Counties in the last 10 years",
   "Trex Certified Pro",
   "Fixed-price and cost-plus contract options",
 ] as const;
