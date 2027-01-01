@@ -40,7 +40,6 @@ function Page() {
   return (
     <ServicePage
       image={album.featuredUrl || "/images/hero-porch.jpg"}
-      video={album.videoUrl || undefined}
       overlay={album.overlay}
       eyebrow="Outdoor Living"
       title="Covered and Screened Porch Builders in Fayette and Coweta County"

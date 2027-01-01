@@ -16,23 +16,19 @@ import {
   isLivePfeiferHost,
   phpBridgeReady,
   phpDeleteGalleryPhoto,
-  phpDeleteGalleryVideo,
   phpGetGalleryPreferences,
   phpListGalleryFolders,
   phpSaveGalleryPreferences,
   phpSaveGallerySettings,
-  phpUploadGalleryVideo,
 } from "@/lib/php-bridge";
 import { LiveSetupNotice } from "@/components/live-setup-notice";
 import {
   deleteGalleryPhoto,
-  deleteGalleryVideo,
   getGalleryPreferences,
   listGalleryFolders,
   saveGalleryAlbum,
   saveGalleryHero,
   saveGalleryPreferences,
-  uploadGalleryVideo,
   type GalleryFolder,
 } from "@/lib/gallery.functions";
 import {
@@ -61,14 +57,6 @@ export const Route = createFileRoute("/admin/photos")({
   component: AdminPhotos,
 });
 
-function readAsDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(new Error("Could not read that file."));
-    reader.readAsDataURL(file);
-  });
-}
 
 function isPhpManagedPhoto(name: string): boolean {
   return (
@@ -96,7 +84,7 @@ function AdminPhotos() {
     },
     [requestedGallery],
   );
-  const [busy, setBusy] = useState<"load" | "upload" | "hero" | "video" | null>("load");
+  const [busy, setBusy] = useState<"load" | "upload" | "hero" | null>("load");
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const [overlay, setOverlay] = useState(55);
@@ -285,59 +273,6 @@ function AdminPhotos() {
       showAdminToast(msg);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save hero darkness.");
-    }
-  }
-
-  async function onHeroVideo(folder: GalleryFolder, list: FileList | null) {
-    const file = list?.[0];
-    if (!file) return;
-    if (isLivePfeiferHost() && !liveReady) {
-      setError("Admin saves are disabled until SiteGround setup passes Verify setup.");
-      return;
-    }
-    if (file.size > 18 * 1024 * 1024) {
-      setError("Keep the hero video under 18 MB.");
-      return;
-    }
-    setBusy("video");
-    setError("");
-    try {
-      const row = isLivePfeiferHost()
-        ? await phpUploadGalleryVideo({ category: folder.category, file })
-        : await uploadGalleryVideo({ data: { category: folder.category, name: file.name, data: await readAsDataUrl(file) } });
-      const nextFolder = "folder" in row ? row.folder : row;
-      setFolders((prev) => prev.map((f) => (f.category === nextFolder.category ? nextFolder : f)));
-      const msg = `Hero video saved for ${galleryLabel(folder.category)}. Cover stays the poster.`;
-      setNote(msg);
-      showAdminToast(msg);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not save that video.");
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  async function removeHeroVideo(folder: GalleryFolder) {
-    if (!window.confirm("Remove the hero video from this page? The cover photo stays.")) return;
-    if (isLivePfeiferHost() && !liveReady) {
-      setError("Admin saves are disabled until SiteGround setup passes Verify setup.");
-      return;
-    }
-    setBusy("video");
-    setError("");
-    try {
-      if (isLivePfeiferHost()) {
-        const result = await phpDeleteGalleryVideo({ category: folder.category });
-        setFolders((prev) => prev.map((f) => (f.category === result.folder.category ? result.folder : f)));
-      } else {
-        const row = await deleteGalleryVideo({ data: { category: folder.category } });
-        setFolders((prev) => prev.map((f) => (f.category === row.category ? row : f)));
-      }
-      setNote(`Hero video removed from ${galleryLabel(folder.category)}.`);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not remove that video.");
-    } finally {
-      setBusy(null);
     }
   }
 
@@ -535,8 +470,7 @@ function AdminPhotos() {
           return (
           <div key={folder.category} className="mt-6 border border-line bg-paper">
             <p className="border-b border-line bg-cream px-3 py-2 text-sm text-muted">
-              Cover photo is the hero on that service page. Darkness is the wash over the cover (and
-              video). Photos are listed newest first by the date they were taken, with undated
+              Cover photo is the hero on that service page. Darkness is the wash over the cover. Photos are listed newest first by the date they were taken, with undated
               photos at the end.
               {note ? <span className="mt-1 block text-pfeifer">{note}</span> : null}
             </p>
@@ -590,43 +524,6 @@ function AdminPhotos() {
                       0 is a bright photo. 80 is almost black. Title stays on top.
                     </span>
                   </label>
-                  <div>
-                    <p className="text-sm">Hero video (optional)</p>
-                    <p className="mt-1 text-xs text-muted">
-                      MP4, landscape, under 18 MB, no sound. Cover photo is the poster if the video
-                      cannot play.
-                      {folder.videoName ? (
-                        <span className="mt-1 block text-pfeifer">On: {folder.videoName}</span>
-                      ) : (
-                        <span className="mt-1 block">No video — cover photo only.</span>
-                      )}
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      <label className="inline-flex min-h-10 cursor-pointer items-center border border-line px-3 text-xs font-semibold uppercase tracking-wide hover:border-pfeifer">
-                        {busy === "video" ? "Saving…" : folder.videoName ? "Replace video" : "Add video"}
-                        <input
-                          type="file"
-                          accept="video/mp4"
-                          className="sr-only"
-                          disabled={busy !== null}
-                          onChange={(e) => {
-                            void onHeroVideo(folder, e.target.files);
-                            e.target.value = "";
-                          }}
-                        />
-                      </label>
-                      {folder.videoName ? (
-                        <button
-                          type="button"
-                          className="min-h-10 px-3 text-xs font-semibold uppercase tracking-wide text-danger hover:underline disabled:opacity-40"
-                          disabled={busy !== null}
-                          onClick={() => void removeHeroVideo(folder)}
-                        >
-                          Remove video
-                        </button>
-                      ) : null}
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>

@@ -34,7 +34,6 @@ function Page() {
   return (
     <ServicePage
       image={album.featuredUrl || "/images/garage.jpg"}
-      video={album.videoUrl || undefined}
       overlay={album.overlay}
       eyebrow="Detached Garages"
       title="Detached Garage Builders in Fayette and Coweta County"

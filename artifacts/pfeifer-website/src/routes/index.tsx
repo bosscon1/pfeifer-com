@@ -90,7 +90,7 @@ function Home() {
   return (
     <main>
       <section className="relative min-h-dvh overflow-hidden bg-charcoal">
-        <HeroVideo src="/videos/hero-porch.mp4" poster="/images/hero-porch.jpg" />
+        <HeroVideo src="/videos/hero-home.mp4" poster="/images/hero-porch.jpg" />
         <div className="absolute inset-0 bg-linear-to-t from-ink/80 via-ink/45 to-ink/30" />
         <div className="relative mx-auto flex min-h-dvh max-w-4xl flex-col items-center justify-center px-4 pb-24 pt-28 text-center text-paper md:pb-20 md:pt-44">
           <p className="font-sans text-xs font-bold uppercase tracking-[0.22em] text-cream">

@@ -58,7 +58,6 @@ export type ServiceFaqBand = {
 
 export function ServicePage({
   image,
-  video,
   overlay = 55,
   eyebrow,
   title,
@@ -75,7 +74,6 @@ export function ServicePage({
   relatedLinks,
 }: {
   image: string;
-  video?: string;
   overlay?: number;
   eyebrow?: string;
   title: string;
@@ -108,7 +106,6 @@ export function ServicePage({
   // Until the live gallery answers, use the header saved at the last publish.
   const header = liveAlbum ?? (category ? GALLERY_HERO_SNAPSHOT[category] : undefined);
   const effectiveImage = header?.featuredUrl || image;
-  const effectiveVideo = header ? header.videoUrl || undefined : video;
   const effectiveOverlay = header ? header.overlay : overlay;
   const effectivePhotos = liveAlbum && liveAlbum.photos.length > 0 ? liveAlbum.photos : photos;
   const effectiveLayout = liveAlbum && liveAlbum.photos.length > 0 ? "masonry" : photoLayout;
@@ -149,7 +146,6 @@ export function ServicePage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbSchema }} />
       <PageHero
         image={effectiveImage}
-        video={effectiveVideo}
         overlay={effectiveOverlay}
         alt={title}
         eyebrow={eyebrow}

@@ -92,7 +92,7 @@ export function AdminDeleteAllPhotos({
               <>
                 <p className="mt-3 text-sm text-muted">
                   This permanently deletes every photo and thumbnail in this category. It cannot be
-                  undone, so keep your original files. The hero video is not removed.
+                  undone, so keep your original files.
                 </p>
                 <label className="mt-4 block text-sm text-ink">
                   Type <strong>{label}</strong> to confirm

@@ -1,13 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { HeroPicture } from "@/components/hero-picture";
-import { HeroVideo } from "@/components/hero-video";
 import { useSiteContact } from "@/components/site-contact-provider";
 import { galleryForPathname } from "@/lib/gallery-routes";
 import { usePageHeroOverride } from "@/lib/page-heroes";
 
 export function PageHero({
   image,
-  video,
   overlay = 55,
   alt = "",
   eyebrow,
@@ -17,7 +15,6 @@ export function PageHero({
   primaryCtaLabel = "Get a Free Quote",
 }: {
   image: string;
-  video?: string;
   overlay?: number;
   alt?: string;
   eyebrow?: string;
@@ -37,15 +34,11 @@ export function PageHero({
   const wash = Math.max(0, Math.min(80, effectiveOverlay)) / 100;
   return (
     <section className="relative min-h-[70vh] overflow-hidden bg-charcoal">
-      {video ? (
-        <HeroVideo src={video} poster={effectiveImage} />
-      ) : (
-        <HeroPicture
-          src={effectiveImage}
-          alt={customHero?.alt || alt}
-          style={{ objectPosition: `${focusX}% ${focusY}%` }}
-        />
-      )}
+      <HeroPicture
+        src={effectiveImage}
+        alt={customHero?.alt || alt}
+        style={{ objectPosition: `${focusX}% ${focusY}%` }}
+      />
       <div className="absolute inset-0" style={{ backgroundColor: `rgba(28, 31, 36, ${wash})` }} />
       <div className="relative mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center px-4 pb-16 pt-44 text-center text-paper">
         {eyebrow && (
