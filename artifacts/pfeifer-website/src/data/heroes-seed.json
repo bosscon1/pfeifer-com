@@ -162,6 +162,12 @@
    "focusY": 50,
    "overlay": 55
   },
+  "/peachtree-city-ga/": {
+   "url": "/uploads/page-heroes/hero-peachtree-city-ga-fb514a8b5c3f.webp",
+   "focusX": 50,
+   "focusY": 50,
+   "overlay": 55
+  },
   "/functional-kitchen/": {
    "url": "/uploads/galleries/kitchens/kitchen-remodel-veined-marble-island-tyrone-ga-01.webp",
    "focusX": 50,
@@ -413,6 +419,12 @@
    "focusX": 50,
    "focusY": 50,
    "overlay": 55
+  },
+  "/tyrone-ga/": {
+   "url": "/uploads/page-heroes/hero-tyrone-ga-eda85b1b9372.webp",
+   "overlay": 55,
+   "focusX": 50,
+   "focusY": 50
   }
  },
  "galleries": {
