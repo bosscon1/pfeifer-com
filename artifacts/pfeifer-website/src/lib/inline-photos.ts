@@ -362,6 +362,15 @@ export const INLINE_PHOTO_SLOTS = [
     aspect: "4/3",
   },
   {
+    id: "city-fayetteville-project",
+    group: "Service & Materials Pages",
+    page: "/fayetteville-ga/",
+    pageLabel: "Fayetteville",
+    label: "Laurel Ridge detached garage",
+    reference: "Fayetteville featured project photography",
+    aspect: "4/3",
+  },
+  {
     id: "decks-railing",
     stock: true,
     group: "Service & Materials Pages",

@@ -271,7 +271,11 @@ export function CityPage({
                     </Link>
                   ) : null}
                 </div>
-                {project.morePhotos ? (
+                {project.morePhotos && project.morePhotos.length > 3 ? (
+                  <div className="lg:col-span-12">
+                    <ProjectPhotos photos={project.morePhotos} />
+                  </div>
+                ) : project.morePhotos ? (
                   <div className="grid gap-4 sm:grid-cols-3 lg:col-span-12">
                     {project.morePhotos.map((photo) => (
                       <img
