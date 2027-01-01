@@ -1,7 +1,15 @@
 import { Link } from "@tanstack/react-router";
+import { Facebook, Instagram, MapPin } from "lucide-react";
 import { useSiteContact } from "@/components/site-contact-provider";
-import { CITIES, SERVICES, SITE } from "@/data/site";
+import { CITIES, SERVICES, SITE, SITE_SAME_AS } from "@/data/site";
 import { Logo } from "@/components/logo";
+
+const [FACEBOOK_URL, INSTAGRAM_URL, GOOGLE_URL] = SITE_SAME_AS;
+const SOCIAL_LINKS = [
+  { href: FACEBOOK_URL, label: "Pfeifer on Facebook", Icon: Facebook },
+  { href: INSTAGRAM_URL, label: "Pfeifer on Instagram", Icon: Instagram },
+  { href: GOOGLE_URL, label: "Pfeifer on Google", Icon: MapPin },
+];
 
 export function SiteFooter() {
   const contact = useSiteContact();
@@ -107,6 +115,22 @@ export function SiteFooter() {
             </p>
             <p className="text-xs text-cream/70">{contact.hours}</p>
           </address>
+          <ul className="mt-4 flex gap-2">
+            {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="inline-flex size-11 items-center justify-center border border-paper/20 text-cream/80 transition-colors hover:border-paper/60 hover:text-paper"
+                >
+                  <Icon className="size-5" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
       <div className="border-t border-paper/10">
