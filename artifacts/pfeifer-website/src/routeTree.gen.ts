@@ -105,6 +105,7 @@ import { Route as SecondStoryAdditionIndexRouteImport } from './routes/second-st
 import { Route as SelectingResidentialContractorIndexRouteImport } from './routes/selecting-residential-contractor/index'
 import { Route as SenoiaGaIndexRouteImport } from './routes/senoia-ga/index'
 import { Route as ServiceAreaIndexRouteImport } from './routes/service-area/index'
+import { Route as SharpsburgGaIndexRouteImport } from './routes/sharpsburg-ga/index'
 import { Route as SmartStorageIndexRouteImport } from './routes/smart-storage/index'
 import { Route as SomeRecentKitchenProjectsByPfeiferBuildingCompanyIndexRouteImport } from './routes/some-recent-kitchen-projects-by-pfeifer-building-company/index'
 import { Route as StartingABathroomRemodelIndexRouteImport } from './routes/starting-a-bathroom-remodel/index'
@@ -650,6 +651,11 @@ const ServiceAreaIndexRoute = ServiceAreaIndexRouteImport.update({
   path: '/service-area/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SharpsburgGaIndexRoute = SharpsburgGaIndexRouteImport.update({
+  id: '/sharpsburg-ga/',
+  path: '/sharpsburg-ga/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SmartStorageIndexRoute = SmartStorageIndexRouteImport.update({
   id: '/smart-storage/',
   path: '/smart-storage/',
@@ -911,6 +917,7 @@ export interface FileRoutesByFullPath {
   '/selecting-residential-contractor/': typeof SelectingResidentialContractorIndexRoute
   '/senoia-ga/': typeof SenoiaGaIndexRoute
   '/service-area/': typeof ServiceAreaIndexRoute
+  '/sharpsburg-ga/': typeof SharpsburgGaIndexRoute
   '/smart-storage/': typeof SmartStorageIndexRoute
   '/some-recent-kitchen-projects-by-pfeifer-building-company/': typeof SomeRecentKitchenProjectsByPfeiferBuildingCompanyIndexRoute
   '/starting-a-bathroom-remodel/': typeof StartingABathroomRemodelIndexRoute
@@ -1040,6 +1047,7 @@ export interface FileRoutesByTo {
   '/selecting-residential-contractor': typeof SelectingResidentialContractorIndexRoute
   '/senoia-ga': typeof SenoiaGaIndexRoute
   '/service-area': typeof ServiceAreaIndexRoute
+  '/sharpsburg-ga': typeof SharpsburgGaIndexRoute
   '/smart-storage': typeof SmartStorageIndexRoute
   '/some-recent-kitchen-projects-by-pfeifer-building-company': typeof SomeRecentKitchenProjectsByPfeiferBuildingCompanyIndexRoute
   '/starting-a-bathroom-remodel': typeof StartingABathroomRemodelIndexRoute
@@ -1170,6 +1178,7 @@ export interface FileRoutesById {
   '/selecting-residential-contractor/': typeof SelectingResidentialContractorIndexRoute
   '/senoia-ga/': typeof SenoiaGaIndexRoute
   '/service-area/': typeof ServiceAreaIndexRoute
+  '/sharpsburg-ga/': typeof SharpsburgGaIndexRoute
   '/smart-storage/': typeof SmartStorageIndexRoute
   '/some-recent-kitchen-projects-by-pfeifer-building-company/': typeof SomeRecentKitchenProjectsByPfeiferBuildingCompanyIndexRoute
   '/starting-a-bathroom-remodel/': typeof StartingABathroomRemodelIndexRoute
@@ -1301,6 +1310,7 @@ export interface FileRouteTypes {
     | '/selecting-residential-contractor/'
     | '/senoia-ga/'
     | '/service-area/'
+    | '/sharpsburg-ga/'
     | '/smart-storage/'
     | '/some-recent-kitchen-projects-by-pfeifer-building-company/'
     | '/starting-a-bathroom-remodel/'
@@ -1430,6 +1440,7 @@ export interface FileRouteTypes {
     | '/selecting-residential-contractor'
     | '/senoia-ga'
     | '/service-area'
+    | '/sharpsburg-ga'
     | '/smart-storage'
     | '/some-recent-kitchen-projects-by-pfeifer-building-company'
     | '/starting-a-bathroom-remodel'
@@ -1559,6 +1570,7 @@ export interface FileRouteTypes {
     | '/selecting-residential-contractor/'
     | '/senoia-ga/'
     | '/service-area/'
+    | '/sharpsburg-ga/'
     | '/smart-storage/'
     | '/some-recent-kitchen-projects-by-pfeifer-building-company/'
     | '/starting-a-bathroom-remodel/'
@@ -1689,6 +1701,7 @@ export interface RootRouteChildren {
   SelectingResidentialContractorIndexRoute: typeof SelectingResidentialContractorIndexRoute
   SenoiaGaIndexRoute: typeof SenoiaGaIndexRoute
   ServiceAreaIndexRoute: typeof ServiceAreaIndexRoute
+  SharpsburgGaIndexRoute: typeof SharpsburgGaIndexRoute
   SmartStorageIndexRoute: typeof SmartStorageIndexRoute
   SomeRecentKitchenProjectsByPfeiferBuildingCompanyIndexRoute: typeof SomeRecentKitchenProjectsByPfeiferBuildingCompanyIndexRoute
   StartingABathroomRemodelIndexRoute: typeof StartingABathroomRemodelIndexRoute
@@ -2396,6 +2409,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServiceAreaIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sharpsburg-ga/': {
+      id: '/sharpsburg-ga/'
+      path: '/sharpsburg-ga'
+      fullPath: '/sharpsburg-ga/'
+      preLoaderRoute: typeof SharpsburgGaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/smart-storage/': {
       id: '/smart-storage/'
       path: '/smart-storage'
@@ -2719,6 +2739,7 @@ const rootRouteChildren: RootRouteChildren = {
     SelectingResidentialContractorIndexRoute,
   SenoiaGaIndexRoute: SenoiaGaIndexRoute,
   ServiceAreaIndexRoute: ServiceAreaIndexRoute,
+  SharpsburgGaIndexRoute: SharpsburgGaIndexRoute,
   SmartStorageIndexRoute: SmartStorageIndexRoute,
   SomeRecentKitchenProjectsByPfeiferBuildingCompanyIndexRoute:
     SomeRecentKitchenProjectsByPfeiferBuildingCompanyIndexRoute,

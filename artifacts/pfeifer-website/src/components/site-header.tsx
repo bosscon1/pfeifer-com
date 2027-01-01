@@ -29,6 +29,7 @@ const companyLinks: NavLinkItem[] = [
       { href: "/newnan-ga/", label: "Newnan, GA" },
       { href: "/senoia-ga/", label: "Senoia, GA" },
       { href: "/fayetteville-ga/", label: "Fayetteville, GA" },
+      { href: "/sharpsburg-ga/", label: "Sharpsburg, GA" },
       { href: "/brooks-ga/", label: "Brooks, GA" },
       { href: "/grantville-ga/", label: "Grantville, GA" },
       { href: "/service-area/", label: "Entire service area" },

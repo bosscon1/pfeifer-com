@@ -83,11 +83,12 @@ export const CITIES = [
   { href: "/newnan-ga/", name: "Newnan" },
   { href: "/senoia-ga/", name: "Senoia" },
   { href: "/fayetteville-ga/", name: "Fayetteville" },
+  { href: "/sharpsburg-ga/", name: "Sharpsburg" },
   { href: "/brooks-ga/", name: "Brooks" },
   { href: "/grantville-ga/", name: "Grantville" },
 ] as const;
 
-export const PRIORITY_CITIES = CITIES.slice(0, 6);
+export const PRIORITY_CITIES = CITIES.slice(0, 7);
 
 export const TEAM = [
   {

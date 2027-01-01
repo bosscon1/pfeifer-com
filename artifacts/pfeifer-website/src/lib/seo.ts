@@ -65,6 +65,7 @@ const DEFAULT_AREA_SERVED = [
   { "@type": "City", name: "Newnan, GA" },
   { "@type": "City", name: "Senoia, GA" },
   { "@type": "City", name: "Fayetteville, GA" },
+  { "@type": "City", name: "Sharpsburg, GA" },
   { "@type": "City", name: "Brooks, GA" },
   { "@type": "AdministrativeArea", name: "Fayette County, GA" },
   { "@type": "AdministrativeArea", name: "Coweta County, GA" },

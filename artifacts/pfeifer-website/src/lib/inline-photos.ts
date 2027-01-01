@@ -362,6 +362,15 @@ export const INLINE_PHOTO_SLOTS = [
     aspect: "4/3",
   },
   {
+    id: "city-sharpsburg-project",
+    group: "Service & Materials Pages",
+    page: "/sharpsburg-ga/",
+    pageLabel: "Sharpsburg",
+    label: "Home addition with front porch",
+    reference: "Sharpsburg featured project photography",
+    aspect: "4/3",
+  },
+  {
     id: "city-fayetteville-project",
     group: "Service & Materials Pages",
     page: "/fayetteville-ga/",

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/service-area/")({
     routeHead({
       title: "Service Area: Fayette and Coweta Counties, GA | Pfeifer",
       description:
-        "Pfeifer Building Company works in Fayette and Coweta Counties — Peachtree City, Tyrone, Fayetteville, Brooks, Newnan, Senoia, and Grantville.",
+        "Pfeifer Building Company works in Fayette and Coweta Counties — Peachtree City, Tyrone, Fayetteville, Brooks, Newnan, Senoia, Sharpsburg, and Grantville.",
       path: "/service-area/",
     }),
   component: Page,
