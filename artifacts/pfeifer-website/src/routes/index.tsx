@@ -244,8 +244,8 @@ function Home() {
             <div>
               <p className="font-display text-5xl text-paper">500+</p>
               <p className="mt-2 text-sm text-cream/75">
-                Construction Permits pulled by Pfeifer in Peachtree City alone, and that’s just in
-                the last 10 years.
+                Construction Permits pulled by Pfeifer in Fayette and Coweta Counties, and that’s just
+                in the last 10 years.
               </p>
             </div>
           </div>
