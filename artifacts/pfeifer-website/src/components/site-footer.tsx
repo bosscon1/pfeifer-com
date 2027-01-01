@@ -146,9 +146,9 @@ export function SiteFooter() {
             </Link>
           </p>
           <p>
-            We use cookies for site visitor statistics and advertising. See our{" "}
+            Google tracks visitor statistics to improve our advertising on Google. See our{" "}
             <Link to="/privacy-policy/" className="text-cream/65 underline hover:text-paper">
-              Privacy Policy
+              privacy policy
             </Link>
             .
           </p>
