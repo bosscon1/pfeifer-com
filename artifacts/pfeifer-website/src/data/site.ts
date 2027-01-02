@@ -5,6 +5,7 @@ export const SITE = {
   founded: 1997,
   phone: "770.487.1380",
   phoneHref: "tel:7704871380",
+  clientLoginUrl: "https://app.pfeiferbuild.com/client-login",
   email: "office@pfeiferbuild.com",
   emailHref: "mailto:office@pfeiferbuild.com",
   addressLine: "1415 Senoia Road, Suite B",

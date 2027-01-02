@@ -118,6 +118,12 @@ function Home() {
             >
               Call {SITE.phone}
             </a>
+            <a
+              href={SITE.clientLoginUrl}
+              className="inline-flex min-h-12 items-center border border-paper px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper no-underline hover:bg-paper hover:text-pfeifer"
+            >
+              Client Login
+            </a>
           </div>
           <Link
             to="/financing/"
@@ -418,7 +424,7 @@ function Home() {
         />
       ) : null}
 
-      <CtaBand />
+      <CtaBand clientLogin />
     </main>
   );
 }

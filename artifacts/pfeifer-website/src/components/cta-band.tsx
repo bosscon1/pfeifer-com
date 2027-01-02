@@ -6,12 +6,14 @@ export function CtaBand({
   body = "Call the office or send the project type, city, and a few photos. We will tell you honestly if it is a fit.",
   contactLabel = "Request a bid",
   stacked = false,
+  clientLogin = false,
 }: {
   title?: string;
   body?: string;
   contactLabel?: string;
   /** Full-width, stacked buttons on phones. */
   stacked?: boolean;
+  clientLogin?: boolean;
 }) {
   return (
     <section className="relative overflow-hidden border-y border-white/20 bg-gradient-to-r from-[#00173b] via-pfeifer to-[#2d85eb] py-12 text-paper">
@@ -37,6 +39,14 @@ export function CtaBand({
           >
             {contactLabel}
           </Link>
+          {clientLogin ? (
+            <a
+              href={SITE.clientLoginUrl}
+              className="inline-flex min-h-12 items-center border border-paper px-5 font-sans text-sm font-bold uppercase tracking-wide text-paper no-underline"
+            >
+              Client Login
+            </a>
+          ) : null}
         </div>
       </div>
     </section>
