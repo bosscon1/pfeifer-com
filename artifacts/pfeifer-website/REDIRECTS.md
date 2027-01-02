@@ -44,6 +44,7 @@ Every public URL below is a real page (not a 404). Canonicals use `https://pfeif
 | Path | Purpose |
 |---|---|
 | `/portfolio/` | Photo gallery by category |
+| `/financing/` | RenoFi and Lyon Financial financing options |
 | `/blog/` | Index of article slugs |
 | `/get-started/` | Bid request form (maps from the old “Get Started” button) |
 

@@ -23,6 +23,12 @@ export function FinancingSection() {
               Pfeifer offers financing through third-party financing services. Contact our team to
               ask about current options and details for your project.
             </p>
+            <Link
+              to="/financing/"
+              className="mt-2 inline-block text-sm font-semibold text-pfeifer underline hover:text-pfeifer-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pfeifer"
+            >
+              Learn more about financing options
+            </Link>
           </div>
           <Link
             to="/contact/"

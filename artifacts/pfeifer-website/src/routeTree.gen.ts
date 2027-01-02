@@ -55,6 +55,7 @@ import { Route as EmploymentIndexRouteImport } from './routes/employment/index'
 import { Route as EnergyEfficientIndexRouteImport } from './routes/energy-efficient/index'
 import { Route as ExteriorSidingIndexRouteImport } from './routes/exterior-siding/index'
 import { Route as FayettevilleGaIndexRouteImport } from './routes/fayetteville-ga/index'
+import { Route as FinancingIndexRouteImport } from './routes/financing/index'
 import { Route as FinishedBasementIndexRouteImport } from './routes/finished-basement/index'
 import { Route as FrequentlyAskedQuestionsIndexRouteImport } from './routes/frequently-asked-questions/index'
 import { Route as FunctionalKitchenIndexRouteImport } from './routes/functional-kitchen/index'
@@ -379,6 +380,11 @@ const ExteriorSidingIndexRoute = ExteriorSidingIndexRouteImport.update({
 const FayettevilleGaIndexRoute = FayettevilleGaIndexRouteImport.update({
   id: '/fayetteville-ga/',
   path: '/fayetteville-ga/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinancingIndexRoute = FinancingIndexRouteImport.update({
+  id: '/financing/',
+  path: '/financing/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FinishedBasementIndexRoute = FinishedBasementIndexRouteImport.update({
@@ -867,6 +873,7 @@ export interface FileRoutesByFullPath {
   '/energy-efficient/': typeof EnergyEfficientIndexRoute
   '/exterior-siding/': typeof ExteriorSidingIndexRoute
   '/fayetteville-ga/': typeof FayettevilleGaIndexRoute
+  '/financing/': typeof FinancingIndexRoute
   '/finished-basement/': typeof FinishedBasementIndexRoute
   '/frequently-asked-questions/': typeof FrequentlyAskedQuestionsIndexRoute
   '/functional-kitchen/': typeof FunctionalKitchenIndexRoute
@@ -997,6 +1004,7 @@ export interface FileRoutesByTo {
   '/energy-efficient': typeof EnergyEfficientIndexRoute
   '/exterior-siding': typeof ExteriorSidingIndexRoute
   '/fayetteville-ga': typeof FayettevilleGaIndexRoute
+  '/financing': typeof FinancingIndexRoute
   '/finished-basement': typeof FinishedBasementIndexRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsIndexRoute
   '/functional-kitchen': typeof FunctionalKitchenIndexRoute
@@ -1128,6 +1136,7 @@ export interface FileRoutesById {
   '/energy-efficient/': typeof EnergyEfficientIndexRoute
   '/exterior-siding/': typeof ExteriorSidingIndexRoute
   '/fayetteville-ga/': typeof FayettevilleGaIndexRoute
+  '/financing/': typeof FinancingIndexRoute
   '/finished-basement/': typeof FinishedBasementIndexRoute
   '/frequently-asked-questions/': typeof FrequentlyAskedQuestionsIndexRoute
   '/functional-kitchen/': typeof FunctionalKitchenIndexRoute
@@ -1260,6 +1269,7 @@ export interface FileRouteTypes {
     | '/energy-efficient/'
     | '/exterior-siding/'
     | '/fayetteville-ga/'
+    | '/financing/'
     | '/finished-basement/'
     | '/frequently-asked-questions/'
     | '/functional-kitchen/'
@@ -1390,6 +1400,7 @@ export interface FileRouteTypes {
     | '/energy-efficient'
     | '/exterior-siding'
     | '/fayetteville-ga'
+    | '/financing'
     | '/finished-basement'
     | '/frequently-asked-questions'
     | '/functional-kitchen'
@@ -1520,6 +1531,7 @@ export interface FileRouteTypes {
     | '/energy-efficient/'
     | '/exterior-siding/'
     | '/fayetteville-ga/'
+    | '/financing/'
     | '/finished-basement/'
     | '/frequently-asked-questions/'
     | '/functional-kitchen/'
@@ -1651,6 +1663,7 @@ export interface RootRouteChildren {
   EnergyEfficientIndexRoute: typeof EnergyEfficientIndexRoute
   ExteriorSidingIndexRoute: typeof ExteriorSidingIndexRoute
   FayettevilleGaIndexRoute: typeof FayettevilleGaIndexRoute
+  FinancingIndexRoute: typeof FinancingIndexRoute
   FinishedBasementIndexRoute: typeof FinishedBasementIndexRoute
   FrequentlyAskedQuestionsIndexRoute: typeof FrequentlyAskedQuestionsIndexRoute
   FunctionalKitchenIndexRoute: typeof FunctionalKitchenIndexRoute
@@ -2057,6 +2070,13 @@ declare module '@tanstack/react-router' {
       path: '/fayetteville-ga'
       fullPath: '/fayetteville-ga/'
       preLoaderRoute: typeof FayettevilleGaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/financing/': {
+      id: '/financing/'
+      path: '/financing'
+      fullPath: '/financing/'
+      preLoaderRoute: typeof FinancingIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/finished-basement/': {
@@ -2684,6 +2704,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnergyEfficientIndexRoute: EnergyEfficientIndexRoute,
   ExteriorSidingIndexRoute: ExteriorSidingIndexRoute,
   FayettevilleGaIndexRoute: FayettevilleGaIndexRoute,
+  FinancingIndexRoute: FinancingIndexRoute,
   FinishedBasementIndexRoute: FinishedBasementIndexRoute,
   FrequentlyAskedQuestionsIndexRoute: FrequentlyAskedQuestionsIndexRoute,
   FunctionalKitchenIndexRoute: FunctionalKitchenIndexRoute,

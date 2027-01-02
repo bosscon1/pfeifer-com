@@ -64,7 +64,17 @@ function renderBlock(block: ArticleBlock, idx: number, articleHref: string, proj
           <li key={i} className="leading-relaxed text-muted">
             {item.lead ? <strong className="text-ink">{item.lead}</strong> : null}
             {item.lead && item.text ? " " : ""}
-            {item.text}
+            {item.link && item.text.includes(item.link.text) ? (
+              <>
+                {item.text.split(item.link.text)[0]}
+                <Link to={item.link.href} className="text-pfeifer underline hover:text-pfeifer-dark">
+                  {item.link.text}
+                </Link>
+                {item.text.split(item.link.text).slice(1).join(item.link.text)}
+              </>
+            ) : (
+              item.text
+            )}
           </li>
         ))}
       </ul>

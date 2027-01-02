@@ -13,6 +13,7 @@ export function PageHero({
   lede,
   showCtas = false,
   primaryCtaLabel = "Get a Free Quote",
+  compact = false,
 }: {
   image: string;
   overlay?: number;
@@ -22,6 +23,8 @@ export function PageHero({
   lede?: string;
   showCtas?: boolean;
   primaryCtaLabel?: string;
+  /** Shorter on phones, so the buttons show without a long scroll. */
+  compact?: boolean;
 }) {
   const contact = useSiteContact();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -33,14 +36,20 @@ export function PageHero({
   const focusY = typeof customHero?.focusY === "number" ? customHero.focusY : 50;
   const wash = Math.max(0, Math.min(80, effectiveOverlay)) / 100;
   return (
-    <section className="relative min-h-[70vh] overflow-hidden bg-charcoal">
+    <section
+      className={`relative overflow-hidden bg-charcoal ${compact ? "md:min-h-[70vh]" : "min-h-[70vh]"}`}
+    >
       <HeroPicture
         src={effectiveImage}
         alt={customHero?.alt || alt}
         style={{ objectPosition: `${focusX}% ${focusY}%` }}
       />
       <div className="absolute inset-0" style={{ backgroundColor: `rgba(28, 31, 36, ${wash})` }} />
-      <div className="relative mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center px-4 pb-16 pt-44 text-center text-paper">
+      <div
+        className={`relative mx-auto flex max-w-4xl flex-col items-center justify-center px-4 text-center text-paper ${
+          compact ? "pb-10 pt-32 md:min-h-[70vh] md:pb-16 md:pt-44" : "min-h-[70vh] pb-16 pt-44"
+        }`}
+      >
         {eyebrow && (
           <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-cream">
             {eyebrow}
@@ -51,7 +60,9 @@ export function PageHero({
         </h1>
         {lede && <p className="mt-4 max-w-2xl text-base leading-relaxed text-cream/90">{lede}</p>}
         {showCtas ? (
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div
+            className={`mt-8 flex flex-wrap justify-center gap-3 ${compact ? "max-md:w-full max-md:flex-col max-md:*:justify-center" : ""}`}
+          >
             <Link
               to="/contact/"
               className="inline-flex min-h-12 items-center bg-pfeifer px-6 font-sans text-sm font-bold uppercase tracking-wide text-paper no-underline hover:bg-pfeifer-dark"

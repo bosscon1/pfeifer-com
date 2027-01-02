@@ -35,6 +35,7 @@ const companyLinks: NavLinkItem[] = [
       { href: "/service-area/", label: "Entire service area" },
     ],
   },
+  { href: "/financing/", label: "Financing" },
   { href: "/frequently-asked-questions/", label: "FAQs" },
   { href: "/employment/", label: "Employment" },
 ];

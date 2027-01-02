@@ -64,6 +64,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link to="/financing/" className="text-sm text-cream/80 no-underline hover:text-paper">
+                Financing
+              </Link>
+            </li>
+            <li>
               <Link to="/frequently-asked-questions/" className="text-sm text-cream/80 no-underline hover:text-paper">
                 FAQ
               </Link>

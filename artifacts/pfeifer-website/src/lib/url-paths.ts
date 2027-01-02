@@ -37,6 +37,7 @@ export function listLivePaths(): string[] {
     "/outdoor-kitchen/",
     "/fayetteville-ga/",
     "/senoia-ga/",
+    "/financing/",
   ]) {
     set.add(normalizePath(extra));
   }

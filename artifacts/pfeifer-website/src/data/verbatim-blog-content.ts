@@ -639,7 +639,8 @@ export const VERBATIM_BLOG_CONTENT: Record<string, VerbatimBlogEntry> = {
           },
           {
             "lead": "Financing options:",
-            "text": "Pfeifer Building Company offers financing options, click here for more information. Explore home equity loans, personal loans, or cash savings."
+            "text": "Pfeifer Building Company offers financing options, click here for more information. Explore home equity loans, personal loans, or cash savings.",
+            "link": { "text": "click here", "href": "/financing/" }
           }
         ]
       },

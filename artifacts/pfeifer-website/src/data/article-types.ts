@@ -10,7 +10,10 @@ export type ArticlePhoto = {
 export type ArticleBlock =
   | { type: "heading"; level: 2 | 3 | 4 | 5; text: string; eyebrow?: string }
   | { type: "paragraph"; text: string }
-  | { type: "list"; items: Array<{ lead?: string; text: string }> }
+  | {
+      type: "list";
+      items: Array<{ lead?: string; text: string; link?: { text: string; href: string } }>;
+    }
   // slotId keeps a photo that was first chosen for a different, fixed spot.
   | { type: "photo"; label: string; reference: string; slotId?: InlinePhotoSlotId }
   | { type: "gallery"; photos: ArticlePhoto[] };

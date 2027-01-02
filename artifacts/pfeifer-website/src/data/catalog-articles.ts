@@ -691,6 +691,7 @@ export const CATALOG_ARTICLES: Article[] = [
       s("No bait-and-switch", "Either way, scope is clearly defined and warranty stays with the work. We walk the house, review your goals, and help you choose the contract that fits."),
     ],
     related: [
+      { href: "/financing/", label: "Home remodeling financing" },
       { href: "/contact/", label: "Get started" },
       { href: "/about/", label: "About" },
     ],
