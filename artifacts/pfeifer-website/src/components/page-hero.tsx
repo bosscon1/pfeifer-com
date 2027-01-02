@@ -14,6 +14,7 @@ export function PageHero({
   showCtas = false,
   primaryCtaLabel = "Get a Free Quote",
   compact = false,
+  financingLink = false,
 }: {
   image: string;
   overlay?: number;
@@ -25,6 +26,7 @@ export function PageHero({
   primaryCtaLabel?: string;
   /** Shorter on phones, so the buttons show without a long scroll. */
   compact?: boolean;
+  financingLink?: boolean;
 }) {
   const contact = useSiteContact();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -76,6 +78,14 @@ export function PageHero({
               Call {contact.phone}
             </a>
           </div>
+        ) : null}
+        {financingLink ? (
+          <Link
+            to="/financing/"
+            className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-paper underline underline-offset-4 hover:text-cream"
+          >
+            Financing available: see your options
+          </Link>
         ) : null}
       </div>
     </section>

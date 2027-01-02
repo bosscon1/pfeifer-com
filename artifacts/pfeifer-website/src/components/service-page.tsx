@@ -153,6 +153,7 @@ export function ServicePage({
         lede={lede}
         showCtas
         primaryCtaLabel={primaryCtaLabel}
+        financingLink={category !== "commercial"}
       />
       <article className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         {sections.map((s, index) => {
@@ -268,7 +269,7 @@ export function ServicePage({
         photosPerPage={liveAlbum?.photosPerPage}
       />
       <SixReasons />
-      <FinancingSection />
+      <FinancingSection homeowner={category !== "commercial"} />
       <section className="border-y border-line bg-cream py-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-pfeifer">

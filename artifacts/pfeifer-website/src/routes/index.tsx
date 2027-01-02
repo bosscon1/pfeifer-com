@@ -5,6 +5,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { CtaBand } from "@/components/cta-band";
 import { HeroVideo } from "@/components/hero-video";
+import { FinancingSection } from "@/components/financing-section";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { ReviewBanner } from "@/components/review-banner";
 import { ServiceFaqSection } from "@/components/service-page";
@@ -118,6 +119,12 @@ function Home() {
               Call {SITE.phone}
             </a>
           </div>
+          <Link
+            to="/financing/"
+            className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-paper underline underline-offset-4 hover:text-cream"
+          >
+            Financing available: see your options
+          </Link>
         </div>
       </section>
 
@@ -150,6 +157,8 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <FinancingSection />
 
       <section className="relative overflow-hidden border-y border-white/20 bg-gradient-to-r from-[#00173b] via-pfeifer to-[#2d85eb] py-16 text-paper">
         <div

@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CityGallery } from "@/components/city-gallery";
 import { CtaBand } from "@/components/cta-band";
+import { FinancingSection } from "@/components/financing-section";
 import { Lightbox } from "@/components/lightbox";
 import { InlinePhotoPlaceholder } from "@/components/inline-photo-placeholder";
 import { PageHero } from "@/components/page-hero";
@@ -144,6 +145,7 @@ export function CityPage({
         title={title}
         lede={lede}
         showCtas
+        financingLink
       />
 
       {/* Section 1: Local Overview (White Paper) */}
@@ -350,6 +352,8 @@ export function CityPage({
       ) : null}
 
       <CityGallery city={city} />
+
+      <FinancingSection />
 
       <ReviewBanner />
 
